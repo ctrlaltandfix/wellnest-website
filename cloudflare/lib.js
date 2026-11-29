@@ -226,7 +226,7 @@ export function emailLayout(title, body, button, link) {
   return `<!doctype html><html><body style="margin:0;background:#f3f6f1;font-family:Arial,Helvetica,sans-serif;color:#17332b">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:22px;font-weight:bold;color:#1f5c4a">wellnest</td></tr>
+<tr><td bgcolor="#ffffff"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="180" alt="WellNest" style="display:block;width:180px;max-width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding-top:20px;font-size:20px;font-weight:bold">${esc(title)}</td></tr>
 <tr><td style="padding-top:12px;font-size:15px;line-height:1.5">${esc(body)}</td></tr>
 ${button ? `<tr><td style="padding-top:24px"><a href="${esc(link)}" style="display:inline-block;background:#1f5c4a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${esc(button)}</a></td></tr>
