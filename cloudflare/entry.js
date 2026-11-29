@@ -27,6 +27,11 @@ export default {
   ...worker,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (['GET', 'HEAD'].includes(request.method) && /^\/(?:auth\/)?signup\/?$/.test(url.pathname)) {
+      url.pathname = '/login';
+      url.searchParams.set('mode', 'signup');
+      return Response.redirect(url, 302);
+    }
     if (url.pathname === '/api/admin/sync-log' && request.method === 'GET') {
       try { return await handleSyncLog(request, env); } catch { return fail(503, 'Unable to load the sync log.'); }
     }
