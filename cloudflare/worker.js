@@ -527,7 +527,7 @@ function confirmationEmail(link) {
 <tr><td align="left" style="padding:0 8px 20px 0;"><a href="https://wellnest.services" style="text-decoration:none;"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="240" alt="WellNest" style="display:block;width:240px;max-width:100%;height:auto;border:0;"></a></td></tr>
 <tr><td bgcolor="#edf2e7" style="padding:28px;border:1px solid #d5e2d6;border-radius:24px;">
 <p style="margin:0 0 10px;color:#427261;font-size:12px;line-height:18px;font-weight:bold;letter-spacing:1.5px;">WELCOME TO WELLNEST</p>
-<h1 style="margin:0;color:#163b30;font-size:34px;line-height:39px;font-weight:800;">A little step.<br>A warm welcome.</h1>
+<h1 style="margin:0;color:#163b30;font-size:34px;line-height:39px;font-weight:800;">Your health,<br>all in one place.</h1>
 <p style="margin:16px 0 0;color:#456357;font-size:17px;line-height:26px;">Your WellNest account is almost ready.</p>
 </td></tr>
 <tr><td style="height:20px;font-size:1px;line-height:20px;">&nbsp;</td></tr>
