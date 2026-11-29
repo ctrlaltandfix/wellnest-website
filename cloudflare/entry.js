@@ -1,3 +1,5 @@
+// Preserve the existing service entrypoint used by Doodleverse email sign-in.
+export { ScribblesphereMailer } from './doodleverse-mailer.js';
 import worker from './worker.js';
 import { handleOutreach } from './outreach.js';
 import { corsHeaders, fail } from './lib.js';

@@ -27,6 +27,7 @@ function dashboardLink(env, kind, id) {
 
 function accountView(env, account, actor) {
   return {
+    app: 'wellnest',
     id: account.id,
     email: account.email,
     name: account.full_name,
@@ -143,8 +144,11 @@ async function updateAccess(request, env, actor, account) {
 
 export async function handleAccountAdmin(request, env, user, { isAdmin, ensureBilling, stripe }) {
   if (!await isAdmin(env, user)) return error('Only site admins can manage user accounts.', 403);
-  await ensureBilling(env);
   const { searchParams: params } = new URL(request.url);
+  const app = params.get('app') || 'wellnest';
+  if (!['wellnest', 'doodleverse'].includes(app)) return error('Unknown application.', 400);
+  if (app === 'doodleverse') return doodleverseAccounts(request, env, params);
+  await ensureBilling(env);
   const id = params.get('id');
   if (request.method === 'GET' && !id) return listAccounts(env, params, user);
   if (!['GET', 'POST'].includes(request.method)) return error('Method not allowed.', 405);
@@ -152,4 +156,40 @@ export async function handleAccountAdmin(request, env, user, { isAdmin, ensureBi
   const account = await env.DB.prepare(ACCOUNT_QUERY + ' WHERE u.id = ?').bind(id).first();
   if (!account) return error('Account not found.', 404);
   return request.method === 'GET' ? checkoutDetails(env, stripe, account) : updateAccess(request, env, user, account);
+}
+
+// Doodleverse uses independent email-link identities. Never join them by email.
+async function doodleverseAccounts(request, env, params) {
+  if (request.method !== 'GET') return error('Manage Doodleverse billing in Stripe. Complimentary access is only available for WellNest.', 405);
+  if (!env.DOODLEVERSE_DB) return error('Doodleverse account administration is temporarily unavailable.', 503);
+  const conditions = [], bindings = [];
+  const id = params.get('id');
+  if (id) { conditions.push('u.id = ?'); bindings.push(id); }
+  const term = (params.get('q') || '').trim().slice(0, 160);
+  if (term) {
+    conditions.push('(instr(lower(u.email), lower(?)) > 0 OR u.id = ? OR b.customer_id = ?)');
+    bindings.push(term, term, term);
+  }
+  if (params.has('after')) {
+    try {
+      const after = JSON.parse(params.get('after'));
+      if (!Array.isArray(after) || after.length !== 2 || !Number.isSafeInteger(after[0]) || typeof after[1] !== 'string' || after[1].length > 160) throw Error();
+      conditions.push('(u.created_at, u.id) < (?, ?)'); bindings.push(...after);
+    } catch { return error('Invalid account page.', 400); }
+  }
+  const { results } = await env.DOODLEVERSE_DB.prepare(`SELECT u.id, u.email, u.created_at, b.customer_id
+    FROM scribblesphere_users u LEFT JOIN scribblesphere_billing b ON b.user_id = u.id
+    ${conditions.length ? 'WHERE ' + conditions.join(' AND ') : ''}
+    ORDER BY u.created_at DESC, u.id DESC LIMIT ?`).bind(...bindings, PAGE_SIZE + 1).all();
+  const page = results.slice(0, PAGE_SIZE), last = page.at(-1);
+  const accounts = page.map(row => ({
+    app: 'doodleverse', id: row.id, email: row.email, name: null, provider: 'email_link',
+    createdAt: row.created_at, confirmedAt: row.created_at, canManage: false,
+    capabilities: { complimentary: false, checkout: false },
+    billing: { status: row.customer_id ? 'check_in_stripe' : 'none', plan: null,
+      periodEnd: null, ending: false, subscriptionUrl: null,
+      customerUrl: dashboardLink({}, 'customers', row.customer_id) },
+  }));
+  if (id) return accounts.length ? json({ account: accounts[0], checkout: null }) : error('Account not found.', 404);
+  return json({ accounts, next: results.length > PAGE_SIZE ? JSON.stringify([last.created_at, last.id]) : null });
 }

@@ -110,7 +110,7 @@
   #account-admin > summary { cursor: pointer; font: 700 24px var(--display); }
   .account-admin-tools, .account-admin-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 12px 0; }
   .account-admin-tools label { flex: 1 1 220px; font-weight: 650; }
-  .account-admin-tools input { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; font: inherit; border: 1px solid #a6b7af; border-radius: 8px; }
+  .account-admin-tools input, .account-admin-tools select { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; font: inherit; border: 1px solid #a6b7af; border-radius: 8px; }
   .account-admin-actions button, .account-admin-tools button, .account-admin-view {
     min-height: 44px; padding: 7px 14px; border: 1px solid #a6b7af; border-radius: 999px;
     background: var(--mark-soft); color: var(--ink); font: 700 14px/1.2 Geist, system-ui, sans-serif; cursor: pointer;
@@ -154,8 +154,11 @@
 <div class="wrap">
   <details class="card panel" id="account-admin">
     <summary>User account administration</summary>
-    <p>Find WellNest accounts, review their Stripe billing and how they signed up, and manage complimentary access.</p>
+    <p id="account-admin-description">Find WellNest accounts, review their Stripe billing and how they signed up, and manage complimentary access.</p>
     <form class="account-admin-tools" id="account-admin-search">
+      <label for="account-admin-app">Application
+        <select id="account-admin-app"><option value="wellnest">WellNest</option><option value="doodleverse">Doodleverse</option></select>
+      </label>
       <label for="account-admin-query">Search accounts
         <input id="account-admin-query" type="search" maxlength="160" placeholder="Name, email, account ID or Stripe ID">
       </label>
@@ -257,8 +260,11 @@
     const status = value => value.status === 'none' ? (value.customerUrl ? 'No Stripe subscription' : 'No linked Stripe billing') : title(value.status);
     let query = '', cursors = [null], page = 0, next = null, requestNumber = 0, selected = null, detailNumber = 0;
 
+    let app = 'wellnest';
+    const appName = () => app === 'doodleverse' ? 'Doodleverse' : 'WellNest';
+
     async function request(params, options) {
-      const response = await adminFetch('/api/admin/accounts?' + new URLSearchParams(params), options);
+      const response = await adminFetch('/api/admin/accounts?' + new URLSearchParams({ app, ...params }), options);
       if (response.status === 401) throw Error('Sign in with your WellNest admin account.');
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || 'Account information could not load. Try again.');
@@ -283,7 +289,7 @@
     async function load() {
       const id = ++requestNumber;
       const after = cursors[page];
-      byId('status').textContent = 'Loading accounts…';
+      byId('status').textContent = 'Loading ' + appName() + ' accounts…';
       byId('table').hidden = true;
       byId('rows').replaceChildren();
       byId('pages').hidden = true;
@@ -300,7 +306,7 @@
         byId('pages').hidden = page === 0 && !next;
         byId('prev').disabled = page === 0;
         byId('next').disabled = !next;
-        byId('status').textContent = data.accounts.length ? 'Page ' + (page + 1) : 'No matching accounts.';
+        byId('status').textContent = data.accounts.length ? 'Page ' + (page + 1) : 'No matching ' + appName() + ' accounts.';
       } catch (error) {
         if (id !== requestNumber) return;
         byId('status').textContent = error.message;
@@ -308,7 +314,7 @@
     }
 
     function paintDetails(account, row) {
-      byId('heading').textContent = account.name || account.email;
+      byId('heading').textContent = appName() + ' · ' + (account.name || account.email);
       const details = byId('details');
       details.replaceChildren();
       addDetail(details, 'Email', account.email);
@@ -319,7 +325,7 @@
       addDetail(details, 'Stripe status', status(account.billing));
       addDetail(details, 'Stripe plan', billing(account.billing) || '—');
       addDetail(details, account.billing.ending ? 'Scheduled end' : 'Current period ends', formatDate(account.billing.periodEnd));
-      addDetail(details, 'Complimentary access', account.complimentary ? 'Enabled' : 'Disabled');
+      if (account.capabilities?.complimentary !== false) addDetail(details, 'Complimentary access', account.complimentary ? 'Enabled' : 'Disabled');
 
       const stripe = byId('stripe');
       stripe.replaceChildren();
@@ -331,6 +337,10 @@
 
       const actions = byId('access');
       actions.replaceChildren();
+      if (account.capabilities?.complimentary === false) {
+        actions.append(el('p', { text: 'Manage Doodleverse billing using the Stripe customer link. Complimentary access applies to WellNest accounts only.' }));
+        return;
+      }
       if (!account.canManage || (!account.confirmedAt && !account.complimentary)) return;
       const enabled = !account.complimentary;
       const label = enabled ? 'Grant complimentary access' : 'Revoke complimentary access';
@@ -341,12 +351,12 @@
         button.disabled = true;
         const current = detailNumber;
         try {
-          const data = await request({ id: account.id }, {
+          const data = await request({ app: account.app || 'wellnest', id: account.id }, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ complimentary: enabled }),
           });
-          renderAccount(data.account, row);
           if (current !== detailNumber || selected !== account.id) return;
+          renderAccount(data.account, row);
           paintDetails(data.account, row);
           byId('action-status').textContent = enabled ? 'Complimentary access granted.' : 'Complimentary access revoked.';
         } catch (error) {
@@ -364,9 +374,13 @@
       byId('checkout').textContent = account.billing.customerUrl ? 'Loading Stripe Checkout details…' : '';
       byId('action-status').textContent = '';
       dialog.showModal();
+      if (account.capabilities?.checkout === false) {
+        byId('checkout').textContent = account.billing.customerUrl ? 'Open Stripe to review current subscriptions and payments.' : '';
+        return;
+      }
       if (!account.billing.customerUrl) return;
       try {
-        const { checkout } = await request({ id: account.id });
+        const { checkout } = await request({ app: account.app || 'wellnest', id: account.id });
         if (id !== detailNumber) return;
         byId('checkout').textContent = checkout ?
           checkout.source + ' · Started ' + formatDate(checkout.startedAt * 1000) + ' · Payment status: ' + title(checkout.paymentStatus) :
@@ -377,6 +391,18 @@
     }
 
     dialog.addEventListener('close', () => { detailNumber++; selected = null; });
+    byId('app').addEventListener('change', () => {
+      app = byId('app').value;
+      requestNumber++; detailNumber++; selected = null;
+      if (dialog.open) dialog.close();
+      query = ''; byId('query').value = ''; cursors = [null]; page = 0; next = null;
+      byId('query').placeholder = app === 'doodleverse' ? 'Email, account ID or Stripe customer ID' : 'Name, email, account ID or Stripe ID';
+      byId('description').textContent = app === 'doodleverse'
+        ? 'Find Doodleverse accounts, review verified email sign-ups, and open Stripe to manage billing.'
+        : 'Find WellNest accounts, review their Stripe billing and how they signed up, and manage complimentary access.';
+      byId('table').querySelector('table').setAttribute('aria-label', 'Registered ' + appName() + ' accounts');
+      load();
+    });
     panel.addEventListener('toggle', () => { if (panel.open) load(); });
     byId('search').addEventListener('submit', event => {
       event.preventDefault();

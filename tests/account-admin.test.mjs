@@ -99,3 +99,32 @@ test('complimentary access requires confirmation and same origin and audits only
   });
   assert.equal(db.prepare("SELECT status FROM subscriptions WHERE user_id='25'").get().status, 'active');
 });
+
+test('application selection isolates accounts, pagination and mutations', async () => {
+  const { env, request } = fixture();
+  assert.equal((await request('?app=unknown')).status, 400);
+  assert.equal((await request('?app=doodleverse')).status, 503);
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE scribblesphere_users (id TEXT PRIMARY KEY, email TEXT, created_at INTEGER); CREATE TABLE scribblesphere_billing (user_id TEXT, customer_id TEXT);');
+  for (let i = 0; i < 26; i++) db.prepare('INSERT INTO scribblesphere_users VALUES (?, ?, ?)').run(String(i).padStart(2, '0'), `artist${i}@example.test`, 1790000000000);
+  db.exec("INSERT INTO scribblesphere_billing VALUES ('25', 'cus_Doodle')");
+  env.DOODLEVERSE_DB = { prepare: sql => ({ bind: (...args) => ({ all: async () => ({ results: db.prepare(sql).all(...args) }) }) }) };
+  assert.equal((await request('?app=doodleverse', {}, { role: 'user' })).status, 403);
+  const first = await (await request('?app=doodleverse')).json();
+  assert.equal(first.accounts.length, 25);
+  assert.equal(first.accounts[0].email, 'artist25@example.test');
+  assert.equal(first.accounts[0].billing.status, 'check_in_stripe');
+  assert.equal(first.accounts[0].capabilities.complimentary, false);
+  assert.equal(first.accounts[0].billing.plan, null);
+  const second = await (await request('?app=doodleverse&after=' + encodeURIComponent(first.next))).json();
+  assert.deepEqual(second.accounts.map(a => a.id), ['00']);
+  assert.equal((await request('?app=doodleverse&after=["bad","25"]')).status, 400);
+  const search = await (await request('?app=doodleverse&q=cus_Doodle')).json();
+  assert.equal(search.accounts.length, 1);
+  assert.equal((await (await request('?app=doodleverse&q=' + encodeURIComponent("' OR 1=1 --"))).json()).accounts.length, 0);
+  assert.equal((await request('?app=doodleverse&id=missing')).status, 404);
+  assert.equal((await request('?app=doodleverse&id=25', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: '{"complimentary":true}' })).status, 405);
+  const wellnest = await (await request('?app=wellnest&q=person25')).json();
+  assert.equal(wellnest.accounts[0].complimentary, false);
+  assert.equal(wellnest.accounts[0].email, 'person25@example.test');
+});
