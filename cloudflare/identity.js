@@ -124,6 +124,15 @@ export async function handleIdentity(request, env, path) {
     });
   }
 
+  if (path === "/resend" && method === "POST") {
+    const body = await readBody(request);
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return fail(422, "Please enter a valid email address.");
+    if (await rateLimited(env, request, "resend", 3, 600, email)) return fail(429, "Please wait a few minutes before requesting another confirmation email.");
+    const user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    if (user && !user.confirmed_at && !(await sendConfirmation(env, user))) return fail(503, "We couldn't send your confirmation email. Please try again shortly.");
+    return json({ message: "If this email has an unconfirmed account, a new confirmation link is on its way. Check your spam folder too." });
+  }
   if (path === "/signup" && method === "POST") {
     const body = await readBody(request);
     const email = String(body.email || "").trim().toLowerCase();
