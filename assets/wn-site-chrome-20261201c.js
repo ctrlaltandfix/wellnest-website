@@ -14,6 +14,8 @@
     '/symptom-tracker-app': 'dark',
     '/best-chronic-illness-tracker-apps': 'light',
     '/pricing': 'light',
+    // Sign in / sign up page: header only, no footer.
+    '/login': { top: 'dark', footer: false },
   };
   const norm = (p) => p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
 
@@ -67,7 +69,9 @@
 
   const apply = () => {
     const root = document.getElementById('root');
-    const mode = PAGES[norm(location.pathname)];
+    const page = PAGES[norm(location.pathname)];
+    const mode = typeof page === 'object' ? page.top : page;
+    const withFooter = !(typeof page === 'object' && page.footer === false);
     if (!root || !mode) {
       html.removeAttribute('data-wn-chrome');
       head?.remove(); foot?.remove();
@@ -86,14 +90,18 @@
       });
       head.querySelector('.hb-nav-links').addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
     }
-    if (!foot) foot = make('wn-chrome-foot', FOOTER);
     if (head.nextElementSibling !== root) root.before(head);
-    if (foot.previousElementSibling !== root) root.after(foot);
+    if (withFooter) {
+      if (!foot) foot = make('wn-chrome-foot', FOOTER);
+      if (foot.previousElementSibling !== root) root.after(foot);
+    } else { foot?.remove(); foot = null; }
+    html.style.setProperty('--wn-chrome-h', `${head.offsetHeight}px`);
     onScroll();
   };
 
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { if (head) html.style.setProperty('--wn-chrome-h', `${head.offsetHeight}px`); });
   window.addEventListener('popstate', () => setTimeout(apply));
   for (const m of ['pushState', 'replaceState']) {
     const orig = history[m];
