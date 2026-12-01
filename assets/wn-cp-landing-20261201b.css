@@ -170,13 +170,14 @@ html .cp-page .cp-back {
 html .cp-page .cp-back:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(229, 251, 223, 0.5); }
 html .cp-page .cp-back:focus-visible { outline-color: var(--cp-lime); }
 
-/* The product shot straddles the dark hero and the light page, like the
-   landing hero card. */
+/* The product shot sits fully inside the dark hero. */
 html .cp-page .cp-shot-section {
   max-width: none;
-  padding-left: var(--cp-gutter);
-  padding-right: var(--cp-gutter);
-  background: linear-gradient(var(--cp-night) 0 52%, var(--cp-paper) 52%);
+  padding: 24px var(--cp-gutter) 90px;
+  background: var(--cp-night);
+}
+@media (max-width: 700px) {
+  html .cp-page .cp-shot-section { padding: 16px 16px 56px; }
 }
 html .cp-page .cp-shot-frame {
   max-width: 1100px;
