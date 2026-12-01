@@ -112,3 +112,9 @@
 }
 
 .hb-site .hb-final-actions .hb-button:where([href^="/"]) { justify-content: center; }
+
+/* Hero price line on one line wherever it fits beside the preview card
+   (from about 1420px wide; narrower screens wrap it as before). */
+@media (min-width: 1420px) {
+  .hb-site .hb-hero .hb-hero-price { white-space: nowrap; max-width: none; }
+}
