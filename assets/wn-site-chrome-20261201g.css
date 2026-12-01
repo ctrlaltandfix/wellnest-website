@@ -108,3 +108,13 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
    part of the space. */
 .wn-chrome-head .hb-header .hb-brand::after { margin-left: -1px; }
 .wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 5px; }
+
+/* All pages: the logo mark sits 2px lower in the header and footer so it
+   lines up with the wellnest wordmark (on phones and desktop). Uses the
+   separate translate property so it adds to any existing nudge. */
+.hb-site .hb-header .hb-brand-mark,
+.hb-site .hb-footer .hb-brand-mark,
+html .cp-page .cp-nav-landing .cp-landing-logo-mark img,
+html .cp-page .cp-footer-logo img {
+  translate: 0 2px;
+}
