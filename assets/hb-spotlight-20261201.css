@@ -1,0 +1,23 @@
+/* Cursor spotlight on landing page cards: a soft glow follows a desktop pointer
+   across the card, under its text, and fades out when the pointer leaves.
+   hb-spotlight-20261201.js adds the glow layer and sets its position. */
+:where(.hb-hero article.hb-fc, .hb-product-tour-card, .hb-feature-card, #wn-visit-offers article,
+  .hb-condition, .hb-ember-card, .cqx-card, .hb-privacy-card, .hb-final-card) {
+  position: relative;
+  isolation: isolate;
+}
+.hb-spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--hb-sx, 50%) var(--hb-sy, 50%), var(--hb-spot-color, rgba(255, 255, 255, .6)), transparent 62%);
+  transition: opacity .35s ease;
+}
+[data-hb-spot="dark"] > .hb-spot { --hb-spot-color: rgba(216, 251, 150, .17); }
+[data-hb-spot="light"] > .hb-spot { --hb-spot-color: rgba(255, 255, 255, .72); }
+[data-hb-spot-on] > .hb-spot { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hb-spot { transition: none; } }
+@media not all and (hover: hover) and (pointer: fine) { .hb-spot { display: none; } }
