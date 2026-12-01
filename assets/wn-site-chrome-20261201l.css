@@ -120,3 +120,14 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
   .hb-site .hb-header .hb-brand-mark { translate: 0 -2px; }
   .hb-site .hb-footer .hb-brand-mark { translate: none; }
 }
+
+/* Sign in / sign up page: its own header (logo and Back to home) gives way
+   to the landing header; its space is kept at the landing header's height
+   so the page below sits clear of it. */
+html[data-wn-chrome] #root .si-page > .si-nav {
+  visibility: hidden;
+  height: var(--wn-chrome-h, 98px);
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
