@@ -1,0 +1,41 @@
+/* Dashboard trial reminder (wn-trial-banner-20261202.js). Sits under the
+   dashboard top bar on the dark band, in the landing page's lime and green. */
+.wn-trial-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-block: 14px 4px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 250, 141, 0.32);
+  background: linear-gradient(120deg, rgba(216, 250, 141, 0.14), rgba(216, 250, 141, 0.05));
+  color: #e8f5e9;
+  font: 500 14px/1.45 Geist, Inter, system-ui, sans-serif;
+}
+.wn-trial-copy { flex: 1 1 320px; min-width: 0; }
+.wn-trial-copy strong { color: #defb98; font-weight: 800; }
+.wn-trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wn-trial-banner button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 8px 16px;
+}
+.wn-trial-cta { background: #defb98; color: #13261c; border: 0; font-weight: 800 !important; }
+.wn-trial-cta:hover { background: #ebffc0; }
+.wn-trial-alt { background: transparent; color: #e3f5e6; border: 1px solid rgba(229, 251, 223, 0.4); font-weight: 700 !important; }
+.wn-trial-alt:hover { background: rgba(255, 255, 255, 0.08); }
+.wn-trial-close { background: none; border: 0; color: #a9c2b5; padding-inline: 6px !important; text-decoration: underline; text-underline-offset: 3px; }
+.wn-trial-close:hover { color: #fff; }
+.wn-trial-banner button:disabled { opacity: 0.6; cursor: progress; }
+.wn-trial-banner button:focus-visible { outline: 2px solid #defb98; outline-offset: 2px; }
+.wn-trial-status { flex-basis: 100%; margin: 0; font-size: 13px; color: #cfe2d6; }
+.wn-trial-status:empty { display: none; }
+@media (max-width: 640px) {
+  .wn-trial-banner { padding: 14px; }
+  .wn-trial-actions { width: 100%; }
+  .wn-trial-cta { flex: 1 1 100%; }
+}
