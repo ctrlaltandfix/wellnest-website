@@ -106,16 +106,16 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
 /* Ribbon a little closer to the wordmark: a small gap between them. The brand
    is a flex row, so its own gap (9px in the header, 3px in the footer) is
    part of the space. */
-.wn-chrome-head .hb-header .hb-brand::after { margin-left: -1px; }
-.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 5px; }
+.wn-chrome-head .hb-header .hb-brand::after { margin-left: 1px; transform: translateY(2px); }
+.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 7px; transform: translateY(2px); }
 
 /* Header and footer logo mark level with the wellnest wordmark and ribbon.
    The server lifts every logo 2px for the app's own headers; that is
    replaced here. Safari (Mac and iPhone) sets this font about 2px lower
    than Chrome, so it gets its own offsets. */
-.hb-site .hb-header .hb-brand-mark { translate: 0 -4px; }
-.hb-site .hb-footer .hb-brand-mark { translate: 0 -2px; }
+.hb-site .hb-header .hb-brand-mark { translate: 0 -6px; }
+.hb-site .hb-footer .hb-brand-mark { translate: 0 -4px; }
 @supports (font: -apple-system-body) {
-  .hb-site .hb-header .hb-brand-mark { translate: none; }
-  .hb-site .hb-footer .hb-brand-mark { translate: 0 2px; }
+  .hb-site .hb-header .hb-brand-mark { translate: 0 -2px; }
+  .hb-site .hb-footer .hb-brand-mark { translate: none; }
 }
