@@ -1,0 +1,38 @@
+/* Landing page header that stays at the top while scrolling, with a frosted
+   glass bar behind it once the page has scrolled (hb-header-20261201.js).
+   The script pins the header and keeps its original space in the page so
+   nothing jumps; the glass is a dark tint so the light nav text stays readable
+   over both the dark hero and the light sections below. */
+.hb-site .hb-header[data-hb-fixed] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 65;
+}
+/* The header's container is its own layer (isolation: isolate), which would
+   keep the pinned header under later sections; lift that layer instead. Its
+   overflow is clipped, so only the pinned header shows above them. */
+.hb-site [data-hb-header-holder] { z-index: 65; }
+.hb-site .hb-header[data-hb-fixed]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(8, 30, 27, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(221, 247, 227, 0.1);
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hb-site .hb-header[data-hb-fixed][data-hb-glass]::before { opacity: 1; }
+/* Where the browser has no backdrop blur, use a more solid tint instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hb-site .hb-header[data-hb-fixed]::before { background: rgba(8, 30, 27, 0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-site .hb-header[data-hb-fixed]::before { transition: none; }
+}
