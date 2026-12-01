@@ -221,13 +221,13 @@ html body #wn-visit-offers article + article .actions a:first-child:hover { text
 /* Tighter spacing round the For patients / For GPs cards: less space above
    and below the pair, between them and inside each card. */
 html body #wn-visit-offers {
-  gap: 24px;
+  gap: 36px;
   margin-top: clamp(16px, 2.5vw, 32px);
   margin-bottom: clamp(32px, 4vw, 56px);
 }
 html body #wn-visit-offers article { padding: clamp(24px, 3vw, 40px); }
 @media (max-width: 760px) {
-  html body #wn-visit-offers { gap: 16px; }
+  html body #wn-visit-offers { gap: 20px; }
 }
 
 /* Less space between the header and the top of the hero. */
