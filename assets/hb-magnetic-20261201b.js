@@ -1,11 +1,10 @@
-// Magnetic hero buttons (see hb-magnetic-20261201.css). The hero is rendered by
+// Magnetic hero chips (see hb-magnetic-20261201b.css). The hero is rendered by
 // the app, which can replace these elements at any time, so they are looked up
 // on every pointer frame and only CSS variables and a data attribute are set.
 (() => {
   const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const TARGETS = [
     // selector, extra reach around the button (px), pull, max x/y shift (px), icon pull
-    ['.hb-hero .hb-hero-ctas .hb-button', 36, 0.3, 12, 8, 0.18],
     ['.hb-hero .hb-hero-chip', 16, 0.24, 6, 4, 0],
   ];
   const clamp = (v, max) => Math.max(-max, Math.min(max, v));
@@ -21,7 +20,7 @@
     const next = new Set();
     if (pointer && motion.matches) {
       for (const [selector, reach, pull, maxX, maxY, iconPull] of TARGETS) {
-        // Only the nearest button in each group follows, so neighbours don't both lean in.
+        // Only the nearest chip follows, so neighbours don't both lean in.
         let best = null;
         for (const el of document.querySelectorAll(selector)) {
           const r = el.getBoundingClientRect();

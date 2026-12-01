@@ -1,0 +1,12 @@
+/* Magnetic hero chips: on a desktop pointer, the welcome hero's condition chips
+   lean toward the cursor and spring back when it leaves. hb-magnetic-20261201b.js
+   sets the offsets; nothing moves on touch screens or with reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hb-hero .hb-hero-chip {
+    transform: translate3d(var(--hb-mx, 0px), var(--hb-my, 0px), 0) scale(var(--hb-press, 1));
+    transition: background .2s, border-color .2s, color .2s, transform .55s cubic-bezier(.22, 1, .36, 1);
+  }
+  .hb-hero .hb-hero-chip:active { --hb-press: .97; }
+  /* While the cursor is pulling, follow it closely; let go with the spring above. */
+  .hb-hero .hb-hero-chip[data-hb-magnet="on"] { transition-duration: .2s, .2s, .2s, .16s; }
+}
