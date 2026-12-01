@@ -229,3 +229,6 @@ html body #wn-visit-offers article { padding: clamp(24px, 3vw, 40px); }
 @media (max-width: 760px) {
   html body #wn-visit-offers { gap: 16px; }
 }
+
+/* Less space between the header and the top of the hero. */
+#homebeta .hb-hero { padding-top: 12px; }
