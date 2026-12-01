@@ -207,5 +207,4 @@ html body #wn-visit-offers article + article .actions a:first-child:hover { text
   font-size: 0.8em;
   line-height: 1;
   letter-spacing: normal;
-  transform: translateY(0.12em);
 }
