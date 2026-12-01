@@ -87,3 +87,15 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
 .wn-chrome-head .hb-nav-links,
 .wn-chrome-head .hb-menu-toggle { display: none !important; }
 .wn-chrome-head .hb-nav-signin { display: inline-flex; }
+
+/* Awareness ribbon to the right of the wellnest wordmark in the header and
+   footer, after a space. Decorative only, so screen readers skip it. */
+#homebeta .hb-brand::after,
+.wn-chrome-head .hb-brand::after,
+.wn-chrome-foot .hb-brand::after {
+  content: "🎗️" / "";
+  margin-left: 0.25em;
+  font-size: 0.8em;
+  line-height: 1;
+  letter-spacing: normal;
+}
