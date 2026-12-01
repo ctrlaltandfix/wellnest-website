@@ -131,3 +131,9 @@ html[data-wn-chrome] #root .si-page > .si-nav {
   padding-top: 0;
   padding-bottom: 0;
 }
+
+/* Pricing page only: header logo mark 2px lower than elsewhere. */
+html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb-brand-mark { translate: 0 -4px; }
+@supports (font: -apple-system-body) {
+  html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb-brand-mark { translate: none; }
+}
