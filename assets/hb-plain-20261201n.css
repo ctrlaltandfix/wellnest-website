@@ -231,4 +231,5 @@ html body #wn-visit-offers article { padding: clamp(24px, 3vw, 40px); }
 }
 
 /* Less space between the header and the top of the hero. */
+html body #hb-main .hb-hero,
 #homebeta .hb-hero { padding-top: 12px; }
