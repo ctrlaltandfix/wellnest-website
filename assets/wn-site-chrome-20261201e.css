@@ -99,3 +99,6 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
   line-height: 1;
   letter-spacing: normal;
 }
+
+/* Footer: the logo mark sits level with the wellnest wordmark and ribbon. */
+.hb-site .hb-footer .hb-brand .hb-brand-mark { transform: translateY(-1px); }
