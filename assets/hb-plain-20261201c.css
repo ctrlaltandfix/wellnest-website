@@ -96,15 +96,19 @@
 .hb-site .hb-button,
 .hb-site .hb-nav-cta { border-radius: 10px; }
 
-/* Hero: three statements at one size and weight (no shimmer line, no
-   serif middle line). Sized so "Understand more." fits its column. */
+/* Hero: three statements at one size and weight. Tracking is set per line
+   in em so it scales with the line (the inherited -0.073em from the h1 was
+   computed at a larger size and squashed the letters together). Sized so
+   "Understand more." fits its column. */
 .hb-site .hb-hero h1 .hb-hero-headline-line {
-  font-size: clamp(2.4rem, 5.1vw, 4.1rem) !important;
-  line-height: 1.04 !important;
+  font-size: clamp(2.3rem, 4.6vw, 3.75rem) !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
 }
 @media (width <= 850px) {
   .hb-site .hb-hero h1 .hb-hero-headline-line {
-    font-size: clamp(2.4rem, 9vw, 4.1rem) !important;
+    font-size: clamp(2.2rem, 8.4vw, 3.75rem) !important;
   }
 }
+
 .hb-site .hb-final-actions .hb-button:where([href^="/"]) { justify-content: center; }
