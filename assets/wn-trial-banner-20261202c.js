@@ -4,7 +4,8 @@
 // the monthly or yearly plan. "Not now" hides it for a day.
 // Settings: a Subscription card with the same buttons, or, for subscribers,
 // their plan and a Manage billing button (Stripe's billing portal).
-// Nothing is shown to complimentary or admin accounts.
+// Nothing is shown to complimentary or admin accounts, and the dashboard
+// reminder is never shown to email.chrisgreenfield@gmail.com.
 (() => {
   const API = '';
   const DAY = 86400000;
@@ -41,7 +42,18 @@
   const onSettings = () => /^\/settings\/?$/.test(location.pathname);
   const PAID = { fullaccess: 'Premium Monthly', yearly: 'Premium Yearly' };
   let card = null;
-  const hidden = () => { try { return Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now(); } catch { return false; } };
+  // The dashboard reminder is never shown to these accounts.
+  const NO_REMINDER = new Set(['email.chrisgreenfield@gmail.com']);
+  const signedInEmail = () => {
+    const u = stored();
+    let email = u?.email || '';
+    try { email = JSON.parse(atob(u.token.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || email; } catch {}
+    return String(email).trim().toLowerCase();
+  };
+  const hidden = () => {
+    if (NO_REMINDER.has(signedInEmail())) return true;
+    try { return Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now(); } catch { return false; }
+  };
 
   function message(a) {
     const ends = Date.parse(a.trialEndsAt || '');
