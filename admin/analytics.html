@@ -127,6 +127,8 @@
   #account-admin-dialog dl { display: grid; grid-template-columns: minmax(105px, 1fr) minmax(0, 1.6fr); gap: 6px 12px; }
   #account-admin-dialog dt { font-weight: 700; }
   #account-admin-dialog dd { margin: 0; }
+  .account-admin-remove { background: #fff1f1 !important; color: #9b1c1c !important; border-color: #f1b5b5 !important; }
+  .account-admin-remove:hover { background: #ffe3e3 !important; }
 </style>
 </head>
 <body>
@@ -340,6 +342,33 @@
       if (account.capabilities?.complimentary === false) {
         actions.append(el('p', { text: 'Manage Doodleverse billing using the Stripe customer link. Complimentary access applies to WellNest accounts only.' }));
         return;
+      }
+      if (account.canRemove) {
+        const remove = el('button', { type: 'button', class: 'account-admin-remove', text: 'Remove user' });
+        actions.append(remove);
+        remove.addEventListener('click', async () => {
+          const typed = window.prompt('Permanently remove ' + account.email + ' and all of their WellNest records? This cannot be undone.\n\nType the account email to confirm.');
+          if (typed === null) return;
+          if (typed.trim().toLowerCase() !== account.email.toLowerCase()) {
+            byId('action-status').textContent = 'The email did not match, so nothing was removed.';
+            return;
+          }
+          remove.disabled = true;
+          const current = detailNumber;
+          try {
+            await request({ app: 'wellnest', id: account.id }, {
+              method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ confirmEmail: typed.trim() }),
+            });
+            if (current !== detailNumber || selected !== account.id) return;
+            row.remove();
+            dialog.close();
+            byId('status').textContent = account.email + ' was removed.';
+          } catch (error) {
+            if (current === detailNumber && selected === account.id) byId('action-status').textContent = error.message;
+            remove.disabled = false;
+          }
+        });
       }
       if (!account.canManage || (!account.confirmedAt && !account.complimentary)) return;
       const enabled = !account.complimentary;
