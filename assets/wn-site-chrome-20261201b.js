@@ -13,6 +13,7 @@
     '/seizure-diary': 'dark',
     '/symptom-tracker-app': 'dark',
     '/best-chronic-illness-tracker-apps': 'light',
+    '/pricing': 'light',
   };
   const norm = (p) => p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
 

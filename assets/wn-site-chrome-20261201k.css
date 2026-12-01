@@ -13,11 +13,12 @@ html[data-wn-chrome] #root .gp-footer,
 html[data-wn-chrome] #root footer.hb-footer {
   display: none !important;
 }
-/* The demo page's own header sits in the flow above its dark hero: keep its
+/* The demo and pricing pages' own headers sit in the flow on a dark band: keep their
    space (so the hero doesn't move) but hide it. The landing header is the
    same height. */
 html[data-wn-chrome] #root .wd-demo > .hb-header,
-html[data-wn-chrome] #root .wd-demo .wd-header {
+html[data-wn-chrome] #root .wd-demo .wd-header,
+html[data-wn-chrome] #root .wp-pricing .wp-header {
   visibility: hidden;
 }
 
