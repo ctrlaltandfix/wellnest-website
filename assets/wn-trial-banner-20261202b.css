@@ -1,4 +1,5 @@
-/* Dashboard trial reminder (wn-trial-banner-20261202.js). Sits under the
+/* Dashboard trial reminder and Settings subscription card
+   (wn-trial-banner-20261202b.js). Sits under the
    dashboard top bar on the dark band, in the landing page's lime and green. */
 .wn-trial-banner {
   display: flex;
@@ -39,3 +40,23 @@
   .wn-trial-actions { width: 100%; }
   .wn-trial-cta { flex: 1 1 100%; }
 }
+
+/* Settings: Subscription card, in the dark green of the Cloud backup card. */
+.wn-sub-card {
+  margin-bottom: 18px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(216, 250, 141, 0.24);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(216, 250, 141, 0.12), transparent 60%),
+    linear-gradient(155deg, #15463c 0%, #0e3029 48%, #0a2420 100%);
+  color: #e8f5e9;
+}
+.wn-sub-kicker { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #a9c2b5; }
+.wn-sub-title { margin: 0 0 6px; font: 800 26px/1.15 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.03em; color: #f3faf0; }
+.wn-sub-text { margin: 0 0 14px; max-width: 62ch; color: #cfe2d6; font-size: 15px; line-height: 1.55; }
+.wn-sub-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.wn-sub-card button { font: 600 14px/1.2 Geist, Inter, system-ui, sans-serif; cursor: pointer; border-radius: 10px; min-height: 42px; padding: 10px 18px; }
+.wn-sub-card button:disabled { opacity: 0.6; cursor: progress; }
+.wn-sub-card button:focus-visible { outline: 2px solid #defb98; outline-offset: 2px; }
+.wn-sub-status { margin-top: 10px; }
