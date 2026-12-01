@@ -1,0 +1,103 @@
+/* WellNest landing — "less templated" pass (2026-12-01).
+   Keeps every section, colour and component; removes the generic chrome
+   that made the page read as generated: italic accent words, ALL-CAPS
+   eyebrow labels, numbering on non-sequences, decorative rings, arrows on
+   internal links, and one-radius-fits-all cards. */
+
+/* 1. Headlines read as one voice: no italic serif accent word. */
+.hb-site h1 em,
+.hb-site h2 em,
+.hb-site h3 em {
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+
+/* 2. Drop filler eyebrows and tags; the headings already say it. */
+.hb-site .hb-section-intro > .hb-kicker,
+.hb-site .hb-privacy-header > .hb-kicker,
+.hb-site .hb-questions .hb-kicker,
+.hb-site .hb-final-content > .hb-kicker,
+.hb-site .hb-night-kicker,
+.hb-site .hb-feature-card .hb-tag,
+.hb-site .hb-scroll-note {
+  display: none !important;
+}
+
+/* Labels that carry information stay, in sentence case. */
+.hb-site .hb-hero-picker-label,
+.hb-site .hb-ticker-label,
+.hb-site .hb-ember-label,
+.hb-site .hb-ember-coming-soon,
+.hb-site .hb-privacy-card-label,
+.hb-site .cqx-tag {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hb-site .hb-hero-picker-label,
+.hb-site .hb-privacy-card-label { font-size: 13px; font-weight: 600; }
+.hb-site .hb-ticker-label { font-size: 13px; font-weight: 600; }
+.hb-site .hb-ember-label,
+.hb-site .hb-ember-coming-soon,
+.hb-site .cqx-tag { font-size: 12.5px; }
+
+/* 3. Numbers only where order matters (the three "how it works" steps). */
+.hb-site .hb-faq-index { display: none; }
+.hb-site .hb-faq summary { grid-template-columns: 1fr 30px !important; }
+.hb-site .hb-step-number span { display: none; }
+
+/* 4. No decorative rings, blobs or sparkles. */
+.hb-site .hb-feature-card::after,
+.hb-site .hb-condition::after,
+.hb-site .hb-how article::after,
+.hb-site .hb-final-shape,
+.hb-site .hb-final-flower,
+.hb-site .hb-night-asterisk,
+.hb-site .hb-night-circle {
+  display: none !important;
+}
+
+/* 5. Arrows only where a link leaves the site. */
+.hb-site .hb-text-link svg,
+.hb-site .hb-nav-cta svg,
+.hb-site .hb-button[href^="/"] > span {
+  display: none;
+}
+.hb-site .hb-button[href^="/"] { gap: 0; }
+
+/* 6. Radius by size, flat surfaces, hairline borders instead of glow shadows. */
+.hb-site .hb-feature-card,
+.hb-site .hb-privacy-card,
+.hb-site .hb-final-card,
+.hb-site .hb-ember-card,
+.hb-site .hb-product-tour-card,
+.hb-site #wn-visit-offers article {
+  border-radius: 18px;
+}
+.hb-site .hb-condition,
+.hb-site .hb-how article {
+  border-radius: 12px;
+  box-shadow: none;
+  background-image: none;
+  border: 1px solid rgba(15, 52, 43, 0.12);
+}
+.hb-site .hb-how article { background-color: #fff; }
+.hb-site .hb-condition-icon,
+.hb-site .hb-step-icon { border-radius: 10px; box-shadow: none; }
+.hb-site .hb-button,
+.hb-site .hb-nav-cta { border-radius: 10px; }
+
+/* Hero: three statements at one size and weight (no shimmer line, no
+   serif middle line). Sized so "Understand more." fits its column. */
+.hb-site .hb-hero h1 .hb-hero-headline-line {
+  font-size: clamp(2.4rem, 5.1vw, 4.1rem) !important;
+  line-height: 1.04 !important;
+}
+@media (width <= 850px) {
+  .hb-site .hb-hero h1 .hb-hero-headline-line {
+    font-size: clamp(2.4rem, 9vw, 4.1rem) !important;
+  }
+}
