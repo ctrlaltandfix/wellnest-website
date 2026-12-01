@@ -328,3 +328,7 @@ html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-b
 @media (max-width: 700px) {
   html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-back + .cp-hero { padding-top: 100px; }
 }
+
+/* Chronic illness tracker page: the header shows only the logo and the
+   Sign up button (no page links or Log in). */
+html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-nav-links > li:not(:has(.cp-nav-cta)) { display: none !important; }
