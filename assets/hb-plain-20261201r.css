@@ -238,3 +238,22 @@ html body #hb-main .hb-hero,
 html body #wn-visit-offers article:first-of-type {
   background: linear-gradient(160deg, #f7fbf1 0%, #e6f1dc 100%);
 }
+
+/* For patients card: the same lime highlight travelling round the edge as
+   the For GPs card. */
+html body #wn-visit-offers article:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--hb-fc-angle, 0deg), rgba(216, 250, 141, 0) 0deg, #d8fa8d 60deg, rgba(216, 250, 141, 0) 130deg, rgba(216, 250, 141, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: hb-fc-spin 6s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #wn-visit-offers article:first-of-type::before { animation: none; }
+}
