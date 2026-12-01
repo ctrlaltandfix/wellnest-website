@@ -343,3 +343,11 @@ html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-n
   html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-nav-landing .cp-nav-links { gap: 18px; }
 }
 html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .wn-mobile-site-menu { display: none !important; }
+
+/* Chronic illness tracker page: show the current dashboard overview. */
+html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-shot {
+  content: url("/wellnest-website/landing/dashboard-overview-20261201.webp");
+  aspect-ratio: 1372 / 1374;
+  height: auto;
+}
+html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-shot-frame { max-width: 860px; }
