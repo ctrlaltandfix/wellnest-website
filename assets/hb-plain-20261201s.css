@@ -257,3 +257,8 @@ html body #wn-visit-offers article:first-of-type::before {
 @media (prefers-reduced-motion: reduce) {
   html body #wn-visit-offers article:first-of-type::before { animation: none; }
 }
+
+/* For GPs card: no lime glow in the top right corner. */
+html body #wn-visit-offers article + article {
+  background: linear-gradient(155deg, #15463c 0%, #0e3029 48%, #0a2420 100%);
+}
