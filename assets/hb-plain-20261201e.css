@@ -118,3 +118,9 @@
 @media (min-width: 1420px) {
   .hb-site .hb-hero .hb-hero-price { white-space: nowrap; max-width: none; }
 }
+
+/* Header without the page links: logo, Sign in and Sign up only. On phones
+   Sign in shows beside Sign up instead of the menu button. */
+#homebeta .hb-header .hb-nav-links,
+#homebeta .hb-header .hb-menu-toggle { display: none !important; }
+#homebeta .hb-header .hb-nav-signin { display: inline-flex; }
