@@ -321,3 +321,10 @@ html .cp-page .cp-cta {
   html .cp-page .cp-content,
   html .cp-page .cp-content-inner:has(> .fk-box) { perspective: 1400px; }
 }
+
+/* No "Back to home" pill on the chronic illness tracker page. Targeted by the
+   page's canonical link, which the app keeps current on in-app navigation. */
+html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-back { display: none; }
+@media (max-width: 700px) {
+  html:has(link[rel="canonical"][href$="/chronic-illness-tracker"]) .cp-page .cp-back + .cp-hero { padding-top: 100px; }
+}
