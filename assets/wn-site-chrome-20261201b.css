@@ -81,3 +81,9 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
 @media (max-width: 900px) {
   html[data-wn-chrome] .gp-page .gp-hero { padding-top: 130px; }
 }
+
+/* Header without the page links: logo, Sign in and Sign up only. On phones
+   Sign in shows beside Sign up instead of the menu button. */
+.wn-chrome-head .hb-nav-links,
+.wn-chrome-head .hb-menu-toggle { display: none !important; }
+.wn-chrome-head .hb-nav-signin { display: inline-flex; }
