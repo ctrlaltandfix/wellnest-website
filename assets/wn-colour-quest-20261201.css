@@ -1,0 +1,27 @@
+/* Colour Quest promo card on the landing page. Moved out of index.html so
+   the card is styled however the home page is reached (404 shell, in-app
+   navigation). */
+.cqx-section{background:#f8f8f3;padding:28px 0 40px}@media (width<=650px){.cqx-section{padding:28px 0}}
+.cqx-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:center;overflow:hidden;border-radius:30px;border:3px solid #1b1b2f;padding:46px clamp(28px,4.2vw,62px);color:#1b1b2f;text-decoration:none;background:radial-gradient(circle at 12% 18%,#ffe57a 0 16%,transparent 17%),radial-gradient(circle at 92% 88%,#ffc94d 0 18%,transparent 19%),#ffd23f;box-shadow:8px 8px 0 #1b1b2f;transition:transform .2s ease,box-shadow .2s ease}
+.cqx-card:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:11px 12px 0 #1b1b2f}
+.cqx-card:focus-visible{outline:4px solid #3a86ff;outline-offset:5px}
+.cqx-doodles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cqx-tag{display:inline-flex;align-items:center;gap:8px;background:#1b1b2f;color:#ffd23f;border-radius:999px;padding:7px 14px;font:800 11px/1 Geist,Inter,sans-serif;letter-spacing:.14em}
+.cqx-card .cqx-brand{display:block;margin:18px 0 4px;font:700 clamp(2.4rem,4.6vw,4.3rem)/1 Fredoka,"Bricolage Grotesque",sans-serif!important;letter-spacing:-.01em;color:inherit}
+.cqx-card .cqx-brand span{display:inline-block;transform:rotate(-3deg);text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,0 4px 0 #fff,4px 0 0 #fff,0 -4px 0 #fff,-4px 0 0 #fff,6px 7px 0 #1b1b2f}
+.cqx-card .cqx-brand span:nth-child(even){transform:rotate(3deg) translateY(-3px)}
+.cqx-c1{color:#ff4d5e}.cqx-c2{color:#3a86ff}.cqx-c3{color:#22c55e}.cqx-c4{color:#8b5cf6}.cqx-c5{color:#ff9f1c}
+.cqx-card h2{margin:14px 0 12px;font:700 clamp(1.8rem,3vw,2.9rem)/1.08 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.05em}
+.cqx-card h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.cqx-card #cqx-desc{margin:0;max-width:620px;font:500 17px/1.6 Geist,Inter,sans-serif;color:#2a2a3d}
+
+.cqx-points{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 22px;padding:0;list-style:none}
+.cqx-points li{background:#fff;border:2.5px solid #1b1b2f;border-radius:14px;padding:6px 13px;font:700 14px/1.3 Fredoka,Geist,sans-serif;box-shadow:3px 3px 0 #1b1b2f}
+.cqx-points li:nth-child(1){background:#ffe0e3}.cqx-points li:nth-child(2){background:#dbe9ff}.cqx-points li:nth-child(3){background:#d9f7e3}
+.cqx-cta{display:inline-flex;align-items:center;gap:8px;background:#ff4d5e;color:#fff;border:3px solid #1b1b2f;border-radius:999px;padding:11px 22px;font:700 16px/1 Fredoka,Geist,sans-serif;box-shadow:4px 4px 0 #1b1b2f}
+.cqx-art{position:relative;justify-self:center;width:min(100%,280px)}
+.cqx-art svg{width:100%;height:auto;display:block;animation:cqx-bob 3.2s ease-in-out infinite}
+.cqx-speech{position:absolute;top:2%;left:-6%;background:#fff;border:3px solid #1b1b2f;border-radius:16px;padding:6px 12px;font:700 15px/1.2 Fredoka,sans-serif;box-shadow:3px 3px 0 #1b1b2f;transform:rotate(-6deg);z-index:1}
+@keyframes cqx-bob{50%{transform:translateY(-9px) rotate(2deg)}}
+@media(max-width:760px){.cqx-card{grid-template-columns:1fr;padding:30px 22px 28px;border-radius:24px}.cqx-art{grid-row:1;width:170px}.cqx-speech{left:auto;right:-34%}.cqx-card #cqx-desc{font-size:15px}.cqx-tag{font-size:10px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.cqx-art svg{animation:none}.cqx-card{transition:none}.cqx-card:hover{transform:none}}
