@@ -179,6 +179,9 @@
   }
 
   async function applySettings() {
+    // Settings uses the Subscription card instead of the older
+    // "Premium trial · N days left" row (hidden by CSS via this flag).
+    document.documentElement.toggleAttribute('data-wn-settings', onSettings());
     if (!onSettings()) { card?.remove(); return; }
     const a = access || await load();
     if (!a || !onSettings()) return;
