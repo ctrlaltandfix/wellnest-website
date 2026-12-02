@@ -116,12 +116,35 @@
       });
       return el;
     }
-    const { title, body } = message(a);
-    el.querySelector('.wn-sub-title').textContent = 'WellNest Premium.';
-    el.querySelector('.wn-sub-text').textContent = title + ' ' + body;
-    actions.innerHTML = `<button type="button" class="wn-trial-cta" data-plan="fullaccess">Subscribe for A$4.99/month</button>
-<button type="button" class="wn-trial-alt" data-plan="yearly">Or A$44.99/year</button>`;
-    wireCheckout(el, status);
+    // Trial or ended trial: copy on the left, the two plans as tiles on the right.
+    el.classList.add('wn-sub-offer');
+    const ends = Date.parse(a.trialEndsAt || '');
+    const days = a.plan === 'trial' && Number.isFinite(ends) ? Math.max(0, Math.ceil((ends - Date.now()) / DAY)) : null;
+    const badge = days === null ? 'Free trial ended' : days === 0 ? 'Free trial ends today' : days === 1 ? '1 day left in your free trial' : `${days} days left in your free trial`;
+    el.innerHTML = `<div class="wn-sub-copy">
+  <p class="wn-sub-badge"></p>
+  <h3 id="wn-sub-title" class="wn-sub-title">Keep WellNest Premium.</h3>
+  <p class="wn-sub-text"></p>
+  <ul class="wn-sub-perks"><li>Every Premium feature</li><li>Your records stay yours</li><li>Cancel any time</li></ul>
+</div>
+<div class="wn-sub-plans">
+  <button type="button" class="wn-sub-plan" data-plan="fullaccess">
+    <span class="wn-sub-plan-name">Monthly</span>
+    <span class="wn-sub-plan-price">A$4.99<small>/month</small></span>
+    <span class="wn-sub-plan-go">Subscribe monthly</span>
+  </button>
+  <button type="button" class="wn-sub-plan wn-sub-plan-best" data-plan="yearly">
+    <span class="wn-sub-plan-name">Yearly <em>Save 25%</em></span>
+    <span class="wn-sub-plan-price">A$44.99<small>/year</small></span>
+    <span class="wn-sub-plan-go">Subscribe yearly</span>
+  </button>
+</div>
+<p class="wn-trial-status wn-sub-status" role="status"></p>`;
+    el.querySelector('.wn-sub-badge').textContent = badge;
+    el.querySelector('.wn-sub-text').textContent = days === null
+      ? 'Subscribe to WellNest to get uninterrupted access to your full account again.'
+      : 'Subscribe now to keep uninterrupted access to your WellNest account after your trial ends.';
+    wireCheckout(el, el.querySelector('.wn-sub-status'));
     return el;
   }
 
