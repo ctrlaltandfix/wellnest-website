@@ -166,3 +166,7 @@
 /* Settings: hide the older Premium trial row; the Subscription card above
    covers it. */
 html[data-wn-settings] #root aside.db-membership { display: none !important; }
+
+/* Settings: cloud backup status on its own line, the three buttons on one row */
+html #root .db-backup-controls > span { flex-basis: 100%; }
+html #root .db-backup-controls > button { white-space: nowrap; }
