@@ -262,3 +262,8 @@ html body #wn-visit-offers article:first-of-type::before {
 html body #wn-visit-offers article + article {
   background: linear-gradient(155deg, #15463c 0%, #0e3029 48%, #0a2420 100%);
 }
+
+/* "Keep a short symptom diary" section: tighter spacing above and below */
+html body #hb-how { padding-bottom: 56px; margin-bottom: 0; }
+html body #hb-how .hb-how-banner { margin-bottom: 36px; }
+html body #hb-how + #hb-conditions { padding-top: 72px; }
