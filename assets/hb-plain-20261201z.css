@@ -307,3 +307,6 @@ html body #hb-colour-quest .cqx-banner-link { z-index: 2; }
   html body #hb-colour-quest .hb-container:has(> .cqx-banner) { perspective: 1400px; }
   html body #hb-colour-quest .cqx-banner:hover { translate: 0 -4px; }
 }
+
+/* The whole banner is one link to Scribblesphere. */
+html body #hb-colour-quest .cqx-banner-all { left: 0; right: 1%; width: auto; }
