@@ -2,9 +2,12 @@
 // paragraph is hidden (not removed) and the short version shown after it.
 (() => {
   const TEXT = 'Write today’s pain entry and turn it into a PDF summary for your next appointment.';
+  const HEADING = 'Free health diary.<br><em>Downloadable PDF reports.</em>';
   const place = () => {
     const copy = document.querySelector('.wd-hero-copy');
     if (!copy) return;
+    const h1 = copy.querySelector('h1');
+    if (h1 && h1.innerHTML !== HEADING) h1.innerHTML = HEADING;
     const orig = copy.querySelector(':scope > p:not(.wn-cpd-lede)');
     if (!orig) return;
     if (!orig.hidden) orig.hidden = true;
