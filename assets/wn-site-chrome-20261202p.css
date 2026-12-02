@@ -152,3 +152,11 @@ html[data-wn-chrome] #root .wn-public-navigation { visibility: hidden; }
 @media (width <= 768px) {
   .wn-chrome-head .hb-nav-cta { min-height: 46px; }
 }
+
+/* Chronic pain diary: no small labels above headings, and less space where
+   they were. */
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) :is(.wd-eyebrow, .wd-workspace-intro .hb-kicker, .demo-kicker) { display: none !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro { padding-top: 56px !important; }
+@media (max-width: 760px) {
+  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro { padding-top: 40px !important; }
+}
