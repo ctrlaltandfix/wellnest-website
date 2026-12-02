@@ -8,7 +8,7 @@
   // a dark hero (header starts clear like the landing page), "light" pages
   // get the dark bar from the start.
   const PAGES = {
-    '/chronic-pain-diary': 'dark',
+    '/chronic-pain-diary': 'light',
     '/asthma-tracker': 'dark',
     '/seizure-diary': 'dark',
     '/symptom-tracker-app': 'dark',
