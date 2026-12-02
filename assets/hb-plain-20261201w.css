@@ -281,3 +281,12 @@ html body #hb-how .hb-how-appstore-group { z-index: 2; }
 @media (min-width: 1300px) {
   html body #hb-how .hb-section-intro p.wn-swap { max-width: none; white-space: nowrap; }
 }
+
+/* Color Quest + Cosmo Critters banner (replaces the drawn Colour Quest card).
+   Each half of the image is its own link. */
+html body #hb-colour-quest .cqx-banner { position: relative; display: block; max-width: 1300px; margin: 0 auto; }
+html body #hb-colour-quest .cqx-banner img { display: block; width: 100%; height: auto; }
+html body #hb-colour-quest .cqx-banner-link { position: absolute; top: 2%; bottom: 3%; border-radius: 28px; }
+html body #hb-colour-quest .cqx-banner-cq { left: 0; width: 49%; }
+html body #hb-colour-quest .cqx-banner-cc { right: 1%; width: 50%; }
+html body #hb-colour-quest .cqx-banner-link:focus-visible { outline: 3px solid #1b1b2f; outline-offset: 4px; }
