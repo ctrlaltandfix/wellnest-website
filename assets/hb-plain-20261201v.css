@@ -276,3 +276,8 @@ html body #hb-how .hb-how-banner::after { content: ""; position: absolute; left:
 html body #hb-how .hb-how-banner::before { top: 0; height: min(22%, 120px); background: linear-gradient(to bottom, rgb(16, 46, 41), rgba(16, 46, 41, 0)); }
 html body #hb-how .hb-how-banner::after { bottom: 0; height: min(26%, 140px); background: linear-gradient(to bottom, rgba(248, 248, 243, 0), rgb(248, 248, 243)); }
 html body #hb-how .hb-how-appstore-group { z-index: 2; }
+
+/* Symptom diary section intro on one line where there's room */
+@media (min-width: 1300px) {
+  html body #hb-how .hb-section-intro p.wn-swap { max-width: none; white-space: nowrap; }
+}
