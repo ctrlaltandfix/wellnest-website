@@ -4237,7 +4237,7 @@ var WELLNEST_PRODUCT_FACTS_HTML = `<!doctype html>
     <script id="wn-seo-dedupe">(function(){var own=document.getElementById("wn-seo-extra");if(!own||!window.MutationObserver)return;var have={};try{JSON.parse(own.textContent)["@graph"].forEach(function(n){have[n["@type"]]=1})}catch(e){return}function fix(el){if(el===own||el.type!=="application/ld+json")return;try{var d=JSON.parse(el.textContent),g=d["@graph"]||[d],k=g.filter(function(n){return !have[n["@type"]]});if(k.length===g.length)return;if(!k.length){el.type="application/x-wn-duplicate";return}el.textContent=JSON.stringify(d["@graph"]?Object.assign(d,{"@graph":k}):k[0])}catch(e){}}new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT")fix(n);else if(n.querySelectorAll)n.querySelectorAll("script").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})})();<\/script>
   <style>.reveal{opacity:1!important;transform:none!important}#wellnest-facts dt{margin-top:1.2rem}#wellnest-facts dd{margin:0.35rem 0 0;line-height:1.7}</style>
   <link rel="stylesheet" href="/assets/wn-site-chrome-20261202q.css">
-  <script defer src="/assets/wn-site-chrome-20261202d.js"><\/script></head>
+  <script defer src="/assets/wn-site-chrome-20261202e.js"><\/script></head>
   <body>
     <div id="root"><div class="gp-page"><style>
 .gp-page{background:#f4f1ea;color:#0d1f17;font-family:&#x27;Geist&#x27;,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;position:relative}
