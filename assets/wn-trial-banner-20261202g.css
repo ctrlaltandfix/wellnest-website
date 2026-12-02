@@ -170,3 +170,8 @@ html[data-wn-settings] #root aside.db-membership { display: none !important; }
 /* Settings: cloud backup status on its own line, the three buttons on one row */
 html #root .db-backup-controls > span { flex-basis: 100%; }
 html #root .db-backup-controls > button { white-space: nowrap; }
+
+/* Settings: storage card descriptions on one line where the cards are wide enough */
+@media (min-width: 1360px) {
+  html #root .db-card-desc { max-width: none !important; white-space: nowrap; font-size: 12.5px !important; }
+}
