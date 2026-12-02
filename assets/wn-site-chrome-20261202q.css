@@ -132,10 +132,10 @@ html[data-wn-chrome] #root .si-page > .si-nav {
   padding-bottom: 0;
 }
 
-/* Pricing page only: header logo mark 2px lower than elsewhere. */
-html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb-brand-mark { translate: 0 -4px; }
+/* Pricing and chronic pain diary pages only: header logo mark 2px lower than elsewhere. */
+html:has(link[rel="canonical"]:is([href$="/pricing"], [href$="/chronic-pain-diary"])) .wn-chrome-head .hb-header .hb-brand-mark { translate: 0 -4px; }
 @supports (font: -apple-system-body) {
-  html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb-brand-mark { translate: none; }
+  html:has(link[rel="canonical"]:is([href$="/pricing"], [href$="/chronic-pain-diary"])) .wn-chrome-head .hb-header .hb-brand-mark { translate: none; }
 }
 
 /* Free tools and similar pages carry their own copy of the landing header in the
