@@ -51,3 +51,24 @@
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
 })();
+
+// "How it works" heading, handled the same way as the intro paragraph above.
+(() => {
+  const NEW_HEADING = 'Everything that matters to your health, <em>in one place.</em>';
+  const place = () => {
+    const intro = document.querySelector('#hb-features .hb-section-intro');
+    if (!intro) return;
+    const orig = intro.querySelector('h2:not(.wn-intro-heading)');
+    if (!orig) return;
+    if (!orig.hidden) orig.hidden = true;
+    if (!intro.querySelector('.wn-intro-heading')) {
+      const h = document.createElement('h2');
+      h.className = (orig.className + ' wn-intro-heading').trim();
+      if (orig.id) { h.id = orig.id; orig.removeAttribute('id'); }
+      h.innerHTML = NEW_HEADING;
+      orig.after(h);
+    }
+  };
+  new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
+  place();
+})();
