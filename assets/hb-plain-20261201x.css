@@ -290,3 +290,7 @@ html body #hb-colour-quest .cqx-banner-link { position: absolute; top: 2%; botto
 html body #hb-colour-quest .cqx-banner-cq { left: 0; width: 49%; }
 html body #hb-colour-quest .cqx-banner-cc { right: 1%; width: 50%; }
 html body #hb-colour-quest .cqx-banner-link:focus-visible { outline: 3px solid #1b1b2f; outline-offset: 4px; }
+
+/* "Where your records are saved": less space above the heading */
+html body #hb-privacy { padding-top: 64px; }
+@media (max-width: 760px) { html body #hb-privacy { padding-top: 48px; } }
