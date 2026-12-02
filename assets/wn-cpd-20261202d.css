@@ -11,7 +11,7 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-top::b
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-top::after { display: none !important; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo :is(.wd-top .hb-ambient, .wd-top .hb-hero-grain, .wd-hero-visual, .wd-scroll-note, .wd-ticker) { display: none !important; }
 
-html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { display: block !important; padding: 138px 0 40px !important; min-height: 0 !important; text-align: center; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { display: block !important; padding: 56px 0 40px !important; min-height: 0 !important; text-align: center; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-copy { max-width: none; margin: 0 auto; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 { max-width: none !important; width: auto !important; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 { color: #16372f !important; }
@@ -37,6 +37,6 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-acti
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions::after { opacity: .18; filter: brightness(1.6); }
 
 @media (max-width: 760px) {
-  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding: 100px 0 28px !important; }
+  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding: 36px 0 28px !important; }
 }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 em { white-space: normal !important; }
