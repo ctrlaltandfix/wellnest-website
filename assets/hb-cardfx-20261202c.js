@@ -5,7 +5,7 @@
 (() => {
   const CARDS = [
     '.hb-hero article.hb-fc', '.hb-product-tour-card', '.hb-feature-card', '#wn-visit-offers article',
-    '.hb-condition', '.hb-ember-card', '.cqx-card', '.hb-privacy-card', '.hb-final-card',
+    '.hb-condition', '.hb-ember-card', '.cqx-card', '#hb-colour-quest .cqx-banner', '.hb-privacy-card', '.hb-final-card',
     // Condition and product pages (.cp-page template).
     '.cp-page .cp-content:not(.cp-kit) > .cp-content-inner', '.cp-page .fk-box', '.cp-page .cp-cta',
   ].join(', ');
