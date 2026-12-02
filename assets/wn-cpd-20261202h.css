@@ -45,7 +45,7 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h
    faint rule with rounded ends, centred. */
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding-bottom: 0 !important; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero::after {
-  content: ""; display: block; position: static; width: 56px; height: 2px; margin: 52px auto 0;
+  content: ""; display: block; position: static; width: 160px; height: 2px; margin: 52px auto 0;
   border-radius: 2px; background: rgba(47, 122, 95, .2);
   opacity: 1; transform: none; inset: auto; border: 0;
 }
