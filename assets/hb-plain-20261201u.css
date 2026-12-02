@@ -267,3 +267,12 @@ html body #wn-visit-offers article + article {
 html body #hb-how { padding-bottom: 56px; margin-bottom: 0; }
 html body #hb-how .hb-how-banner { margin-bottom: 36px; }
 html body #hb-how + #hb-conditions { padding-top: 72px; }
+
+/* Smoother hand-off from the dark "Discover WellNest" section into the app
+   banner, and from the banner into the cream symptom diary section. */
+html body .hb-night-section:has(+ #hb-how) { margin-bottom: 0; }
+html body #hb-how .hb-how-banner::before,
+html body #hb-how .hb-how-banner::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+html body #hb-how .hb-how-banner::before { top: 0; height: min(22%, 120px); background: linear-gradient(to bottom, rgb(16, 46, 41), rgba(16, 46, 41, 0)); }
+html body #hb-how .hb-how-banner::after { bottom: 0; height: min(26%, 140px); background: linear-gradient(to bottom, rgba(248, 248, 243, 0), rgb(248, 248, 243)); }
+html body #hb-how .hb-how-appstore-group { z-index: 2; }
