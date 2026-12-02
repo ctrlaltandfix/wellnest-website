@@ -24,3 +24,7 @@ html[data-wn-pricing] .wp-pricing .pricing-note { max-width: 860px; margin: 20px
   html[data-wn-pricing] .wn-plan-includes-list { grid-template-columns: 1fr; }
   html[data-wn-pricing] .wp-pricing .plan-card { padding: 26px 22px; }
 }
+
+/* Less space between the header and "One caring space." */
+html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 40px; }
+@media (max-width: 760px) { html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 28px; } }
