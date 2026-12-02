@@ -30,3 +30,24 @@
   new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
   apply();
 })();
+
+// "How it works" intro paragraph. The SEO script rewrites the first matching
+// paragraph whenever the page changes, so the original is hidden and the new
+// wording sits in its own paragraph straight after it.
+(() => {
+  const NEW_INTRO = 'Keep a clear record of your symptoms, medications and daily wellbeing. Build a meaningful health history that helps you better understand your health and feel more prepared for your next appointment.';
+  const place = () => {
+    const intro = document.querySelector('#hb-features .hb-section-intro');
+    if (!intro) return;
+    const orig = intro.querySelector('p:not(.wn-intro-copy)');
+    if (orig && !orig.hidden) orig.hidden = true;
+    if (!intro.querySelector('.wn-intro-copy')) {
+      const p = document.createElement('p');
+      p.className = orig ? orig.className + ' wn-intro-copy' : 'wn-intro-copy';
+      p.textContent = NEW_INTRO;
+      if (orig) orig.after(p); else intro.append(p);
+    }
+  };
+  new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
+  place();
+})();
