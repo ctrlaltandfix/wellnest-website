@@ -137,3 +137,18 @@ html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb
 @supports (font: -apple-system-body) {
   html:has(link[rel="canonical"][href$="/pricing"]) .wn-chrome-head .hb-header .hb-brand-mark { translate: none; }
 }
+
+/* Free tools and similar pages carry their own copy of the landing header in the
+   page flow: keep its space so the content doesn't move, but hide it. */
+html[data-wn-chrome] #root .wn-public-navigation { visibility: hidden; }
+
+/* Phones: match the homepage header exactly (its rules in
+   wellnest-landing-mobile.css and the #root button height don't reach this
+   header, which sits outside #homebeta and #root). */
+@media (max-width: 700px) {
+  .wn-chrome-head .hb-container { width: calc(100% - 2 * clamp(16px, 4vw, 24px)); }
+  .wn-chrome-head .hb-nav { min-height: 68px; }
+}
+@media (width <= 768px) {
+  .wn-chrome-head .hb-nav-cta { min-height: 46px; }
+}

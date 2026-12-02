@@ -16,6 +16,38 @@
     '/pricing': 'light',
     // Sign in / sign up page: header only, no footer.
     '/login': { top: 'dark', footer: false },
+    // Condition and product pages (.cp-page template).
+    '/chronic-illness-tracker': 'dark',
+    '/crps-tracker': 'dark',
+    '/fibromyalgia-tracker': 'dark',
+    '/medication-tracker': 'dark',
+    '/emergency-action-plan': 'dark',
+    '/medical-expense-tracker': 'dark',
+    '/demo': 'dark',
+    // Guides, free tools and information pages (.gp-page template).
+    '/guides': 'light',
+    '/chronic-health-tracker-guide': 'light',
+    '/flare-up-diary-guide': 'light',
+    '/symptom-diary-guide': 'light',
+    '/appointment-prep-checklist': 'light',
+    '/asthma-action-plan-guide': 'light',
+    '/seizure-first-aid-and-diary': 'light',
+    '/crps-symptoms-guide': 'light',
+    '/wellnest-vs-bearable': 'light',
+    '/wellnest-vs-manage-my-pain': 'light',
+    '/wellnest-vs-careclinic': 'light',
+    '/how-to-describe-pain-to-your-doctor': 'light',
+    '/pain-scale-chart': 'light',
+    '/about': 'light',
+    '/for-clinicians': 'light',
+    '/contact': 'light',
+    '/press': 'light',
+    '/free-tools': 'light',
+    '/free-medication-list': 'light',
+    '/free-symptom-summary-maker': 'light',
+    '/colour-quest': 'light',
+    '/privacypolicy': 'light',
+    '/termsofservice': 'light',
   };
   const norm = (p) => p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
 
