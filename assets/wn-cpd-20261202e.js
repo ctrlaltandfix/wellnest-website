@@ -1,7 +1,7 @@
 // Free pain diary: a one-sentence intro, like the pricing page. The page's own
 // paragraph is hidden (not removed) and the short version shown after it.
 (() => {
-  const TEXT = 'Write today’s pain entry and turn it into a PDF summary for your next appointment.';
+  const TEXT = 'Create a clear, downloadable health report for your next appointment.';
   const HEADING = 'Free health diary.<br><em>Downloadable PDF reports.</em>';
   const place = () => {
     const copy = document.querySelector('.wd-hero-copy');
