@@ -78,7 +78,7 @@
 (() => {
   const SWAPS = [
     ['#hb-features .hb-card-mint h3', 'How are you feeling today?'],
-    ['#hb-features .hb-card-mint .hb-card-copy p', 'Track your symptoms, manage your medications, record your daily care and keep upcoming appointments organised — all in one place.'],
+    ['#hb-features .hb-card-mint .hb-card-copy p', 'Track your symptoms, manage your medications, record your daily care and keep upcoming appointments organised - all in one place.'],
   ];
   const place = () => {
     for (const [sel, text] of SWAPS) {
