@@ -72,3 +72,27 @@
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
 })();
+
+// Feature card wording (mint card), handled the same way: hide the SEO
+// script's element and show the new wording in a copy placed straight after it.
+(() => {
+  const SWAPS = [
+    ['#hb-features .hb-card-mint h3', 'How are you feeling today?'],
+    ['#hb-features .hb-card-mint .hb-card-copy p', 'Track your symptoms, manage your medications, record your daily care and keep upcoming appointments organised — all in one place.'],
+  ];
+  const place = () => {
+    for (const [sel, text] of SWAPS) {
+      const orig = [...document.querySelectorAll(sel)].find((el) => !el.classList.contains('wn-swap'));
+      if (!orig) continue;
+      if (!orig.hidden) orig.hidden = true;
+      const next = orig.nextElementSibling;
+      if (next && next.classList.contains('wn-swap')) continue;
+      const copy = document.createElement(orig.tagName);
+      copy.className = (orig.className + ' wn-swap').trim();
+      copy.textContent = text;
+      orig.after(copy);
+    }
+  };
+  new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
+  place();
+})();
