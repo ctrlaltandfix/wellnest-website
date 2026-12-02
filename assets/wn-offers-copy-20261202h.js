@@ -78,6 +78,8 @@
 (() => {
   const SWAPS = [
     ['#hb-features .hb-card-mint h3', 'How are you feeling today?'],
+    ['#hb-how .hb-section-intro h2', 'Track. Understand. Take Control.'],
+    ['#hb-how .hb-section-intro p', 'Turn everyday health tracking into meaningful insights. Capture what matters, discover patterns in your health and feel more confident at every appointment.'],
     ['#hb-features .hb-card-mint .hb-card-copy p', 'Track your symptoms, manage your medications, record your daily care and keep upcoming appointments organised - all in one place.'],
   ];
   const place = () => {
