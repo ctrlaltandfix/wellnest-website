@@ -28,3 +28,7 @@ html[data-wn-pricing] .wp-pricing .pricing-note { max-width: 860px; margin: 20px
 /* Less space between the header and "One caring space." */
 html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 40px; }
 @media (max-width: 760px) { html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 28px; } }
+
+/* Questions: no "Good to know" label, and less space above the heading. */
+html[data-wn-pricing] .wp-pricing .faq-section .hb-kicker { display: none !important; }
+html[data-wn-pricing] .wp-pricing .faq-section { padding-top: 24px; }
