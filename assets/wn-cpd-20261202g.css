@@ -41,15 +41,12 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-acti
 }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 em { white-space: normal !important; }
 
-/* A soft divider between the hero and "Start with one entry." instead of a
-   plain gap: a hairline that fades out at both ends, with a small leaf-green
-   dot at its centre. */
+/* A quiet divider between the hero and "Start with one entry.": a short,
+   faint rule with rounded ends, centred. */
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding-bottom: 0 !important; }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero::after {
-  content: ""; display: block; position: static; width: min(720px, 82%); height: 9px; margin: 52px auto 0;
-  background:
-    radial-gradient(circle at 50% 50%, #2f7a5f 0 3.5px, rgba(216, 250, 141, .9) 4px 4.5px, transparent 5px) center / 9px 9px no-repeat,
-    linear-gradient(90deg, rgba(47, 122, 95, 0), rgba(47, 122, 95, .32) 35%, rgba(47, 122, 95, .32) 65%, rgba(47, 122, 95, 0)) center / 100% 1px no-repeat;
+  content: ""; display: block; position: static; width: 56px; height: 2px; margin: 52px auto 0;
+  border-radius: 2px; background: rgba(47, 122, 95, .2);
   opacity: 1; transform: none; inset: auto; border: 0;
 }
 html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-workspace-intro { padding-top: 52px !important; }
