@@ -15,7 +15,7 @@ test('production entry preserves calendar workaround pages',async()=>{
 });
 test('production entry serves matching SEO copy and canonical alias',async()=>{
  const r=await worker.fetch(new Request('https://wellnest.services/chronic-pain-diary'),env);
- assert.match(await r.text(),/Free pain diary\.<br\/><em>Your PDF report/);
+ assert.match(await r.text(),/Free health diary\.<br\/><em>Downloadable PDF reports/);
  const alias=await worker.fetch(new Request('https://wellnest.services/chronic-health-tracker'),env);
  assert.equal(alias.status,301);assert.equal(alias.headers.get('Location'),'https://wellnest.services/chronic-illness-tracker');
 });
