@@ -39,6 +39,8 @@ export function withSecurityHeaders(response, url) {
     if (key === 'Strict-Transport-Security' && url.protocol !== 'https:') continue;
     if (!out.headers.has(key)) out.headers.set(key, value);
   }
+  // Brand images can be fetched by other sites (directory listings, press).
+  if (url.pathname.startsWith('/assets/brand/')) out.headers.set('Access-Control-Allow-Origin', '*');
   return out;
 }
 
