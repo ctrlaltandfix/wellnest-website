@@ -23,10 +23,34 @@ async function logged(request, env, ctx, url) {
   return response;
 }
 
+// Baseline browser security headers for every response, unless a route sets its own.
+// HSTS tells browsers to use HTTPS for a year (no subdomains, no preload list).
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+};
+
+export function withSecurityHeaders(response, url) {
+  if (!response || response.status === 101 || response.webSocket) return response;
+  const out = new Response(response.body, response);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    if (key === 'Strict-Transport-Security' && url.protocol !== 'https:') continue;
+    if (!out.headers.has(key)) out.headers.set(key, value);
+  }
+  return out;
+}
+
 export default {
   ...worker,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    return withSecurityHeaders(await route(request, env, ctx, url), url);
+  },
+};
+
+async function route(request, env, ctx, url) {
     if (['GET', 'HEAD'].includes(request.method) && /^\/(?:auth\/)?signup\/?$/.test(url.pathname)) {
       url.pathname = '/login';
       url.searchParams.set('mode', 'signup');
@@ -51,5 +75,4 @@ export default {
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries(cors)) headers.set(key, value);
     return new Response(response.body, { status: response.status, headers });
-  },
-};
+}
