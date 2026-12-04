@@ -44,19 +44,9 @@
     return section;
   };
   const place = () => {
-    const existing = document.getElementById('wn-visit-offers');
-    const ticker = document.querySelector('.hb-ticker');
+    if (document.getElementById('wn-visit-offers')) return;
     const features = document.getElementById('hb-features');
-    const anchor = ticker || features;
-    if (!anchor) return;
-    // The ticker is the end of the hero. Always keep the audience cards after
-    // it, even when either script arrives first or an SEO injector inserted
-    // the cards before the ticker.
-    if (existing) {
-      if (existing.previousElementSibling !== anchor) anchor.after(existing);
-      return;
-    }
-    anchor.after(build());
+    if (features) features.before(build());
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
