@@ -14,7 +14,7 @@
 import { currentUser, json, fail } from './lib.js';
 import { isAnalyticsAdmin } from './analytics.js';
 
-const KEEP = 300;
+const KEEP = 3000;
 let tableReady = null;
 
 const ensureTable = (env) => (tableReady ||= env.DB.prepare(
@@ -111,15 +111,79 @@ export function scan(text) {
 
 const safe = (promise) => promise.catch(() => null);
 
+async function sha8(text) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function jwtClaims(token) {
+  try {
+    const part = String(token).split('.')[1];
+    return JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - part.length % 4) % 4)));
+  } catch { return null; }
+}
+
+// The sign-in an iPhone request carries: the access token's age, its session, whether the
+// server accepted it, and for a token renewal which refresh token was offered and whether
+// the server still has it. Hashes are cut to 8 characters.
+async function authFingerprint(env, request, url, requestText, user) {
+  try {
+    const out = {};
+    const header = request.headers.get('Authorization') || '';
+    if (header.startsWith('Bearer ')) {
+      const c = jwtClaims(header.slice(7)) || {};
+      out.access = {
+        issued: c.iat ? new Date(c.iat * 1000).toISOString() : null,
+        expires_in_min: c.exp ? Math.round((c.exp * 1000 - Date.now()) / 60000) : null,
+        session: c.session_id ? String(c.session_id).slice(0, 8) : null,
+        accepted: !!user,
+      };
+      if (c.sub) out.claimed_user_full = String(c.sub);
+    } else out.access = null;
+    if (url.pathname.endsWith('/_identity/token') && requestText) {
+      let body = null;
+      try { body = JSON.parse(requestText); } catch { body = Object.fromEntries(new URLSearchParams(requestText)); }
+      out.grant = body?.grant_type || null;
+      if (body?.refresh_token) {
+        const hash = await sha8(body.refresh_token);
+        const row = await env.DB.prepare("SELECT user_id, expires_at FROM tokens WHERE token_hash = ? AND kind = 'refresh'").bind(hash).first().catch(() => null);
+        out.refresh = { session: hash.slice(0, 8), known: !!row };
+        if (row?.user_id) out.claimed_user_full = row.user_id;
+      }
+    }
+    return out;
+  } catch { return null; }
+}
+
+// A Google sign-in finishing, so a fresh iPhone sign-in shows up beside the phone's requests.
+export async function logSignIn(env, request, userId, refreshToken, target) {
+  try {
+    await ensureTable(env);
+    const detail = {
+      ua: (request.headers.get('User-Agent') || '').slice(0, 80),
+      session: refreshToken ? (await sha8(refreshToken)).slice(0, 8) : null,
+      returns_to: /ios-auth|^wellnest:/.test(String(target)) ? 'iphone app' : 'website',
+    };
+    await env.DB.prepare('INSERT INTO sync_log (at, user_id, client, method, path, status, ms, detail) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)')
+      .bind(new Date().toISOString(), userId, detail.returns_to === 'iphone app' ? 'iphone' : 'web', 'GOOGLE', '/google-sign-in', 200, JSON.stringify(detail)).run();
+  } catch {}
+}
+
 // Write the entry before the request runs; returns its id, or null.
 export async function startSync(env, request, url, requestText) {
   try {
     await ensureTable(env);
     const user = await currentUser(env, request).catch(() => null);
     const detail = { bytes: requestText ? requestText.length : Number(request.headers.get('Content-Length')) || 0, ua: (request.headers.get('User-Agent') || '').slice(0, 80), unfinished: true };
+    // Which sign-in the iPhone presents, as short fingerprints (never the tokens themselves),
+    // so a stale saved sign-in can be told apart from a fresh one.
+    let claimedUser = null;
+    if (isNative(request)) {
+      const auth = await authFingerprint(env, request, url, requestText, user);
+      if (auth) { detail.auth = auth; claimedUser = auth.claimed_user_full || null; delete auth.claimed_user_full; }
+    }
     if (url.search) detail.query = url.search.slice(0, 200);
     const row = await env.DB.prepare('INSERT INTO sync_log (at, user_id, client, method, path, status, ms, detail) VALUES (?, ?, ?, ?, ?, 0, NULL, ?) RETURNING id')
-      .bind(new Date().toISOString(), user?.id || null, isNative(request) ? 'iphone' : 'web', request.method, url.pathname.slice(0, 200), JSON.stringify(detail)).first();
+      .bind(new Date().toISOString(), user?.id || claimedUser || null, isNative(request) ? 'iphone' : 'web', request.method, url.pathname.slice(0, 200), JSON.stringify(detail)).first();
     return row ? { id: row.id, detail } : null;
   } catch {
     return null;

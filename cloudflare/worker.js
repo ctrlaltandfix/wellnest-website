@@ -1,3 +1,4 @@
+import { logSignIn } from './synclog.js';
 import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, recentDates } from './dose-aliases.js';
 import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
@@ -781,6 +782,7 @@ async function handleGoogleCallback(request, env) {
     }
     user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
     const s = await issueSession(env, user);
+    await logSignIn(env, request, user.id, s.refresh_token, state.rt);
     return back(state.rt, new URLSearchParams({ access_token: s.access_token, token_type: "bearer", expires_in: String(s.expires_in), refresh_token: s.refresh_token }).toString());
   } catch (e) {
     console.error("Google sign-in failed", e?.message);
