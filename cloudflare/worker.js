@@ -4451,7 +4451,7 @@ async function accountSyncResponse(request, response, path) {
 }
 __name(accountSyncResponse, "accountSyncResponse");
 __name2(accountSyncResponse, "accountSyncResponse");
-function mergeDoseState(current, incoming, operations = []) {
+function mergeDoseState(current, incoming, operations = [], nativeUntick = false) {
   const deleted = new Set(Array.isArray(current?.trackerDeleted?.medlog) ? current.trackerDeleted.medlog : []);
   const days = /* @__PURE__ */ Object.create(null);
   for (const log of [current?.medlog, incoming?.medlog]) {
@@ -4466,9 +4466,9 @@ function mergeDoseState(current, incoming, operations = []) {
     if (!op || !/^\d{4}-\d{2}-\d{2}$/.test(op.date) || typeof op.token !== "string" || op.token.length > 500 || typeof op.taken !== "boolean") throw Object.assign(Error("Invalid dose change"), { status: 400 });
     const id = JSON.stringify([op.date, op.token]), set = days[op.date] ||= /* @__PURE__ */ new Set();
     const wasTaken = Array.isArray(current?.medlog?.[op.date]) && current.medlog[op.date].includes(op.token);
-    // An untick that doesn't say what it saw before (the iPhone app sends these) is applied
-    // as the user's latest choice rather than rejecting the whole save.
-    if (typeof op.baseTaken === 'boolean' && wasTaken !== op.baseTaken && wasTaken !== op.taken) throw Object.assign(Error('Dose changed on another device. Refresh before changing this dose.'), {status:409});
+    // An untick that doesn't say what it saw before is rejected from the website (an old tab
+    // could undo a tick made elsewhere) but applied from the iPhone app, which never sends one.
+    if (typeof op.baseTaken === 'boolean' ? wasTaken !== op.baseTaken && wasTaken !== op.taken : !op.taken && wasTaken && !nativeUntick) throw Object.assign(Error('Dose changed on another device. Refresh before changing this dose.'), {status:409});
     if (op.taken) {
       deleted.delete(id);
       set.add(op.token);
@@ -4729,7 +4729,7 @@ function mergeRoutineDoseState(current,incoming,operations,protocol,revisionMatc
   }
   ops=changes;
  }
- return mergeDoseState({...current,medlog:remote},{...incoming,medlog:next},ops);
+ return mergeDoseState({...current,medlog:remote},{...incoming,medlog:next},ops,nativeSnapshot);
 }
 function projectRoutineDoseFields(local){
  if(!local||typeof local!=='object')return local;
