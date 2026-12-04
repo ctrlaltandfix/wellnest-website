@@ -440,3 +440,4 @@ body:has(.db-beta) .wn-chat { display: none !important; }
   color: #fff !important;
 }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
+.db-beta .db-modal-head .db-kicker { display: none !important; }
