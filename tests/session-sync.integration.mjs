@@ -80,8 +80,11 @@ const phoneSave = (labels, ops = []) => call(`/api/entities/CloudDataBackup/${ba
 const phoneSees = (state, slot) => state.labels.has(`panadol__${slot}`);
 const webSees = (state, slot) => state.labels.has(W(slot));
 
-// The phone's first save links its "panadol" to the web's medication.
-r = await phoneSave([]); assert.equal(r.status, 200, `phone first save ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
+// The phone's first save (with an older tick in its history) links its "panadol"
+// labels to the web's medication.
+r = await call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: phoneToken, ua: IOS_UA,
+  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: [],
+    data: { local_data: { meds: [phoneMed], medlog: { '2026-11-20': P('morning') }, 'wn-medlog': { '2026-11-20': P('morning') } } } } }); assert.equal(r.status, 200, `phone first save ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
 
 r = await webSave({ token: W('morning'), taken: true, baseTaken: false }); assert.equal(r.status, 200, 'web tick');
 assert.ok(phoneSees(await read(phoneToken, IOS_UA), 'morning'), 'phone sees the web tick');
