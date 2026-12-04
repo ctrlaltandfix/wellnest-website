@@ -1,0 +1,31 @@
+/* "Ask us a question" chat bubble (wn-chat JS). Lime pill like the For GPs card button. */
+.wn-chat { position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: var(--wn-chat-bottom, clamp(14px, 2.4vw, 28px)); z-index: 2147483000; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; transition: bottom .25s ease; }
+.wn-chat-toggle { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; background: #d8fa8d; color: #13261c; font: inherit; font-size: 1rem; font-weight: 700; padding: 14px 20px 14px 16px; border-radius: 999px; box-shadow: 0 10px 28px -10px #0b2a1fcc, 0 2px 6px #0b2a1f33; transition: transform .18s ease, box-shadow .18s ease; }
+.wn-chat-toggle:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px #0b2a1fcc, 0 3px 8px #0b2a1f33; }
+.wn-chat-toggle:focus-visible, .wn-chat button:focus-visible, .wn-chat input:focus-visible, .wn-chat textarea:focus-visible { outline: 3px solid #1f5c4a; outline-offset: 3px; }
+.wn-chat-toggle svg { flex: none; }
+.wn-chat-panel { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(380px, calc(100vw - 28px)); max-height: min(620px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fbfdf8; color: #153d32; border: 1px solid #bacdc1; border-radius: 22px; box-shadow: 0 24px 60px -18px #0b2a1fb3; overflow: hidden; }
+.wn-chat-panel[hidden] { display: none; }
+.wn-chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 14px; background: linear-gradient(125deg, #234c3f, #18392f); color: #f2f6e9; }
+.wn-chat-head h2 { margin: 0; font-size: 1.12rem; line-height: 1.25; font-weight: 700; color: inherit; letter-spacing: -.01em; }
+.wn-chat-head p { margin: 4px 0 0; font-size: .86rem; color: #cfdfd3; line-height: 1.4; }
+.wn-chat-close { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #ffffff1f; color: inherit; cursor: pointer; font-size: 20px; line-height: 1; }
+.wn-chat-body { padding: 16px 18px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.wn-chat-msg { max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: .95rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wn-chat-msg.them { align-self: flex-start; background: #edf4e8; border-bottom-left-radius: 6px; }
+.wn-chat-msg.me { align-self: flex-end; background: #184c39; color: #fff; border-bottom-right-radius: 6px; }
+.wn-chat-form { display: flex; flex-direction: column; gap: 10px; }
+.wn-chat-form label { display: flex; flex-direction: column; gap: 5px; font-size: .84rem; font-weight: 650; color: #35564a; }
+.wn-chat-form input, .wn-chat-form textarea { font: inherit; font-size: .95rem; color: #153d32; background: #fff; border: 1px solid #bacdc1; border-radius: 12px; padding: 10px 12px; }
+.wn-chat-form textarea { min-height: 96px; resize: vertical; }
+.wn-chat-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wn-chat-note { margin: 0; font-size: .78rem; color: #5b6f68; line-height: 1.4; }
+.wn-chat-send { align-self: flex-start; border: 0; cursor: pointer; background: #d8fa8d; color: #13261c; font: inherit; font-weight: 700; font-size: .95rem; padding: 11px 20px; border-radius: 999px; }
+.wn-chat-send[disabled] { opacity: .6; cursor: progress; }
+.wn-chat-error { margin: 0; color: #a3261b; font-size: .86rem; }
+@media (max-width: 520px) {
+  .wn-chat-toggle { padding: 13px; }
+  .wn-chat-toggle .wn-chat-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wn-chat, .wn-chat-toggle { transition: none; } }
+@media print { .wn-chat { display: none; } }
