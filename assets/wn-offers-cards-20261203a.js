@@ -44,9 +44,19 @@
     return section;
   };
   const place = () => {
-    if (document.getElementById('wn-visit-offers')) return;
+    const existing = document.getElementById('wn-visit-offers');
+    const ticker = document.querySelector('.hb-ticker');
     const features = document.getElementById('hb-features');
-    if (features) features.before(build());
+    const anchor = ticker || features;
+    if (!anchor) return;
+    // The ticker is the end of the hero. Always keep the audience cards after
+    // it, even when either script arrives first or an SEO injector inserted
+    // the cards before the ticker.
+    if (existing) {
+      if (existing.previousElementSibling !== anchor) anchor.after(existing);
+      return;
+    }
+    anchor.after(build());
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
