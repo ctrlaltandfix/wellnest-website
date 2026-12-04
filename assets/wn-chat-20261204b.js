@@ -23,7 +23,7 @@
         </form>
       </div>
     </div>
-    <button type="button" class="wn-chat-toggle" aria-expanded="false" aria-controls="wn-chat-panel">${ICON}<span class="wn-chat-label">Ask us a question</span></button>`;
+    <button type="button" class="wn-chat-toggle" aria-expanded="false" aria-controls="wn-chat-panel" aria-label="Ask the WellNest team a question" title="Ask us a question">${ICON}</button>`;
   document.body.append(root);
 
   const panel = root.querySelector('.wn-chat-panel');
