@@ -1,0 +1,11 @@
+/* Scroll reveal for landing page blocks that had none (hb-reveal-20261201.js).
+   A block waiting below the fold is hidden until it scrolls into view, then
+   fades and rises into place. The script only marks blocks that start off
+   screen, and does nothing with reduced motion. */
+[data-hb-sr="wait"] {
+  opacity: 0;
+  translate: 0 28px;
+}
+@media print {
+  [data-hb-sr="wait"] { opacity: 1; translate: none; }
+}

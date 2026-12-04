@@ -99,3 +99,63 @@ test('complimentary access requires confirmation and same origin and audits only
   });
   assert.equal(db.prepare("SELECT status FROM subscriptions WHERE user_id='25'").get().status, 'active');
 });
+
+test('application selection isolates accounts, pagination and mutations', async () => {
+  const { env, request } = fixture();
+  assert.equal((await request('?app=unknown')).status, 400);
+  assert.equal((await request('?app=doodleverse')).status, 503);
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE scribblesphere_users (id TEXT PRIMARY KEY, email TEXT, created_at INTEGER); CREATE TABLE scribblesphere_billing (user_id TEXT, customer_id TEXT);');
+  for (let i = 0; i < 26; i++) db.prepare('INSERT INTO scribblesphere_users VALUES (?, ?, ?)').run(String(i).padStart(2, '0'), `artist${i}@example.test`, 1790000000000);
+  db.exec("INSERT INTO scribblesphere_billing VALUES ('25', 'cus_Doodle')");
+  env.DOODLEVERSE_DB = { prepare: sql => ({ bind: (...args) => ({ all: async () => ({ results: db.prepare(sql).all(...args) }) }) }) };
+  assert.equal((await request('?app=doodleverse', {}, { role: 'user' })).status, 403);
+  const first = await (await request('?app=doodleverse')).json();
+  assert.equal(first.accounts.length, 25);
+  assert.equal(first.accounts[0].email, 'artist25@example.test');
+  assert.equal(first.accounts[0].billing.status, 'check_in_stripe');
+  assert.equal(first.accounts[0].capabilities.complimentary, false);
+  assert.equal(first.accounts[0].billing.plan, null);
+  const second = await (await request('?app=doodleverse&after=' + encodeURIComponent(first.next))).json();
+  assert.deepEqual(second.accounts.map(a => a.id), ['00']);
+  assert.equal((await request('?app=doodleverse&after=["bad","25"]')).status, 400);
+  const search = await (await request('?app=doodleverse&q=cus_Doodle')).json();
+  assert.equal(search.accounts.length, 1);
+  assert.equal((await (await request('?app=doodleverse&q=' + encodeURIComponent("' OR 1=1 --"))).json()).accounts.length, 0);
+  assert.equal((await request('?app=doodleverse&id=missing')).status, 404);
+  assert.equal((await request('?app=doodleverse&id=25', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: '{"complimentary":true}' })).status, 405);
+  const wellnest = await (await request('?app=wellnest&q=person25')).json();
+  assert.equal(wellnest.accounts[0].complimentary, false);
+  assert.equal(wellnest.accounts[0].email, 'person25@example.test');
+});
+
+test('only the owner admin can permanently remove a WellNest account, with typed confirmation', async () => {
+  const { db, request } = fixture();
+  db.exec(`CREATE TABLE records (entity TEXT, id TEXT, owner_id TEXT, created_date TEXT, updated_date TEXT, data TEXT);
+    CREATE TABLE tokens (token_hash TEXT, user_id TEXT, kind TEXT, expires_at INTEGER);`);
+  db.prepare('INSERT INTO records VALUES (?, ?, ?, ?, ?, ?)').run('PainEntry', 'r1', '03', 'd', 'd', '{}');
+  db.prepare('INSERT INTO tokens VALUES (?, ?, ?, ?)').run('t1', '03', 'refresh', 1);
+  const owner = { id: 'site-admin', role: 'admin', email: 'Email.ChrisGreenfield@gmail.com' };
+  const remove = (id, confirmEmail, user, headers = {}) => request('?id=' + id, {
+    method: 'DELETE', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ confirmEmail }),
+  }, user);
+
+  const { accounts } = await (await request('?q=person03', {}, owner)).json();
+  assert.equal(accounts[0].canRemove, true);
+  const otherView = await (await request('?q=person03')).json();
+  assert.equal(otherView.accounts[0].canRemove, false);
+
+  assert.equal((await remove('03', 'person03@example.test', admin)).status, 403);
+  assert.equal((await remove('03', 'wrong@example.test', owner)).status, 400);
+  assert.equal((await remove('03', 'person03@example.test', owner, { Origin: 'https://evil.example' })).status, 403);
+  assert.equal((await remove('site-admin', 'admin@example.test', owner)).status, 403);
+  db.prepare('UPDATE subscriptions SET cancel_at_period_end = 0 WHERE user_id = ?').run('25');
+  assert.equal((await remove('25', 'person25@example.test', owner)).status, 409);
+
+  const removed = await remove('03', 'person03@example.test', owner);
+  assert.equal(removed.status, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM users WHERE id = ?').get('03').n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM records WHERE owner_id = ?').get('03').n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM tokens WHERE user_id = ?').get('03').n, 0);
+  assert.equal(db.prepare('SELECT action FROM account_admin_audit').get().action, 'remove_account:person03@example.test');
+});

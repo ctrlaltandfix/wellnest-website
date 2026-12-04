@@ -61,6 +61,36 @@ function linkFor(kind, token) {
   return `${SITE}/login#${kind}=${encodeURIComponent(token)}`;
 }
 
+function confirmationEmail(link) {
+  const safeLink = link.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm your WellNest account</title></head>
+<body style="margin:0;padding:0;background-color:#f7f8f2;color:#163b30;font-family:Arial,Helvetica,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Welcome to WellNest. Confirm your email to finish setting up your account.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7f8f2"><tr><td align="center" style="padding:24px 16px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;">
+<tr><td align="left" style="padding:0 8px 20px 0;"><a href="https://wellnest.services" style="text-decoration:none;"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="240" alt="WellNest" style="display:block;width:240px;max-width:100%;height:auto;border:0;"></a></td></tr>
+<tr><td bgcolor="#edf2e7" style="padding:28px;border:1px solid #d5e2d6;border-radius:24px;">
+<p style="margin:0 0 10px;color:#427261;font-size:12px;line-height:18px;font-weight:bold;letter-spacing:1.5px;">WELCOME TO WELLNEST</p>
+<h1 style="margin:0;color:#163b30;font-size:34px;line-height:39px;font-weight:800;">Your health,<br>all in one place.</h1>
+<p style="margin:16px 0 0;color:#456357;font-size:17px;line-height:26px;">Your WellNest account is almost ready.</p>
+</td></tr>
+<tr><td style="height:20px;font-size:1px;line-height:20px;">&nbsp;</td></tr>
+<tr><td bgcolor="#143c30" style="padding:28px;border-radius:24px;">
+<h2 style="margin:0 0 14px;color:#f7faf2;font-size:28px;line-height:34px;">Confirm your email.</h2>
+<p style="margin:0 0 24px;color:#d2e3d8;font-size:17px;line-height:26px;">Thanks for signing up. Confirm your email address to finish setting up your account.</p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" bgcolor="#d8fc99" style="border-radius:30px;mso-padding-alt:16px 24px;"><a href="${safeLink}" style="display:inline-block;padding:16px 24px;border-radius:30px;color:#143c30;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:22px;font-weight:bold;text-decoration:none;">Confirm my email</a></td></tr></table>
+<p style="margin:22px 0 0;color:#d2e3d8;font-size:14px;line-height:22px;">This link expires in 24 hours.</p>
+</td></tr>
+<tr><td style="padding:24px 8px 0;color:#456357;font-size:14px;line-height:22px;">
+<p style="margin:0 0 10px;">Button not working? Copy and paste this link into your browser:</p>
+<p style="margin:0 0 22px;word-break:break-all;overflow-wrap:anywhere;"><a href="${safeLink}" style="color:#276c53;text-decoration:underline;word-break:break-all;">${safeLink}</a></p>
+<p style="margin:0 0 22px;">If you didn’t create a WellNest account, you can ignore this email.</p>
+<p style="margin:0;">The WellNest team<br><a href="https://wellnest.services" style="color:#276c53;text-decoration:underline;">wellnest.services</a></p>
+</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 async function sendConfirmation(env, user) {
   const token = await storeToken(env, user.id, "confirm", 60 * 60 * 24);
   await env.DB.prepare("UPDATE users SET confirmation_sent_at = ? WHERE id = ?").bind(now(), user.id).run();
@@ -68,8 +98,8 @@ async function sendConfirmation(env, user) {
   return sendEmail(env, {
     to: user.email,
     subject: "Confirm your WellNest account",
-    html: emailLayout("Confirm your email", "Tap the button below to confirm your email and finish setting up your WellNest account.", "Confirm my email", link),
-    text: `Confirm your WellNest account: ${link}`,
+    html: confirmationEmail(link),
+    text: `Welcome to WellNest!\n\nThanks for signing up. Confirm your email to finish setting up your account.\n\nOpen your confirmation link:\n${link}\n\nThis link expires in 24 hours. If it does not open when you tap it, copy the full link into your browser.\n\nIf you did not create a WellNest account, you can ignore this email.\n\nThe WellNest team\nhttps://wellnest.services`,
   });
 }
 
@@ -94,6 +124,15 @@ export async function handleIdentity(request, env, path) {
     });
   }
 
+  if (path === "/resend" && method === "POST") {
+    const body = await readBody(request);
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return fail(422, "Please enter a valid email address.");
+    if (await rateLimited(env, request, "resend", 3, 600, email)) return fail(429, "Please wait a few minutes before requesting another confirmation email.");
+    const user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    if (user && !user.confirmed_at && !(await sendConfirmation(env, user))) return fail(503, "We couldn't send your confirmation email. Please try again shortly.");
+    return json({ message: "If this email has an unconfirmed account, a new confirmation link is on its way. Check your spam folder too." });
+  }
   if (path === "/signup" && method === "POST") {
     const body = await readBody(request);
     const email = String(body.email || "").trim().toLowerCase();

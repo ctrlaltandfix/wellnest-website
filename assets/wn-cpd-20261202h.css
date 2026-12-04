@@ -1,0 +1,56 @@
+/* Free pain diary (/chronic-pain-diary): the pricing page's look. A light,
+   centred hero, no decorative strip, and the pricing page's dark closing panel.
+   Paired with wn-cpd-*.js (shorter intro sentence). */
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-top {
+  background: radial-gradient(55% 460px at 50% 0%, rgba(216, 250, 141, .22), rgba(0, 0, 0, 0) 72%), linear-gradient(#f1f6ea 0, #f8f8f3 620px) !important;
+  color: #16372f;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-top::before,
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-top::after { display: none !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo :is(.wd-top .hb-ambient, .wd-top .hb-hero-grain, .wd-hero-visual, .wd-scroll-note, .wd-ticker) { display: none !important; }
+
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { display: block !important; padding: 56px 0 40px !important; min-height: 0 !important; text-align: center; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-copy { max-width: none; margin: 0 auto; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 { max-width: none !important; width: auto !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 { color: #16372f !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 em { color: #2f7a5f !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-copy > p { max-width: 34rem; margin-inline: auto !important; font-size: 1.06rem; line-height: 1.6; color: #4b6157 !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-actions { justify-content: center; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero .hb-button-ghost { color: #16372f !important; border-color: rgba(22, 55, 47, .22) !important; background: rgba(255, 255, 255, .55) !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-trust { justify-content: center; color: #4b6157 !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero-trust svg { color: #2f7a5f !important; stroke: currentColor; }
+
+/* Closing panel: dark green like the pricing page's "Start small." panel. */
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions {
+  background: radial-gradient(60% 90% at 100% 0%, rgba(216, 250, 141, .17), rgba(0, 0, 0, 0) 60%), linear-gradient(155deg, #15463c 0%, #0e3029 48%, #0a2420 100%) !important;
+  border: 1px solid rgba(216, 250, 141, .24) !important;
+  border-radius: 32px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 44px 80px -44px rgba(10, 36, 32, .8) !important;
+  color: #f3faf0;
+}
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions h2 { color: #fff !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions p { color: #cfdfd3 !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions .demo-primary { background: #d8fa8d !important; color: #0b2621 !important; box-shadow: 0 18px 34px -16px rgba(216, 250, 141, .45) !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions::before,
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-actions::after { opacity: .18; filter: brightness(1.6); }
+
+@media (max-width: 760px) {
+  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding: 36px 0 28px !important; }
+}
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero h1 em { white-space: normal !important; }
+
+/* A quiet divider between the hero and "Start with one entry.": a short,
+   faint rule with rounded ends, centred. */
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero { padding-bottom: 0 !important; }
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero::after {
+  content: ""; display: block; position: static; width: 160px; height: 2px; margin: 52px auto 0;
+  border-radius: 2px; background: rgba(47, 122, 95, .2);
+  opacity: 1; transform: none; inset: auto; border: 0;
+}
+html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-workspace-intro { padding-top: 52px !important; }
+@media (max-width: 760px) {
+  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero::after { margin-top: 36px; }
+  html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-workspace-intro { padding-top: 36px !important; }
+}

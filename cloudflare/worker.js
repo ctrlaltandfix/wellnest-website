@@ -388,7 +388,7 @@ function emailLayout(title, body2, button, link) {
   return `<!doctype html><html><body style="margin:0;background:#f3f6f1;font-family:Arial,Helvetica,sans-serif;color:#17332b">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:22px;font-weight:bold;color:#1f5c4a">wellnest</td></tr>
+<tr><td bgcolor="#ffffff"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="180" alt="WellNest" style="display:block;width:180px;max-width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding-top:20px;font-size:20px;font-weight:bold">${esc(title)}</td></tr>
 <tr><td style="padding-top:12px;font-size:15px;line-height:1.5">${esc(body2)}</td></tr>
 ${button ? `<tr><td style="padding-top:24px"><a href="${esc(link)}" style="display:inline-block;background:#1f5c4a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${esc(button)}</a></td></tr>
@@ -516,6 +516,36 @@ __name2222(linkFor, "linkFor");
 __name22222(linkFor, "linkFor");
 __name222222(linkFor, "linkFor");
 __name2222222(linkFor, "linkFor");
+function confirmationEmail(link) {
+  const safeLink = link.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm your WellNest account</title></head>
+<body style="margin:0;padding:0;background-color:#f7f8f2;color:#163b30;font-family:Arial,Helvetica,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Welcome to WellNest. Confirm your email to finish setting up your account.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7f8f2"><tr><td align="center" style="padding:24px 16px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;">
+<tr><td align="left" style="padding:0 8px 20px 0;"><a href="https://wellnest.services" style="text-decoration:none;"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="240" alt="WellNest" style="display:block;width:240px;max-width:100%;height:auto;border:0;"></a></td></tr>
+<tr><td bgcolor="#edf2e7" style="padding:28px;border:1px solid #d5e2d6;border-radius:24px;">
+<p style="margin:0 0 10px;color:#427261;font-size:12px;line-height:18px;font-weight:bold;letter-spacing:1.5px;">WELCOME TO WELLNEST</p>
+<h1 style="margin:0;color:#163b30;font-size:34px;line-height:39px;font-weight:800;">Your health,<br>all in one place.</h1>
+<p style="margin:16px 0 0;color:#456357;font-size:17px;line-height:26px;">Your WellNest account is almost ready.</p>
+</td></tr>
+<tr><td style="height:20px;font-size:1px;line-height:20px;">&nbsp;</td></tr>
+<tr><td bgcolor="#143c30" style="padding:28px;border-radius:24px;">
+<h2 style="margin:0 0 14px;color:#f7faf2;font-size:28px;line-height:34px;">Confirm your email.</h2>
+<p style="margin:0 0 24px;color:#d2e3d8;font-size:17px;line-height:26px;">Thanks for signing up. Confirm your email address to finish setting up your account.</p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" bgcolor="#d8fc99" style="border-radius:30px;mso-padding-alt:16px 24px;"><a href="${safeLink}" style="display:inline-block;padding:16px 24px;border-radius:30px;color:#143c30;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:22px;font-weight:bold;text-decoration:none;">Confirm my email</a></td></tr></table>
+<p style="margin:22px 0 0;color:#d2e3d8;font-size:14px;line-height:22px;">This link expires in 24 hours.</p>
+</td></tr>
+<tr><td style="padding:24px 8px 0;color:#456357;font-size:14px;line-height:22px;">
+<p style="margin:0 0 10px;">Button not working? Copy and paste this link into your browser:</p>
+<p style="margin:0 0 22px;word-break:break-all;overflow-wrap:anywhere;"><a href="${safeLink}" style="color:#276c53;text-decoration:underline;word-break:break-all;">${safeLink}</a></p>
+<p style="margin:0 0 22px;">If you didn’t create a WellNest account, you can ignore this email.</p>
+<p style="margin:0;">The WellNest team<br><a href="https://wellnest.services" style="color:#276c53;text-decoration:underline;">wellnest.services</a></p>
+</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 async function sendConfirmation(env, user) {
   const token = await storeToken(env, user.id, "confirm", 60 * 60 * 24);
   await env.DB.prepare("UPDATE users SET confirmation_sent_at = ? WHERE id = ?").bind(now(), user.id).run();
@@ -523,8 +553,8 @@ async function sendConfirmation(env, user) {
   return sendEmail(env, {
     to: user.email,
     subject: "Confirm your WellNest account",
-    html: emailLayout("Confirm your email", "Tap the button below to confirm your email and finish setting up your WellNest account.", "Confirm my email", link),
-    text: `Confirm your WellNest account: ${link}`
+    html: confirmationEmail(link),
+    text: `Welcome to WellNest!\n\nThanks for signing up. Confirm your email to finish setting up your account.\n\nOpen your confirmation link:\n${link}\n\nThis link expires in 24 hours. If it does not open when you tap it, copy the full link into your browser.\n\nIf you did not create a WellNest account, you can ignore this email.\n\nThe WellNest team\nhttps://wellnest.services`
   });
 }
 __name(sendConfirmation, "sendConfirmation");
@@ -563,6 +593,15 @@ async function handleIdentity(request, env, path) {
       disable_signup: false,
       autoconfirm: false
     });
+  }
+  if (path === "/resend" && method === "POST") {
+    const body = await readBody(request);
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return fail(422, "Please enter a valid email address.");
+    if (await rateLimited(env, request, "resend", 3, 600, email)) return fail(429, "Please wait a few minutes before requesting another confirmation email.");
+    const user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    if (user && !user.confirmed_at && !(await sendConfirmation(env, user))) return fail(503, "We couldn't send your confirmation email. Please try again shortly.");
+    return json({ message: "If this email has an unconfirmed account, a new confirmation link is on its way. Check your spam folder too." });
   }
   if (path === "/signup" && method === "POST") {
     const body2 = await readBody(request);
@@ -3072,10 +3111,12 @@ var worker_default = {
       res.headers.set("X-Robots-Tag", "noindex");
     }
     if (request.method === "GET" && res.status === 200 && /text\/html/i.test(res.headers.get("Content-Type") || "")) {
-      const html = await res.text();
+      const html0 = await res.text();
+      // Pages sent with a noindex header say the same in their HTML, with no canonical pointing elsewhere.
+      const html = /noindex/i.test(res.headers.get("X-Robots-Tag") || "") ? html0.replace(/<meta name="robots" content="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex, follow" />').replace(/<link rel="canonical" href="[^"]*"\s*\/?>\s*/i, "") : html0;
       const patched = html.replace('init.credentials = "omit"; init.mode = "cors";', 'init.credentials = p.indexOf("/api/calendar/") === 0 ? "same-origin" : "omit"; init.mode = "cors";').replace("var target = L + p + x.search;", 'var target = (p.indexOf("/api/calendar/") === 0 ? location.origin : L) + p + x.search;');
       res = new Response(patched, res);
-      if (patched !== html) {
+      if (patched !== html0) {
         res.headers.delete("Content-Length");
         res.headers.delete("ETag");
       }
@@ -3890,8 +3931,8 @@ var ACCOUNT_ANALYTICS_HTML = `<style>
 })();
 <\/script>
 `;
-var WN_DISCOVERY_PAIRS = [["Chronic Illness Tracker for Multiple Conditions | WellNest", "Chronic Health Tracker for Symptoms & Appointments | WellNest"], ["One chronic illness tracker for asthma, chronic pain and epilepsy", "A chronic health tracker for everyday life with long-term conditions"], ["Track chronic pain, asthma symptoms, peak flow and epilepsy seizures in one app. Organise medications and share PDF records with doctors. Try WellNest.", "WellNest is a chronic health tracker for pain, asthma and epilepsy. Record symptoms, organise medications and appointments, and share PDF reports with your care team."], ["Looking for a chronic health tracker that handles more than one condition?", "WellNest is a chronic health tracker for people living with chronic pain, CRPS, asthma or epilepsy. Use it as a symptom diary, medication record and appointment organiser on the web or iPhone."]];
-var WN_DISCOVERY_SCHEMA = '<script id="wn-tracker-application" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://wellnest.services/#application","name":"WellNest","url":"https://wellnest.services/chronic-illness-tracker","applicationCategory":"HealthApplication","operatingSystem":"Web, iOS","description":"WellNest is a chronic health tracker for pain, asthma and epilepsy. Record symptoms, organise medications and appointments, and share PDF reports with your care team.","featureList":["Symptom diary","Chronic pain and CRPS records","Asthma and peak flow logs","Epilepsy seizure diary","Medication and appointment records","PDF health summaries"],"publisher":{"@id":"https://wellnest.services/#organization"},"installUrl":"https://apps.apple.com/au/app/wellnest/id6759418128"}<\/script>';
+var WN_DISCOVERY_PAIRS = [["Chronic Illness Tracker for Multiple Conditions | WellNest", "Chronic Health Tracker: Symptoms & Appointments | WellNest"], ["One chronic illness tracker for asthma, chronic pain and epilepsy", "A chronic health tracker for everyday life with long-term conditions"], ["Track chronic pain, asthma symptoms, peak flow and epilepsy seizures in one app. Organise medications and share PDF records with doctors. Try WellNest.", "A chronic health tracker for pain, asthma and epilepsy. Record symptoms, medications and appointments, and share PDF reports with your care team."], ["Looking for a chronic health tracker that handles more than one condition?", "WellNest is a chronic health tracker for people living with chronic pain, CRPS, asthma or epilepsy. Use it as a symptom diary, medication record and appointment organiser on the web or iPhone."]];
+var WN_DISCOVERY_SCHEMA = '<script id="wn-tracker-application" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://wellnest.services/#application","name":"WellNest","url":"https://wellnest.services/chronic-illness-tracker","applicationCategory":"HealthApplication","operatingSystem":"Web, iOS","description":"A chronic health tracker for pain, asthma and epilepsy. Record symptoms, medications and appointments, and share PDF reports with your care team.","featureList":["Symptom diary","Chronic pain and CRPS records","Asthma and peak flow logs","Epilepsy seizure diary","Medication and appointment records","PDF health summaries"],"publisher":{"@id":"https://wellnest.services/#organization"},"installUrl":"https://apps.apple.com/au/app/wellnest/id6759418128"}<\/script>';
 function discoveryText(text, path) {
   const app = /^\/assets\/index-calendar-[^/]+\.js$/.test(path);
   if (path === "/chronic-illness-tracker" || app) {
@@ -3936,16 +3977,15 @@ __name222(discoveryResponse, "discoveryResponse");
 __name2222(discoveryResponse, "discoveryResponse");
 __name22222(discoveryResponse, "discoveryResponse");
 __name222222(discoveryResponse, "discoveryResponse");
-var WN_SEARCH_UPDATES = [["A symptom tracker app for the whole picture of chronic illness", "A symptom tracker app for chronic pain, asthma and epilepsy"], ["When symptoms vary from day to day, it is hard to remember what happened between appointments. WellNest brings dated symptom notes, condition-specific logs, medications, appointments and doctor-ready PDF reports into one place \u2014 without asking you to reconstruct weeks of changes from memory.", "WellNest is a symptom tracker app for people living with chronic pain, CRPS, asthma or epilepsy. Keep a dated symptom diary alongside your medications and appointments, then export PDF records for your care team. Use the web app on a computer or explore WellNest on iPhone. Try a single-entry report preview without signing up."], ["Designed for real-life tracking", "Is WellNest the right symptom tracker for you?"], ["Choose a manageable routine: a quick entry after a significant event or a short check-in at the end of the day. Consistent, honest notes are more useful than filling in details you cannot remember. Track only information you are comfortable storing and review the privacy policy before using a health app.", "Choose WellNest if you want dedicated pain, asthma or seizure records together with medication details, appointments and PDF summaries. The free preview lets you test one entry and its report before creating an account. WellNest records information you enter; it does not detect symptoms or diagnose their cause. Review the screenshots, privacy policy and current plans before choosing."], ["Free Pain, Asthma & Seizure Report Preview | WellNest", "Free Pain Diary & PDF Report Preview | WellNest"], ["Free Pain, Asthma &amp; Seizure Report Preview | WellNest", "Free Pain Diary &amp; PDF Report Preview | WellNest"], ["See how WellNest turns the details you choose to record into a helpful appointment summary. Try one entry, then download your own PDF \u2014 free, with no account needed.", "Try a free pain diary entry and turn it into a PDF appointment summary. Record the details you want to discuss with your care team, then download your report without an account. You can also preview an asthma or seizure record. This preview holds one entry; use the WellNest app for an ongoing health diary."], ["Try a free WellNest report preview for pain, asthma or seizures. Start with blank fields, create one entry dated today and download your own PDF without signup.", "Try a free pain diary entry and download a PDF appointment summary. Preview pain, asthma or seizure records in WellNest without signup or payment."]];
+var WN_SEARCH_UPDATES = [["A symptom tracker app for the whole picture of chronic illness", "A symptom tracker app for chronic pain, asthma and epilepsy"], ["When symptoms vary from day to day, it is hard to remember what happened between appointments. WellNest brings dated symptom notes, condition-specific logs, medications, appointments and doctor-ready PDF reports into one place \u2014 without asking you to reconstruct weeks of changes from memory.", "WellNest is a symptom tracker app for people living with chronic pain, CRPS, asthma or epilepsy. Keep a dated symptom diary alongside your medications and appointments, then export PDF records for your care team. Use the web app on a computer or explore WellNest on iPhone. Try a single-entry report preview without signing up."], ["Designed for real-life tracking", "Is WellNest the right symptom tracker for you?"], ["Choose a manageable routine: a quick entry after a significant event or a short check-in at the end of the day. Consistent, honest notes are more useful than filling in details you cannot remember. Track only information you are comfortable storing and review the privacy policy before using a health app.", "Choose WellNest if you want dedicated pain, asthma or seizure records together with medication details, appointments and PDF summaries. The free preview lets you test one entry and its report before creating an account. WellNest records information you enter; it does not detect symptoms or diagnose their cause. Review the screenshots, privacy policy and current plans before choosing."], ["Free Pain, Asthma & Seizure Report Preview | WellNest", "Free Pain Diary & PDF Report Preview | WellNest"], ["Free Pain, Asthma &amp; Seizure Report Preview | WellNest", "Free Pain Diary &amp; PDF Report Preview | WellNest"], ["See how WellNest turns the details you choose to record into a helpful appointment summary. Try one entry, then download your own PDF \u2014 free, with no account needed.", "Create a clear, downloadable health report for your next appointment."], ["Try a free WellNest report preview for pain, asthma or seizures. Start with blank fields, create one entry dated today and download your own PDF without signup.", "Try a free pain diary entry and download a PDF appointment summary. Preview pain, asthma or seizure records in WellNest without signup or payment."]];
 function searchContentText(text, path) {
   const app = /^\/assets\/index-calendar-[^/]+\.js$/.test(path);
   if (app || ["/symptom-tracker-app", "/chronic-pain-diary"].includes(path)) {
     for (const [before, after] of WN_SEARCH_UPDATES) text = text.split(before).join(after);
     text = text.split("https://wellnest.services/symptom-tracker-app.html").join("https://wellnest.services/symptom-tracker-app");
   }
-  if (path === "/chronic-pain-diary") text = text.replace("Your story,<br/><em>a little clearer.</em>", "Free pain diary.<br/><em>Your PDF report.</em>");
-  if (app) text = text.replace("children:[`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})]", "children:[`Free pain diary.`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`Your PDF report.`})]");
-  if (path === "/sitemap.xml") text = text.replace(/<url>[\s\S]*?<\/url>/g, (e) => /<loc>https:\/\/wellnest\.services\/(symptom-tracker-app|chronic-pain-diary)<\/loc>/.test(e) ? e.replace(/<lastmod>[^<]+<\/lastmod>/, "<lastmod>2026-11-12</lastmod>") : e);
+  if (path === "/chronic-pain-diary") text = text.replace("Your story,<br/><em>a little clearer.</em>", "Free health diary.<br/><em>Downloadable PDF reports.</em>");
+  if (app) text = text.replace("children:[`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})]", "children:[`Free health diary.`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`Downloadable PDF reports.`})]");
   return text;
 }
 __name(searchContentText, "searchContentText");
@@ -4178,14 +4218,12 @@ var WELLNEST_PRODUCT_FACTS_HTML = `<!doctype html>
       })();
     <\/script>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTN93JL5LQ"><\/script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LCBB6YZSNL"><\/script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-GTN93JL5LQ');
       gtag('config', 'G-LCBB6YZSNL');
     <\/script>
     <script async data-cfasync="false" type="text/javascript" src="https://cdn.seoplatform.io/injector.js?websiteId=28120"><\/script>
@@ -4196,7 +4234,9 @@ var WELLNEST_PRODUCT_FACTS_HTML = `<!doctype html>
   <script id="wn-static-page-identity" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wellnest.services/#organization","name":"WellNest","url":"https://wellnest.services/","logo":{"@type":"ImageObject","url":"https://wellnest.services/og/logo.png","width":512,"height":512},"sameAs":["https://apps.apple.com/au/app/wellnest/id6759418128"]},{"@type":"WebPage","@id":"https://wellnest.services/press#webpage","url":"https://wellnest.services/press","name":"WellNest Media Kit \u2013 Press Resources & App Assets | WellNest","description":"Media kit for WellNest: app description, founder quote, logo and screenshot downloads, and press contact details.","isPartOf":{"@id":"https://wellnest.services/#website"},"publisher":{"@id":"https://wellnest.services/#organization"}}]}<\/script>
       <script id="wn-seo-extra" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://wellnest.services/press#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wellnest.services/"},{"@type":"ListItem","position":2,"name":"WellNest Media Kit","item":"https://wellnest.services/press"}]}]}<\/script>
     <script id="wn-seo-dedupe">(function(){var own=document.getElementById("wn-seo-extra");if(!own||!window.MutationObserver)return;var have={};try{JSON.parse(own.textContent)["@graph"].forEach(function(n){have[n["@type"]]=1})}catch(e){return}function fix(el){if(el===own||el.type!=="application/ld+json")return;try{var d=JSON.parse(el.textContent),g=d["@graph"]||[d],k=g.filter(function(n){return !have[n["@type"]]});if(k.length===g.length)return;if(!k.length){el.type="application/x-wn-duplicate";return}el.textContent=JSON.stringify(d["@graph"]?Object.assign(d,{"@graph":k}):k[0])}catch(e){}}new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT")fix(n);else if(n.querySelectorAll)n.querySelectorAll("script").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})})();<\/script>
-  <style>.reveal{opacity:1!important;transform:none!important}#wellnest-facts dt{margin-top:1.2rem}#wellnest-facts dd{margin:0.35rem 0 0;line-height:1.7}</style></head>
+  <style>.reveal{opacity:1!important;transform:none!important}#wellnest-facts dt{margin-top:1.2rem}#wellnest-facts dd{margin:0.35rem 0 0;line-height:1.7}</style>
+  <link rel="stylesheet" href="/assets/wn-site-chrome-20261202q.css">
+  <script defer src="/assets/wn-site-chrome-20261202e.js"><\/script></head>
   <body>
     <div id="root"><div class="gp-page"><style>
 .gp-page{background:#f4f1ea;color:#0d1f17;font-family:&#x27;Geist&#x27;,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;position:relative}

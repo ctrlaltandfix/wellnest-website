@@ -1,3 +1,5 @@
+// Preserve the existing service entrypoint used by Doodleverse email sign-in.
+export { ScribblesphereMailer } from './doodleverse-mailer.js';
 import worker from './worker.js';
 import { handleOutreach } from './outreach.js';
 import { corsHeaders, fail } from './lib.js';
@@ -21,10 +23,41 @@ async function logged(request, env, ctx, url) {
   return response;
 }
 
+// Baseline browser security headers for every response, unless a route sets its own.
+// HSTS tells browsers to use HTTPS for a year (no subdomains, no preload list).
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+};
+
+export function withSecurityHeaders(response, url) {
+  if (!response || response.status === 101 || response.webSocket) return response;
+  const out = new Response(response.body, response);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    if (key === 'Strict-Transport-Security' && url.protocol !== 'https:') continue;
+    if (!out.headers.has(key)) out.headers.set(key, value);
+  }
+  // Brand images can be fetched by other sites (directory listings, press).
+  if (url.pathname.startsWith('/assets/brand/')) out.headers.set('Access-Control-Allow-Origin', '*');
+  return out;
+}
+
 export default {
   ...worker,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    return withSecurityHeaders(await route(request, env, ctx, url), url);
+  },
+};
+
+async function route(request, env, ctx, url) {
+    if (['GET', 'HEAD'].includes(request.method) && /^\/(?:auth\/)?signup\/?$/.test(url.pathname)) {
+      url.pathname = '/login';
+      url.searchParams.set('mode', 'signup');
+      return Response.redirect(url, 302);
+    }
     if (url.pathname === '/api/admin/sync-log' && request.method === 'GET') {
       try { return await handleSyncLog(request, env); } catch { return fail(503, 'Unable to load the sync log.'); }
     }
@@ -44,5 +77,4 @@ export default {
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries(cors)) headers.set(key, value);
     return new Response(response.body, { status: response.status, headers });
-  },
-};
+}
