@@ -47,11 +47,16 @@ console.log('ok  web sign-out leaves the iPhone signed in, and ends the web sess
 // Web signs back in.
 const web2 = (await signIn(WEB_UA)).json;
 
-// 2. Seed an account backup with one medication from the web.
-const med = { id: 'med-test-1', name: 'Test med', dose: '10 mg', routine: ['morning', 'night'] };
-const local = (medlog = {}) => ({ meds: [med], medlog, 'wn-medlog': medlog });
+// 2. Doses. The web and the phone use different ids for the same medication, as the
+//    real apps do: the web a record id, the phone an id built from the name, with four
+//    labels per dose. The phone saves its whole log without the sync revision.
+const webMed = { id: 'k2x9f0a1b3c4', name: 'Panadol', dose: '1000 mg', routine: ['morning', 'night'] };
+// The phone keeps the web's medication record (same id) but labels doses by name.
+const phoneMed = { ...webMed };
+const W = (slot) => `${webMed.id}__${slot}`;
+const P = (slot) => [`panadol__${slot}`, `med-panadol__${slot}`, 'panadol', 'med-panadol'];
 r = await call('/api/entities/CloudDataBackup', { method: 'POST', token: web2.access_token,
-  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: [], data: { local_data: local() } } });
+  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: [], data: { local_data: { meds: [webMed], medlog: {} } } } });
 assert.ok(r.status === 200 || r.status === 201, `create backup ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
 const backupId = r.json.id;
 
@@ -59,51 +64,56 @@ const read = async (token, ua) => {
   const res = await call(`/api/entities/CloudDataBackup?filter=${encodeURIComponent(JSON.stringify({ backup_key: 'wellnest-local-data' }))}&sort=-updated_date&limit=5`, { token, ua });
   assert.equal(res.status, 200, `read backup ${res.status}`);
   const row = (res.json.items || res.json)[0];
-  return { revision: row.data.sync_revision, medlog: row.data.local_data.medlog || {} };
+  return { revision: row.data.sync_revision, labels: new Set(row.data.local_data.medlog?.[today] || []) };
 };
-const taken = (state, token) => (state.medlog[today] || []).includes(token);
+const webSave = async (op) => {
+  const s = await read(web2.access_token, WEB_UA);
+  const labels = new Set(s.labels); op.taken ? labels.add(op.token) : labels.delete(op.token);
+  return call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: web2.access_token,
+    body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: [{ date: today, ...op }],
+      data: { sync_revision: s.revision, local_data: { meds: [webMed], medlog: { [today]: [...labels] } } } } });
+};
+// The phone's copy: its own labels only, no revision, an empty change list (or the given ops).
+const phoneSave = (labels, ops = []) => call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: phoneToken, ua: IOS_UA,
+  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: ops,
+    data: { local_data: { meds: [phoneMed], medlog: { [today]: labels }, 'wn-medlog': { [today]: labels } } } } });
+const phoneSees = (state, slot) => state.labels.has(`panadol__${slot}`);
+const webSees = (state, slot) => state.labels.has(W(slot));
 
-// Web ticks the morning dose (the dashboard sends a dose operation).
-let s = await read(web2.access_token, WEB_UA);
-r = await call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: web2.access_token,
-  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [],
-    _dose_ops: [{ date: today, token: `${med.id}__morning`, taken: true, baseTaken: false }],
-    data: { sync_revision: s.revision, local_data: local({ [today]: [`${med.id}__morning`] }) } } });
-assert.equal(r.status, 200, `web tick ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
+// The phone's first save links its "panadol" to the web's medication.
+r = await phoneSave([]); assert.equal(r.status, 200, `phone first save ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
 
-// The phone (still signed in after the web sign-out) sees it.
-s = await read(phoneToken, IOS_UA);
-assert.ok(taken(s, `${med.id}__morning`), 'iPhone sees the dose ticked on the web');
-console.log('ok  dose ticked on the web shows on the iPhone');
+r = await webSave({ token: W('morning'), taken: true, baseTaken: false }); assert.equal(r.status, 200, 'web tick');
+assert.ok(phoneSees(await read(phoneToken, IOS_UA), 'morning'), 'phone sees the web tick');
+console.log('ok  web tick shows on the iPhone');
 
-// The phone ticks the night dose as a full snapshot made from the current revision.
-r = await call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: phoneToken, ua: IOS_UA,
-  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2,
-    data: { sync_revision: s.revision, local_data: local({ [today]: [`${med.id}__morning`, `${med.id}__night`] }) } } });
-assert.equal(r.status, 200, `iPhone tick ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
+r = await phoneSave([...P('morning'), ...P('night')]); assert.equal(r.status, 200, 'phone tick');
+assert.ok(webSees(await read(web2.access_token, WEB_UA), 'night'), 'web sees the phone tick');
+console.log('ok  iPhone tick shows on the web');
 
-s = await read(web2.access_token, WEB_UA);
-assert.ok(taken(s, `${med.id}__night`) && taken(s, `${med.id}__morning`), 'web sees the dose ticked on the iPhone');
-console.log('ok  dose ticked on the iPhone shows on the web');
+r = await phoneSave(P('night')); assert.equal(r.status, 200, 'phone untick');
+let st = await read(web2.access_token, WEB_UA);
+assert.ok(!webSees(st, 'morning') && webSees(st, 'night'), 'web sees the phone untick of morning only');
+console.log('ok  iPhone untick clears on the web');
 
-// The phone unticks the morning dose; the web sees that too.
-r = await call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: phoneToken, ua: IOS_UA,
-  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2,
-    data: { sync_revision: s.revision, local_data: local({ [today]: [`${med.id}__night`] }) } } });
-assert.equal(r.status, 200, `iPhone untick ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
-s = await read(web2.access_token, WEB_UA);
-assert.ok(!taken(s, `${med.id}__morning`) && taken(s, `${med.id}__night`), 'web sees the iPhone untick');
-console.log('ok  dose unticked on the iPhone clears on the web');
+r = await webSave({ token: W('night'), taken: false, baseTaken: true }); assert.equal(r.status, 200, 'web untick');
+st = await read(phoneToken, IOS_UA);
+assert.ok(!phoneSees(st, 'night') && !st.labels.has('panadol'), 'phone sees the web untick');
+console.log('ok  web untick clears on the iPhone');
 
-// Web unticks night; phone sees it.
-r = await call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: web2.access_token,
-  body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [],
-    _dose_ops: [{ date: today, token: `${med.id}__night`, taken: false, baseTaken: true }],
-    data: { sync_revision: s.revision, local_data: local({}) } } });
-assert.equal(r.status, 200, `web untick ${r.status}`);
-s = await read(phoneToken, IOS_UA);
-assert.ok(!taken(s, `${med.id}__night`), 'iPhone sees the web untick');
-console.log('ok  dose unticked on the web clears on the iPhone');
+r = await phoneSave(P('night')); assert.equal(r.status, 200, 'stale phone copy');
+assert.ok(!webSees(await read(web2.access_token, WEB_UA), 'night'), 'an older phone copy does not tick it again');
+console.log('ok  an older iPhone copy does not undo the web untick');
+
+r = await phoneSave([...P('morning')], [{ date: today, token: 'panadol__morning', taken: true }]); assert.equal(r.status, 200, 'phone re-tick');
+r = await phoneSave([], [{ date: today, token: 'panadol__morning', taken: false }]);
+assert.equal(r.status, 200, `phone untick without baseTaken is accepted (${r.status} ${JSON.stringify(r.json).slice(0, 160)})`);
+assert.ok(!webSees(await read(web2.access_token, WEB_UA), 'morning'), 'web sees it');
+console.log('ok  iPhone untick sent as a change without its starting state is applied');
+
+r = await phoneSave(P('morning')); assert.equal(r.status, 200, 'phone re-tick by copy');
+assert.ok(webSees(await read(web2.access_token, WEB_UA), 'morning'), 'web sees the re-tick');
+console.log('ok  ticking again after an untick shows on the web');
 
 // Changing the password still signs every device out.
 r = await call('/api/_identity/user', { method: 'PUT', token: web2.access_token, body: { password: 'Another123!' } });

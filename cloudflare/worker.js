@@ -1,3 +1,4 @@
+import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, recentDates } from './dose-aliases.js';
 import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
@@ -4465,7 +4466,9 @@ function mergeDoseState(current, incoming, operations = []) {
     if (!op || !/^\d{4}-\d{2}-\d{2}$/.test(op.date) || typeof op.token !== "string" || op.token.length > 500 || typeof op.taken !== "boolean") throw Object.assign(Error("Invalid dose change"), { status: 400 });
     const id = JSON.stringify([op.date, op.token]), set = days[op.date] ||= /* @__PURE__ */ new Set();
     const wasTaken = Array.isArray(current?.medlog?.[op.date]) && current.medlog[op.date].includes(op.token);
-    if (typeof op.baseTaken === 'boolean' ? wasTaken !== op.baseTaken && wasTaken !== op.taken : !op.taken && wasTaken) throw Object.assign(Error('Dose changed on another device. Refresh before changing this dose.'), {status:409});
+    // An untick that doesn't say what it saw before (the iPhone app sends these) is applied
+    // as the user's latest choice rather than rejecting the whole save.
+    if (typeof op.baseTaken === 'boolean' && wasTaken !== op.baseTaken && wasTaken !== op.taken) throw Object.assign(Error('Dose changed on another device. Refresh before changing this dose.'), {status:409});
     if (op.taken) {
       deleted.delete(id);
       set.add(op.token);
@@ -4507,7 +4510,25 @@ async function handleMedicationBackup(request, env, user, id) {
       merged = mergeAccountRecords(existing.data?.local_data || {}, medications.incoming, medications.operations, protocol, revisionMatches); }
     catch(error) { if(error.status === 409 || error.status === 400) return fail(error.status,error.message); throw error; }
     let state;try { state = mergeRoutineDoseState(existing.data?.local_data || {}, input.data.local_data, operations, protocol, revisionMatches, nativeSnapshot); } catch(error) { if(error.status)return fail(error.status,error.message);throw error; }
-    const patch = { ...input, data: { ...input.data, sync_revision: (existing.data?.sync_revision || 0) + 1, local_data: projectRoutineDoseFields({ ...merged, medlog: state.medlog, trackerDeleted: { ...merged.trackerDeleted, medlog: state.deleted } }) } };
+    // Same dose, different labels on web and iPhone: apply ticks/unticks to all of them (dose-aliases.js).
+    const doseExtra = {};
+    try {
+      const claims = await verifyJwt(env, bearer(request)).catch(() => null);
+      const sessionId = String(claims?.session_id || 'legacy');
+      const today = new Date().toISOString().slice(0, 10), window = recentDates(today);
+      const alias = buildAliases(existing.data?.med_aliases, merged, nativeSnapshot ? input.data.local_data : null);
+      let derived = [], phoneNow = null;
+      if (nativeSnapshot) {
+        phoneNow = tokensOf(routineDoseLog(input.data.local_data), window);
+        derived = phoneChanges(existing.data?.native_dose_seen?.[sessionId]?.log, phoneNow, window);
+      }
+      const doses = reconcileDoses({ medlog: state.medlog, deleted: state.deleted, ops: [...operations, ...derived], alias, today });
+      state = { medlog: doses.medlog, deleted: doses.deleted };
+      doseExtra.med_aliases = alias.aliases;
+      if (nativeSnapshot) doseExtra.native_dose_seen = rememberPhone(existing.data?.native_dose_seen, sessionId, phoneNow);
+      else if (existing.data?.native_dose_seen) doseExtra.native_dose_seen = existing.data.native_dose_seen;
+    } catch (error) { console.error('dose alias reconcile', error?.message); }
+    const patch = { ...input, data: { ...input.data, ...doseExtra, sync_revision: (existing.data?.sync_revision || 0) + 1, local_data: projectRoutineDoseFields({ ...merged, medlog: state.medlog, trackerDeleted: { ...merged.trackerDeleted, medlog: state.deleted } }) } };
     const time = now();
     const value = {...existing,...patch,data:{...existing.data,...patch.data}};
     delete value._wn_chunk_revision;
