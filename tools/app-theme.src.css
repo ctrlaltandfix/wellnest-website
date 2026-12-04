@@ -98,8 +98,6 @@ P .db-modal {
   box-shadow: var(--fc-shadow);
   color: var(--fc-body);
 }
-/* Every section gets the same green card; the old per-section tints are dropped. */
-P .db-section-banner[class*="db-section-tone-"],
 P .db-surface-peach, P .db-surface-sky, P .db-surface-lilac, P .db-surface-mint,
 P .db-surface-white, P .db-surface-moss, P .db-surface-night,
 P .db-bento-routine, P .db-bento-appt {
@@ -115,7 +113,7 @@ P .db-section-banner[class]::before {
   inset: -1.5px;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(from var(--wn-fc-angle), #d8fa8d00 0deg, #d8fa8d 60deg, #d8fa8d00 130deg, #d8fa8d00 360deg);
+  background: conic-gradient(from var(--wn-fc-angle), transparent 0deg, var(--tone, #d8fa8d) 60deg, transparent 130deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -411,6 +409,85 @@ P dialog[open] dl > div { padding: 10px 14px; margin-bottom: 8px !important; bor
 P dialog[open] dt { color: var(--fc-label); font-size: 12px; font-weight: 600 !important; letter-spacing: .02em; }
 P dialog[open] dd { color: var(--fc-ink); font-weight: 500; margin-top: 2px !important; }
 P :is(.db-modal, .db-hero, dialog) :is(h1, h2, h3) em { color: var(--fc-lime); }
+
+/* ---------- section colours ----------
+   Each section keeps its own tone (Chronic Pain coral, Asthma cyan, Epilepsy slate, ...)
+   on its page header, its records and its dashboard card, as a tinted version of the
+   dark card. --tone is the light accent; --tone-deep the card's starting colour. */
+P .db-space-coral,  P .db-main:has(.db-section-tone-coral)  { --tone: #f0928a; --tone-deep: #5a2c28; --tone-glow: #f0928a4d; --tone-line: #f0928a4d; --tone-wash: #f0928a14; }
+P .db-space-cyan,   P .db-main:has(.db-section-tone-cyan)   { --tone: #72cfe6; --tone-deep: #163f4b; --tone-glow: #72cfe647; --tone-line: #72cfe64a; --tone-wash: #72cfe612; }
+P .db-space-slate,  P .db-main:has(.db-section-tone-slate)  { --tone: #a3b0ee; --tone-deep: #29324f; --tone-glow: #a3b0ee47; --tone-line: #a3b0ee4a; --tone-wash: #a3b0ee12; }
+P .db-space-teal,   P .db-main:has(.db-section-tone-teal)   { --tone: #62d6be; --tone-deep: #15433b; --tone-glow: #62d6be42; --tone-line: #62d6be47; --tone-wash: #62d6be12; }
+P .db-space-gold,   P .db-main:has(.db-section-tone-gold)   { --tone: #ebc96c; --tone-deep: #433a1d; --tone-glow: #ebc96c47; --tone-line: #ebc96c4a; --tone-wash: #ebc96c12; }
+P .db-space-aqua,   P .db-main:has(.db-section-tone-aqua)   { --tone: #6cd8d2; --tone-deep: #144140; --tone-glow: #6cd8d242; --tone-line: #6cd8d247; --tone-wash: #6cd8d212; }
+P .db-space-forest, P .db-main:has(.db-section-tone-forest) { --tone: #86db9f; --tone-deep: #19432e; --tone-glow: #86db9f42; --tone-line: #86db9f47; --tone-wash: #86db9f12; }
+P .db-space-indigo, P .db-main:has(.db-section-tone-indigo) { --tone: #b9a8f0; --tone-deep: #2e2850; --tone-glow: #b9a8f047; --tone-line: #b9a8f04a; --tone-wash: #b9a8f012; }
+P .db-space-sand,   P .db-main:has(.db-section-tone-sand)   { --tone: #e8bf8e; --tone-deep: #45362a; --tone-glow: #e8bf8e47; --tone-line: #e8bf8e4a; --tone-wash: #e8bf8e12; }
+P .db-space-cream,  P .db-main:has(.db-section-tone-cream)  { --tone: #d6e6c6; --tone-deep: #1d4134; --tone-glow: #d6e6c63d; --tone-line: #d6e6c640; --tone-wash: #d6e6c60f; }
+P .db-space-mint,   P .db-main:has(.db-section-tone-mint)   { --tone: #a4e8b9; --tone-deep: #17402f; --tone-glow: #a4e8b942; --tone-line: #a4e8b947; --tone-wash: #a4e8b912; }
+P .db-space-violet { --tone: #c3a8f0; --tone-deep: #33264f; --tone-glow: #c3a8f047; --tone-line: #c3a8f04a; --tone-wash: #c3a8f012; }
+P .db-space-peach  { --tone: #f2a98a; --tone-deep: #4f2f22; --tone-glow: #f2a98a47; --tone-line: #f2a98a4a; --tone-wash: #f2a98a12; }
+P .db-space-blue   { --tone: #7cc3e6; --tone-deep: #173a4c; --tone-glow: #7cc3e647; --tone-line: #7cc3e64a; --tone-wash: #7cc3e612; }
+/* Dashboard widgets take the colour of the section they summarise. */
+P .db-bento-card.db-surface-mint.db-span-5 { --tone: #f0928a; --tone-deep: #5a2c28; --tone-glow: #f0928a40; --tone-line: #f0928a4d; --tone-wash: #f0928a14; }
+P .db-bento-card.db-bento-routine { --tone: #62d6be; --tone-deep: #15433b; --tone-glow: #62d6be38; --tone-line: #62d6be47; --tone-wash: #62d6be12; }
+P .db-bento-card.db-bento-appt { --tone: #ebc96c; --tone-deep: #433a1d; --tone-glow: #ebc96c38; --tone-line: #ebc96c4a; --tone-wash: #ebc96c12; }
+P .db-bento-card:is(.db-surface-mint.db-span-5, .db-bento-routine, .db-bento-appt) {
+  background:
+    radial-gradient(130% 110% at 0% 0%, var(--tone-glow), transparent 60%),
+    linear-gradient(155deg, var(--tone-deep) 0%, color-mix(in srgb, var(--tone-deep) 40%, #0f2c27) 55%, #0b2622 100%);
+  border-color: var(--tone-line);
+}
+P .db-bento-card:is(.db-surface-mint.db-span-5, .db-bento-routine, .db-bento-appt) .db-kicker,
+P .db-bento-card:is(.db-surface-mint.db-span-5, .db-bento-routine, .db-bento-appt) .db-kicker svg { color: var(--tone); }
+P .db-bento-card:is(.db-surface-mint.db-span-5, .db-bento-routine, .db-bento-appt) :is(.db-routine-med-row, .db-widget-appointment-link, .db-stat-card, .db-detail-item) { border-color: var(--tone-line); background: var(--tone-wash); }
+P .db-space-green  { --tone: #9adb8a; --tone-deep: #21422a; --tone-glow: #9adb8a42; --tone-line: #9adb8a47; --tone-wash: #9adb8a12; }
+
+/* Page header and dashboard card: a glow of the section colour over its deep tint. */
+P .db-section-banner[class*="db-section-tone-"],
+P .db-space-card[class*="db-space-"],
+P .db-overview-space-card[class*="db-space-"] {
+  background:
+    radial-gradient(140% 130% at 0% 0%, var(--tone-glow), transparent 64%),
+    linear-gradient(155deg, var(--tone-deep) 0%, color-mix(in srgb, var(--tone-deep) 45%, #0f2c27) 55%, #0b2622 100%);
+  border-color: var(--tone-line);
+}
+P .db-space-card[class*="db-space-"]:hover,
+P .db-overview-space-card[class*="db-space-"]:hover {
+  border-color: var(--tone);
+  box-shadow: 0 26px 50px #010d0f80, 0 0 0 1px var(--tone-line), inset 0 1px 0 #ffffff1a;
+}
+P .db-space-card[class*="db-space-"] .db-space-icon,
+P .db-overview-space-card[class*="db-space-"] .db-space-icon,
+P .db-section-banner[class*="db-section-tone-"] .db-section-icon {
+  color: var(--tone);
+  background: var(--tone-wash);
+  border-color: var(--tone-line);
+}
+P .db-space-card[class*="db-space-"] .db-space-icon svg,
+P .db-overview-space-card[class*="db-space-"] .db-space-icon svg { color: var(--tone); }
+P .db-space-card[class*="db-space-"] .db-space-top,
+P .db-space-card[class*="db-space-"] .db-space-meta,
+P .db-overview-space-card[class*="db-space-"] .db-space-meta { color: var(--tone); }
+
+/* Inside a section, its records, panels and empty states pick up the same tint. */
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record) {
+  background:
+    radial-gradient(90% 160% at 0% 0%, var(--tone-glow), transparent 55%),
+    linear-gradient(155deg, color-mix(in srgb, var(--tone-deep) 80%, #0e3029), color-mix(in srgb, var(--tone-deep) 30%, #0e3029) 60%, #0b2622);
+  border-color: var(--tone-line);
+}
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record):hover { border-color: var(--tone); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card {
+  background:
+    radial-gradient(110% 90% at 0% 0%, var(--tone-wash), transparent 55%),
+    linear-gradient(155deg, color-mix(in srgb, var(--tone-deep) 60%, #0e3029), #0e3029 55%, #0a2420);
+  border-color: var(--tone-line);
+}
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-empty-card, .db-asthma-empty, .db-emergency-empty, .db-docs-empty) { border-color: var(--tone-line); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-empty-card svg, .db-record-icon, .db-med-icon, .db-docs-icon) { color: var(--tone); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-chip { background: var(--tone-wash); color: var(--tone); border-color: var(--tone-line); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-section-banner .db-section-back { border-color: var(--tone-line); color: var(--tone); }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: reduce) {
