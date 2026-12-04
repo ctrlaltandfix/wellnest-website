@@ -55,3 +55,8 @@
 @media (width <= 860px) {
   #wn-visit-offers { grid-template-columns: 1fr; }
 }
+
+/* Tighter gap between the cards and "Everything that matters to your health". */
+html body #wn-visit-offers { margin-bottom: clamp(16px, 2vw, 24px) !important; }
+html body #wn-visit-offers + #hb-features { padding-top: clamp(32px, 4vw, 56px) !important; }
+html body #wn-visit-offers + #hb-features .hb-section-intro h2 { margin-top: 0 !important; }
