@@ -13,7 +13,7 @@ const phone = { meds: [
   { id: 'panadol', name: 'Panadol', routine: ['morning', 'night'] },
   { id: 'gabapentin300mg', name: 'gabapentin 300mg ', routine: ['morning'] },
   { id: 'ventolin', name: 'Ventolin' },
-] };
+], medlog: { '2026-11-20': ['panadol__morning', 'med-panadol__morning', 'panadol', 'med-panadol', 'gabapentin300mg__morning', 'med-gabapentin300mg__morning'] } };
 const phoneLabels = (slug, slot) => [`${slug}__${slot}`, `med-${slug}__${slot}`, slug, `med-${slug}`];
 
 test('phone medication ids are linked to web medications by name', () => {
@@ -31,6 +31,20 @@ test('links learned from the phone are remembered for web-only saves', () => {
   const learned = buildAliases({}, web, phone).aliases;
   const later = buildAliases(learned, web, null);
   assert.equal(later.webOf('panadol'), 'k2x9f0a1b3c4');
+});
+
+test('only name labels the phone uses are linked', () => {
+  const a = buildAliases({}, web, { meds: [{ id: 'k2x9f0a1b3c4', name: 'Panadol' }], medlog: { '2026-11-20': ['panadol__morning'] } });
+  assert.equal(a.aliases.panadol, 'k2x9f0a1b3c4');
+  assert.equal(a.aliases['med-panadol'], undefined);
+  assert.equal(labelsFor('k2x9f0a1b3c4__morning', a).length, 2);
+});
+
+test('a medication the phone has not ticked yet gets the label style it uses for others', () => {
+  const a = buildAliases({}, web, { meds: [{ id: 'k2x9f0a1b3c4', name: 'Panadol' }], medlog: { '2026-11-20': ['panadol__morning', 'med-panadol__morning'] } });
+  assert.equal(a.webOf('ventolin'), 'z1z1z1z1z1z1');
+  assert.equal(a.aliases['med-ventolin'], 'z1z1z1z1z1z1');
+  assert.ok(labelsFor('q7w8e9r0t1y2__morning', a).length >= 2, 'gabapentin gets phone labels too');
 });
 
 test('names shared by two medications are not guessed', () => {

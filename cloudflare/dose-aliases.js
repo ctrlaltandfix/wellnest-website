@@ -32,17 +32,24 @@ const ID_FIELDS = ['id', 'legacy_id', 'uuid', 'medId', 'med_id', 'localId', 'loc
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const norm = (name) => String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-export function nameSlugs(name) {
+// The spellings of a medication name the phone might use as a label, keyed by style
+// ("plain", "med-plain", ...), so the style the phone uses for one medication can be
+// reused for another it hasn't ticked yet.
+export function nameStyles(name) {
   const n = norm(name);
   if (!n) return [];
   const plain = n.split('(')[0].trim();
-  const out = new Set();
-  for (const s of [n, plain, n.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), plain.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-    n.replace(/[^a-z0-9]+/g, ''), plain.replace(/[^a-z0-9]+/g, ''), n.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')]) {
-    if (s) { out.add(s); out.add(`med-${s}`); }
-  }
-  return [...out];
+  const forms = {
+    full: n, short: plain,
+    dashed: n.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), shortDashed: plain.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    joined: n.replace(/[^a-z0-9]+/g, ''), shortJoined: plain.replace(/[^a-z0-9]+/g, ''),
+    underscored: n.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
+  };
+  const out = [];
+  for (const [style, value] of Object.entries(forms)) if (value) { out.push([style, value]); out.push([`med-${style}`, `med-${value}`]); }
+  return out;
 }
+export function nameSlugs(name) { return [...new Set(nameStyles(name).map(([, v]) => v))]; }
 
 export function splitLabel(label) {
   const at = label.lastIndexOf('__');
@@ -85,6 +92,12 @@ export function buildAliases(known, serverLocal, phoneLocal) {
 
   const aliases = {};
   for (const [phoneId, webId] of Object.entries(known || {})) if (webIds.has(webId) && !webIds.has(phoneId)) aliases[phoneId] = webId;
+  // Name-based labels are only linked when the phone actually uses them, so each dose
+  // carries the phone's real labels rather than every spelling of the name.
+  const phoneBases = new Set(), styles = new Set();
+  for (const list of Object.values(phoneLocal?.medlog || phoneLocal?.['wn-medlog'] || {})) {
+    if (Array.isArray(list)) for (const label of list) if (typeof label === 'string') phoneBases.add(splitLabel(label).base.toLowerCase());
+  }
   for (const med of medList(phoneLocal)) {
     if (!med || typeof med !== 'object') continue;
     const ids = medIds(med);
@@ -92,7 +105,13 @@ export function buildAliases(known, serverLocal, phoneLocal) {
     const webId = direct || byName.get(norm(med.name)) || null;
     if (!webId) continue;
     for (const id of ids) if (!webIds.has(id)) aliases[id] = webId;
-    for (const slug of nameSlugs(med.name)) if (!webIds.has(slug)) aliases[slug] = webId;
+    for (const [style, slug] of nameStyles(med.name)) if (!webIds.has(slug) && phoneBases.has(slug)) { aliases[slug] = webId; styles.add(style); }
+  }
+  // Medications the phone hasn't ticked yet get the label styles it uses for the others.
+  if (styles.size) for (const med of webMeds) {
+    for (const [style, slug] of nameStyles(med.name)) if (styles.has(style) && !webIds.has(slug) && !aliases[slug]) {
+      if (byName.get(norm(med.name)) === String(med.id)) aliases[slug] = String(med.id);
+    }
   }
 
   const webOf = (base) => (webIds.has(base) ? base : aliases[base] || slugTo.get(String(base).toLowerCase()) || null);
