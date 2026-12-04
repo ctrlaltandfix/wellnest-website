@@ -504,3 +504,7 @@ P .db-record-badge:not([data-severity-tone]) {
   color: #fff !important;
 }
 P .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
+
+/* Pop-ups open straight on their title, without the numbered section label above it.
+   Applies to both themes. */
+.db-beta .db-modal-head .db-kicker { display: none !important; }
