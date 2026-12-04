@@ -98,6 +98,12 @@ async function sha256(text) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 __name(sha256, "sha256");
+// A device's session is identified by (a prefix of the hash of) its refresh token, so
+// signing out can end that one session without touching the account's other devices.
+async function sessionIdFor(refreshToken) {
+  return refreshToken ? (await sha256(String(refreshToken))).slice(0, 32) : null;
+}
+
 __name2(sha256, "sha256");
 __name22(sha256, "sha256");
 __name222(sha256, "sha256");
@@ -456,8 +462,8 @@ __name222222(renewRefreshToken, "renewRefreshToken");
 __name2222222(renewRefreshToken, "renewRefreshToken");
 async function issueSession(env, user) {
   const g = gotrueUser(user);
-  const access = await signJwt(env, { sub: user.id, email: user.email, aud: "", app_metadata: g.app_metadata, user_metadata: g.user_metadata });
   const refresh = await storeToken(env, user.id, "refresh", REFRESH_TTL);
+  const access = await signJwt(env, { sub: user.id, email: user.email, aud: "", app_metadata: g.app_metadata, user_metadata: g.user_metadata, session_id: await sessionIdFor(refresh) });
   return { access_token: access, token_type: "bearer", expires_in: ACCESS_TOKEN_TTL, refresh_token: refresh };
 }
 __name(issueSession, "issueSession");
@@ -647,7 +653,7 @@ async function handleIdentity(request, env, path) {
       const user = await renewRefreshToken(env, body2.refresh_token);
       if (!user || !user.confirmed_at) return json({ error: "invalid_grant", error_description: "Invalid Refresh Token" }, 400);
       const g = gotrueUser(user);
-      const access = await signJwt(env, { sub: user.id, email: user.email, aud: "", app_metadata: g.app_metadata, user_metadata: g.user_metadata });
+      const access = await signJwt(env, { sub: user.id, email: user.email, aud: "", app_metadata: g.app_metadata, user_metadata: g.user_metadata, session_id: await sessionIdFor(body2.refresh_token) });
       return json({ access_token: access, token_type: "bearer", expires_in: ACCESS_TOKEN_TTL, refresh_token: body2.refresh_token });
     }
     return json({ error: "unsupported_grant_type", error_description: "Unsupported grant type" }, 400);
@@ -675,7 +681,15 @@ async function handleIdentity(request, env, path) {
   }
   if (path === "/logout" && method === "POST") {
     const claims = await verifyJwt(env, bearer(request));
-    if (claims?.sub) await env.DB.prepare("DELETE FROM tokens WHERE user_id = ? AND kind = 'refresh'").bind(claims.sub).run();
+    // Signing out ends this device's session only. It used to delete every refresh token
+    // for the account, which signed the iPhone app out whenever the website signed out;
+    // Google sign-ins on the phone have no password to fall back on, so the phone stopped
+    // syncing. Changing the password still signs out every device.
+    const body2 = await readBody(request).catch(() => ({}));
+    const sessions = [claims?.session_id, body2?.refresh_token ? await sessionIdFor(body2.refresh_token) : null].filter(Boolean);
+    if (claims?.sub) for (const sid of new Set(sessions)) {
+      await env.DB.prepare("DELETE FROM tokens WHERE user_id = ? AND kind = 'refresh' AND substr(token_hash, 1, 32) = ?").bind(claims.sub, sid).run();
+    }
     return new Response(null, { status: 204 });
   }
   if (path === "/recover" && method === "POST") {

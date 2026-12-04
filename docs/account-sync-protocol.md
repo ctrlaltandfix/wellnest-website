@@ -53,3 +53,15 @@ Native (`WellNest/` user agent) snapshots made from the current revision also
 reconcile medications: an omitted medication is deleted and a changed one is
 edited, as for appointments. Stale snapshots stay passive, and an empty list
 replacing several medications is ignored.
+
+## Sessions and signing out
+
+Each access token carries a `session_id` (a prefix of the hash of the refresh
+token it was issued with). `POST /api/_identity/logout` deletes only that
+session's refresh token, so signing out of the website no longer signs the
+iPhone app out. Before December 2026 it deleted every refresh token for the
+account; iPhone Google sign-ins have no password to fall back on, so the phone's
+token refresh failed with `invalid_grant` and it stopped syncing dose ticks in
+both directions. Changing the password still ends every session.
+`tests/session-sync.integration.mjs` checks this and two-way dose sync against
+a local worker.
