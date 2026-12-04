@@ -1,3 +1,4 @@
+import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
 import {careCircleSource} from './care-circle.js';
@@ -361,19 +362,8 @@ __name2222(rateLimited, "rateLimited");
 __name22222(rateLimited, "rateLimited");
 __name222222(rateLimited, "rateLimited");
 __name2222222(rateLimited, "rateLimited");
-async function sendEmail(env, { to, subject, html, text }) {
-  if (!env.RESEND_API_KEY) {
-    console.log(`[email not sent: RESEND_API_KEY missing] to=${to} subject=${subject}
-${text}`);
-    return true;
-  }
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.EMAIL_FROM || "WellNest <hello@wellnest.services>", to: [to], subject, html, text })
-  });
-  if (!res.ok) console.error("Resend error", res.status, (await res.text()).slice(0, 300));
-  return res.ok;
+async function sendEmail(env, options) {
+  return sendWellnestEmail(env, options);
 }
 __name(sendEmail, "sendEmail");
 __name2(sendEmail, "sendEmail");
@@ -384,17 +374,7 @@ __name22222(sendEmail, "sendEmail");
 __name222222(sendEmail, "sendEmail");
 __name2222222(sendEmail, "sendEmail");
 function emailLayout(title, body2, button, link) {
-  const esc = /* @__PURE__ */ __name2222222((s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), "esc");
-  return `<!doctype html><html><body style="margin:0;background:#f3f6f1;font-family:Arial,Helvetica,sans-serif;color:#17332b">
-<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td bgcolor="#ffffff"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="180" alt="WellNest" style="display:block;width:180px;max-width:100%;height:auto;border:0"></td></tr>
-<tr><td style="padding-top:20px;font-size:20px;font-weight:bold">${esc(title)}</td></tr>
-<tr><td style="padding-top:12px;font-size:15px;line-height:1.5">${esc(body2)}</td></tr>
-${button ? `<tr><td style="padding-top:24px"><a href="${esc(link)}" style="display:inline-block;background:#1f5c4a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${esc(button)}</a></td></tr>
-<tr><td style="padding-top:16px;font-size:12px;color:#5b6f68;word-break:break-all">Or copy this link: ${esc(link)}</td></tr>` : ""}
-<tr><td style="padding-top:24px;font-size:12px;color:#5b6f68">If you didn't ask for this, you can ignore this email.</td></tr>
-</table></td></tr></table></body></html>`;
+  return wellnestEmailLayout(title, body2, button, link);
 }
 __name(emailLayout, "emailLayout");
 __name2(emailLayout, "emailLayout");
@@ -542,6 +522,7 @@ function confirmationEmail(link) {
 <p style="margin:0 0 22px;word-break:break-all;overflow-wrap:anywhere;"><a href="${safeLink}" style="color:#276c53;text-decoration:underline;word-break:break-all;">${safeLink}</a></p>
 <p style="margin:0 0 22px;">If you didn’t create a WellNest account, you can ignore this email.</p>
 <p style="margin:0;">The WellNest team<br><a href="https://wellnest.services" style="color:#276c53;text-decoration:underline;">wellnest.services</a></p>
+<p style="margin:22px 0 0;padding-top:16px;border-top:1px solid #d5e2d6;color:#5b6f68;font-size:12px;line-height:18px;">You're receiving this email because this address was used to create a WellNest account at wellnest.services. ${BUSINESS_LINE}<br><a href="https://wellnest.services/privacypolicy" style="color:#5b6f68;">Privacy policy</a></p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -554,7 +535,8 @@ async function sendConfirmation(env, user) {
     to: user.email,
     subject: "Confirm your WellNest account",
     html: confirmationEmail(link),
-    text: `Welcome to WellNest!\n\nThanks for signing up. Confirm your email to finish setting up your account.\n\nOpen your confirmation link:\n${link}\n\nThis link expires in 24 hours. If it does not open when you tap it, copy the full link into your browser.\n\nIf you did not create a WellNest account, you can ignore this email.\n\nThe WellNest team\nhttps://wellnest.services`
+    text: `Welcome to WellNest!\n\nThanks for signing up. Confirm your email to finish setting up your account.\n\nOpen your confirmation link:\n${link}\n\nThis link expires in 24 hours. If it does not open when you tap it, copy the full link into your browser.\n\nIf you did not create a WellNest account, you can ignore this email.\n\nThe WellNest team\nhttps://wellnest.services\n\n--\nYou're receiving this email because this address was used to create a WellNest account at wellnest.services. ${BUSINESS_LINE}\nPrivacy policy: https://wellnest.services/privacypolicy`,
+    tag: "account_confirmation"
   });
 }
 __name(sendConfirmation, "sendConfirmation");
@@ -704,12 +686,20 @@ async function handleIdentity(request, env, path) {
     if (user) {
       const token = await storeToken(env, user.id, "recovery", 60 * 60);
       const link = linkFor("recovery_token", token);
-      await sendEmail(env, {
-        to: user.email,
-        subject: "Reset your WellNest password",
-        html: emailLayout("Reset your password", "Tap the button below to choose a new password for your WellNest account. The link works for one hour.", "Choose a new password", link),
-        text: `Reset your WellNest password: ${link}`
+      const message = buildEmail({
+        title: "Reset your WellNest password",
+        preheader: "Choose a new password for your WellNest account. The link works for one hour.",
+        greeting: user.full_name ? `Hi ${String(user.full_name).split(" ")[0]},` : "Hi,",
+        paragraphs: [
+          "We received a request to reset the password for the WellNest account linked to this email address.",
+          "Use the button below to choose a new password. For your security, the link works for one hour."
+        ],
+        button: "Choose a new password",
+        link,
+        after: ["If you didn't ask to reset your password, you can ignore this email and your password won't change."],
+        reason: "You're receiving this email because a password reset was requested for your WellNest account."
       });
+      await sendEmail(env, { to: user.email, subject: "Reset your WellNest password", ...message, tag: "password_reset" });
     }
     return json({});
   }
@@ -2869,12 +2859,30 @@ async function handleFunction(request, env, name) {
       }
       if (name === "freeKit") {
         const link = `${SITE}/free-tools`;
-        await sendEmail(env, {
-          to: email,
-          subject: "Your free WellNest kit",
-          html: emailLayout("Your free WellNest kit", "Here are WellNest's free printable trackers and tools: symptom summaries, medication lists, pain diaries and more.", "Open the free kit", link),
-          text: `Your free WellNest kit: ${link}`
+        const unsubscribe = await unsubscribeUrl(env, email);
+        const firstName = String(b.name || "").trim().split(/\s+/)[0].slice(0, 40);
+        const message = buildEmail({
+          title: "Your free WellNest kit",
+          preheader: "Printable trackers and tools for your next appointment. Free, with no account needed.",
+          greeting: firstName ? `Hi ${firstName},` : "Hi,",
+          paragraphs: [
+            "Thanks for asking for the free WellNest kit. Everything is on one page, ready to print or fill in on screen before your next GP or specialist appointment.",
+            "The browser tools work without an account, and what you type stays on your device. The kit includes:"
+          ],
+          list: [
+            "A printable medication list",
+            "An appointment summary maker",
+            "An interactive report preview",
+            "A printable 0 to 10 pain scale",
+            "An appointment preparation checklist"
+          ],
+          button: "Open the free kit",
+          link,
+          after: ["If you'd like to keep your symptoms, medications and appointments in one place between visits, you can try the full WellNest app free for 30 days at wellnest.services."],
+          reason: "You're receiving this email because this address was entered to get the free kit at wellnest.services.",
+          unsubscribe
         });
+        await sendEmail(env, { to: email, subject: "Your free WellNest kit", ...message, unsubscribe, tag: "free_kit" });
       }
       return json({ success: true, already_registered: !!existing });
     }

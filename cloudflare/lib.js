@@ -207,30 +207,5 @@ export async function rateLimited(env, request, bucket, limit, windowSeconds = 6
 }
 
 // ---------- email (Resend) ----------
-export async function sendEmail(env, { to, subject, html, text }) {
-  if (!env.RESEND_API_KEY) {
-    console.log(`[email not sent: RESEND_API_KEY missing] to=${to} subject=${subject}\n${text}`);
-    return true;
-  }
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.EMAIL_FROM || "WellNest <hello@wellnest.services>", to: [to], subject, html, text }),
-  });
-  if (!res.ok) console.error("Resend error", res.status, (await res.text()).slice(0, 300));
-  return res.ok;
-}
-
-export function emailLayout(title, body, button, link) {
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  return `<!doctype html><html><body style="margin:0;background:#f3f6f1;font-family:Arial,Helvetica,sans-serif;color:#17332b">
-<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td bgcolor="#ffffff"><img src="https://wellnest.services/landing/wellnest-email-logo.png" width="180" alt="WellNest" style="display:block;width:180px;max-width:100%;height:auto;border:0"></td></tr>
-<tr><td style="padding-top:20px;font-size:20px;font-weight:bold">${esc(title)}</td></tr>
-<tr><td style="padding-top:12px;font-size:15px;line-height:1.5">${esc(body)}</td></tr>
-${button ? `<tr><td style="padding-top:24px"><a href="${esc(link)}" style="display:inline-block;background:#1f5c4a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${esc(button)}</a></td></tr>
-<tr><td style="padding-top:16px;font-size:12px;color:#5b6f68;word-break:break-all">Or copy this link: ${esc(link)}</td></tr>` : ""}
-<tr><td style="padding-top:24px;font-size:12px;color:#5b6f68">If you didn't ask for this, you can ignore this email.</td></tr>
-</table></td></tr></table></body></html>`;
-}
+// Sending and templates live in email.js so every message gets the same headers and footer.
+export { sendEmail, emailLayout } from "./email.js";

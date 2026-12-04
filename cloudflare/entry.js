@@ -4,6 +4,7 @@ import worker from './worker.js';
 import { handleOutreach } from './outreach.js';
 import { corsHeaders, fail } from './lib.js';
 import { handleSiteQuestion } from './site-questions.js';
+import { handleUnsubscribe } from './email.js';
 import { shouldLog, startSync, finishSync, failSync, handleSyncLog } from './synclog.js';
 
 // Pass a request to the main Worker, recording account backup traffic in the sync log.
@@ -58,6 +59,9 @@ async function route(request, env, ctx, url) {
       url.pathname = '/login';
       url.searchParams.set('mode', 'signup');
       return Response.redirect(url, 302);
+    }
+    if (url.pathname === '/api/unsubscribe') {
+      try { return await handleUnsubscribe(request, env); } catch (e) { console.error('unsubscribe', e); return new Response('Please try again in a moment.', { status: 503 }); }
     }
     if (url.pathname === '/api/site-question') {
       try { return await handleSiteQuestion(request, env); } catch (e) { console.error('site question', e); return fail(503, 'Your question could not be sent. Please try again.'); }
