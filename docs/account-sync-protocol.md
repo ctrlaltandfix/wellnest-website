@@ -65,3 +65,26 @@ token refresh failed with `invalid_grant` and it stopped syncing dose ticks in
 both directions. Changing the password still ends every session.
 `tests/session-sync.integration.mjs` checks this and two-way dose sync against
 a local worker.
+
+## Dose labels across the website and the iPhone app
+
+The website labels a dose `<medication record id>__<slot>`. The iPhone app keeps
+the same medication records but labels doses by medication name, and writes up to
+four labels per dose (`panadol__morning`, `med-panadol__morning`, `panadol`,
+`med-panadol`). So a tick or untick on one app never reached the label the other
+app reads. The phone also saves its whole dose log without `sync_revision`, which
+the server merged by keeping every tick it had seen, so phone unticks were lost;
+and phone untick operations without `baseTaken` were rejected with 409.
+
+`cloudflare/dose-aliases.js` (December 2026) now, for the last 14 days:
+- links phone labels to web medications by name (and any phone medication ids),
+  remembered in `data.med_aliases`;
+- applies each tick or untick to every label of that dose, tombstoning unticks;
+- works out the phone's ticks and unticks by comparing its copy with the copy the
+  same session saved last time (`data.native_dose_seen`, keyed by `session_id`);
+  an empty copy after a failed load is not treated as unticking everything;
+- applies phone unticks that carry no `baseTaken` instead of rejecting the save;
+- keeps the phone's untimed label (`panadol`) in step with that medication's timed ticks.
+
+Tests: `tests/dose-aliases.test.mjs` and the dose part of
+`tests/session-sync.integration.mjs`.
