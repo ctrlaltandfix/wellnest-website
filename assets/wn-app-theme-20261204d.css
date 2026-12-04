@@ -360,7 +360,7 @@
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dl > div { padding: 10px 14px; margin-bottom: 8px !important; border-radius: 14px; background: var(--fc-tile); border: 1px solid var(--fc-line); }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dt { color: var(--fc-label); font-size: 12px; font-weight: 600 !important; letter-spacing: .02em; }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dd { color: var(--fc-ink); font-weight: 500; margin-top: 2px !important; }
-.db-beta.db-beta.db-beta.db-beta[data-theme=dark] :is(.db-modal, .db-hero, dialog) :is(h1, h2, h3) em { color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-hero :is(h1, h2, h3) em { color: var(--fc-lime); }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-coral,  .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-main:has(.db-section-tone-coral)  { --tone: #f0928a; --tone-deep: #5a2c28; --tone-glow: #f0928a4d; --tone-line: #f0928a4d; --tone-wash: #f0928a14; }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-cyan,   .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-main:has(.db-section-tone-cyan)   { --tone: #72cfe6; --tone-deep: #163f4b; --tone-glow: #72cfe647; --tone-line: #72cfe64a; --tone-wash: #72cfe612; }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-slate,  .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-main:has(.db-section-tone-slate)  { --tone: #a3b0ee; --tone-deep: #29324f; --tone-glow: #a3b0ee47; --tone-line: #a3b0ee4a; --tone-wash: #a3b0ee12; }
@@ -441,3 +441,9 @@ body:has(.db-beta) .wn-chat { display: none !important; }
 }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
 .db-beta .db-modal-head .db-kicker { display: none !important; }
+.db-beta .db-modal-head h2 em {
+  font: inherit !important;
+  font-style: normal !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}

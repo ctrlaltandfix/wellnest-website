@@ -408,7 +408,7 @@ P dialog[open] h2 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
 P dialog[open] dl > div { padding: 10px 14px; margin-bottom: 8px !important; border-radius: 14px; background: var(--fc-tile); border: 1px solid var(--fc-line); }
 P dialog[open] dt { color: var(--fc-label); font-size: 12px; font-weight: 600 !important; letter-spacing: .02em; }
 P dialog[open] dd { color: var(--fc-ink); font-weight: 500; margin-top: 2px !important; }
-P :is(.db-modal, .db-hero, dialog) :is(h1, h2, h3) em { color: var(--fc-lime); }
+P .db-hero :is(h1, h2, h3) em { color: var(--fc-lime); }
 
 /* ---------- section colours ----------
    Each section keeps its own tone (Chronic Pain coral, Asthma cyan, Epilepsy slate, ...)
@@ -508,3 +508,10 @@ P .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
 /* Pop-ups open straight on their title, without the numbered section label above it.
    Applies to both themes. */
 .db-beta .db-modal-head .db-kicker { display: none !important; }
+/* Pop-up titles are one style throughout: the italic accent part matches the rest. */
+.db-beta .db-modal-head h2 em {
+  font: inherit !important;
+  font-style: normal !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
