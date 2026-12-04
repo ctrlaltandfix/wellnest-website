@@ -1,0 +1,88 @@
+// "For patients" / "For GPs" cards on the landing page. These used to be added
+// by the SEO platform's script; they now live here. The cards sit just above
+// the features section and are styled by wn-offers-cards and hb-plain CSS.
+(() => {
+  const CARDS = [
+    {
+      audience: 'For patients',
+      heading: 'Spend less time remembering and more time being understood.',
+      text: 'Track what matters, understand your health patterns and share your journey with confidence at your next appointment.',
+      links: [['Start a 30-day free trial', '/login?mode=signup'], ['Try the free diary', '/chronic-pain-diary']],
+    },
+    {
+      audience: 'For GPs',
+      heading: 'See the whole picture in one report.',
+      text: 'Better understand your patient’s health journey with a clear overview of their symptoms, medications and appointments. Bring it all together in one downloadable report to support more productive consultations and informed care decisions.',
+      links: [['How it works for clinicians', '/for-clinicians'], ['Contact us', '/contact']],
+    },
+  ];
+  const build = () => {
+    const section = document.createElement('section');
+    section.id = 'wn-visit-offers';
+    section.className = 'wn-visit-offers';
+    section.setAttribute('aria-label', 'Who WellNest is for');
+    for (const card of CARDS) {
+      const article = document.createElement('article');
+      const label = document.createElement('span');
+      label.className = 'audience';
+      label.textContent = card.audience;
+      const h2 = document.createElement('h2');
+      h2.textContent = card.heading;
+      const p = document.createElement('p');
+      p.textContent = card.text;
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      for (const [text, href] of card.links) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = text;
+        actions.append(a);
+      }
+      article.append(label, h2, p, actions);
+      section.append(article);
+    }
+    return section;
+  };
+  const place = () => {
+    if (document.getElementById('wn-visit-offers')) return;
+    const features = document.getElementById('hb-features');
+    if (features) features.before(build());
+  };
+  new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
+  place();
+})();
+
+// "How it works" link and homepage link tracking (moved from the retired
+// wellnest-home-offers worker).
+(() => {
+  // "How it works" in the header scrolls to the features section.
+  const fixHowItWorks = () => {
+    const link = [...document.querySelectorAll('a')].find((a) => a.textContent.trim().toLowerCase() === 'how it works' && !a.dataset.wnHow);
+    if (!link) return;
+    link.dataset.wnHow = '1';
+    link.href = '#hb-features';
+    link.addEventListener('click', (e) => {
+      const target = document.getElementById('hb-features');
+      if (!target) return;
+      e.preventDefault();
+      target.style.scrollMarginTop = '24px';
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', '#hb-features');
+    });
+  };
+
+  new MutationObserver(fixHowItWorks).observe(document.documentElement, { childList: true, subtree: true });
+  fixHowItWorks();
+
+  // Which homepage links people use (GA4 event homepage_action).
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || typeof window.gtag !== 'function') return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !document.getElementById('hb-main')) return;
+    const action = link.dataset.wnAction || ({ '/pricing': 'view_trial', '/demo': 'try_demo', '/contact': 'contact', '/practiceportal/': 'clinician_login' })[url.pathname];
+    if (!action) return;
+    const placement = link.closest('#wn-visit-offers') ? 'audience_cards' : link.closest('.hb-hero') ? 'hero' : link.closest('.hb-final-section') ? 'closing' : 'navigation';
+    window.gtag('event', 'homepage_action', { action_name: action, placement });
+  });
+})();
