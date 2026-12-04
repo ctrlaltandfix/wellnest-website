@@ -1,0 +1,374 @@
+/* WellNest app theme (built from tools/app-theme.src.css) */
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] {
+  --fc-card: linear-gradient(155deg, #15463c 0%, #0e3029 45%, #0a2420 100%);
+  --fc-card-flat: #0f3029;
+  --fc-tile: #ffffff0d;
+  --fc-tile-strong: #ffffff14;
+  --fc-line: #ffffff14;
+  --fc-line-strong: #ffffff24;
+  --fc-ring: 0 0 0 1px #d8fa8d2e;
+  --fc-shadow: 0 30px 70px #010d0f73, 0 0 0 1px #d8fa8d24, inset 0 1px 0 #ffffff1a;
+  --fc-shadow-soft: 0 18px 40px #010d0f59, inset 0 1px 0 #ffffff12;
+  --fc-ink: #f3faf0;
+  --fc-body: #e4efe7;
+  --fc-soft: #cfe0d5;
+  --fc-label: #a9c4b5;
+  --fc-muted: #8fab9c;
+  --fc-range: #bcd3c4;
+  --fc-lime: #d8fa8d;
+  --fc-lime-ink: #0b2621;
+  --fc-ok-bg: #2a9d6633;
+  --fc-ok: #a7f0c5;
+  --fc-display: "Bricolage Grotesque", Geist, Inter, system-ui, sans-serif;
+  --fc-text: Geist, Inter, system-ui, -apple-system, sans-serif;
+  --db-ink: var(--fc-ink);
+  --db-ink-soft: var(--fc-soft);
+  --db-ink-muted: var(--fc-muted);
+  --db-paper: #16382f;
+  --db-surface: #ffffff0b;
+  --db-cream: #ffffff0d;
+  --db-border: var(--fc-line);
+  --db-border-strong: var(--fc-line-strong);
+  --db-mint: #ffffff14;
+  --db-lime: var(--fc-lime);
+  --db-lime-hover: #e6ffae;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #1d5a4a33, transparent 60%),
+    radial-gradient(#ffffff0c 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #071a17;
+  color: var(--fc-body);
+  font-family: var(--fc-text);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-main { background: transparent; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] h1, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] h2, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] h3,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-card-title, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-title, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-widget-title, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-heading, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-routine-heading {
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+  color: var(--fc-ink);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-copy h1 { font-weight: 700; letter-spacing: -0.035em; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-bento-card :is(h2, h3), .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal :is(h2, h3) { font-weight: 700; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-kicker, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-eyebrow, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-label, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-cycle-eyebrow, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-stat-kicker {
+  color: var(--fc-range);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--fc-text);
+  font-weight: 600;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-value, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-stat-val, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-expense-amount, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-score {
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-sub, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-stat-sub, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-meta, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-card-desc, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-meta { color: var(--fc-label); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-text-link, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-cycle-text-link {
+  color: var(--fc-soft);
+  text-decoration: underline;
+  text-decoration-color: #d8fa8d80;
+  text-underline-offset: 4px;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-text-link:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-cycle-text-link:hover { color: var(--fc-ink); text-decoration-color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-widget-appointment-link { text-decoration: none; color: var(--fc-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-widget-appointment-link:hover { border-color: #d8fa8d59; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner[class],
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-bento-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-customise-panel,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-membership,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-panel,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-patient-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-first-entry,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-page > .db-bento-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-page > div > .db-bento-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal {
+  background: var(--fc-card);
+  border: 1px solid #d8fa8d1f;
+  border-radius: 28px;
+  box-shadow: var(--fc-shadow);
+  color: var(--fc-body);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner[class*="db-section-tone-"],
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-peach, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-sky, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-lilac, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-mint,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-white, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-moss, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-surface-night,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-bento-routine, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-bento-appt {
+  background: var(--fc-card);
+}
+@property --wn-fc-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner[class] { position: relative; isolation: isolate; overflow: visible; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner[class]::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--wn-fc-angle), #d8fa8d00 0deg, #d8fa8d 60deg, #d8fa8d00 130deg, #d8fa8d00 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: wn-fc-spin 8s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner .db-section-copy p,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner [class*="-subtitle"] { color: var(--fc-label); }
+@keyframes wn-fc-spin { to { --wn-fc-angle: 360deg; } }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-row,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-preference-tile,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-record,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-appointment-record,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-routine-med-row,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-slot,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-detail-item,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-file,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-personal,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-refill-row,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-slot,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emerg-check,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-checklist-item,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-escript-entry,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-stat,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-page .db-patient-card .db-stat-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-cycle-frame {
+  background: var(--fc-tile);
+  border: 1px solid var(--fc-line);
+  border-radius: 18px;
+  box-shadow: none;
+  color: var(--fc-body);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-row, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-record, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-appointment-record {
+  background: linear-gradient(180deg, #ffffff0d, #ffffff06);
+  border-radius: 20px;
+  transition: border-color .2s, background .2s;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-row:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-record:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-appointment-record:hover { border-color: #d8fa8d40; background: linear-gradient(180deg, #ffffff12, #ffffff08); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-row,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-record,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-appointment-record {
+  background: var(--fc-card);
+  border-color: #d8fa8d1f;
+  box-shadow: var(--fc-shadow-soft);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-title { color: #fff; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-note { color: var(--fc-body); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge {
+  --db-pain-badge-bg: var(--fc-tile-strong);
+  --db-pain-badge-ink: #fff;
+  border: 1px solid var(--fc-line);
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge[data-severity-tone=mild] { --db-pain-badge-bg: #6fd39b1a; --db-pain-badge-ink: #a7f0c5; border-color: #6fd39b40; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge[data-severity-tone=moderate] { --db-pain-badge-bg: #e9bd551a; --db-pain-badge-ink: #f3d68b; border-color: #e9bd5547; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge:is([data-severity-tone=high], [data-severity-tone=severe]) { --db-pain-badge-bg: #e0735e1f; --db-pain-badge-ink: #ffb39d; border-color: #e0735e4d; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-chip,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-slot-pill,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill {
+  background: var(--fc-tile-strong);
+  color: var(--fc-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--fc-text);
+  font-weight: 600;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-routine-status, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-plan-status, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-slot-status, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-med-status, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-print-status {
+  background: var(--fc-ok-bg);
+  color: var(--fc-ok);
+  border-radius: 999px;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-brand-badge, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-pulse { background: var(--fc-lime); color: var(--fc-lime-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option[aria-pressed=true], .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill[aria-pressed=true] {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-dark,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-lime {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+  border: 0;
+  font-family: var(--fc-text);
+  font-weight: 700;
+  box-shadow: 0 10px 24px #d8fa8d2e;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-dark:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-lime:hover { background: #e6ffae; color: var(--fc-lime-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-dark .db-btn-dark-circle,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-lime .db-btn-lime-circle { background: var(--fc-lime-ink); color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner .db-btn-dark {
+  background: var(--fc-tile);
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  box-shadow: none;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner .db-btn-dark:hover { background: var(--fc-tile-strong); color: #fff; border-color: #d8fa8d66; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner .db-btn-dark .db-btn-dark-circle { background: var(--fc-tile-strong); color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner > div > .db-btn-dark:last-child {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+  border: 0;
+  box-shadow: 0 10px 24px #d8fa8d2e;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner > div > .db-btn-dark:last-child:hover { background: #e6ffae; color: var(--fc-lime-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner > div > .db-btn-dark:last-child .db-btn-dark-circle { background: var(--fc-lime-ink); color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-outline,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-ghost-dark,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-icon-btn,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-back,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-first-entry-dismiss,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-reset,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-collapse,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-payslip-archive-toggle {
+  background: var(--fc-tile);
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  box-shadow: none;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-outline:hover,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-btn-ghost-dark:hover,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-icon-btn:hover,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-back:hover,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-reset:hover,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-collapse:hover { background: var(--fc-tile-strong); border-color: #d8fa8d66; color: #fff; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-sos-btn { box-shadow: none; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fc-lime);
+  outline-offset: 2px;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pills,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pills,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pills {
+  background: #ffffff0a;
+  border: 1px solid var(--fc-line);
+  border-radius: 999px;
+  padding: 4px;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill {
+  position: relative;
+  color: var(--fc-label);
+  font-family: var(--fc-text);
+  font-weight: 600;
+  background: transparent;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill:hover { color: var(--fc-ink); background: #ffffff0d; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill.is-active,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill.is-active,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill[aria-current=page],
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill[aria-pressed=true] {
+  background: #ffffff17;
+  color: #fff;
+  box-shadow: none;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill.is-active::after,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill.is-active::after,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill[aria-current=page]::after,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-filter-pill[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fc-lime);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-nav-pill.is-active svg { color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field input, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field select, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field textarea,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-search-input,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal select, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal textarea,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-seizure-type-select {
+  background: #ffffff0a;
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  border-radius: 14px;
+  font-family: var(--fc-text);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-search-input { border-radius: 999px; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field input::placeholder, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field textarea::placeholder, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-search-input::placeholder, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal ::placeholder { color: var(--fc-muted); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field input:focus, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field select:focus, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field textarea:focus, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-search-input:focus,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal input:focus, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal select:focus, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal textarea:focus {
+  border-color: #d8fa8d99;
+  box-shadow: 0 0 0 3px #d8fa8d26;
+  outline: none;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-field label, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal label { color: var(--fc-label); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] select option { background: #0f3029; color: var(--fc-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] input[type=checkbox], .db-beta.db-beta.db-beta.db-beta[data-theme=dark] input[type=radio] { accent-color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] input[type=range] { accent-color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-card,
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-overview-space-card {
+  background: var(--fc-card);
+  border: 1px solid #d8fa8d1a;
+  border-radius: 24px;
+  box-shadow: var(--fc-shadow-soft);
+  color: var(--fc-ink);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-card:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-overview-space-card:hover {
+  transform: translateY(-4px);
+  border-color: #d8fa8d59;
+  box-shadow: 0 26px 50px #010d0f80, 0 0 0 1px #d8fa8d40, inset 0 1px 0 #ffffff1a;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-card p { color: var(--fc-label); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-icon, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-preference-icon, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-icon, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-med-icon, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-icon, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-med-icon {
+  background: var(--fc-tile-strong);
+  border: 1px solid var(--fc-line);
+  color: var(--fc-lime);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-icon svg, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-preference-icon svg, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-icon svg { color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-hero-window { background: var(--fc-card); border: 1px solid #d8fa8d2e; box-shadow: var(--fc-shadow); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-top { background: transparent; border-bottom: 1px solid var(--fc-line); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-cycle-dot.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-window-foot-dot.is-active { background: var(--fc-lime); box-shadow: 0 0 10px #d8fa8d; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-progress, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-ring { --db-lime: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-list li::marker { color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-empty-card, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-empty, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-empty, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-docs-empty, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-medpack-empty {
+  background: linear-gradient(180deg, #ffffff08, #ffffff03);
+  border: 1px dashed #d8fa8d33;
+  border-radius: 24px;
+  color: var(--fc-soft);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-empty-card svg { color: var(--fc-lime); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-zone-green { --zone-bg: #6fd39b14; --zone-border: #6fd39b47; --zone-title: #8be0b0; --zone-copy: var(--fc-body); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-zone-amber { --zone-bg: #e9bd5514; --zone-border: #e9bd5547; --zone-title: #f3d68b; --zone-copy: var(--fc-body); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-zone-red { --zone-bg: #e0735e17; --zone-border: #e0735e4d; --zone-title: #ffb39d; --zone-copy: var(--fc-body); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-card.db-asthma-zone {
+  background: linear-gradient(180deg, var(--zone-bg), #ffffff05);
+  border: 1px solid var(--zone-border);
+  border-radius: 20px;
+  box-shadow: inset 0 3px 0 var(--zone-border);
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-zone .db-asthma-zone-title { color: var(--zone-title); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-asthma-zone .db-asthma-zone-copy { color: var(--zone-copy); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emerg-alert, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emerg-banner { border-radius: 18px; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-stat-card.db-emerg-alert, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emergency-page .db-patient-card .db-stat-card.db-emerg-alert {
+  background: linear-gradient(180deg, #e0735e38, #e0735e14);
+  border-color: #e0735e59;
+  color: #ffd9cd;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-emerg-alert .db-stat-label { color: #ffb39d; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal-backdrop { background: #030d0bcc; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal { border-radius: 28px; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal-head h2, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-modal-head h3 { color: var(--fc-ink); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] {
+  background: var(--fc-card) !important;
+  border: 1px solid #d8fa8d2e !important;
+  border-radius: 28px !important;
+  color: var(--fc-body) !important;
+  box-shadow: 0 0 0 100vmax #030d0bb3, var(--fc-shadow);
+  padding: 28px !important;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] h2 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dl > div { padding: 10px 14px; margin-bottom: 8px !important; border-radius: 14px; background: var(--fc-tile); border: 1px solid var(--fc-line); }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dt { color: var(--fc-label); font-size: 12px; font-weight: 600 !important; letter-spacing: .02em; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] dialog[open] dd { color: var(--fc-ink); font-weight: 500; margin-top: 2px !important; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] :is(.db-modal, .db-hero, dialog) :is(h1, h2, h3) em { color: var(--fc-lime); }
+@media (prefers-reduced-motion: reduce) {
+  .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-section-banner[class]::before { animation: none; }
+  .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-space-card:hover, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-overview-space-card:hover { transform: none; }
+}
+body:has(.db-beta) .wn-chat { display: none !important; }
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge:not([data-severity-tone]) {
+  background: var(--fc-tile-strong) !important;
+  color: #fff !important;
+}
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }

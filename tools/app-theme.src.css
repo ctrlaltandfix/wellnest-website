@@ -1,0 +1,429 @@
+/* WellNest app theme: the landing page's feature-card look, applied to the signed-in app.
+   Source for assets/wn-app-theme-*.css — built by tools/build-app-theme.mjs, which swaps
+   "P " for a selector that outranks the app's own dark-theme rules.
+   Only the dark ("Forest Night") theme is touched; the light theme is left as it was. */
+
+/* ---------- tokens ---------- */
+P {
+  --fc-card: linear-gradient(155deg, #15463c 0%, #0e3029 45%, #0a2420 100%);
+  --fc-card-flat: #0f3029;
+  --fc-tile: #ffffff0d;
+  --fc-tile-strong: #ffffff14;
+  --fc-line: #ffffff14;
+  --fc-line-strong: #ffffff24;
+  --fc-ring: 0 0 0 1px #d8fa8d2e;
+  --fc-shadow: 0 30px 70px #010d0f73, 0 0 0 1px #d8fa8d24, inset 0 1px 0 #ffffff1a;
+  --fc-shadow-soft: 0 18px 40px #010d0f59, inset 0 1px 0 #ffffff12;
+  --fc-ink: #f3faf0;
+  --fc-body: #e4efe7;
+  --fc-soft: #cfe0d5;
+  --fc-label: #a9c4b5;
+  --fc-muted: #8fab9c;
+  --fc-range: #bcd3c4;
+  --fc-lime: #d8fa8d;
+  --fc-lime-ink: #0b2621;
+  --fc-ok-bg: #2a9d6633;
+  --fc-ok: #a7f0c5;
+  --fc-display: "Bricolage Grotesque", Geist, Inter, system-ui, sans-serif;
+  --fc-text: Geist, Inter, system-ui, -apple-system, sans-serif;
+
+  --db-ink: var(--fc-ink);
+  --db-ink-soft: var(--fc-soft);
+  --db-ink-muted: var(--fc-muted);
+  --db-paper: #16382f;
+  --db-surface: #ffffff0b;
+  --db-cream: #ffffff0d;
+  --db-border: var(--fc-line);
+  --db-border-strong: var(--fc-line-strong);
+  --db-mint: #ffffff14;
+  --db-lime: var(--fc-lime);
+  --db-lime-hover: #e6ffae;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #1d5a4a33, transparent 60%),
+    radial-gradient(#ffffff0c 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #071a17;
+  color: var(--fc-body);
+  font-family: var(--fc-text);
+}
+P .db-main { background: transparent; }
+
+/* ---------- type ---------- */
+P h1, P h2, P h3,
+P .db-card-title, P .db-record-title, P .db-widget-title, P .db-space-heading, P .db-routine-heading {
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+  color: var(--fc-ink);
+}
+P .db-section-copy h1 { font-weight: 700; letter-spacing: -0.035em; }
+P .db-bento-card :is(h2, h3), P .db-modal :is(h2, h3) { font-weight: 700; }
+P .db-kicker, P .db-eyebrow, P .db-tag, P .db-stat-label, P .db-cycle-eyebrow, P .db-window-stat-kicker {
+  color: var(--fc-range);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--fc-text);
+  font-weight: 600;
+}
+P .db-stat-value, P .db-window-stat-val, P .db-expense-amount, P .db-medpack-score {
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+P .db-stat-sub, P .db-window-stat-sub, P .db-record-meta, P .db-card-desc, P .db-space-meta { color: var(--fc-label); }
+P .db-text-link, P .db-cycle-text-link {
+  color: var(--fc-soft);
+  text-decoration: underline;
+  text-decoration-color: #d8fa8d80;
+  text-underline-offset: 4px;
+}
+P .db-text-link:hover, P .db-cycle-text-link:hover { color: var(--fc-ink); text-decoration-color: var(--fc-lime); }
+
+P .db-widget-appointment-link { text-decoration: none; color: var(--fc-ink); }
+P .db-widget-appointment-link:hover { border-color: #d8fa8d59; }
+
+/* ---------- the big cards: page headers, panels, dashboard widgets ---------- */
+P .db-section-banner[class],
+P .db-bento-card,
+P .db-customise-panel,
+P .db-membership,
+P .db-docs-panel,
+P .db-patient-card,
+P .db-medpack,
+P .db-first-entry,
+P .db-emergency-page > .db-bento-card,
+P .db-emergency-page > div > .db-bento-card,
+P .db-modal {
+  background: var(--fc-card);
+  border: 1px solid #d8fa8d1f;
+  border-radius: 28px;
+  box-shadow: var(--fc-shadow);
+  color: var(--fc-body);
+}
+/* Every section gets the same green card; the old per-section tints are dropped. */
+P .db-section-banner[class*="db-section-tone-"],
+P .db-surface-peach, P .db-surface-sky, P .db-surface-lilac, P .db-surface-mint,
+P .db-surface-white, P .db-surface-moss, P .db-surface-night,
+P .db-bento-routine, P .db-bento-appt {
+  background: var(--fc-card);
+}
+
+/* The page header is the one place with the feature card's travelling lime edge. */
+@property --wn-fc-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+P .db-section-banner[class] { position: relative; isolation: isolate; overflow: visible; }
+P .db-section-banner[class]::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--wn-fc-angle), #d8fa8d00 0deg, #d8fa8d 60deg, #d8fa8d00 130deg, #d8fa8d00 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: wn-fc-spin 8s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+P .db-section-banner .db-section-copy p,
+P .db-section-banner [class*="-subtitle"] { color: var(--fc-label); }
+@keyframes wn-fc-spin { to { --wn-fc-angle: 360deg; } }
+
+/* ---------- tiles inside cards ---------- */
+P .db-stat-card,
+P .db-record-row,
+P .db-preference-tile,
+P .db-med-record,
+P .db-appointment-record,
+P .db-routine-med-row,
+P .db-med-slot,
+P .db-detail-item,
+P .db-docs-file,
+P .db-docs-personal,
+P .db-medpack-refill-row,
+P .db-medpack-slot,
+P .db-emerg-check,
+P .db-emergency-checklist-item,
+P .db-escript-entry,
+P .db-window-stat,
+P .db-emergency-page .db-patient-card .db-stat-card,
+P .db-cycle-frame {
+  background: var(--fc-tile);
+  border: 1px solid var(--fc-line);
+  border-radius: 18px;
+  box-shadow: none;
+  color: var(--fc-body);
+}
+P .db-record-row, P .db-med-record, P .db-appointment-record {
+  background: linear-gradient(180deg, #ffffff0d, #ffffff06);
+  border-radius: 20px;
+  transition: border-color .2s, background .2s;
+}
+P .db-record-row:hover, P .db-med-record:hover, P .db-appointment-record:hover { border-color: #d8fa8d40; background: linear-gradient(180deg, #ffffff12, #ffffff08); }
+/* Record lists sit straight on the page, so each row gets the card look itself. */
+P .db-record-row,
+P .db-med-record,
+P .db-appointment-record {
+  background: var(--fc-card);
+  border-color: #d8fa8d1f;
+  box-shadow: var(--fc-shadow-soft);
+}
+P .db-record-title { color: #fff; }
+P .db-record-note { color: var(--fc-body); }
+
+/* Severity and reading badges: a glass square with a coloured number, like the feature card's stats. */
+P .db-record-badge {
+  --db-pain-badge-bg: var(--fc-tile-strong);
+  --db-pain-badge-ink: #fff;
+  border: 1px solid var(--fc-line);
+  font-family: var(--fc-display);
+  letter-spacing: -0.03em;
+}
+P .db-record-badge[data-severity-tone=mild] { --db-pain-badge-bg: #6fd39b1a; --db-pain-badge-ink: #a7f0c5; border-color: #6fd39b40; }
+P .db-record-badge[data-severity-tone=moderate] { --db-pain-badge-bg: #e9bd551a; --db-pain-badge-ink: #f3d68b; border-color: #e9bd5547; }
+P .db-record-badge:is([data-severity-tone=high], [data-severity-tone=severe]) { --db-pain-badge-bg: #e0735e1f; --db-pain-badge-ink: #ffb39d; border-color: #e0735e4d; }
+
+/* ---------- chips, tags and statuses ---------- */
+P .db-chip,
+P .db-slot-pill,
+P .db-tag-option,
+P .db-contact-category-pill {
+  background: var(--fc-tile-strong);
+  color: var(--fc-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--fc-text);
+  font-weight: 600;
+}
+P .db-routine-status, P .db-plan-status, P .db-med-slot-status, P .db-medpack-med-status, P .db-print-status {
+  background: var(--fc-ok-bg);
+  color: var(--fc-ok);
+  border-radius: 999px;
+}
+P .db-brand-badge, P .db-pulse { background: var(--fc-lime); color: var(--fc-lime-ink); }
+P .db-tag-option[aria-pressed=true], P .db-tag-option.is-active, P .db-contact-category-pill.is-active, P .db-contact-category-pill[aria-pressed=true] {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+}
+
+/* ---------- buttons ---------- */
+/* Main actions: the feature card's lime pill. */
+P .db-btn-dark,
+P .db-btn-lime {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+  border: 0;
+  font-family: var(--fc-text);
+  font-weight: 700;
+  box-shadow: 0 10px 24px #d8fa8d2e;
+}
+P .db-btn-dark:hover, P .db-btn-lime:hover { background: #e6ffae; color: var(--fc-lime-ink); }
+P .db-btn-dark .db-btn-dark-circle,
+P .db-btn-lime .db-btn-lime-circle { background: var(--fc-lime-ink); color: var(--fc-lime); }
+/* In page headers only the final action is lime; the others (print, export) are glass. */
+P .db-section-banner .db-btn-dark {
+  background: var(--fc-tile);
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  box-shadow: none;
+}
+P .db-section-banner .db-btn-dark:hover { background: var(--fc-tile-strong); color: #fff; border-color: #d8fa8d66; }
+P .db-section-banner .db-btn-dark .db-btn-dark-circle { background: var(--fc-tile-strong); color: var(--fc-lime); }
+P .db-section-banner > div > .db-btn-dark:last-child {
+  background: var(--fc-lime);
+  color: var(--fc-lime-ink);
+  border: 0;
+  box-shadow: 0 10px 24px #d8fa8d2e;
+}
+P .db-section-banner > div > .db-btn-dark:last-child:hover { background: #e6ffae; color: var(--fc-lime-ink); }
+P .db-section-banner > div > .db-btn-dark:last-child .db-btn-dark-circle { background: var(--fc-lime-ink); color: var(--fc-lime); }
+
+/* Secondary actions: glass pills. */
+P .db-btn-outline,
+P .db-btn-ghost-dark,
+P .db-icon-btn,
+P .db-section-back,
+P .db-first-entry-dismiss,
+P .db-medpack-reset,
+P .db-medpack-collapse,
+P .db-payslip-archive-toggle {
+  background: var(--fc-tile);
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  box-shadow: none;
+}
+P .db-btn-outline:hover,
+P .db-btn-ghost-dark:hover,
+P .db-icon-btn:hover,
+P .db-section-back:hover,
+P .db-medpack-reset:hover,
+P .db-medpack-collapse:hover { background: var(--fc-tile-strong); border-color: #d8fa8d66; color: #fff; }
+P .db-sos-btn { box-shadow: none; }
+
+P :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--fc-lime);
+  outline-offset: 2px;
+}
+
+/* ---------- segmented tabs: navigation and filters ---------- */
+P .db-nav-pills,
+P .db-filter-pills,
+P .db-contact-category-pills {
+  background: #ffffff0a;
+  border: 1px solid var(--fc-line);
+  border-radius: 999px;
+  padding: 4px;
+}
+P .db-nav-pill,
+P .db-filter-pill {
+  position: relative;
+  color: var(--fc-label);
+  font-family: var(--fc-text);
+  font-weight: 600;
+  background: transparent;
+}
+P .db-nav-pill:hover, P .db-filter-pill:hover { color: var(--fc-ink); background: #ffffff0d; }
+P .db-nav-pill.is-active,
+P .db-filter-pill.is-active,
+P .db-nav-pill[aria-current=page],
+P .db-filter-pill[aria-pressed=true] {
+  background: #ffffff17;
+  color: #fff;
+  box-shadow: none;
+}
+P .db-nav-pill.is-active::after,
+P .db-filter-pill.is-active::after,
+P .db-nav-pill[aria-current=page]::after,
+P .db-filter-pill[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fc-lime);
+}
+P .db-nav-pill.is-active svg { color: var(--fc-lime); }
+
+/* ---------- form fields ---------- */
+P .db-field input, P .db-field select, P .db-field textarea,
+P .db-search-input,
+P .db-modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+P .db-modal select, P .db-modal textarea,
+P .db-seizure-type-select {
+  background: #ffffff0a;
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-line-strong);
+  border-radius: 14px;
+  font-family: var(--fc-text);
+}
+P .db-search-input { border-radius: 999px; }
+P .db-field input::placeholder, P .db-field textarea::placeholder, P .db-search-input::placeholder, P .db-modal ::placeholder { color: var(--fc-muted); }
+P .db-field input:focus, P .db-field select:focus, P .db-field textarea:focus, P .db-search-input:focus,
+P .db-modal input:focus, P .db-modal select:focus, P .db-modal textarea:focus {
+  border-color: #d8fa8d99;
+  box-shadow: 0 0 0 3px #d8fa8d26;
+  outline: none;
+}
+P .db-field label, P .db-modal label { color: var(--fc-label); }
+P select option { background: #0f3029; color: var(--fc-ink); }
+P input[type=checkbox], P input[type=radio] { accent-color: var(--fc-lime); }
+P input[type=range] { accent-color: var(--fc-lime); }
+
+/* ---------- dashboard ---------- */
+/* Section shortcuts: one green card style, each keeps its icon. */
+P .db-space-card,
+P .db-overview-space-card {
+  background: var(--fc-card);
+  border: 1px solid #d8fa8d1a;
+  border-radius: 24px;
+  box-shadow: var(--fc-shadow-soft);
+  color: var(--fc-ink);
+}
+P .db-space-card:hover, P .db-overview-space-card:hover {
+  transform: translateY(-4px);
+  border-color: #d8fa8d59;
+  box-shadow: 0 26px 50px #010d0f80, 0 0 0 1px #d8fa8d40, inset 0 1px 0 #ffffff1a;
+}
+P .db-space-card p { color: var(--fc-label); }
+P .db-space-icon, P .db-preference-icon, P .db-docs-icon, P .db-med-icon, P .db-medpack-icon, P .db-medpack-med-icon {
+  background: var(--fc-tile-strong);
+  border: 1px solid var(--fc-line);
+  color: var(--fc-lime);
+}
+P .db-space-icon svg, P .db-preference-icon svg, P .db-docs-icon svg { color: var(--fc-lime); }
+
+/* Dashboard snapshot window (hero) and medication-ring progress. */
+P .db-hero-window { background: var(--fc-card); border: 1px solid #d8fa8d2e; box-shadow: var(--fc-shadow); }
+P .db-window-top { background: transparent; border-bottom: 1px solid var(--fc-line); }
+P .db-cycle-dot.is-active, P .db-window-foot-dot.is-active { background: var(--fc-lime); box-shadow: 0 0 10px #d8fa8d; }
+P .db-medpack-progress, P .db-medpack-ring { --db-lime: var(--fc-lime); }
+
+/* Insight bullets inside lists pick up the lime dot. */
+P .db-list li::marker { color: var(--fc-lime); }
+
+/* ---------- empty states ---------- */
+P .db-empty-card, P .db-asthma-empty, P .db-emergency-empty, P .db-docs-empty, P .db-medpack-empty {
+  background: linear-gradient(180deg, #ffffff08, #ffffff03);
+  border: 1px dashed #d8fa8d33;
+  border-radius: 24px;
+  color: var(--fc-soft);
+}
+P .db-empty-card svg { color: var(--fc-lime); }
+
+/* ---------- asthma zones: the feature card's red / amber / green ---------- */
+P .db-asthma-zone-green { --zone-bg: #6fd39b14; --zone-border: #6fd39b47; --zone-title: #8be0b0; --zone-copy: var(--fc-body); }
+P .db-asthma-zone-amber { --zone-bg: #e9bd5514; --zone-border: #e9bd5547; --zone-title: #f3d68b; --zone-copy: var(--fc-body); }
+P .db-asthma-zone-red { --zone-bg: #e0735e17; --zone-border: #e0735e4d; --zone-title: #ffb39d; --zone-copy: var(--fc-body); }
+P .db-stat-card.db-asthma-zone {
+  background: linear-gradient(180deg, var(--zone-bg), #ffffff05);
+  border: 1px solid var(--zone-border);
+  border-radius: 20px;
+  box-shadow: inset 0 3px 0 var(--zone-border);
+}
+P .db-asthma-zone .db-asthma-zone-title { color: var(--zone-title); }
+P .db-asthma-zone .db-asthma-zone-copy { color: var(--zone-copy); }
+
+/* ---------- emergency plan keeps its alert colours ---------- */
+P .db-emerg-alert, P .db-emerg-banner { border-radius: 18px; }
+P .db-stat-card.db-emerg-alert, P .db-emergency-page .db-patient-card .db-stat-card.db-emerg-alert {
+  background: linear-gradient(180deg, #e0735e38, #e0735e14);
+  border-color: #e0735e59;
+  color: #ffd9cd;
+}
+P .db-emerg-alert .db-stat-label { color: #ffb39d; }
+
+/* ---------- modals ---------- */
+P .db-modal-backdrop { background: #030d0bcc; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+P .db-modal { border-radius: 28px; }
+P .db-modal-head h2, P .db-modal-head h3 { color: var(--fc-ink); }
+
+/* Record detail views ("View" buttons) open as plain dialogs. */
+P dialog[open] {
+  background: var(--fc-card) !important;
+  border: 1px solid #d8fa8d2e !important;
+  border-radius: 28px !important;
+  color: var(--fc-body) !important;
+  box-shadow: 0 0 0 100vmax #030d0bb3, var(--fc-shadow);
+  padding: 28px !important;
+}
+P dialog[open] h2 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+P dialog[open] dl > div { padding: 10px 14px; margin-bottom: 8px !important; border-radius: 14px; background: var(--fc-tile); border: 1px solid var(--fc-line); }
+P dialog[open] dt { color: var(--fc-label); font-size: 12px; font-weight: 600 !important; letter-spacing: .02em; }
+P dialog[open] dd { color: var(--fc-ink); font-weight: 500; margin-top: 2px !important; }
+P :is(.db-modal, .db-hero, dialog) :is(h1, h2, h3) em { color: var(--fc-lime); }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  P .db-section-banner[class]::before { animation: none; }
+  P .db-space-card:hover, P .db-overview-space-card:hover { transform: none; }
+}
+
+/* The site's "Ask us a question" bubble stays off the signed-in app. */
+body:has(.db-beta) .wn-chat { display: none !important; }
+
+/* Badges that set fixed light colours inline (peak flow, seizure length) become glass. */
+P .db-record-badge:not([data-severity-tone]) {
+  background: var(--fc-tile-strong) !important;
+  color: #fff !important;
+}
+P .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
