@@ -57,22 +57,3 @@
 #hb-main .hb-intro-grid { grid-template-columns: 1fr; }
 .hb-brand { transform: translateY(0); }
 .hb-brand-icon { transform: translateY(3px); }
-
-/* For patients / For GPs cards (added by wn-offers-cards). */
-#wn-visit-offers { max-width: 1220px; margin: clamp(24px, 4vw, 56px) auto; padding: 0 clamp(16px, 4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-#wn-visit-offers article { --ink: #153d32; --body: #35564a; --rule: #bacdc1; --button: #184c39; --btntext: white; background: #edf4e8; color: var(--ink); border: 1px solid var(--rule); border-radius: 26px; padding: clamp(24px, 3.2vw, 44px); display: flex; flex-direction: column; align-items: stretch; text-align: left; box-shadow: none; }
-#wn-visit-offers article + article { --ink: #f2f6e9; --body: #cfdfd3; --rule: #4e7364; --button: #dbf7a6; --btntext: #173a28; background: #214638; }
-#wn-visit-offers .audience { align-self: flex-start; border: 1px solid var(--rule); border-radius: 40px; padding: 5px 12px; line-height: 1.35; font-size: .86rem; font-weight: 650; }
-#wn-visit-offers h2 { color: var(--ink); font-size: clamp(1.85rem, 3.1vw, 2.85rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 700; margin: 22px 0 12px; text-wrap: balance; }
-#wn-visit-offers p { color: var(--body); font-size: 1.04rem; line-height: 1.55; max-width: 48ch; margin: 0 0 18px; }
-#wn-visit-offers .actions { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding-top: 10px; }
-#wn-visit-offers a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .95rem; font-weight: 650; text-underline-offset: 4px; }
-#wn-visit-offers a:first-child { background: var(--button); color: var(--btntext); padding: 11px 19px; border-radius: 30px; text-decoration: none; }
-#wn-visit-offers a:hover { text-decoration: underline; }
-#wn-visit-offers :is(a, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-@media (max-width: 760px) { #wn-visit-offers { grid-template-columns: 1fr; gap: 14px; } }
-#wn-visit-offers details { border-top: 1px solid var(--rule); margin-bottom: 18px; }
-#wn-visit-offers summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
-#wn-visit-offers details p { font-size: .95rem; }
-#wn-visit-offers .wn-hint { color: var(--body); margin: auto 0 0; font-size: .875rem; }
-#wn-visit-offers .wn-hint + .actions { margin-top: 0; }
