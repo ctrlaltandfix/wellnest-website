@@ -69,21 +69,30 @@ export function objectAt(text, key, limit = 300000) {
 
 const fingerprint = (id) => { let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(36).slice(0, 6); };
 
-// The JSON array that follows the first `"key":` in text, or undefined.
+// The record list stored under `"key":` in text: of every array with that name, the
+// one holding records (objects), largest first. Deleted-record markers share the
+// names ("trackerDeleted": {"appts": [...]}) but hold strings, so they are skipped.
 function arrayAt(text, key) {
-  const at = text.indexOf(JSON.stringify(key) + ':');
-  if (at < 0) return undefined;
-  const i = text.indexOf('[', at);
-  if (i < 0 || text.slice(at + key.length + 3, i).trim()) return undefined;
-  let depth = 0, inString = false;
-  for (let j = i; j < text.length; j++) {
-    const ch = text[j];
-    if (inString) { if (ch === '\\') j++; else if (ch === '"') inString = false; }
-    else if (ch === '"') inString = true;
-    else if (ch === '[') depth++;
-    else if (ch === ']' && --depth === 0) { try { return JSON.parse(text.slice(i, j + 1)); } catch { return undefined; } }
+  const needle = JSON.stringify(key) + ':';
+  let best;
+  for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + needle.length)) {
+    let i = at + needle.length;
+    while (text[i] === ' ') i++;
+    if (text[i] !== '[') continue;
+    let depth = 0, inString = false, end = -1;
+    for (let j = i; j < text.length; j++) {
+      const ch = text[j];
+      if (inString) { if (ch === '\\') j++; else if (ch === '"') inString = false; }
+      else if (ch === '"') inString = true;
+      else if (ch === '[') depth++;
+      else if (ch === ']' && --depth === 0) { end = j; break; }
+    }
+    if (end < 0) continue;
+    let list; try { list = JSON.parse(text.slice(i, end + 1)); } catch { continue; }
+    const records = list.length === 0 || list.some((r) => r && typeof r === 'object' && !Array.isArray(r));
+    if (records && (!best || list.length > best.length)) best = list;
   }
-  return undefined;
+  return best;
 }
 
 const numberAt = (text, key) => {
