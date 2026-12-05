@@ -54,7 +54,9 @@ const webMed = { id: 'k2x9f0a1b3c4', name: 'Panadol', dose: '1000 mg', routine: 
 // The phone keeps the web's medication record (same id) but labels doses by name.
 const phoneMed = { ...webMed };
 const W = (slot) => `${webMed.id}__${slot}`;
-const P = (slot) => [`panadol__${slot}`, `med-panadol__${slot}`, 'panadol', 'med-panadol'];
+// Every label format seen in real phone data: double and single underscore, the web id
+// with a single underscore, and untimed labels.
+const P = (slot) => [`panadol__${slot}`, `med-panadol__${slot}`, `panadol_${slot}`, `med-panadol_${slot}`, `${webMed.id}_${slot}`, 'panadol', 'med-panadol'];
 r = await call('/api/entities/CloudDataBackup', { method: 'POST', token: web2.access_token,
   body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: [], data: { local_data: { meds: [webMed], medlog: {} } } } });
 assert.ok(r.status === 200 || r.status === 201, `create backup ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
@@ -77,7 +79,8 @@ const webSave = async (op) => {
 const phoneSave = (labels, ops = []) => call(`/api/entities/CloudDataBackup/${backupId}`, { method: 'PATCH', token: phoneToken, ua: IOS_UA,
   body: { backup_key: 'wellnest-local-data', _sync_protocol: 2, _tracker_ops: [], _dose_ops: ops,
     data: { local_data: { meds: [phoneMed], medlog: { [today]: labels }, 'wn-medlog': { [today]: labels } } } } });
-const phoneSees = (state, slot) => state.labels.has(`panadol__${slot}`);
+const phoneSees = (state, slot) => state.labels.has(`panadol__${slot}`) || state.labels.has(`panadol_${slot}`);
+const phoneClear = (state, slot) => ![...state.labels].some((l) => l.endsWith(`_${slot}`));
 const webSees = (state, slot) => state.labels.has(W(slot));
 
 // The phone's first save (with an older tick in its history) links its "panadol"
@@ -101,7 +104,7 @@ console.log('ok  iPhone untick clears on the web');
 
 r = await webSave({ token: W('night'), taken: false, baseTaken: true }); assert.equal(r.status, 200, 'web untick');
 st = await read(phoneToken, IOS_UA);
-assert.ok(!phoneSees(st, 'night') && !st.labels.has('panadol'), 'phone sees the web untick');
+assert.ok(phoneClear(st, 'night') && !st.labels.has('panadol'), 'phone sees the web untick: no label of any format left');
 console.log('ok  web untick clears on the iPhone');
 
 r = await phoneSave(P('night')); assert.equal(r.status, 200, 'stale phone copy');
