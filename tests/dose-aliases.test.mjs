@@ -23,7 +23,9 @@ test('phone medication ids are linked to web medications by name', () => {
   assert.equal(a.webOf('gabapentin300mg'), 'q7w8e9r0t1y2');
   assert.equal(a.webOf('k2x9f0a1b3c4'), 'k2x9f0a1b3c4');
   assert.equal(a.webOf('unknown-thing'), null);
-  assert.deepEqual(splitLabel('med-panadol__night'), { base: 'med-panadol', slot: 'night' });
+  assert.deepEqual(splitLabel('med-panadol__night'), { base: 'med-panadol', slot: 'night', sep: '__' });
+  assert.deepEqual(splitLabel('panadol_morning'), { base: 'panadol', slot: 'morning', sep: '_' });
+  assert.deepEqual(splitLabel('med_list'), { base: 'med_list', slot: '', sep: '' });
   assert.ok(labelsFor('k2x9f0a1b3c4__morning', a).includes('med-panadol__morning'));
 });
 
@@ -109,4 +111,24 @@ test('unknown labels and old days are left alone', () => {
   const r = reconcileDoses({ medlog: { '2025-01-01': ['panadol__morning'], [today]: ['mystery__night'] }, deleted: [], ops: [], alias, today });
   assert.deepEqual(r.medlog['2025-01-01'], ['panadol__morning']);
   assert.deepEqual(r.medlog[today], ['mystery__night']);
+});
+
+// Formats seen in real phone data: single-underscore slots and labels built from a
+// medication's "also known as" name.
+test('single-underscore labels follow ticks and unticks', () => {
+  const alias = buildAliases({}, web, { meds: [{ id: 'k2x9f0a1b3c4', name: 'Panadol' }], medlog: { '2026-11-20': ['panadol__morning', 'panadol_morning'] } });
+  const ticked = ['k2x9f0a1b3c4__morning', 'k2x9f0a1b3c4_morning', 'panadol__morning', 'panadol_morning', 'panadol'];
+  let r = reconcileDoses({ medlog: { [today]: ticked }, deleted: [], ops: [{ date: today, token: 'k2x9f0a1b3c4__morning', taken: false, baseTaken: true }], alias, today });
+  assert.deepEqual(r.medlog[today] || [], [], 'web untick clears both separator styles');
+  r = reconcileDoses({ medlog: { [today]: ['panadol_morning'] }, deleted: [], ops: [{ date: today, token: 'panadol_morning', taken: true }], alias, today });
+  assert.ok(r.medlog[today].includes('k2x9f0a1b3c4__morning'), 'phone single-underscore tick reaches the web');
+});
+
+test('labels built from the also-known-as name are linked', () => {
+  const meds = { meds: [{ id: 'a1b2c3d4e5f6', name: 'Panadol Osteo', alsoKnownAs: 'Paracetamol', routine: ['morning'] }] };
+  const alias = buildAliases({}, meds, { meds: meds.meds, medlog: { '2026-11-20': ['paracetamol__morning', 'med-paracetamol__morning'] } });
+  assert.equal(alias.webOf('paracetamol'), 'a1b2c3d4e5f6');
+  assert.equal(alias.webOf('med-paracetamol'), 'a1b2c3d4e5f6');
+  const r = reconcileDoses({ medlog: { [today]: ['a1b2c3d4e5f6__morning'] }, deleted: [], ops: [{ date: today, token: 'a1b2c3d4e5f6__morning', taken: true }], alias, today });
+  assert.ok(r.medlog[today].includes('paracetamol__morning'), 'web tick shows under the phone label');
 });

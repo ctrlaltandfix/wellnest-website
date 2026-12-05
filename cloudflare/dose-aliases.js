@@ -32,6 +32,8 @@ const ID_FIELDS = ['id', 'legacy_id', 'uuid', 'medId', 'med_id', 'localId', 'loc
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const norm = (name) => String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+// A medication's names: its name and any "also known as" names (brand or generic).
+const namesOf = (med) => [med?.name, ...String(med?.alsoKnownAs || med?.also_known_as || '').split(/[,;/]/)].map((n) => String(n || '').trim()).filter(Boolean);
 // The spellings of a medication name the phone might use as a label, keyed by style
 // ("plain", "med-plain", ...), so the style the phone uses for one medication can be
 // reused for another it hasn't ticked yet.
@@ -53,10 +55,13 @@ export function nameSlugs(name) { return [...new Set(nameStyles(name).map(([, v]
 
 export function splitLabel(label) {
   const at = label.lastIndexOf('__');
-  if (at > 0 && SLOTS.has(label.slice(at + 2))) return { base: label.slice(0, at), slot: label.slice(at + 2) };
-  return { base: label, slot: '' };
+  if (at > 0 && SLOTS.has(label.slice(at + 2))) return { base: label.slice(0, at), slot: label.slice(at + 2), sep: '__' };
+  // The iPhone app also writes "panadol_morning" with a single underscore.
+  const one = label.lastIndexOf('_');
+  if (one > 0 && SLOTS.has(label.slice(one + 1)) && label[one - 1] !== '_') return { base: label.slice(0, one), slot: label.slice(one + 1), sep: '_' };
+  return { base: label, slot: '', sep: '' };
 }
-const joinLabel = (base, slot) => (slot ? `${base}__${slot}` : base);
+const joinLabel = (base, slot, sep = '__') => (slot ? `${base}${sep}${slot}` : base);
 
 function medList(local) {
   for (const key of MED_LISTS) if (Array.isArray(local?.[key]) && local[key].length) return local[key];
@@ -88,7 +93,7 @@ export function buildAliases(known, serverLocal, phoneLocal) {
     byName.set(key, byName.has(key) ? null : String(med.id)); // null marks a name shared by two medications
   }
   const slugTo = new Map();
-  for (const med of webMeds) for (const slug of nameSlugs(med.name)) slugTo.set(slug, slugTo.has(slug) && slugTo.get(slug) !== String(med.id) ? null : String(med.id));
+  for (const med of webMeds) for (const name of namesOf(med)) for (const slug of nameSlugs(name)) slugTo.set(slug, slugTo.has(slug) && slugTo.get(slug) !== String(med.id) ? null : String(med.id));
 
   const aliases = {};
   for (const [phoneId, webId] of Object.entries(known || {})) if (webIds.has(webId) && !webIds.has(phoneId)) aliases[phoneId] = webId;
@@ -105,11 +110,11 @@ export function buildAliases(known, serverLocal, phoneLocal) {
     const webId = direct || byName.get(norm(med.name)) || null;
     if (!webId) continue;
     for (const id of ids) if (!webIds.has(id)) aliases[id] = webId;
-    for (const [style, slug] of nameStyles(med.name)) if (!webIds.has(slug) && phoneBases.has(slug)) { aliases[slug] = webId; styles.add(style); }
+    for (const name of namesOf(med)) for (const [style, slug] of nameStyles(name)) if (!webIds.has(slug) && phoneBases.has(slug)) { aliases[slug] = webId; styles.add(style); }
   }
   // Medications the phone hasn't ticked yet get the label styles it uses for the others.
   if (styles.size) for (const med of webMeds) {
-    for (const [style, slug] of nameStyles(med.name)) if (styles.has(style) && !webIds.has(slug) && !aliases[slug]) {
+    for (const name of namesOf(med)) for (const [style, slug] of nameStyles(name)) if (styles.has(style) && !webIds.has(slug) && !aliases[slug]) {
       if (byName.get(norm(med.name)) === String(med.id)) aliases[slug] = String(med.id);
     }
   }
@@ -122,14 +127,32 @@ export function buildAliases(known, serverLocal, phoneLocal) {
   return { aliases, groups, webOf, timed };
 }
 
-/** Every label that means the same dose as `label`, including itself. */
-export function labelsFor(label, { groups, webOf }) {
+/**
+ * Every label that means the same dose as `label`, including itself.
+ * `seps` says which slot separators are in use: { web: Set, phone: Set } (from labelStyles).
+ */
+export function labelsFor(label, { groups, webOf }, seps = { web: new Set(['__']), phone: new Set(['__']) }) {
   const { base, slot } = splitLabel(label);
   const webId = webOf(base);
   if (!webId) return [label];
   const out = new Set([label]);
-  for (const alias of groups.get(webId) || []) out.add(joinLabel(alias, slot));
+  for (const alias of groups.get(webId) || []) {
+    if (!slot) { out.add(alias); continue; }
+    const kinds = alias === webId ? new Set(['__', ...seps.web]) : new Set(['__', ...seps.phone]);
+    for (const sep of kinds) out.add(joinLabel(alias, slot, sep));
+  }
   return [...out];
+}
+
+/** Which slot separators are in use for web ids and for phone labels, from recent days. */
+export function labelStyles(medlog, alias, dates) {
+  const seps = { web: new Set(['__']), phone: new Set(['__']) };
+  for (const date of dates) for (const label of medlog?.[date] || []) {
+    const { base, slot, sep } = splitLabel(label);
+    const webId = slot && alias.webOf(base);
+    if (webId) (base === webId ? seps.web : seps.phone).add(sep);
+  }
+  return seps;
 }
 
 function recentDates(today, days = WINDOW_DAYS) {
@@ -182,6 +205,8 @@ export function reconcileDoses({ medlog, deleted, ops = [], alias, today }) {
   const tomb = new Set(deleted || []);
   const key = (date, label) => JSON.stringify([date, label]);
   const window = recentDates(today);
+  const seps = labelStyles(medlog, alias, window);
+  const labelsOf = (label) => labelsFor(label, alias, seps);
 
   // 1. Apply each change to every label of the dose; the latest change for a dose wins.
   const latest = new Map();
@@ -192,7 +217,7 @@ export function reconcileDoses({ medlog, deleted, ops = [], alias, today }) {
   }
   for (const op of latest.values()) {
     const set = (days[op.date] ||= new Set());
-    for (const label of labelsFor(op.token, alias)) {
+    for (const label of labelsOf(op.token)) {
       if (op.taken) { set.add(label); tomb.delete(key(op.date, label)); }
       else { set.delete(label); tomb.add(key(op.date, label)); }
     }
@@ -203,7 +228,7 @@ export function reconcileDoses({ medlog, deleted, ops = [], alias, today }) {
     const set = days[date];
     if (!set) continue;
     for (const label of [...set]) {
-      const all = labelsFor(label, alias);
+      const all = labelsOf(label);
       if (all.some((l) => tomb.has(key(date, l)) && !ops.some((o) => o.date === date && o.taken && all.includes(o.token)))) {
         // A tombstoned label came back from an older copy: keep the dose unticked.
         for (const l of all) set.delete(l);

@@ -84,7 +84,21 @@ and phone untick operations without `baseTaken` were rejected with 409.
   same session saved last time (`data.native_dose_seen`, keyed by `session_id`);
   an empty copy after a failed load is not treated as unticking everything;
 - applies phone unticks that carry no `baseTaken` instead of rejecting the save;
-- keeps the phone's untimed label (`panadol`) in step with that medication's timed ticks.
+- keeps the phone's untimed label (`panadol`) in step with that medication's timed ticks;
+- reads single-underscore slots (`panadol_morning`, `<web id>_morning`) as well as `__`,
+  and writes back only the separators found in recent labels;
+- links labels built from a medication's `alsoKnownAs` name as well as its `name`.
 
 Tests: `tests/dose-aliases.test.mjs` and the dose part of
 `tests/session-sync.integration.mjs`.
+
+## Diagnosing the iPhone app
+
+`/admin` sync log (table `sync_log`, 3000 entries) records for iPhone requests an
+`auth` block: the access token's issue time, minutes to expiry, session fingerprint
+and whether it was accepted, and for token renewals whether the offered refresh
+token still exists (fingerprints are 8 characters of the SHA-256 of the token).
+Google sign-ins are logged as method `GOOGLE` with the new session's fingerprint
+and whether they returned to the app. In December 2026 this showed the phone
+still presenting a 22 November sign-in until a Google sign-in from the app at
+10:59 (Sydney) on 5 December, after which every phone request was accepted.
