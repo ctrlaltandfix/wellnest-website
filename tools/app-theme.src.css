@@ -515,3 +515,67 @@ P .db-record-badge:not([data-severity-tone]) small { color: var(--fc-label); }
   letter-spacing: inherit !important;
   color: inherit !important;
 }
+
+/* ---------- Settings: navigation and dashboard-card choices ----------
+   Slim rows: a plain icon, the name and a switch. The switch alone shows the state
+   (the button is role="switch" with aria-checked, so screen readers still announce it);
+   hidden items fade. Applies to both themes; the dark theme gets a lime switch. */
+.db-beta.db-beta .db-customise-panel > div:last-child,
+.db-beta.db-beta .db-customise-panel > div:has(> .db-preference-tile) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 18px;
+}
+.db-beta.db-beta .db-customise-panel .db-preference-tile {
+  grid-template-columns: 20px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 52px !important;
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  transition: border-color .15s, background-color .15s, opacity .15s;
+}
+.db-beta.db-beta .db-customise-panel .db-preference-icon {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+.db-beta.db-beta .db-customise-panel .db-preference-icon svg { width: 18px; height: 18px; }
+.db-beta.db-beta .db-customise-panel .db-preference-label { font-size: 14px; font-weight: 650; letter-spacing: -0.005em; }
+/* The state text goes; its ::before switch stays. */
+.db-beta.db-beta .db-customise-panel .db-preference-tile > span:last-child {
+  font-size: 0 !important;
+  gap: 0 !important;
+  color: transparent !important;
+}
+.db-beta.db-beta .db-customise-panel .db-preference-tile > span:last-child::before {
+  width: 36px;
+  height: 20px;
+  background: radial-gradient(circle at 10px 10px, #fff 7px, transparent 7.5px), var(--db-ink-muted);
+}
+.db-beta.db-beta .db-customise-panel .db-preference-tile[aria-checked=true] > span:last-child::before {
+  background: radial-gradient(circle at 26px 10px, #fff 7px, transparent 7.5px), #32775b;
+}
+.db-beta.db-beta .db-customise-panel .db-preference-tile[aria-checked=false] { background: transparent !important; }
+.db-beta.db-beta .db-customise-panel .db-preference-tile[aria-checked=false] :is(.db-preference-icon, .db-preference-label) { opacity: .5; }
+.db-beta.db-beta .db-customise-panel .db-section-copy p,
+.db-beta.db-beta .db-customise-panel h3 + p { max-width: 62ch; }
+
+P .db-customise-panel .db-preference-tile {
+  background: #ffffff08 !important;
+  border: 1px solid #ffffff12 !important;
+}
+P .db-customise-panel .db-preference-tile:hover { border-color: #d8fa8d4d !important; background: #ffffff0d !important; }
+P .db-customise-panel .db-preference-tile[aria-checked=false] { background: transparent !important; border-style: dashed !important; }
+P .db-customise-panel .db-preference-icon,
+P .db-customise-panel .db-preference-tile[data-space] .db-preference-icon { color: var(--fc-lime) !important; }
+P .db-customise-panel .db-preference-label { color: var(--fc-ink); }
+P .db-customise-panel .db-preference-tile > span:last-child::before {
+  background: radial-gradient(circle at 10px 10px, #cfe0d5 7px, transparent 7.5px), #ffffff1f !important;
+}
+P .db-customise-panel .db-preference-tile[aria-checked=true] > span:last-child::before {
+  background: radial-gradient(circle at 26px 10px, var(--fc-lime-ink) 7px, transparent 7.5px), var(--fc-lime) !important;
+}
