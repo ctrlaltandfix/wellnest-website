@@ -12,10 +12,19 @@ Changes to those modules alone will not update production. Edit and test
 `worker.js` until a separate refactor restores modular imports with parity tests.
 
 Run `node --test tests/*.test.mjs` and `node tools/build-cloudflare.mjs` before
-publishing. GitHub Actions runs both on pull requests and main pushes. Deployment
-continues through the existing Cloudflare configuration; this workflow does not
-introduce an additional production deployment trigger. Configure the Verify
-WellNest check as required in GitHub branch rules if merge enforcement is wanted.
+publishing. Production deployment is handled by
+`.github/workflows/deploy-cloudflare.yml` after every push to `main`, or manually
+through GitHub Actions. Configure the `production` GitHub Environment with these
+secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a scoped token with permission to deploy Workers.
+- `CLOUDFLARE_ACCOUNT_ID`: the account ID that owns the `wellnest` Worker.
+
+The workflow runs the same tests and Cloudflare build used by verification before
+deploying with `wrangler.jsonc`. The config keeps dashboard-managed variables and
+secrets (`keep_vars: true`); no production secret values belong in GitHub or this
+repository. Configure the Verify WellNest check as required in GitHub branch rules
+if merge enforcement is wanted.
 
 Avoid direct dashboard code edits. If an emergency edit is necessary, reconcile
 it into the repository before the next repository deployment. Preserve Cloudflare
