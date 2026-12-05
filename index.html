@@ -146,6 +146,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Chronic Health Tracker &amp; Symptom Diary App | WellNest" />
     <meta name="twitter:description" content="Track chronic pain, CRPS, asthma, epilepsy and more in one app: symptoms, medications, appointments and doctor-ready PDF reports. 30-day free trial (no card needed)." />
+    <style id="wn-conversion-polish">
+      .wn-mobile-trial{display:none}
+      @media (max-width:720px){.wn-mobile-trial{position:fixed;z-index:50;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border:1px solid rgba(214,255,112,.28);border-radius:16px;background:rgba(7,34,30,.94);box-shadow:0 14px 40px rgba(0,0,0,.28);backdrop-filter:blur(14px);color:#fff;font-size:.78rem;line-height:1.2}.wn-mobile-trial strong{display:block;font-size:.88rem;color:#d8ff72}.wn-mobile-trial a{flex:0 0 auto;padding:12px 14px;border-radius:11px;background:#d8ff72;color:#08211d;font-weight:800;text-decoration:none;white-space:nowrap}body{padding-bottom:78px}}
+    </style>
     <script>
       // Retire older offline app shells. Wait for cleanup before the one-time
       // refresh, otherwise a phone can reload while its old worker still owns it.
@@ -206,5 +210,6 @@
   
 
 <script id="wn-colour-quest-card-script">(()=>{/* Colour Quest bonus card: also built into the page; this puts it back after "Meet Ember" if the app re-draws. */const html="<section class=\"cqx-section cqx-banner-section\" id=\"hb-colour-quest\" aria-label=\"Color Quest and Cosmo Critters, included with WellNest Premium\"><div class=\"hb-container\"><div class=\"cqx-banner\"><img src=\"/assets/cq-cc-banner-20261202.webp\" srcset=\"/assets/cq-cc-banner-20261202-1x.webp 996w, /assets/cq-cc-banner-20261202.webp 1992w\" sizes=\"(max-width: 1340px) 94vw, 1300px\" width=\"1992\" height=\"756\" alt=\"Color Quest: a little color for the hard days, with creative coloring adventures, printing in one tap and individual profiles. Cosmo Critters: create, explore and build their home, with an alien crew, a planet to build and room to customise and grow.\" loading=\"lazy\" decoding=\"async\"><a class=\"cqx-banner-link cqx-banner-all\" href=\"/scribblesphere\" aria-label=\"Discover Color Quest and Cosmo Critters on Scribblesphere\"><\/a><\/div><\/div><\/section>";const place=()=>{if(document.getElementById("hb-colour-quest"))return;const ember=document.getElementById("hb-ember");if(ember)ember.insertAdjacentHTML("afterend",html);else{const p=document.getElementById("hb-privacy");if(p)p.insertAdjacentHTML("beforebegin",html)}};place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});addEventListener("pageshow",place);})();</script>
+<div class="wn-mobile-trial" role="complementary" aria-label="Start your WellNest trial"><span><strong>Try WellNest free for 30 days</strong>No card needed · cancel anytime</span><a href="/wellnest-website/pricing">Start free</a></div>
 </body>
 </html>
