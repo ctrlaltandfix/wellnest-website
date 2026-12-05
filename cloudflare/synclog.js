@@ -67,6 +67,25 @@ export function objectAt(text, key, limit = 300000) {
   }
 }
 
+const fingerprint = (id) => { let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(36).slice(0, 6); };
+
+// The JSON array that follows the first `"key":` in text, or undefined.
+function arrayAt(text, key) {
+  const at = text.indexOf(JSON.stringify(key) + ':');
+  if (at < 0) return undefined;
+  const i = text.indexOf('[', at);
+  if (i < 0 || text.slice(at + key.length + 3, i).trim()) return undefined;
+  let depth = 0, inString = false;
+  for (let j = i; j < text.length; j++) {
+    const ch = text[j];
+    if (inString) { if (ch === '\\') j++; else if (ch === '"') inString = false; }
+    else if (ch === '"') inString = true;
+    else if (ch === '[') depth++;
+    else if (ch === ']' && --depth === 0) { try { return JSON.parse(text.slice(i, j + 1)); } catch { return undefined; } }
+  }
+  return undefined;
+}
+
 const numberAt = (text, key) => {
   const m = text && text.match(new RegExp(`${JSON.stringify(key)}\\s*:\\s*(-?\\d+)`));
   return m ? Number(m[1]) : null;
@@ -104,6 +123,23 @@ export function scan(text) {
     const summary = doseSummary(objectAt(text, key));
     if (summary) (out.dose_log ||= {})[key] = summary;
   }
+  // Record lists: how many records each holds and, for appointments, which are newest,
+  // so a record held by one app and missing from the other shows up. IDs are cut to a
+  // 6-character fingerprint; no titles, notes or other content are logged.
+  const lists = {};
+  for (const key of ['appts', 'wn-appts', 'appointments', 'pain', 'asthma', 'ep', 'meds', 'contacts', 'exercises', 'reflection']) {
+    const list = arrayAt(text, key);
+    if (!Array.isArray(list)) continue;
+    const entry = { n: list.length };
+    if (/appt|appointment/.test(key)) {
+      const today = new Date(Date.now() + 11 * 3600e3).toISOString().slice(0, 10); // Sydney
+      entry.today = list.filter((r) => r && String(r.date || '').slice(0, 10) === today).length;
+      entry.newest = list.filter((r) => r && r.date).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3)
+        .map((r) => `${String(r.date).slice(5, 10)}:${fingerprint(r.id)}`);
+    }
+    lists[key] = entry;
+  }
+  if (Object.keys(lists).length) out.lists = lists;
   const flags = ['_dose_ops', '_tracker_ops', 'backup_key', 'local_data'].filter((k) => text.includes(JSON.stringify(k)));
   if (flags.length) out.fields = flags;
   return out;
@@ -206,7 +242,7 @@ export async function finishSync(env, entry, requestText, response, ms) {
       detail.error = String(reply?.error || reply?.message || replyText).slice(0, 300);
     } else {
       const stored = scan(replyText);
-      if (stored && (stored.revision != null || stored.dose_log)) detail.stored = { revision: stored.revision, dose_log: stored.dose_log };
+      if (stored && (stored.revision != null || stored.dose_log || stored.lists)) detail.stored = { revision: stored.revision, dose_log: stored.dose_log, lists: stored.lists };
     }
     await env.DB.prepare('UPDATE sync_log SET status = ?, ms = ?, detail = ? WHERE id = ?').bind(response.status, ms, JSON.stringify(detail), entry.id).run();
     await safe(env.DB.prepare('DELETE FROM sync_log WHERE id <= (SELECT MAX(id) FROM sync_log) - ?').bind(KEEP).run());
