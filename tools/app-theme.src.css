@@ -579,3 +579,19 @@ P .db-customise-panel .db-preference-tile > span:last-child::before {
 P .db-customise-panel .db-preference-tile[aria-checked=true] > span:last-child::before {
   background: radial-gradient(circle at 26px 10px, var(--fc-lime-ink) 7px, transparent 7.5px), var(--fc-lime) !important;
 }
+
+/* Daily care routine rows: they were drawn as plain divider lines with no side padding,
+   so once given a border here the text ran into it. Pad them and space them apart. */
+P .db-bento-routine .db-routine-med-row,
+P .db-bento-card .db-routine-med-row {
+  padding: 12px 12px 12px 18px !important;
+  margin-bottom: 8px;
+  border-radius: 16px !important;
+  border: 1px solid var(--tone-line, #ffffff14) !important;
+  gap: 14px !important;
+  min-height: 54px;
+}
+P .db-bento-routine .db-routine-med-row:last-child { margin-bottom: 0; }
+P .db-routine-med-details { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
+P .db-routine-med-dose { white-space: normal; }
+P .db-routine-status { flex: none; }
