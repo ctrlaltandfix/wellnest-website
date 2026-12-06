@@ -5046,7 +5046,7 @@ function asthmaMedicationRoutineSource(source) {
   ["needsNewScript:!!t.needsNewScript,title:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,includeInDailyRoutine:t.includeInDailyRoutine!==false,title:"],
   ["routine:t.routine||[],pharmacy:t.pharmacy||``,repeats:", "routine:t.includeInDailyRoutine===false?[]:t.routine||[],pharmacy:t.pharmacy||``,repeats:"],
   ["needsNewScript:!!t.needsNewScript,escriptCode:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,includeInDailyRoutine:t.includeInDailyRoutine!==false,escriptCode:"],
-  ["onClick:()=>g(`routine`,e),children:e.charAt", "onClick:e=>{e.preventDefault();g(`routine`,e)},children:e.charAt"]
+  ["onClick:()=>g(`routine`,e),children:e.charAt", "onClick:event=>{event.preventDefault();g(`routine`,e)},children:e.charAt"]
  ];
  const marker="children:[(0,$.jsx)(`label`,{children:`Medication Name *`})";
  const insert="(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.asthmaRelated,onChange:e=>d(`asthmaRelated`,e.target.checked),style:{width:`auto`}}),`Asthma-related medication`]}),(0,$.jsx)(`small`,{children:`Use this for asthma preventers, relievers or other related medication.`})]}),(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.includeInDailyRoutine,onChange:e=>d(`includeInDailyRoutine`,e.target.checked),style:{width:`auto`}}),`Include in daily care routine`]}),(0,$.jsx)(`small`,{children:`Turn this off when the medication is no longer part of your daily asthma care.`})]}),";
