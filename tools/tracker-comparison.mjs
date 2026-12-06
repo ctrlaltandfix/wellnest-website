@@ -17,7 +17,7 @@ export function trackerComparison(text, path) {
   const app = path === 'assets/index-calendar-20261117-wn3.js';
   const productPages = ['chronic-illness-tracker.html', 'chronic-illness-tracker/index.html'];
   const heading = 'Which chronic health tracker fits your routine?';
-  const detail = 'If you want to bring a record to an appointment, WellNest lets you enter pain flares, peak-flow readings or seizure events, keep a medication history and export a dated PDF. You can keep that diary on iPhone or in a web browser. If you want a wearable to guide activity pacing, see Visible. For a symptom and treatment timeline, consider Human Health. For exploring patterns across mood, symptoms and daily habits, consider Bearable.';
+  const detail = 'WellNest suits keeping a record for appointments, on iPhone or the web. For wearable-guided pacing, see Visible; for a symptom and treatment timeline, Human Health; for mood and habit patterns, Bearable.';
   const comparison = '/best-chronic-illness-tracker-apps';
   const label = 'Compare WellNest, Visible, Human Health and Bearable';
   if (productPages.includes(path)) {
