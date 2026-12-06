@@ -88,6 +88,7 @@
   function buildCard(a) {
     const el = document.createElement('section');
     el.className = 'db-bento-card wn-sub-card';
+    if (a.__preview) el.dataset.preview = '1';
     el.setAttribute('aria-labelledby', 'wn-sub-title');
     const paid = PAID[a.plan];
     el.innerHTML = `<p class="wn-sub-kicker">Subscription</p>
@@ -145,6 +146,10 @@
       ? 'Subscribe to WellNest to get uninterrupted access to your full account again.'
       : 'Subscribe now to keep uninterrupted access to your WellNest account after your trial ends.';
     wireCheckout(el, el.querySelector('.wn-sub-status'));
+    if (a.__preview) {
+      el.querySelectorAll('[data-plan]').forEach((button) => { button.disabled = true; });
+      el.querySelector('.wn-sub-status').textContent = 'Preview only — your administrator account will not be changed.';
+    }
     return el;
   }
 
@@ -185,14 +190,21 @@
     if (!onSettings()) { card?.remove(); return; }
     const a = access || await load();
     if (!a || !onSettings()) return;
-    if (!(a.plan === 'trial' || a.plan === 'free' || PAID[a.plan])) return;
+    const adminPreview = a.plan === 'full' && NO_REMINDER.has(signedInEmail());
+    // Keep the production dashboard quiet for admin accounts, but let the
+    // owner preview the customer-facing settings card without changing the
+    // account's real access or billing state.
+    const view = adminPreview
+      ? { ...a, plan: 'trial', trialEndsAt: new Date(Date.now() + 30 * DAY).toISOString(), __preview: true }
+      : a;
+    if (!(view.plan === 'trial' || view.plan === 'free' || PAID[view.plan])) return;
     // Settings no longer has the old `.db-customise-panel` wrapper. Mount the
     // subscription card immediately before the membership rail rendered by
     // the dashboard, with a safe section fallback for future layout changes.
     const anchor = document.querySelector('#root aside.db-membership')
       || document.querySelector('#root .db-section-banner');
     if (!anchor) return;
-    if (!card) card = buildCard(a);
+    if (!card) card = buildCard(view);
     if (anchor.previousElementSibling !== card) anchor.before(card);
   }
 
