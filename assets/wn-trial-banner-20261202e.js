@@ -200,7 +200,8 @@
     // Settings no longer has the old `.db-customise-panel` wrapper. Mount the
     // subscription card immediately before the membership rail rendered by
     // the dashboard, with a safe section fallback for future layout changes.
-    const anchor = document.querySelector('#root .db-section-banner');
+    const banner = document.querySelector('#root .db-section-banner');
+    const anchor = banner?.nextElementSibling || banner;
     if (!anchor) return;
     if (!card) card = buildCard(view);
     if (anchor.nextElementSibling !== card) anchor.after(card);
