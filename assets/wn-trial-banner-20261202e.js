@@ -148,7 +148,6 @@
     wireCheckout(el, el.querySelector('.wn-sub-status'));
     if (a.__preview) {
       el.querySelectorAll('[data-plan]').forEach((button) => { button.disabled = true; });
-      el.querySelector('.wn-sub-status').textContent = 'Preview only — your administrator account will not be changed.';
     }
     return el;
   }
@@ -201,11 +200,10 @@
     // Settings no longer has the old `.db-customise-panel` wrapper. Mount the
     // subscription card immediately before the membership rail rendered by
     // the dashboard, with a safe section fallback for future layout changes.
-    const anchor = document.querySelector('#root aside.db-membership')
-      || document.querySelector('#root .db-section-banner');
+    const anchor = document.querySelector('#root .db-section-banner');
     if (!anchor) return;
     if (!card) card = buildCard(view);
-    if (anchor.previousElementSibling !== card) anchor.before(card);
+    if (anchor.nextElementSibling !== card) anchor.after(card);
   }
 
   async function apply() {
