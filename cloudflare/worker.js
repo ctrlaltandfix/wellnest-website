@@ -4999,7 +4999,7 @@ function polishedCustomisationSource(source) {
 // An explicit empty eScript list is authoritative: never revive legacy aliases.
 // Clear legacy fields on save as older clients may still read those fields.
 function medicationScriptSource(source) {
- if(source.includes('function wnMedicationScripts('))return source;
+ if(source.includes('function wnMedicationScripts('))return asthmaMedicationRoutineSource(source);
  const replacements = [
   [
     "Array.isArray(e.escripts)&&e.escripts.length?",
@@ -5034,7 +5034,25 @@ function medicationScriptSource(source) {
   if(!source.includes(before))throw new Error('Medication script transform no longer matches the dashboard');
   source=source.split(before).join(after);
  }
+ source=asthmaMedicationRoutineSource(source);
  return source+'\n'+wnMedicationScripts.toString();
+}
+
+// Let users associate a medication with asthma care and independently include it
+// in the dashboard's daily medication check-off routine.
+function asthmaMedicationRoutineSource(source) {
+ if(source.includes("function WnAsthmaMedicationRoutine("))return source;
+ const replacements=[
+  ["needsNewScript:!!t.needsNewScript,title:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,includeInDailyRoutine:t.includeInDailyRoutine!==false,title:"],
+  ["routine:t.routine||[],pharmacy:t.pharmacy||``,repeats:", "routine:t.includeInDailyRoutine===false?[]:t.routine||[],pharmacy:t.pharmacy||``,repeats:"],
+  ["needsNewScript:!!t.needsNewScript,escriptCode:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,includeInDailyRoutine:t.includeInDailyRoutine!==false,escriptCode:"]
+ ];
+ const marker="children:[(0,$.jsx)(`label`,{children:`Medication Name *`})";
+ const insert="children:[(0,$.jsx)(`label`,{children:`Asthma-related medication`})";
+ if(source.split(marker).length!==2)return source;
+ source=source.replace(marker,"(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.asthmaRelated,onChange:e=>d(`asthmaRelated`,e.target.checked),style:{width:`auto`}}),`Asthma-related medication`]}),(0,$.jsx)(`small`,{children:`Use this for asthma preventers, relievers or other related medication.`})]}),(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.includeInDailyRoutine,onChange:e=>d(`includeInDailyRoutine`,e.target.checked),style:{width:`auto`}}),`Include in daily care routine`]}),(0,$.jsx)(`small`,{children:`Turn this off when the medication is no longer part of your daily asthma care.`})]}),"+insert);
+ for(const [before,after] of replacements){if(source.split(before).length!==2)return source;source=source.replace(before,after)}
+ return source+"\nfunction WnAsthmaMedicationRoutine({med}) { return med?.asthmaRelated&&med?.includeInDailyRoutine!==false; }\n";
 }
 function wnMedicationScripts(med) {
  const scripts=Array.isArray(med.escripts)?med.escripts:[{code:med.escriptCode,photo:med.escriptPhoto,photoUri:med.escriptPhotoUri,photoUrl:med.escriptPhotoUrl}];
