@@ -186,7 +186,11 @@
     const a = access || await load();
     if (!a || !onSettings()) return;
     if (!(a.plan === 'trial' || a.plan === 'free' || PAID[a.plan])) return;
-    const anchor = document.querySelector('#root .db-customise-panel');
+    // Settings no longer has the old `.db-customise-panel` wrapper. Mount the
+    // subscription card immediately before the membership rail rendered by
+    // the dashboard, with a safe section fallback for future layout changes.
+    const anchor = document.querySelector('#root aside.db-membership')
+      || document.querySelector('#root .db-section-banner');
     if (!anchor) return;
     if (!card) card = buildCard(a);
     if (anchor.previousElementSibling !== card) anchor.before(card);
