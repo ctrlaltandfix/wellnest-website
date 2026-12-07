@@ -5093,7 +5093,7 @@ function WnConditionMeds({meds=[],group}) {
  if(!list.length)return null;
  const order=['morning','afternoon','evening','night'];
  const pill=(0,$.jsx)('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:(0,$.jsx)('path',{d:'M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z M8.5 8.5l7 7'})});
- return (0,$.jsxs)('section',{className:'wn-condition-meds','aria-label':title+' medications',style:{marginBottom:36,paddingBottom:28,borderBottom:'1px solid rgba(127,127,127,.22)'},children:[(0,$.jsx)('span',{className:'db-stat-label',style:{display:'block',margin:'0 0 10px'},children:title+' medications'}),(0,$.jsx)('div',{className:'db-list',children:list.map(med=>{
+ return (0,$.jsxs)('section',{className:'db-bento-card db-surface-white wn-condition-meds','aria-label':title+' medications',style:{marginBottom:24,padding:20},children:[(0,$.jsx)('h2',{style:{fontSize:22,margin:'0 0 14px'},children:title+' medications'}),(0,$.jsx)('div',{className:'db-list',children:list.map(med=>{
   const use=(Array.isArray(med[field])?med[field]:[]).map(key=>(WN_MED_USES[group].find(([name])=>name===key)||[])[1]).filter(Boolean).join(' + ');
   const slots=[...wnSlots(med)].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(slot=>slot.charAt(0).toUpperCase()+slot.slice(1));
   const waiting=wnIsAsNeeded(med)&&!wnActiveToday(med);
