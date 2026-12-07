@@ -588,9 +588,14 @@ P .db-bento-card .db-routine-med-row {
   margin-bottom: 8px;
   border-radius: 16px !important;
   border: 1px solid var(--tone-line, #ffffff14) !important;
-  gap: 14px !important;
-  min-height: 54px;
+  gap: 10px !important;
+  min-height: 40px;
 }
+P .db-bento-routine .db-routine-med-row { padding: 7px 10px 7px 14px !important; margin-bottom: 6px; border-radius: 12px !important; }
+P .db-bento-routine .db-routine-med-name { font-size: 13px !important; line-height: 1.3; }
+P .db-bento-routine .db-routine-med-dose { font-size: 11.5px !important; line-height: 1.3; }
+P .db-bento-routine .db-routine-status { width: 24px !important; height: 24px !important; }
+P .db-bento-routine .db-routine-heading strong { font-size: 14px; }
 P .db-bento-routine .db-routine-med-row:last-child { margin-bottom: 0; }
 P .db-routine-med-details { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
 P .db-routine-med-dose { white-space: normal; }
