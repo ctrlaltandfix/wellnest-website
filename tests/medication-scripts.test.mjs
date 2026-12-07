@@ -101,3 +101,20 @@ test('production response contains the controls, status, and cache refresh',asyn
  assert.match(await entry.text(),/medscripts=20261114/);
  assert.equal(medicationScriptSource(source),source);
 });
+test('asthma medications record how they are used and link to action plan zones',()=>{
+ for(const anchor of ['(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`amber`})','(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})','(Qe,{meds:a.meds,','wnAsthmaUseLabel(e)&&'])assert.equal(source.split(anchor).length,2,anchor);
+ const saved=save(legacy,{...legacy,escripts:[],asthmaRelated:true,asthmaUse:['amber'],includeInDailyRoutine:false,routine:['morning']});
+ assert.deepEqual(saved.asthmaUse,['amber']);
+ assert.deepEqual(saved.routine,[]);
+ assert.deepEqual(save(legacy,{...legacy,escripts:[],asthmaRelated:false,asthmaUse:['amber']}).asthmaUse,[]);
+ const lib=source.slice(source.indexOf('const WN_ASTHMA_USES='),source.indexOf('function WnMedOptions('));
+ const jsx=(type,props)=>({type,...props});
+ const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'}});
+ vm.runInContext(lib+';this.label=wnAsthmaUseLabel;this.Zone=WnZoneMeds;',ctx);
+ assert.equal(ctx.label({asthmaRelated:true,asthmaUse:['amber','red']}),'Asthma · Amber zone + Red zone');
+ assert.equal(ctx.label({asthmaUse:['amber']}),'');
+ const meds=[{name:'Prednisone',dose:'25 mg',asthmaRelated:true,asthmaUse:['amber']},{name:'Symbicort',asthmaRelated:true,asthmaUse:['daily']},{name:'Lyrica',asthmaUse:['amber']}];
+ assert.equal(ctx.Zone({meds,zone:'amber'}).children[1],'Prednisone 25 mg');
+ assert.equal(ctx.Zone({meds,zone:'green'}).children[1],'Symbicort');
+ assert.equal(ctx.Zone({meds,zone:'red'}),null);
+});
