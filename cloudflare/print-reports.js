@@ -45,9 +45,13 @@ function wnSeizureReport(logs){
 }
 function wnMedReport(meds){
  const list=[...(meds||[])].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
- const times=r=>Array.isArray(r.routine)?r.routine.map(t=>String(t).charAt(0).toUpperCase()+String(t).slice(1)):r.routine;
+ const slots=r=>Array.isArray(r.routine)&&r.routine.length?r.routine:r.includeInDailyRoutine===false&&Array.isArray(r.asNeededSlots)?r.asNeededSlots:r.routine;
+ const times=r=>{const list=slots(r);return Array.isArray(list)?list.map(t=>String(t).charAt(0).toUpperCase()+String(t).slice(1)):list;};
+ const often=r=>/^when in (amber|red)( or (amber|red))? zone$/i.test(String(r.freq||'').trim())?'':r.freq;
+ const uses={asthma:{daily:'Daily preventer','as-needed':'As needed',amber:'Amber zone',red:'Red zone'},pain:{daily:'Daily','as-needed':'As needed',flare:'During a flare'}};
+ const usedFor=r=>[r.asthmaRelated&&['Asthma',r.asthmaUse,uses.asthma],r.painRelated&&['Chronic pain',r.painUse,uses.pain]].filter(Boolean).map(([name,keys,labels])=>{const l=(Array.isArray(keys)?keys:[]).map(k=>labels[k]).filter(Boolean);return l.length?name+': '+l.join(' + '):name;}).join('; ');
  return {title:'Medication list',count:list.length+(list.length===1?' medication':' medications'),summary:[],
-  items:list.map(r=>({heading:r.name||'Medication',fields:[['Also known as',r.alsoKnownAs],['Dose',r.dose],['How often',r.freq],['Times',times(r)],['Pharmacy',r.pharmacy],['Repeats remaining',r.repeats],['New script needed',r.needsNewScript?true:''],['Prescriber & instructions',r.notes]]}))};
+  items:list.map(r=>({heading:r.name||'Medication',fields:[['Also known as',r.alsoKnownAs],['Dose',r.dose],['How often',often(r)],['Used for',usedFor(r)],['Times',times(r)],['Pharmacy',r.pharmacy],['Repeats remaining',r.repeats],['New script needed',r.needsNewScript?true:''],['Prescriber & instructions',r.notes]]}))};
 }
 function wnApptReport(appts,contacts){
  const today=new Date().toISOString().slice(0,10),list=[...(appts||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||String(a.time||'').localeCompare(String(b.time||'')));

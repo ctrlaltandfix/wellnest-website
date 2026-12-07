@@ -140,7 +140,7 @@ test('chronic pain as-needed medications stay out of the daily routine until act
  assert.deepEqual([...ctx.active(store['wn-meds'])[0].routine],[],'expires the next day');
  ctx.J=()=>'2026-12-07';ctx.setActive(['m1'],false);
  assert.deepEqual([...ctx.active(store['wn-meds'])[0].routine],[]);
- for(const anchor of ['meds:wnActiveMeds(X(q.meds)),medlog:','(0,$.jsx)(WnPainMeds,{meds:wnMeds}),','(0,$.jsx)(WnUseToday,{meds:[e]}),'])assert.equal(source.split(anchor).length,2,anchor);
+ for(const anchor of ['meds:wnActiveMeds(X(q.meds)),medlog:','(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`pain`}),','(0,$.jsx)(WnUseToday,{meds:[e]}),'])assert.equal(source.split(anchor).length,2,anchor);
 });
 test('activated medication whose slot has passed shows in the current routine slot',()=>{
  const lib=source.slice(source.indexOf('const WN_MED_USES='),source.indexOf('function WnMedOptions('));
@@ -151,4 +151,25 @@ test('activated medication whose slot has passed shows in the current routine sl
  assert.deepEqual(routine(med),['morning','evening']);
  assert.deepEqual(routine({...med,asNeededSlots:['night']}),['night']);
  assert.deepEqual(routine({...med,activeOn:'2026-12-06'}),[]);
+});
+
+test('condition sections list their medications; zone frequencies are hidden; chosen slots show before a zone starts',()=>{
+ for(const anchor of ['(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`asthma`}),','(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`pain`}),','wnFreq(e)&&(0,$.jsx)(`span`,{children:wnFreq(e)})','[`Frequency`,wnFreq(e)]','let t=wnSlots(e),wnWait=','wnWait&&wnSetActive([e.id],true)'])assert.equal(source.split(anchor).length,2,anchor);
+ const write=source.slice(source.indexOf("set('freq',"),source.indexOf("set('freq',")+220);
+ assert.ok(!/When in/.test(write),'zones are no longer written as a frequency');
+ const lib=source.slice(source.indexOf('const WN_MED_USES='),source.indexOf('function WnMedOptions('));
+ const ctx=vm.createContext({J:()=>'2026-12-08',Date,$:{jsx:(t,p)=>({type:t,...p}),jsxs:(t,p)=>({type:t,...p})}});
+ vm.runInContext(lib+';this.freq=wnFreq;this.slots=wnSlots;this.start=wnStartLabel;this.list=WnConditionMeds;',ctx);
+ for(const zone of ['When in amber zone','When in red zone','When in amber or red zone'])assert.equal(ctx.freq({freq:zone}),'');
+ assert.equal(ctx.freq({freq:'Twice daily'}),'Twice daily');
+ const pred={id:'p',name:'Prednisone',dose:'25mg',asthmaRelated:true,asthmaUse:['amber'],includeInDailyRoutine:false,routine:[],asNeededSlots:['evening','morning']};
+ assert.deepEqual([...ctx.slots(pred)],['evening','morning']);
+ assert.deepEqual([...ctx.slots({routine:['night'],asNeededSlots:['morning']})],['night']);
+ assert.equal(ctx.start(pred),'Start amber zone');
+ assert.equal(ctx.start({...pred,asthmaUse:['red']}),'Start red zone');
+ assert.equal(ctx.start({...pred,asthmaRelated:false,painRelated:true,painUse:['flare']}),'Start flare');
+ const daily={id:'v',name:'Pregabalin',painRelated:true,painUse:['daily'],routine:['morning']};
+ assert.equal(ctx.list({meds:[pred,daily],group:'asthma'}).children[1].length,1,'asthma lists only asthma medications');
+ assert.equal(ctx.list({meds:[pred,daily],group:'pain'}).children[1].length,1,'pain lists only pain medications');
+ assert.equal(ctx.list({meds:[daily],group:'asthma'}),null);
 });
