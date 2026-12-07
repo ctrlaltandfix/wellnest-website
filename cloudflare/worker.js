@@ -5037,8 +5037,9 @@ function medicationScriptSource(source) {
 const WN_MED_OPTIONS=String.raw`
 const WN_MED_USES={asthma:[['daily','Daily preventer','Taken every day, even when well'],['as-needed','As needed','Reliever, used for symptoms'],['amber','Amber zone','Only when your action plan says you are not well (yellow/amber zone)'],['red','Red zone','Only in a severe flare or emergency']],pain:[['daily','Daily','Taken every day'],['as-needed','As needed','For breakthrough pain'],['flare','During a flare','Only during a pain flare']],reflection:[['daily','Daily','Taken every day'],['as-needed','As needed','When you need extra support']],epilepsy:[['daily','Daily','Anti-seizure medication taken every day'],['as-needed','Rescue','Used during or after a seizure']]};
 const WN_MED_GROUPS=[['asthma','asthmaRelated','asthmaUse','Asthma','Asthma'],['pain','painRelated','painUse','Chronic pain','Pain'],['reflection','reflectionRelated','reflectionUse','Reflection','Reflection'],['epilepsy','epilepsyRelated','epilepsyUse','Epilepsy','Epilepsy']];
-function wnMedUseLabel(med) {
- return WN_MED_GROUPS.filter(([,flag])=>med?.[flag]).map(([group,,field,,short])=>{const use=Array.isArray(med[field])?med[field]:[];const labels=WN_MED_USES[group].filter(([key])=>use.includes(key)).map(([,label])=>label);return labels.length?short+' · '+labels.join(' + '):short;}).join('  ·  ');
+function wnMedUseLabel(med,skip) {
+ const same=String(skip||'').trim().toLowerCase();
+ return WN_MED_GROUPS.filter(([,flag])=>med?.[flag]).map(([group,,field,,short])=>{const use=Array.isArray(med[field])?med[field]:[];const labels=WN_MED_USES[group].filter(([key])=>use.includes(key)).map(([,label])=>label).filter(label=>label.toLowerCase()!==same);return labels.length?short+' · '+labels.join(' + '):short;}).join('  ·  ');
 }
 function wnAsthmaUseLabel(med) { return wnMedUseLabel(med); }
 // "When in amber/red zone" was auto-written as a frequency; it repeats the zone tag, so it is never shown.
@@ -5149,7 +5150,7 @@ function asthmaMedicationRoutineSource(source) {
   ["t?.amberReliever||`Increase reliever & monitor`]})", "t?.amberReliever||`Increase reliever & monitor`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`amber`})"],
   ["t?.redPrednisolone||`Contact doctor today / Call 000`]})", "t?.redPrednisolone||`Contact doctor today / Call 000`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})"],
   ["(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),", "(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`asthma`}),"],
-  ["children:`New script needed`}),e.freq&&", "children:`New script needed`}),wnMedUseLabel(e)&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#e3f3f8`,color:`#1f5a74`},children:wnMedUseLabel(e)}),e.freq&&"],
+  ["children:`New script needed`}),e.freq&&", "children:`New script needed`}),wnMedUseLabel(e)&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#e3f3f8`,color:`#1f5a74`},children:wnMedUseLabel(e,wnFreq(e))}),e.freq&&"],
   ["className:`db-record-actions`,children:[(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})", "className:`db-record-actions`,children:[(0,$.jsx)(WnUseToday,{meds:[e]}),(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})"],
   [":(0,$.jsx)(`div`,{className:`db-list`,children:s.map(e=>(0,$.jsxs)(`div`,{className:`db-record-row`,children:[(0,$.jsxs)(`div`,{className:`db-record-left`,children:[(0,$.jsx)(`div`,{className:`db-record-badge`,style:{background:`#d7eccc`", ":(0,$.jsxs)(`section`,{className:`db-bento-card db-surface-white`,\"aria-label\":`Epilepsy entries`,style:{padding:20},children:[(0,$.jsx)(`h2`,{style:{fontSize:22,margin:`0 0 14px`},children:`Epilepsy entries`}),(0,$.jsx)(`div`,{className:`db-list`,children:s.map(e=>(0,$.jsxs)(`div`,{className:`db-record-row`,children:[(0,$.jsxs)(`div`,{className:`db-record-left`,children:[(0,$.jsx)(`div`,{className:`db-record-badge`,style:{background:`#d7eccc`"],
   ["]},e.id))})]})}function et(", "]},e.id))})]})]})}function et("],
