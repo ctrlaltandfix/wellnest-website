@@ -197,7 +197,7 @@ P .db-routine-status, P .db-plan-status, P .db-med-slot-status, P .db-medpack-me
   border-radius: 999px;
 }
 P .db-brand-badge, P .db-pulse { background: var(--fc-lime); color: var(--fc-lime-ink); }
-P .db-tag-option[aria-pressed=true], P .db-tag-option.is-active, P .db-contact-category-pill.is-active, P .db-contact-category-pill[aria-pressed=true] {
+P .db-tag-option[aria-pressed=true], P .db-tag-option.is-active, P .db-tag-option.is-selected, P .db-contact-category-pill.is-active, P .db-contact-category-pill[aria-pressed=true] {
   background: var(--fc-lime);
   color: var(--fc-lime-ink);
 }

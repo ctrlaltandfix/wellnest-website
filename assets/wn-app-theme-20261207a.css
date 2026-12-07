@@ -177,7 +177,7 @@
   border-radius: 999px;
 }
 .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-brand-badge, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-pulse { background: var(--fc-lime); color: var(--fc-lime-ink); }
-.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option[aria-pressed=true], .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill[aria-pressed=true] {
+.db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option[aria-pressed=true], .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-tag-option.is-selected, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill.is-active, .db-beta.db-beta.db-beta.db-beta[data-theme=dark] .db-contact-category-pill[aria-pressed=true] {
   background: var(--fc-lime);
   color: var(--fc-lime-ink);
 }
