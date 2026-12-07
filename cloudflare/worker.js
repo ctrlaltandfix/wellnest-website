@@ -4632,7 +4632,7 @@ function accountRecordSource(source){
 async function accountRecordResponse(request,response,path){
  if(request.method!=='GET'||response.status!==200)return response;
  const dashboard=path==='/assets/dashboardbeta-calendar-20261107-wn2.js',entry=path==='/assets/index-calendar-20261117-wn3.js';if(!dashboard&&!entry)return response;
- const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1');
+ const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207');
  const out=new Response(next,response);out.headers.delete('ETag');out.headers.delete('Content-Length');out.headers.set('Cache-Control','no-cache');return out;
 }
 
@@ -5025,10 +5025,6 @@ function medicationScriptSource(source) {
     "className:`db-record-meta`,children:[e.freq&&",
     "className:`db-record-meta`,children:[(0,$.jsx)(`span`,{className:`db-chip`,children:wnMedicationScripts(e).length?`${wnMedicationScripts(e).length} eScript${wnMedicationScripts(e).length===1?``:`s`} attached`:`No eScript attached`}),e.needsNewScript&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#fff0cf`,color:`#714b00`},children:`New script needed`}),e.freq&&"
   ],
-  [
-    "e===`med`&&(0,$.jsxs)($.Fragment,{children:[",
-    "e===`med`&&(0,$.jsxs)($.Fragment,{children:[(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{htmlFor:`wn-new-script-needed`,style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{id:`wn-new-script-needed`,type:`checkbox`,checked:l.needsNewScript,onChange:e=>d(`needsNewScript`,e.target.checked),style:{width:`auto`}}),`New script needed`]}),(0,$.jsx)(`small`,{children:`Flag this medication as needing a new prescription. Untick when resolved.`})]}),"
-  ]
 ];
  for(const [before,after] of replacements) {
   if(!source.includes(before))throw new Error('Medication script transform no longer matches the dashboard');
@@ -5040,6 +5036,12 @@ function medicationScriptSource(source) {
 
 // Let users associate a medication with asthma care and independently include it
 // in the dashboard's daily medication check-off routine.
+const WN_MED_OPTIONS=String.raw`
+function WnMedOptions({values,set}) {
+ const options=[['includeInDailyRoutine','Daily routine','Show in your daily check-off'],['asthmaRelated','Asthma','Preventer, reliever or related medication'],['needsNewScript','Needs new script','Untick once you have the new prescription']];
+ return (0,$.jsxs)('div',{className:'db-field db-field-full',children:[(0,$.jsx)('label',{id:'wn-med-options',children:'Options'}),(0,$.jsx)('div',{className:'db-tag-picker',role:'group','aria-labelledby':'wn-med-options',children:options.map(([key,label,hint])=>{const on=key==='includeInDailyRoutine'?values[key]!==false:!!values[key];return (0,$.jsx)('button',{type:'button',id:'wn-med-'+key,className:'db-tag-option'+(on?' is-selected':''),'aria-pressed':on,title:hint,onClick:event=>{event.preventDefault();set(key,!on)},children:(on?'✓ ':'')+label},key)})})]});
+}
+`;
 function asthmaMedicationRoutineSource(source) {
  if(source.includes("function WnAsthmaMedicationRoutine("))return source;
  const replacements=[
@@ -5048,13 +5050,11 @@ function asthmaMedicationRoutineSource(source) {
   ["needsNewScript:!!t.needsNewScript,escriptCode:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,includeInDailyRoutine:t.includeInDailyRoutine!==false,escriptCode:"],
   ["onClick:()=>g(`routine`,e),children:e.charAt", "onClick:event=>{event.preventDefault();g(`routine`,e)},children:e.charAt"]
  ];
- const marker="children:[(0,$.jsx)(`label`,{children:`Medication Name *`})";
- const insert="(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.asthmaRelated,onChange:e=>d(`asthmaRelated`,e.target.checked),style:{width:`auto`}}),`Asthma-related medication`]}),(0,$.jsx)(`small`,{children:`Use this for asthma preventers, relievers or other related medication.`})]}),(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsxs)(`label`,{style:{display:`flex`,alignItems:`center`,gap:10},children:[(0,$.jsx)(`input`,{type:`checkbox`,checked:l.includeInDailyRoutine,onChange:e=>d(`includeInDailyRoutine`,e.target.checked),style:{width:`auto`}}),`Include in daily care routine`]}),(0,$.jsx)(`small`,{children:`Turn this off when the medication is no longer part of your daily asthma care.`})]}),";
- const cleanInsert=insert.split("className:`db-field db-field-full`").join("className:`db-field db-field-full`,style:{gridColumn:`1 / -1`}");
+ const marker="(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsx)(`label`,{children:`Daily Routine Slots (check off on dashboard)`})";
  if(source.split(marker).length!==2)return source;
- source=source.replace(marker,"children:["+cleanInsert);
+ source=source.replace(marker,"(0,$.jsx)(WnMedOptions,{values:l,set:d}),l.includeInDailyRoutine!==false&&(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsx)(`label`,{children:`Routine slots`})");
  for(const [before,after] of replacements){if(source.split(before).length!==2)return source;source=source.replace(before,after)}
- return source+"\nfunction WnAsthmaMedicationRoutine({med}) { return med?.asthmaRelated&&med?.includeInDailyRoutine!==false; }\n";
+ return source+"\nfunction WnAsthmaMedicationRoutine({med}) { return med?.asthmaRelated&&med?.includeInDailyRoutine!==false; }\n"+WN_MED_OPTIONS;
 }
 function wnMedicationScripts(med) {
  const scripts=Array.isArray(med.escripts)?med.escripts:[{code:med.escriptCode,photo:med.escriptPhoto,photoUri:med.escriptPhotoUri,photoUrl:med.escriptPhotoUrl}];

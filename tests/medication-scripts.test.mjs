@@ -55,24 +55,34 @@ test('flag merges alongside another device changing dosage',()=>{
  assert.equal(merged.meds[0].dose,'Updated dose');
  assert.equal(merged.meds[0].needsNewScript,true);
 });
-test('medication editor checkbox loads the flag and saves changes',()=>{
+test('medication editor option pills load the flags and save changes',()=>{
  const jsx=(type,props)=>({type,...props});
  const start=source.indexOf('function Xt('),end=source.indexOf('function ',start+9);
  let slots=[],cursor=0,saved;
  const K={useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value}];}};
- const context={K,$:{jsx,jsxs:jsx,Fragment:'fragment'},J:()=> '2026-11-14',Se:()=>[],Jt:init,qt:['morning'],Kt:[],s:'icon'};
+ const context={K,$:{jsx,jsxs:jsx,Fragment:'fragment'},WnMedOptions:null,J:()=> '2026-11-14',Se:()=>[],Jt:init,qt:['morning'],Kt:[],s:'icon'};
  const component=vm.runInNewContext('('+source.slice(start,end)+')',context);
  const props={kind:'med',initialData:{...legacy,escripts:[],needsNewScript:true},onClose(){},onSaveRecord:(_kind,form)=>{saved=form;}};
  const find=(node,predicate)=>{if(!node||typeof node!=='object')return; if(predicate(node))return node;for(const child of [node.children].flat(Infinity)){const found=find(child,predicate);if(found)return found;}};
- let tree=component(props);
- let checkbox=find(tree,n=>n.id==='wn-new-script-needed');
- assert.equal(checkbox.type,'checkbox');
- assert.equal(checkbox.checked,true);
- checkbox.onChange({target:{checked:false}});
- cursor=0;tree=component(props);
- assert.equal(find(tree,n=>n.id==='wn-new-script-needed').checked,false);
+ vm.runInNewContext('WnMedOptions='+source.slice(source.indexOf('function WnMedOptions('),source.indexOf('\n}\n',source.indexOf('function WnMedOptions('))+2),context);
+ const render=node=>{if(!node||typeof node!=='object')return node;if(typeof node.type==='function')return render(node.type(node));return {...node,children:[node.children].flat(Infinity).map(render)};};
+ let tree=render(component(props));
+ let pill=find(tree,n=>n.id==='wn-med-needsNewScript');
+ assert.equal(pill['aria-pressed'],true);
+ assert.equal(find(tree,n=>n.id==='wn-med-includeInDailyRoutine')['aria-pressed'],true);
+ assert.equal(find(tree,n=>n.id==='wn-med-asthmaRelated')['aria-pressed'],false);
+ assert.ok(!find(tree,n=>typeof n.children?.[0]==='string'&&/Flag this medication|Turn this off|Use this for asthma/.test(n.children[0])));
+ assert.ok(find(tree,n=>n.type==='label'&&n.children?.[0]==='Medication Name *'),'name label kept');
+ pill.onClick({preventDefault(){}});
+ cursor=0;tree=render(component(props));
+ assert.equal(find(tree,n=>n.id==='wn-med-needsNewScript')['aria-pressed'],false);
+ find(tree,n=>n.id==='wn-med-includeInDailyRoutine').onClick({preventDefault(){}});
+ cursor=0;tree=render(component(props));
+ assert.ok(!find(tree,n=>n.type==='label'&&n.children?.[0]==='Routine slots'),'slots hidden when not in routine');
  tree.onSubmit({preventDefault(){}});
  assert.equal(saved.needsNewScript,false);
+ assert.equal(saved.includeInDailyRoutine,false);
+ assert.deepEqual(save(legacy,saved).routine,[]);
  assert.equal(saved.escripts.length,0);
 });
 test('production response contains the controls, status, and cache refresh',async()=>{
@@ -80,8 +90,8 @@ test('production response contains the controls, status, and cache refresh',asyn
  const response=await worker.fetch(new Request('https://wellnest.services/assets/dashboardbeta-calendar-20261107-wn2.js'),env);
  const live=await response.text();
  assert.equal(response.status,200);
- assert.match(live,/checked:l.needsNewScript/);
- assert.match(live,/New script needed/);
+ assert.match(live,/WnMedOptions,\{values:l,set:d\}/);
+ assert.match(live,/Needs new script/);
  assert.match(live,/No eScript attached/);
  assert.match(live,/function WnAppointmentView\(/);
  assert.match(live,/function WnPainView\(/);
