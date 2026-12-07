@@ -5078,8 +5078,7 @@ function WnZoneMeds({meds=[],zone,group='asthma',title='Your medications: '}) {
  const [,flag,field]=WN_MED_GROUPS.find(([name])=>name===group);
  const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med[flag]&&!med.deleted&&!med._deleted&&(med[field]||[]).some(key=>keys.includes(key)));
  if(!list.length)return null;
- const activatable=zone!=='green'&&list.some(wnIsAsNeeded);
- return (0,$.jsxs)('div',{className:'db-asthma-zone-copy',style:{marginTop:10,paddingTop:10,borderTop:'1px solid rgba(127,127,127,.18)',display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:10},children:[(0,$.jsxs)('p',{style:{margin:0},children:[(0,$.jsx)('strong',{children:title}),list.map(med=>[med.name,med.dose].filter(Boolean).join(' ')).join(', ')]}),activatable&&(0,$.jsx)(WnUseToday,{meds:list,compact:true,label:zone==='amber'?'Start amber zone':zone==='red'?'Start red zone':'Use today'})]});
+ return (0,$.jsxs)('div',{className:'db-asthma-zone-copy',style:{marginTop:10,paddingTop:10,borderTop:'1px solid rgba(127,127,127,.18)',display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:10},children:[(0,$.jsxs)('p',{style:{margin:0},children:[(0,$.jsx)('strong',{children:title}),list.map(med=>[med.name,med.dose].filter(Boolean).join(' ')).join(', ')]})]});
 }
 function WnPainMeds({meds=[]}) {
  const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med.painRelated&&wnIsAsNeeded(med)&&!med.deleted&&!med._deleted);
