@@ -114,9 +114,7 @@ test('asthma medications record how they are used and link to action plan zones'
  assert.equal(ctx.label({asthmaRelated:true,asthmaUse:['amber','red']}),'Asthma · Amber zone + Red zone');
  assert.equal(ctx.label({asthmaUse:['amber']}),'');
  const meds=[{name:'Prednisone',dose:'25 mg',asthmaRelated:true,asthmaUse:['amber']},{name:'Symbicort',asthmaRelated:true,asthmaUse:['daily']},{name:'Lyrica',asthmaUse:['amber']}];
- assert.equal(ctx.Zone({meds,zone:'amber'}).children[0].children[1],'Prednisone 25 mg');
- assert.equal(ctx.Zone({meds,zone:'green'}).children[0].children[1],'Symbicort');
- assert.equal(ctx.Zone({meds,zone:'red'}),null);
+ for(const zone of ['green','amber','red'])assert.equal(ctx.Zone({meds,zone}),null,'zone cards no longer list medications');
 });
 test('chronic pain as-needed medications stay out of the daily routine until activated for today',()=>{
  const saved=save(legacy,{...legacy,escripts:[],painRelated:true,painUse:['flare'],includeInDailyRoutine:false,routine:['evening']});
