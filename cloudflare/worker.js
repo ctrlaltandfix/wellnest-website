@@ -4632,7 +4632,7 @@ function accountRecordSource(source){
 async function accountRecordResponse(request,response,path){
  if(request.method!=='GET'||response.status!==200)return response;
  const dashboard=path==='/assets/dashboardbeta-calendar-20261107-wn2.js',entry=path==='/assets/index-calendar-20261117-wn3.js';if(!dashboard&&!entry)return response;
- const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207b');
+ const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207c');
  const out=new Response(next,response);out.headers.delete('ETag');out.headers.delete('Content-Length');out.headers.set('Cache-Control','no-cache');return out;
 }
 
@@ -5034,60 +5034,95 @@ function medicationScriptSource(source) {
  return source+'\n'+wnMedicationScripts.toString();
 }
 
-// Let users associate a medication with asthma care and independently include it
-// in the dashboard's daily medication check-off routine.
 const WN_MED_OPTIONS=String.raw`
-const WN_ASTHMA_USES=[['daily','Daily preventer','Taken every day, even when well'],['as-needed','As needed','Reliever, used for symptoms'],['amber','Amber zone','Only when your action plan says you are not well (yellow/amber zone)'],['red','Red zone','Only in a severe flare or emergency']];
-function wnAsthmaUseLabel(med) {
- if(!med?.asthmaRelated)return '';
- const use=Array.isArray(med.asthmaUse)?med.asthmaUse:[];
- const labels=WN_ASTHMA_USES.filter(([key])=>use.includes(key)).map(([,label])=>label);
- return labels.length?'Asthma · '+labels.join(' + '):'Asthma';
+const WN_MED_USES={asthma:[['daily','Daily preventer','Taken every day, even when well'],['as-needed','As needed','Reliever, used for symptoms'],['amber','Amber zone','Only when your action plan says you are not well (yellow/amber zone)'],['red','Red zone','Only in a severe flare or emergency']],pain:[['daily','Daily','Taken every day'],['as-needed','As needed','For breakthrough pain'],['flare','During a flare','Only during a pain flare']]};
+const WN_MED_GROUPS=[['asthma','asthmaRelated','asthmaUse','Asthma','Asthma'],['pain','painRelated','painUse','Chronic pain','Pain']];
+function wnMedUseLabel(med) {
+ return WN_MED_GROUPS.filter(([,flag])=>med?.[flag]).map(([group,,field,,short])=>{const use=Array.isArray(med[field])?med[field]:[];const labels=WN_MED_USES[group].filter(([key])=>use.includes(key)).map(([,label])=>label);return labels.length?short+' · '+labels.join(' + '):short;}).join('  ·  ');
 }
-function WnZoneMeds({meds=[],zone}) {
- const keys=zone==='green'?['daily','as-needed']:[zone];
- const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med.asthmaRelated&&!med.deleted&&!med._deleted&&(med.asthmaUse||[]).some(key=>keys.includes(key)));
+function wnAsthmaUseLabel(med) { return wnMedUseLabel(med); }
+function wnSlotNow() { const h=new Date().getHours(); return h<12?'morning':h<17?'afternoon':h<21?'evening':'night'; }
+function wnIsAsNeeded(med) { return !!med&&med.includeInDailyRoutine===false; }
+function wnActiveToday(med) { return wnIsAsNeeded(med)&&med.activeOn===J(); }
+function wnActiveMeds(meds) {
+ return (Array.isArray(meds)?meds:[]).map(med=>{
+  if(!wnIsAsNeeded(med))return med;
+  if(med.activeOn!==J())return Array.isArray(med.routine)&&med.routine.length?{...med,routine:[]}:med;
+  const slots=Array.isArray(med.activeSlots)&&med.activeSlots.length?med.activeSlots:[wnSlotNow()];
+  return {...med,routine:slots};
+ });
+}
+function wnSetActive(ids,on) {
+ const today=J();
+ Z(q.meds,X(q.meds).map(med=>!ids.includes(med.id)?med:on?{...med,activeOn:today,activeSlots:Array.isArray(med.asNeededSlots)&&med.asNeededSlots.length?med.asNeededSlots:[wnSlotNow()]}:{...med,activeOn:''}));
+}
+function WnUseToday({meds=[],label='Use today',compact=false}) {
+ const list=meds.filter(wnIsAsNeeded);
  if(!list.length)return null;
- return (0,$.jsxs)('p',{className:'db-asthma-zone-copy',style:{marginTop:10,paddingTop:10,borderTop:'1px solid rgba(0,0,0,.08)'},children:[(0,$.jsx)('strong',{children:'Your medications: '}),list.map(med=>[med.name,med.dose].filter(Boolean).join(' ')).join(', ')]});
+ const on=list.every(wnActiveToday);
+ return (0,$.jsx)('button',{type:'button',className:on?'db-btn-dark':'db-btn-outline','aria-pressed':on,title:on?'In today’s routine — tap to remove':'Add to today’s medication check-off',style:compact?{minHeight:34,padding:'6px 14px',fontSize:13}:undefined,onClick:()=>wnSetActive(list.map(med=>med.id),!on),children:on?'✓ Active today':label});
+}
+function WnZoneMeds({meds=[],zone,group='asthma',title='Your medications: '}) {
+ const keys=zone==='green'?['daily','as-needed']:zone==='pain'?['as-needed','flare']:[zone];
+ const [,flag,field]=WN_MED_GROUPS.find(([name])=>name===group);
+ const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med[flag]&&!med.deleted&&!med._deleted&&(med[field]||[]).some(key=>keys.includes(key)));
+ if(!list.length)return null;
+ const activatable=zone!=='green'&&list.some(wnIsAsNeeded);
+ return (0,$.jsxs)('div',{className:'db-asthma-zone-copy',style:{marginTop:10,paddingTop:10,borderTop:'1px solid rgba(127,127,127,.18)',display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:10},children:[(0,$.jsxs)('p',{style:{margin:0},children:[(0,$.jsx)('strong',{children:title}),list.map(med=>[med.name,med.dose].filter(Boolean).join(' ')).join(', ')]}),activatable&&(0,$.jsx)(WnUseToday,{meds:list,compact:true,label:zone==='amber'?'Start amber zone':zone==='red'?'Start red zone':'Use today'})]});
+}
+function WnPainMeds({meds=[]}) {
+ const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med.painRelated&&wnIsAsNeeded(med)&&!med.deleted&&!med._deleted);
+ if(!list.length)return null;
+ return (0,$.jsxs)('div',{className:'db-stat-card',style:{marginBottom:20,display:'grid',gap:12},children:[(0,$.jsx)('span',{className:'db-stat-label',children:'As-needed pain medications'}),list.map(med=>(0,$.jsxs)('div',{style:{display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:10},children:[(0,$.jsxs)('span',{children:[(0,$.jsx)('strong',{children:med.name}),med.dose?' · '+med.dose:'',(0,$.jsx)('span',{style:{opacity:.7},children:' — '+wnMedUseLabel(med).replace(/^Pain · /,'')})]}),(0,$.jsx)(WnUseToday,{meds:[med],compact:true})]},med.id))]});
 }
 function WnMedOptions({values,set}) {
- const options=[['includeInDailyRoutine','Daily routine','Show in your daily check-off'],['asthmaRelated','Asthma','Preventer, reliever or action plan medication'],['needsNewScript','Needs new script','Untick once you have the new prescription']];
- const use=Array.isArray(values.asthmaUse)?values.asthmaUse:[];
+ const options=[['includeInDailyRoutine','Daily routine','Show in your daily check-off'],['asthmaRelated','Asthma','Preventer, reliever or action plan medication'],['painRelated','Chronic pain','Daily, as needed or flare medication'],['needsNewScript','Needs new script','Untick once you have the new prescription']];
  const pill=(id,on,label,hint,onClick)=>(0,$.jsx)('button',{type:'button',id,className:'db-tag-option'+(on?' is-selected':''),'aria-pressed':on,title:hint,onClick:event=>{event.preventDefault();onClick()},children:(on?'✓ ':'')+label},id);
- const chooseUse=key=>{
-  const zones=['amber','red'];
+ const uses=(group,field)=>{const [,flag]=WN_MED_GROUPS.find(([name])=>name===group);return values[flag]&&Array.isArray(values[field])?values[field]:[];};
+ const chooseUse=(group,field,key)=>{
+  const use=uses(group,field),zones=['amber','red'];
   let next;
   if(use.includes(key))next=use.filter(item=>item!==key);
   else if(zones.includes(key))next=[...use.filter(item=>zones.includes(item)),key];
   else next=[key];
-  set('asthmaUse',next);
-  if(next.length)set('includeInDailyRoutine',next.includes('daily'));
-  const auto=['','Once daily','As needed','When in amber zone','When in red zone','When in amber or red zone'];
-  if(next.length&&auto.includes(values.freq||''))set('freq',next.includes('daily')?'Once daily':next.includes('as-needed')?'As needed':next.length===2?'When in amber or red zone':'When in '+next[0]+' zone');
+  set(field,next);
+  const all=[...next,...WN_MED_GROUPS.filter(([name,,other])=>other!==field).flatMap(([name,,other])=>uses(name,other))];
+  if(all.length)set('includeInDailyRoutine',all.includes('daily'));
+  const auto=['','Once daily','As needed','When in amber zone','When in red zone','When in amber or red zone','During a flare'];
+  if(all.length&&auto.includes(values.freq||''))set('freq',all.includes('daily')?'Once daily':all.includes('as-needed')?'As needed':next.includes('flare')?'During a flare':next.length===2?'When in amber or red zone':next.length?'When in '+next[0]+' zone':'As needed');
  };
  return (0,$.jsxs)($.Fragment,{children:[
   (0,$.jsxs)('div',{className:'db-field db-field-full',children:[(0,$.jsx)('label',{id:'wn-med-options',children:'Options'}),(0,$.jsx)('div',{className:'db-tag-picker',role:'group','aria-labelledby':'wn-med-options',children:options.map(([key,label,hint])=>{const on=key==='includeInDailyRoutine'?values[key]!==false:!!values[key];return pill('wn-med-'+key,on,label,hint,()=>set(key,!on))})})]}),
-  values.asthmaRelated&&(0,$.jsxs)('div',{className:'db-field db-field-full',children:[(0,$.jsx)('label',{id:'wn-med-asthma-use',children:'When is it used?'}),(0,$.jsx)('div',{className:'db-tag-picker',role:'group','aria-labelledby':'wn-med-asthma-use',children:WN_ASTHMA_USES.map(([key,label,hint])=>pill('wn-med-use-'+key,use.includes(key),label,hint,()=>chooseUse(key)))})]})
+  ...WN_MED_GROUPS.map(([group,flag,field,title])=>values[flag]&&(0,$.jsxs)('div',{className:'db-field db-field-full',children:[(0,$.jsx)('label',{id:'wn-med-'+group+'-use',children:title+': when is it used?'}),(0,$.jsx)('div',{className:'db-tag-picker',role:'group','aria-labelledby':'wn-med-'+group+'-use',children:WN_MED_USES[group].map(([key,label,hint])=>pill((group==='asthma'?'wn-med-use-':'wn-med-pain-')+key,uses(group,field).includes(key),label,hint,()=>chooseUse(group,field,key)))})]},group))
  ]});
 }
 `;
+// Let users tag medications for asthma or chronic pain, record how each is used,
+// and keep as-needed medications out of the daily check-off until activated.
 function asthmaMedicationRoutineSource(source) {
  if(source.includes("function WnAsthmaMedicationRoutine("))return source;
+ const fields="asthmaRelated:!!t.asthmaRelated,asthmaUse:t.asthmaRelated&&Array.isArray(t.asthmaUse)?t.asthmaUse:[],painRelated:!!t.painRelated,painUse:t.painRelated&&Array.isArray(t.painUse)?t.painUse:[],includeInDailyRoutine:t.includeInDailyRoutine!==false";
  const replacements=[
-  ["needsNewScript:!!t.needsNewScript,title:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,asthmaUse:Array.isArray(t.asthmaUse)?t.asthmaUse:[],includeInDailyRoutine:t.includeInDailyRoutine!==false,title:"],
-  ["routine:t.routine||[],pharmacy:t.pharmacy||``,repeats:", "routine:t.includeInDailyRoutine===false?[]:t.routine||[],pharmacy:t.pharmacy||``,repeats:"],
-  ["needsNewScript:!!t.needsNewScript,escriptCode:", "needsNewScript:!!t.needsNewScript,asthmaRelated:!!t.asthmaRelated,asthmaUse:t.asthmaRelated&&Array.isArray(t.asthmaUse)?t.asthmaUse:[],includeInDailyRoutine:t.includeInDailyRoutine!==false,escriptCode:"],
+  ["needsNewScript:!!t.needsNewScript,title:", "needsNewScript:!!t.needsNewScript,"+fields+",title:"],
+  ["routine:Array.isArray(t.routine)?t.routine:[],escripts:Jt(t)", "routine:t.includeInDailyRoutine===false&&Array.isArray(t.asNeededSlots)?t.asNeededSlots:Array.isArray(t.routine)?t.routine:[],escripts:Jt(t)"],
+  ["routine:t.routine||[],pharmacy:t.pharmacy||``,repeats:", "routine:t.includeInDailyRoutine===false?[]:t.routine||[],asNeededSlots:t.includeInDailyRoutine===false?t.routine||[]:[],pharmacy:t.pharmacy||``,repeats:"],
+  ["needsNewScript:!!t.needsNewScript,escriptCode:", "needsNewScript:!!t.needsNewScript,"+fields+",escriptCode:"],
+  ["meds:X(q.meds),medlog:", "meds:wnActiveMeds(X(q.meds)),medlog:"],
   ["function Qe({asthmaLogs:e,asthmaPlan:t,", "function Qe({asthmaLogs:e,asthmaPlan:t,meds:wnMeds=[],"],
   ["(Qe,{asthmaLogs:a.asthma,", "(Qe,{meds:a.meds,asthmaLogs:a.asthma,"],
+  ["function Ze({painLogs:e,", "function Ze({meds:wnMeds=[],painLogs:e,"],
+  ["(Ze,{painLogs:a.pain,", "(Ze,{meds:a.meds,painLogs:a.pain,"],
+  ["`Log pain entry`,(0,$.jsx)(`span`,{className:`db-btn-dark-circle`,children:(0,$.jsx)(c,{size:15})})]})]}),", "`Log pain entry`,(0,$.jsx)(`span`,{className:`db-btn-dark-circle`,children:(0,$.jsx)(c,{size:15})})]})]}),(0,$.jsx)(WnPainMeds,{meds:wnMeds}),"],
   ["t?.greenReliever||`As needed for symptoms`]})", "t?.greenReliever||`As needed for symptoms`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`green`})"],
   ["t?.amberReliever||`Increase reliever & monitor`]})", "t?.amberReliever||`Increase reliever & monitor`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`amber`})"],
   ["t?.redPrednisolone||`Contact doctor today / Call 000`]})", "t?.redPrednisolone||`Contact doctor today / Call 000`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})"],
-  ["children:`New script needed`}),e.freq&&", "children:`New script needed`}),wnAsthmaUseLabel(e)&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#e3f3f8`,color:`#1f5a74`},children:wnAsthmaUseLabel(e)}),e.freq&&"],
+  ["children:`New script needed`}),e.freq&&", "children:`New script needed`}),wnMedUseLabel(e)&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#e3f3f8`,color:`#1f5a74`},children:wnMedUseLabel(e)}),e.freq&&"],
+  ["className:`db-record-actions`,children:[(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})", "className:`db-record-actions`,children:[(0,$.jsx)(WnUseToday,{meds:[e]}),(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})"],
   ["onClick:()=>g(`routine`,e),children:e.charAt", "onClick:event=>{event.preventDefault();g(`routine`,e)},children:e.charAt"]
  ];
  const marker="(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsx)(`label`,{children:`Daily Routine Slots (check off on dashboard)`})";
  if(source.split(marker).length!==2)return source;
- source=source.replace(marker,"(0,$.jsx)(WnMedOptions,{values:l,set:d}),l.includeInDailyRoutine!==false&&(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsx)(`label`,{children:`Routine slots`})");
+ source=source.replace(marker,"(0,$.jsx)(WnMedOptions,{values:l,set:d}),(0,$.jsxs)(`div`,{className:`db-field db-field-full`,children:[(0,$.jsx)(`label`,{children:l.includeInDailyRoutine!==false?`Routine slots`:`Check-off slot when activated`})");
  for(const [before,after] of replacements){if(source.split(before).length!==2)return source;source=source.replace(before,after)}
  return source+"\nfunction WnAsthmaMedicationRoutine({med}) { return med?.asthmaRelated&&med?.includeInDailyRoutine!==false; }\n"+WN_MED_OPTIONS;
 }
