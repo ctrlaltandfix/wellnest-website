@@ -167,7 +167,7 @@ test('condition sections list their medications; zone frequencies are hidden; ch
  assert.equal(ctx.start({...pred,asthmaUse:['red']}),'Start red zone');
  assert.equal(ctx.start({...pred,asthmaRelated:false,painRelated:true,painUse:['flare']}),'Start flare');
  const daily={id:'v',name:'Pregabalin',painRelated:true,painUse:['daily'],routine:['morning']};
- assert.equal(ctx.list({meds:[pred,daily],group:'asthma'}).children[1].length,1,'asthma lists only asthma medications');
- assert.equal(ctx.list({meds:[pred,daily],group:'pain'}).children[1].length,1,'pain lists only pain medications');
+ assert.equal(ctx.list({meds:[pred,daily],group:'asthma'}).children[1].children.length,1,'asthma lists only asthma medications');
+ assert.equal(ctx.list({meds:[pred,daily],group:'pain'}).children[1].children.length,1,'pain lists only pain medications');
  assert.equal(ctx.list({meds:[daily],group:'asthma'}),null);
 });

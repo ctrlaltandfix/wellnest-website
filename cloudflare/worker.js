@@ -5092,12 +5092,13 @@ function WnConditionMeds({meds=[],group}) {
  const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med[flag]&&!med.deleted&&!med._deleted);
  if(!list.length)return null;
  const order=['morning','afternoon','evening','night'];
- return (0,$.jsxs)('section',{className:'db-stat-card wn-condition-meds','aria-label':title+' medications',style:{marginBottom:20,display:'grid',gap:12},children:[(0,$.jsx)('span',{className:'db-stat-label',children:title+' medications'}),list.map(med=>{
+ const pill=(0,$.jsx)('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:(0,$.jsx)('path',{d:'M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z M8.5 8.5l7 7'})});
+ return (0,$.jsxs)('section',{className:'wn-condition-meds','aria-label':title+' medications',style:{marginBottom:20},children:[(0,$.jsx)('span',{className:'db-stat-label',style:{display:'block',margin:'0 0 10px'},children:title+' medications'}),(0,$.jsx)('div',{className:'db-list',children:list.map(med=>{
   const use=(Array.isArray(med[field])?med[field]:[]).map(key=>(WN_MED_USES[group].find(([name])=>name===key)||[])[1]).filter(Boolean).join(' + ');
   const slots=[...wnSlots(med)].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(slot=>slot.charAt(0).toUpperCase()+slot.slice(1));
   const waiting=wnIsAsNeeded(med)&&!wnActiveToday(med);
-  return (0,$.jsxs)('div',{style:{display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:10},children:[(0,$.jsxs)('span',{children:[(0,$.jsx)('strong',{children:med.name}),med.dose?' · '+med.dose:'',use?(0,$.jsx)('span',{style:{opacity:.75},children:' — '+use}):null,slots.length?(0,$.jsx)('span',{style:{display:'block',fontSize:13,opacity:.7,marginTop:2},children:slots.join(', ')+(waiting?' · when started':'')}):null]}),(0,$.jsx)(WnUseToday,{meds:[med],compact:true})]},med.id);
- })]});
+  return (0,$.jsxs)('div',{className:'db-record-row',children:[(0,$.jsxs)('div',{className:'db-record-left',children:[(0,$.jsx)('div',{className:'db-record-badge db-med-icon',children:pill}),(0,$.jsxs)('div',{children:[(0,$.jsxs)('h4',{className:'db-record-title',children:[med.name,med.dose?' · '+med.dose:'']}),(0,$.jsxs)('div',{className:'db-record-meta',children:[use&&(0,$.jsx)('span',{className:'db-chip',children:use}),slots.length>0&&(0,$.jsx)('span',{className:'db-chip',children:slots.join(', ')+(waiting?' · when started':'')})]})]})]}),(0,$.jsx)('div',{className:'db-record-actions',children:(0,$.jsx)(WnUseToday,{meds:[med]})})]},med.id);
+ })})]});
 }
 function WnMedOptions({values,set}) {
  const options=[['includeInDailyRoutine','Daily routine','Show in your daily check-off'],['asthmaRelated','Asthma','Preventer, reliever or action plan medication'],['painRelated','Chronic pain','Daily, as needed or flare medication'],['needsNewScript','Needs new script','Untick once you have the new prescription']];
