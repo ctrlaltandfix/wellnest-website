@@ -134,6 +134,8 @@ test('chronic pain as-needed medications stay out of the daily routine until act
  assert.equal(written[0].activeOn,'2026-12-07');
  assert.deepEqual(ctx.active(store['wn-meds'])[0].routine,['evening']);
  assert.deepEqual(ctx.active(store['wn-meds'])[1].routine,['morning']);
+ store['wn-meds'][0]={...store['wn-meds'][0],asNeededSlots:['morning']};
+ assert.deepEqual(ctx.active(store['wn-meds'])[0].routine,['morning'],'slot edited after activation wins');
  ctx.J=()=>'2026-12-08';
  assert.deepEqual(ctx.active(store['wn-meds'])[0].routine,[],'expires the next day');
  ctx.J=()=>'2026-12-07';ctx.setActive(['m1'],false);
