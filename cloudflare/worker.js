@@ -4632,7 +4632,7 @@ function accountRecordSource(source){
 async function accountRecordResponse(request,response,path){
  if(request.method!=='GET'||response.status!==200)return response;
  const dashboard=path==='/assets/dashboardbeta-calendar-20261107-wn2.js',entry=path==='/assets/index-calendar-20261117-wn3.js';if(!dashboard&&!entry)return response;
- const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207e');
+ const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261208-painhead');
  const out=new Response(next,response);out.headers.delete('ETag');out.headers.delete('Content-Length');out.headers.set('Cache-Control','no-cache');return out;
 }
 
@@ -5089,7 +5089,8 @@ function WnPainMeds({meds=[]}) {
 }
 // Every medication tagged for a condition, listed in that condition's section.
 function WnConditionMeds({meds=[],group}) {
- const [,flag,field,title]=WN_MED_GROUPS.find(([name])=>name===group);
+ const [,flag,field,groupTitle]=WN_MED_GROUPS.find(([name])=>name===group);
+ const title=group==='pain'?'Pain':groupTitle;
  const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med[flag]&&!med.deleted&&!med._deleted);
  if(!list.length)return null;
  const order=['morning','afternoon','evening','night'];
