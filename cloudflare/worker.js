@@ -4632,7 +4632,7 @@ function accountRecordSource(source){
 async function accountRecordResponse(request,response,path){
  if(request.method!=='GET'||response.status!==200)return response;
  const dashboard=path==='/assets/dashboardbeta-calendar-20261107-wn2.js',entry=path==='/assets/index-calendar-20261117-wn3.js';if(!dashboard&&!entry)return response;
- const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207d');
+ const text=dashboard?careCircleSource(medicationScriptSource(await response.text())):await response.text(),next=dashboard?printReportsSource(polishedCustomisationSource(settingsBackupControlsSource(compactSettingsSource(epilepsyViewSource(asthmaViewSource(painViewSource(appointmentViewSource(appointmentContactSource(appointmentWidgetSyncSource(safeSyncSource(accountRecordSource(text)))))))))))):text.split('&dosemerge=20261112').join('&dosemerge=20261112&recordmerge=20261112&safe=3&apptsync=1&apptcontact=1&apptview=1&painview=1&asthmaview=1&epilepsyview=1&compactsettings=1&backupcontrols=1&medscripts=20261114&carecircle=20261116-header&printreports=20261116-quiet&reportdesign=20261117&carecircletitle=1&medoptions=20261207e');
  const out=new Response(next,response);out.headers.delete('ETag');out.headers.delete('Content-Length');out.headers.set('Cache-Control','no-cache');return out;
 }
 
@@ -5041,7 +5041,7 @@ function wnMedUseLabel(med) {
  return WN_MED_GROUPS.filter(([,flag])=>med?.[flag]).map(([group,,field,,short])=>{const use=Array.isArray(med[field])?med[field]:[];const labels=WN_MED_USES[group].filter(([key])=>use.includes(key)).map(([,label])=>label);return labels.length?short+' · '+labels.join(' + '):short;}).join('  ·  ');
 }
 function wnAsthmaUseLabel(med) { return wnMedUseLabel(med); }
-function wnSlotNow() { const h=new Date().getHours(); return h<12?'morning':h<17?'afternoon':h<21?'evening':'night'; }
+function wnSlotNow() { const h=new Date().getHours(); return h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':h>=17&&h<21?'evening':'night'; }
 function wnIsAsNeeded(med) { return !!med&&med.includeInDailyRoutine===false; }
 function wnActiveToday(med) { return wnIsAsNeeded(med)&&med.activeOn===J(); }
 function wnActiveMeds(meds) {
@@ -5049,7 +5049,10 @@ function wnActiveMeds(meds) {
   if(!wnIsAsNeeded(med))return med;
   if(med.activeOn!==J())return Array.isArray(med.routine)&&med.routine.length?{...med,routine:[]}:med;
   const slots=Array.isArray(med.asNeededSlots)&&med.asNeededSlots.length?med.asNeededSlots:Array.isArray(med.activeSlots)&&med.activeSlots.length?med.activeSlots:[wnSlotNow()];
-  return {...med,routine:slots};
+  // Activated after its chosen slot(s) have passed today: also show it in the current slot so it is not missed.
+ const order=['morning','afternoon','evening','night'],now=wnSlotNow();
+ const pending=slots.some(slot=>order.indexOf(slot)>=order.indexOf(now));
+ return {...med,routine:pending?slots:[...slots,now]};
  });
 }
 function wnSetActive(ids,on) {
