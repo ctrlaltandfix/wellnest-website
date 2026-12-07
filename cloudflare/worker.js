@@ -5093,7 +5093,7 @@ function WnConditionMeds({meds=[],group}) {
  if(!list.length)return null;
  const order=['morning','afternoon','evening','night'];
  const pill=(0,$.jsx)('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:(0,$.jsx)('path',{d:'M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z M8.5 8.5l7 7'})});
- return (0,$.jsxs)('section',{className:'wn-condition-meds','aria-label':title+' medications',style:{marginBottom:20},children:[(0,$.jsx)('span',{className:'db-stat-label',style:{display:'block',margin:'0 0 10px'},children:title+' medications'}),(0,$.jsx)('div',{className:'db-list',children:list.map(med=>{
+ return (0,$.jsxs)('section',{className:'wn-condition-meds','aria-label':title+' medications',style:{marginBottom:36,paddingBottom:28,borderBottom:'1px solid rgba(127,127,127,.22)'},children:[(0,$.jsx)('span',{className:'db-stat-label',style:{display:'block',margin:'0 0 10px'},children:title+' medications'}),(0,$.jsx)('div',{className:'db-list',children:list.map(med=>{
   const use=(Array.isArray(med[field])?med[field]:[]).map(key=>(WN_MED_USES[group].find(([name])=>name===key)||[])[1]).filter(Boolean).join(' + ');
   const slots=[...wnSlots(med)].sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(slot=>slot.charAt(0).toUpperCase()+slot.slice(1));
   const waiting=wnIsAsNeeded(med)&&!wnActiveToday(med);
@@ -5141,7 +5141,7 @@ function asthmaMedicationRoutineSource(source) {
   ["t?.greenReliever||`As needed for symptoms`]})", "t?.greenReliever||`As needed for symptoms`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`green`})"],
   ["t?.amberReliever||`Increase reliever & monitor`]})", "t?.amberReliever||`Increase reliever & monitor`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`amber`})"],
   ["t?.redPrednisolone||`Contact doctor today / Call 000`]})", "t?.redPrednisolone||`Contact doctor today / Call 000`]}),(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})"],
-  ["(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),", "(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`asthma`}),"],
+  ["(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),", "(0,$.jsx)(WnZoneMeds,{meds:wnMeds,zone:`red`})]})]}),(0,$.jsx)(WnConditionMeds,{meds:wnMeds,group:`asthma`}),u.length>0&&wnMeds.some(m=>m&&m.asthmaRelated&&!m.deleted&&!m._deleted)&&(0,$.jsx)(`span`,{className:`db-stat-label`,style:{display:`block`,margin:`0 0 10px`},children:`Asthma entries`}),"],
   ["children:`New script needed`}),e.freq&&", "children:`New script needed`}),wnMedUseLabel(e)&&(0,$.jsx)(`span`,{className:`db-chip`,style:{background:`#e3f3f8`,color:`#1f5a74`},children:wnMedUseLabel(e)}),e.freq&&"],
   ["className:`db-record-actions`,children:[(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})", "className:`db-record-actions`,children:[(0,$.jsx)(WnUseToday,{meds:[e]}),(0,$.jsxs)(`button`,{type:`button`,className:`db-btn-outline`,onClick:()=>m(e),children:[(0,$.jsx)(se,{size:14}),` View`]})"],
   ["onClick:()=>g(`routine`,e),children:e.charAt", "onClick:event=>{event.preventDefault();g(`routine`,e)},children:e.charAt"],
