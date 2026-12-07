@@ -5074,6 +5074,7 @@ function WnUseToday({meds=[],label,compact=false}) {
  return (0,$.jsx)('button',{type:'button',className:on?'db-btn-dark':'db-btn-outline','aria-pressed':on,title:on?'In today’s routine — tap to remove':'Add to today’s medication check-off',style:compact?{minHeight:34,padding:'6px 14px',fontSize:13}:undefined,onClick:()=>wnSetActive(list.map(med=>med.id),!on),children:on?'✓ Active today':label});
 }
 function WnZoneMeds({meds=[],zone,group='asthma',title='Your medications: '}) {
+ return null; // Zone cards no longer list medications; the Asthma medications card does.
  const keys=zone==='green'?['daily','as-needed']:zone==='pain'?['as-needed','flare']:[zone];
  const [,flag,field]=WN_MED_GROUPS.find(([name])=>name===group);
  const list=(Array.isArray(meds)?meds:[]).filter(med=>med&&med[flag]&&!med.deleted&&!med._deleted&&(med[field]||[]).some(key=>keys.includes(key)));
