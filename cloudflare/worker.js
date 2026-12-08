@@ -2935,7 +2935,6 @@ var APP_ROUTES = /* @__PURE__ */ new Set([
   "epilepsy",
   "exercises",
   "expenses",
-  "free-symptom-diary-template",
   "growth",
   "login",
   "medications",
@@ -2944,8 +2943,8 @@ var APP_ROUTES = /* @__PURE__ */ new Set([
   "settings",
   "start"
 ]);
-var PUBLIC_APP_ROUTES = /* @__PURE__ */ new Set(["free-symptom-diary-template"]);
 var LEGACY = {
+  "/free-symptom-diary-template": "/symptom-diary-guide",
   "/home": "/",
   "/landing": "/",
   "/careteam": "/care-circle",
@@ -3125,7 +3124,7 @@ var worker_default = {
     const route = url.pathname.replace(/\/+$/, "").split("/")[1] || "";
     if (res.status === 404 && APP_ROUTES.has(route)) {
       res = new Response(res.body, { status: 200, headers: res.headers });
-      if (!PUBLIC_APP_ROUTES.has(route)) res.headers.set("X-Robots-Tag", "noindex");
+      res.headers.set("X-Robots-Tag", "noindex");
     }
     if (res.status === 200 && /\.txt$/i.test(url.pathname) && !/charset/i.test(res.headers.get("Content-Type") || "")) {
       res = new Response(res.body, res);
