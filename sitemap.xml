@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://wellnest.services/symptom-diary-guide</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://wellnest.services/symptom-diary-template.png</image:loc></image:image>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://wellnest.services/pain-scale-chart</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://wellnest.services/pain-scale-chart-0-10.png</image:loc></image:image>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

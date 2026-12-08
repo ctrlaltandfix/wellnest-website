@@ -43,8 +43,8 @@ test('app-only pages answer 200; private ones stay out of search results', async
   assert.equal(dash.status, 200);
   assert.equal(dash.headers.get('X-Robots-Tag'), 'noindex');
   const tpl = await worker.fetch(new Request('https://wellnest.services/free-symptom-diary-template'), env);
-  assert.equal(tpl.status, 200);
-  assert.equal(tpl.headers.get('X-Robots-Tag'), null);
+  assert.equal(tpl.status, 301);
+  assert.equal(tpl.headers.get('Location'), 'https://wellnest.services/symptom-diary-guide');
   assert.equal((await worker.fetch(new Request('https://wellnest.services/no-such-page'), env)).status, 404);
   const dev = await worker.fetch(new Request('https://wellnest.example.workers.dev/about'), env);
   assert.equal(dev.headers.get('X-Robots-Tag'), 'noindex');   // duplicate host kept out of search
