@@ -48,7 +48,7 @@
 .wn-ribbon-card .hb-kicker { color: #2f7fae; }
 .wn-ribbon-card .hb-kicker-line { background: #4aa3d6; }
 .wn-ribbon-card h2 {
-  margin: 14px 0 16px; color: #12352b;
+  margin: 0 0 16px; color: #12352b;
   font-family: "Bricolage Grotesque", Geist, sans-serif; font-weight: 600;
   font-size: clamp(30px, 3.6vw, 46px); line-height: 1.04; letter-spacing: -0.035em;
 }
@@ -82,7 +82,6 @@
     section.setAttribute('aria-labelledby', 'wn-ribbon-title');
     section.innerHTML = `<div class="hb-container"><article class="wn-ribbon-card">
 <div class="wn-ribbon-copy">
-<span class="hb-kicker"><span class="hb-kicker-line"></span>OUR LIGHT BLUE RIBBON</span>
 <h2 id="wn-ribbon-title">A small ribbon for <em>an ongoing story.</em></h2>
 <p>Awareness ribbon guides list light blue for chronic illness: conditions that stay with you for months or years, and that the people around you often can’t see.</p>
 <p>We wear it beside our name for everyone living with a chronic health condition, and for the carers and clinicians who walk alongside them. It’s a quiet reminder that what you manage every day is real, and that you don’t have to manage it alone.</p>
