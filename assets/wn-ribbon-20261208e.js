@@ -72,6 +72,29 @@
   .wn-ribbon-art-icon { width: 58px; height: 78px; }
   .wn-ribbon-card p { font-size: 16px; }
 }
+.wn-founder-section { background: #eaf2ec; padding: 8px 0 20px; scroll-margin-top: 96px; }
+.wn-founder-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center;
+  padding: 40px 48px; border-radius: 28px; background: #ffffff; border: 1px solid #d5e6da; color: #12352b;
+}
+.wn-founder-photo {
+  width: 190px; height: 190px; border-radius: 50%; padding: 6px; flex: none;
+  background: linear-gradient(140deg, #9fd8f7, #d8fb96);
+  box-shadow: 0 14px 34px rgba(18, 53, 43, 0.14);
+}
+.wn-founder-photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-sizing: border-box; }
+.wn-founder-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.wn-founder-name strong { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.wn-founder-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.wn-founder-card p { margin: 0 0 12px; max-width: 720px; font-size: 17px; line-height: 1.6; color: #3c5a51; }
+.wn-founder-card p:last-child { margin-bottom: 0; }
+.wn-ribbon-section { padding-top: 0 !important; }
+@media (max-width: 760px) {
+  .wn-founder-section { padding: 4px 0 16px; }
+  .wn-founder-card { grid-template-columns: 1fr; gap: 20px; padding: 30px 24px; border-radius: 22px; }
+  .wn-founder-photo { width: 132px; height: 132px; padding: 5px; }
+  .wn-founder-card p { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { .wn-ribbon-tip { transition: none; } }
 `;
 
@@ -89,6 +112,23 @@
 <p class="wn-ribbon-note">Light blue is also worn for other causes, including Addison’s disease, Graves’ disease, lymphoedema and prostate cancer.</p>
 </div>
 <div class="wn-ribbon-art" aria-hidden="true">${ribbon('wn-ribbon-art-icon')}</div>
+</article></div>`;
+    return section;
+  };
+
+  const IMG_BASE = location.pathname.startsWith('/wellnest-website/') ? '/wellnest-website' : '';
+  const buildFounder = () => {
+    const section = document.createElement('section');
+    section.id = 'wn-founder';
+    section.className = 'wn-founder-section';
+    section.setAttribute('aria-labelledby', 'wn-founder-title');
+    section.innerHTML = `<div class="hb-container"><article class="wn-founder-card">
+<div class="wn-founder-photo"><img src="${IMG_BASE}/landing/founder-cg.webp" alt="CG, founder of WellNest" width="480" height="480" loading="lazy" decoding="async"></div>
+<div class="wn-founder-copy">
+<h2 class="wn-founder-name" id="wn-founder-title"><strong>Hi, I’m CG.</strong><span>Founder, WellNest</span></h2>
+<p>WellNest began as CRPSense, a small app for keeping track of CRPS. It grew into a home for the everyday details of chronic health: pain and flares, asthma, seizures, medications and appointments.</p>
+<p>I built it because so much of living with an ongoing condition is remembering: what happened, when it started and what helped, by the time you’re sitting in front of your doctor. WellNest is the calm, private place to keep it all, so you can spend less time remembering and more time being understood.</p>
+</div>
 </article></div>`;
     return section;
   };
@@ -140,6 +180,9 @@
     if (!document.getElementById('wn-ribbon')) {
       const anchor = document.getElementById('hb-conditions');
       if (anchor) anchor.after(buildCard());
+    }
+    if (!document.getElementById('wn-founder')) {
+      document.getElementById('wn-ribbon')?.before(buildFounder());
     }
     const brand = document.querySelector('.hb-header .hb-brand');
     const nav = brand?.parentElement;
