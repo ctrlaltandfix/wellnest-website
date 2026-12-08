@@ -97,8 +97,8 @@
     const a = document.createElement('a');
     a.className = 'wn-ribbon-hit';
     a.href = '#wn-ribbon';
-    a.setAttribute('aria-label', 'What does the light blue ribbon mean?');
-    a.innerHTML = `<span class="wn-ribbon-tip" aria-hidden="true">What does ${ribbon('wn-ribbon-tip-icon')} mean?</span>`;
+    a.setAttribute('aria-label', 'What does the light blue ribbon represent?');
+    a.innerHTML = `<span class="wn-ribbon-tip" aria-hidden="true">What does ${ribbon('wn-ribbon-tip-icon')} represent?</span>`;
     a.addEventListener('click', (event) => {
       const card = document.getElementById('wn-ribbon');
       if (!card) return;
