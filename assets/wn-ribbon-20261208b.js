@@ -16,27 +16,27 @@
   outline-offset: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .wn-ribbon-tip {
-  position: absolute; top: calc(100% + 12px); left: 50%;
+  position: absolute; top: 50%; left: calc(100% + 10px);
   display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
   padding: 8px 13px; border-radius: 999px;
   background: #ffffff; color: #12352b; border: 1px solid #cfe6f3;
   font: 600 13px/1.2 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.005em;
   box-shadow: 0 10px 28px rgba(7, 33, 25, 0.22);
   opacity: 0; visibility: hidden; pointer-events: none;
-  transform: translate(-50%, -4px);
+  transform: translate(-4px, -50%);
   transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
 }
 .wn-ribbon-tip::before {
-  content: ""; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px;
-  background: #ffffff; border-left: 1px solid #cfe6f3; border-top: 1px solid #cfe6f3;
-  transform: translateX(-50%) rotate(45deg); border-top-left-radius: 2px;
+  content: ""; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px;
+  background: #ffffff; border-left: 1px solid #cfe6f3; border-bottom: 1px solid #cfe6f3;
+  transform: translateY(-50%) rotate(45deg); border-bottom-left-radius: 2px;
 }
-.wn-ribbon-tip::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.wn-ribbon-tip::after { content: ""; position: absolute; top: 0; bottom: 0; left: -14px; width: 14px; }
 .wn-ribbon-tip-icon { width: 11px; height: 15px; flex: none; transform: translateY(-1px); }
-@media (hover: hover) { .wn-ribbon-hit:not(.is-done):hover .wn-ribbon-tip { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); transition-delay: 0s; } }
+@media (hover: hover) { .wn-ribbon-hit:not(.is-done):hover .wn-ribbon-tip { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(0, -50%); transition-delay: 0s; } }
 .wn-ribbon-hit:not(.is-done):focus-visible .wn-ribbon-tip {
   opacity: 1; visibility: visible; pointer-events: auto;
-  transform: translate(-50%, 0); transition-delay: 0s;
+  transform: translate(0, -50%); transition-delay: 0s;
 }
 .wn-ribbon-section { background: #eaf2ec; padding: 8px 0 56px; scroll-margin-top: 96px; }
 .wn-ribbon-card {
@@ -99,7 +99,7 @@
     a.className = 'wn-ribbon-hit';
     a.href = '#wn-ribbon';
     a.setAttribute('aria-label', 'What does the light blue ribbon mean?');
-    a.innerHTML = `<span class="wn-ribbon-tip" aria-hidden="true">What does the ${ribbon('wn-ribbon-tip-icon')} mean?</span>`;
+    a.innerHTML = `<span class="wn-ribbon-tip" aria-hidden="true">What does ${ribbon('wn-ribbon-tip-icon')} mean?</span>`;
     a.addEventListener('click', (event) => {
       const card = document.getElementById('wn-ribbon');
       if (!card) return;
