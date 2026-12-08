@@ -271,7 +271,7 @@ html body #wn-visit-offers article + article {
 /* "Keep a short symptom diary" section: tighter spacing above and below */
 html body #hb-how { padding-bottom: 56px; margin-bottom: 0; }
 html body #hb-how .hb-how-banner { margin-bottom: 36px; }
-html body #hb-how + #hb-conditions { padding-top: 72px; }
+html body #hb-how + #hb-conditions { padding-top: 56px; }
 
 /* Smoother hand-off from the dark "Discover WellNest" section into the app
    banner, and from the banner into the cream symptom diary section. */
