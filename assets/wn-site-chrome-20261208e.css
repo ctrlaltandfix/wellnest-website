@@ -113,7 +113,7 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
    is a flex row, so its own gap (9px in the header, 3px in the footer) is
    part of the space. */
 .wn-chrome-head .hb-header .hb-brand::after { margin-left: 3px; transform: translateY(1px); }
-.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 7px; transform: translateY(-2px); }
+.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 7px; transform: translateY(0); }
 
 /* Header and footer logo mark level with the wellnest wordmark and ribbon.
    The server lifts every logo 2px for the app's own headers; that is
