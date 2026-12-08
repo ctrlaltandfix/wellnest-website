@@ -110,8 +110,11 @@ test('asthma medications record how they are used and link to action plan zones'
  const lib=source.slice(source.indexOf('const WN_MED_USES='),source.indexOf('function WnMedOptions('));
  const jsx=(type,props)=>({type,...props});
  const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},J:()=>'2026-12-07'});
- vm.runInContext(lib+';this.label=wnAsthmaUseLabel;this.Zone=WnZoneMeds;',ctx);
+ vm.runInContext(lib+';this.label=wnAsthmaUseLabel;this.useLabel=wnMedUseLabel;this.Zone=WnZoneMeds;',ctx);
  assert.equal(ctx.label({asthmaRelated:true,asthmaUse:['amber','red']}),'Asthma · Amber zone + Red zone');
+ assert.equal(ctx.useLabel({asthmaRelated:true,asthmaUse:['amber','red']},'',true),'Asthma');
+ assert.equal(ctx.useLabel({asthmaRelated:true,asthmaUse:['as-needed','amber']},'',true),'Asthma · As needed');
+ assert.ok(source.includes('children:wnMedUseLabel(e,wnFreq(e),true)})'));
  assert.equal(ctx.label({asthmaUse:['amber']}),'');
  const meds=[{name:'Prednisone',dose:'25 mg',asthmaRelated:true,asthmaUse:['amber']},{name:'Symbicort',asthmaRelated:true,asthmaUse:['daily']},{name:'Lyrica',asthmaUse:['amber']}];
  for(const zone of ['green','amber','red'])assert.equal(ctx.Zone({meds,zone}),null,'zone cards no longer list medications');
