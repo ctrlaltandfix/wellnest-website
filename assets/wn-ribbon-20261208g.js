@@ -83,7 +83,7 @@
   box-shadow: 0 14px 34px rgba(18, 53, 43, 0.14);
 }
 .wn-founder-photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-sizing: border-box; }
-.wn-founder-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.wn-founder-name { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .wn-founder-name strong { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .wn-founder-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
 .wn-founder-card p { margin: 0 0 12px; max-width: 720px; font-size: 17px; line-height: 1.6; color: #3c5a51; }
