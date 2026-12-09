@@ -68,8 +68,12 @@ class Pick:
 def dot_list(*items):
     return E("ul", {"className": "hb-fc-insights"}, *[E("li", {}, E("span", {"className": "hb-fc-dot", "aria-hidden": "true"}), t) for t in items])
 
-def actions(primary, secondary):
-    return E("div", {"className": "hb-fc-actions"}, E("span", {"className": "hb-fc-btn"}, primary, ARROW), E("span", {"className": "hb-fc-share"}, secondary))
+def actions(primary, secondary, href=None):
+    attrs = {"className": "hb-fc-btn"}
+    if href:
+        attrs["href"] = href
+    action = E("a" if href else "span", attrs, primary, ARROW)
+    return E("div", {"className": "hb-fc-actions"}, action, E("span", {"className": "hb-fc-share"}, secondary))
 
 def top(badge, rng):
     return E("div", {"className": "hb-fc-top"},
@@ -96,7 +100,7 @@ SLIDES = [
         E("path", {"className": "hb-fc-line", "d": LINE, "fill": "none", "stroke": "#d8fa8d", "strokeWidth": "2.4", "strokeLinecap": "round", "vectorEffect": "non-scaling-stroke"})),
       E("div", {"className": "hb-fc-axis", "aria-hidden": "true"}, E("span", {}, "1 Oct"), E("span", {}, "15 Oct"), E("span", {}, "30 Oct"))),
     dot_list("Flares followed cold, wet days", "Pain eased in weeks with 7+ hours of sleep"),
-    actions("Export PDF for my specialist", "Share with care circle"),
+    actions("View a sample pain report (PDF)", "Share with care circle", "https://wellnest.services/wellnest-sample-pain-report.pdf"),
   ]),
   ("Pain", [
     top("Pain easing this week", "Last 7 days"),
