@@ -29,7 +29,7 @@ test('care circle list shows each contact type chosen for the contact', async ()
  const vm=await import('node:vm');
  const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
  const pick=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
- const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnEmergencyFirst(','function wnContactTypes(')+pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
+ const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnInitials(','function wnEmergencyFirst(')+pick('function wnEmergencyFirst(','function wnContactTypes(')+pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
  const jsx=(type,props)=>({type,...props});
  const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},K:{useState:v=>[v,()=>{}]},WnContactView:()=>null,WnContactPrint:()=>null,F:'F',c:'c',i:'i',o:'o',r:'r',W:'W',ue:'ue'});
  vm.runInContext('var '+code.replace(/^xe=/,'xe=')+';this.bt=bt;this.types=wnContactTypes;',ctx);
