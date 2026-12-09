@@ -2,7 +2,7 @@ import { REPORT_DOCUMENT_SOURCE, wnReportDocument } from './report-document.js';
 
 // Browser helpers are appended to the existing dashboard bundle by the response transform.
 export function contactFields(contact) {
- return [['Role',contact.role],['Categories',Array.isArray(contact.contactCategories)?contact.contactCategories.join(', '):''],['Practice / Business',contact.businessName],['Phone',contact.phone],['Email',contact.email],['Address',contact.address],['Emergency contact',contact.emerg||/emergency/i.test(contact.role||'')?'Yes':'No'],['Notes',contact.notes]];
+ return [['Role',contact.role],['Categories',Array.isArray(contact.contactCategories)?contact.contactCategories.join(', '):''],['Practice / Business',contact.businessName],['Phone',contact.phone],['Email',contact.email],['Address',contact.address],['Emergency contact',contact.emerg||/emergency/i.test(contact.role||'')?'Yes':'No'],['Date of birth',contact.dob&&(contact.emerg||/emergency/i.test(contact.role||''))?new Date(contact.dob+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}):''],['Notes',contact.notes]];
 }
 function renderContactReport(contacts, contactFields, wnReportDocument) {
  return wnReportDocument({
@@ -54,5 +54,14 @@ export function careCircleSource(source) {
  const rows='d.map(e=>{let t=e.emerg||String(e.role||``).toLowerCase().includes(`emergency`);';
  if(section.split(rows).length===2)section=section.replace(rows,'wnEmergencyFirst('+rows.slice(0,1)+')'+rows.slice(1));
  section=section.replace(actions,actions+'(0,$.jsx)(WnContactView,{contact:e}),').replace(add,'(0,$.jsxs)(`div`,{className:`db-care-circle-header-actions`,style:{display:`flex`,alignItems:`center`,gap:12,flexWrap:`wrap`},children:[(0,$.jsx)(WnContactPrint,{contacts:e}),'+add+']})');
- return source.slice(0,start)+section+source.slice(end)+'\n'+(source.includes('const wnReportDocument =')?'':REPORT_DOCUMENT_SOURCE+'\n')+CONTACT_CLIENT_SOURCE+'\n'+CONTACT_TYPES_SOURCE;
+ let out=source.slice(0,start)+section+source.slice(end);
+ const checkbox='`Include on my Emergency Plan card`]})})';
+ const dobField='(l.emerg||/emergency/i.test(l.role||``))&&(0,$.jsxs)(`div`,{className:`db-field`,children:[(0,$.jsx)(`label`,{htmlFor:`wn-contact-dob`,children:`Date of birth`}),(0,$.jsx)(`input`,{id:`wn-contact-dob`,type:`date`,max:J(),value:l.dob||``,onChange:e=>d(`dob`,e.target.value)})]})';
+ const fields=[
+  [checkbox, checkbox+','+dobField],
+  ['address:t.address||``,emerg:!!t.emerg,intensity:', 'address:t.address||``,emerg:!!t.emerg,dob:t.dob||``,intensity:'],
+  ['address:t.address||``,emerg:!!t.emerg,conditions:', 'address:t.address||``,emerg:!!t.emerg,dob:t.emerg||/emergency/i.test(t.role||``)?t.dob||``:``,conditions:']
+ ];
+ if(fields.every(([before])=>out.split(before).length===2))for(const [before,after] of fields)out=out.replace(before,after);
+ return out+'\n'+(source.includes('const wnReportDocument =')?'':REPORT_DOCUMENT_SOURCE+'\n')+CONTACT_CLIENT_SOURCE+'\n'+CONTACT_TYPES_SOURCE;
 }

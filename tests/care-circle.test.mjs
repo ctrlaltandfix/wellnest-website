@@ -46,3 +46,15 @@ test('care circle list shows each contact type chosen for the contact', async ()
  assert.ok(src.includes('xe=[[`gp`,`GP`],'));
  assert.ok(src.includes('l===`practitioner`&&wnContactTypes(e).includes(`GP`)'));
 });
+
+test('emergency contacts have a date of birth field, saved and shown only for emergency contacts', async () => {
+ const {careCircleSource,contactFields}=await import('../cloudflare/care-circle.js');
+ const {readFileSync}=await import('node:fs');
+ const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
+ assert.ok(src.includes('(l.emerg||/emergency/i.test(l.role||``))&&(0,$.jsxs)(`div`,{className:`db-field`,children:[(0,$.jsx)(`label`,{htmlFor:`wn-contact-dob`'));
+ assert.ok(src.includes('dob:t.emerg||/emergency/i.test(t.role||``)?t.dob||``:``,conditions:'));
+ assert.ok(src.includes('emerg:!!t.emerg,dob:t.dob||``,intensity:'));
+ const dob=fields=>Object.fromEntries(fields)['Date of birth'];
+ assert.equal(dob(contactFields({name:'Mum',emerg:true,dob:'1958-04-21'})),'21 April 1958');
+ assert.equal(dob(contactFields({name:'GP',dob:'1958-04-21'})),'');
+});
