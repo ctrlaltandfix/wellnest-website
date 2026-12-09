@@ -1,6 +1,6 @@
 // "For patients" / "For GPs" cards on the landing page. These used to be added
-// by the SEO platform's script; they now live here. The cards sit just above
-// the features section and are styled by wn-offers-cards and hb-plain CSS.
+// by the SEO platform's script; they now live here. The cards sit directly after
+// the chronic conditions section and are styled by wn-offers-cards and hb-plain CSS.
 (() => {
   const CARDS = [
     {
@@ -44,9 +44,10 @@
     return section;
   };
   const place = () => {
-    if (document.getElementById('wn-visit-offers')) return;
-    const features = document.getElementById('hb-features');
-    if (features) features.before(build());
+    const conditions = document.getElementById('hb-conditions');
+    if (!conditions) return;
+    const offers = document.getElementById('wn-visit-offers') || build();
+    if (conditions.nextElementSibling !== offers) conditions.after(offers);
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
