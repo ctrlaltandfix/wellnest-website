@@ -39,6 +39,8 @@ test('care circle list shows each contact type chosen for the contact', async ()
  assert.match(text,/"children":"Medications"/);
  assert.match(text,/"children":"Chronic Pain"/);
  assert.deepEqual([...ctx.types({contactCategories:['gp']})],['GP']);
+ assert.deepEqual([...ctx.types({contactCategories:['reflection']})],['Psychiatry']);
+ assert.deepEqual([...ctx.types({conditions:['Reflection']})],['Psychiatry'],'older contacts saved as Reflection still match');
  assert.ok(src.includes('xe=[[`gp`,`GP`],'));
  assert.ok(src.includes('l===`practitioner`&&wnContactTypes(e).includes(`GP`)'));
 });
