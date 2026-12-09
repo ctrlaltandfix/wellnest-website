@@ -31,7 +31,7 @@ test('care circle list shows each contact type chosen for the contact', async ()
  const pick=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
  const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnInitials(','function wnEmergencyFirst(')+pick('function wnEmergencyFirst(','function wnContactTypes(')+pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
  const jsx=(type,props)=>({type,...props});
- const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},K:{useState:v=>[v,()=>{}]},WnContactView:()=>null,WnContactPrint:()=>null,F:'F',c:'c',i:'i',o:'o',r:'r',W:'W',ue:'ue'});
+ const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},K:{useState:v=>[v,()=>{}]},WnContactView:()=>null,WnContactPrint:()=>null,WnContactPeopleList:()=>null,F:'F',c:'c',i:'i',o:'o',r:'r',W:'W',ue:'ue'});
  vm.runInContext('var '+code.replace(/^xe=/,'xe=')+';this.bt=bt;this.types=wnContactTypes;',ctx);
  assert.deepEqual([...ctx.types({contactCategories:['meds','asthma']})],['Medications','Asthma']);
  assert.deepEqual([...ctx.types({conditions:['Chronic Pain']})],['Chronic Pain']);
@@ -52,8 +52,8 @@ test('emergency contacts have a date of birth field, saved and shown only for em
  const {readFileSync}=await import('node:fs');
  const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
  assert.ok(src.includes('(l.emerg||/emergency/i.test(l.role||``))&&(0,$.jsxs)(`div`,{className:`db-field`,children:[(0,$.jsx)(`label`,{htmlFor:`wn-contact-dob`'));
- assert.ok(src.includes('dob:t.emerg||/emergency/i.test(t.role||``)?t.dob||``:``,conditions:'));
- assert.ok(src.includes('emerg:!!t.emerg,dob:t.dob||``,intensity:'));
+ assert.ok(src.includes('dob:t.emerg||/emergency/i.test(t.role||``)?t.dob||``:``,'));
+ assert.ok(src.includes('emerg:!!t.emerg,dob:t.dob||``,'));
  const dob=fields=>Object.fromEntries(fields)['Date of birth'];
  assert.equal(dob(contactFields({name:'Mum',emerg:true,dob:'1958-04-21'})),'21 April 1958');
  assert.equal(dob(contactFields({name:'GP',dob:'1958-04-21'})),'');
@@ -72,4 +72,25 @@ test('contact badge uses first-name and last-name initials, skipping titles', as
  assert.equal(initials('Prof Mary Ann Jones'),'MJ');
  assert.equal(initials('Mum'),'M');
  assert.equal(initials(''),'C');
+});
+
+test('expenses contacts can hold additional individual people', async () => {
+ const {careCircleSource,contactFields}=await import('../cloudflare/care-circle.js');
+ const {readFileSync}=await import('node:fs');
+ const vm=await import('node:vm');
+ const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
+ assert.ok(src.includes('l.contactCategories.includes(`expenses`)&&(0,$.jsx)(WnContactPeople,{value:l.people,onChange:e=>d(`people`,e)})'));
+ assert.ok(src.includes('people:t.contactCategories?.includes(`expenses`)?wnCleanPeople(t.people):[]'));
+ assert.ok(src.includes(',(0,$.jsx)(WnContactPeopleList,{contact:e})'));
+ const start=src.indexOf('function wnCleanPeople(');
+ const jsx=(type,props)=>({type,...props});
+ const ctx=vm.createContext({$:{jsx,jsxs:jsx}});
+ vm.runInContext(src.slice(start,src.indexOf('`;',start)>0?src.length:src.length)+';this.clean=wnCleanPeople;this.List=WnContactPeopleList;',ctx);
+ const people=[{name:' Sam Taylor ',role:'Case manager',phone:'13 00 00'},{name:'',phone:'',email:''}];
+ assert.equal(ctx.clean(people).length,1);
+ assert.equal(ctx.clean(people)[0].name,'Sam Taylor');
+ assert.equal(ctx.List({contact:{name:'GP',people}}),null,'only for expenses contacts');
+ assert.match(JSON.stringify(ctx.List({contact:{contactCategories:['expenses'],people}})),/Sam Taylor/);
+ const fields=Object.fromEntries(contactFields({name:'HCF',people}));
+ assert.equal(fields['Additional contacts'],'Sam Taylor · Case manager · 13 00 00');
 });
