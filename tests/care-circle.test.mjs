@@ -38,4 +38,7 @@ test('care circle list shows each contact type chosen for the contact', async ()
  const text=JSON.stringify(ctx.bt({contacts:[{id:'1',name:'Dr Lee',contactCategories:['meds']},{id:'2',name:'Physio',conditions:['Chronic Pain']}],onBack(){},onAdd(){},onEdit(){},onDelete(){}}));
  assert.match(text,/"children":"Medications"/);
  assert.match(text,/"children":"Chronic Pain"/);
+ assert.deepEqual([...ctx.types({contactCategories:['gp']})],['GP']);
+ assert.ok(src.includes('xe=[[`gp`,`GP`],'));
+ assert.ok(src.includes('l===`practitioner`&&wnContactTypes(e).includes(`GP`)'));
 });

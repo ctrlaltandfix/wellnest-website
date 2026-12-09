@@ -47,6 +47,8 @@ export function careCircleSource(source) {
  const title='children:[e.name,t&&(0,$.jsx)(`span`,{className:`db-chip`,style:{marginLeft:8,background:`#fde2d9`,color:`#b94327`},children:`Emergency`})]';
  if(section.split(title).length!==2)return source;
  section=section.replace(title,title.slice(0,-1)+',wnContactTypes(e).map(label=>(0,$.jsx)(`span`,{className:`db-chip`,style:{marginLeft:8,background:`#e3f3f8`,color:`#1f5a74`},children:label},label))]');
+ const filter='l===`emergency`?e.emerg||String(e.role||``).toLowerCase().includes(`emergency`):String(e.role||``).toLowerCase().includes(l)';
+ if(section.split(filter).length===2)section=section.replace(filter,filter.replace('String(e.role||``).toLowerCase().includes(l)','String(e.role||``).toLowerCase().includes(l)||l===`practitioner`&&wnContactTypes(e).includes(`GP`)'));
  section=section.replace(actions,actions+'(0,$.jsx)(WnContactView,{contact:e}),').replace(add,'(0,$.jsxs)(`div`,{className:`db-care-circle-header-actions`,style:{display:`flex`,alignItems:`center`,gap:12,flexWrap:`wrap`},children:[(0,$.jsx)(WnContactPrint,{contacts:e}),'+add+']})');
  return source.slice(0,start)+section+source.slice(end)+'\n'+(source.includes('const wnReportDocument =')?'':REPORT_DOCUMENT_SOURCE+'\n')+CONTACT_CLIENT_SOURCE+'\n'+CONTACT_TYPES_SOURCE;
 }
