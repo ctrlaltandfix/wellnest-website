@@ -98,3 +98,62 @@
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
 })();
+
+// Preview on hover; native summaries remain usable by touch and keyboard.
+(() => {
+  const pinned = new WeakSet();
+  const previewed = new WeakSet();
+  const dismissed = new WeakSet();
+  const cardFor = target => target instanceof Element
+    ? target.closest('#hb-features .hb-feature-card') : null;
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover)').matches) return;
+    const card = cardFor(event.target);
+    if (!card || card.contains(event.relatedTarget)) return;
+    const details = card.querySelector('.wn-feature-details');
+    if (!details || dismissed.has(details) || details.open) return;
+    previewed.add(details);
+    details.open = true;
+  });
+  document.addEventListener('pointerout', event => {
+    const card = cardFor(event.target);
+    if (!card || card.contains(event.relatedTarget)) return;
+    const details = card.querySelector('.wn-feature-details');
+    if (!details) return;
+    dismissed.delete(details);
+    if (previewed.has(details) && !pinned.has(details) && !details.contains(document.activeElement)) {
+      details.open = false;
+      previewed.delete(details);
+    }
+  });
+  document.addEventListener('click', event => {
+    const summary = event.target instanceof Element
+      ? event.target.closest('.wn-feature-details > summary') : null;
+    if (!summary) return;
+    event.preventDefault();
+    const details = summary.parentElement;
+    const keepOpen = !details.open || (previewed.has(details) && !pinned.has(details));
+    details.open = keepOpen;
+    previewed.delete(details);
+    if (keepOpen) pinned.add(details);
+    else { pinned.delete(details); dismissed.add(details); }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('#hb-features .wn-feature-details[open]').forEach(details => {
+      details.open = false;
+      pinned.delete(details);
+      previewed.delete(details);
+      dismissed.add(details);
+    });
+  });
+  document.addEventListener('focusout', event => {
+    const card = cardFor(event.target);
+    const details = card?.querySelector('.wn-feature-details');
+    if (details && previewed.has(details) && !pinned.has(details) &&
+        !card.contains(event.relatedTarget) && !card.matches(':hover')) {
+      details.open = false;
+      previewed.delete(details);
+    }
+  });
+})();
