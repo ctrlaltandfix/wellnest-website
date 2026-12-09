@@ -58,3 +58,18 @@ test('emergency contacts have a date of birth field, saved and shown only for em
  assert.equal(dob(contactFields({name:'Mum',emerg:true,dob:'1958-04-21'})),'21 April 1958');
  assert.equal(dob(contactFields({name:'GP',dob:'1958-04-21'})),'');
 });
+
+test('contact badge uses first-name and last-name initials, skipping titles', async () => {
+ const {careCircleSource}=await import('../cloudflare/care-circle.js');
+ const {readFileSync}=await import('node:fs');
+ const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
+ assert.ok(src.includes('children:wnInitials(e.name)'));
+ assert.ok(!src.slice(src.indexOf('function bt('),src.indexOf('var xt=')).includes('.slice(0,2).toUpperCase()'));
+ const i=src.indexOf('function wnInitials(');
+ const initials=new Function(src.slice(i,src.indexOf('\n}\n',i)+2)+';return wnInitials')();
+ assert.equal(initials('Dr Andrew Patterson'),'AP');
+ assert.equal(initials('Neil Smith'),'NS');
+ assert.equal(initials('Prof Mary Ann Jones'),'MJ');
+ assert.equal(initials('Mum'),'M');
+ assert.equal(initials(''),'C');
+});
