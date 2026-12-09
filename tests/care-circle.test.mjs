@@ -29,13 +29,15 @@ test('care circle list shows each contact type chosen for the contact', async ()
  const vm=await import('node:vm');
  const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
  const pick=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
- const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
+ const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnEmergencyFirst(','function wnContactTypes(')+pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
  const jsx=(type,props)=>({type,...props});
  const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},K:{useState:v=>[v,()=>{}]},WnContactView:()=>null,WnContactPrint:()=>null,F:'F',c:'c',i:'i',o:'o',r:'r',W:'W',ue:'ue'});
  vm.runInContext('var '+code.replace(/^xe=/,'xe=')+';this.bt=bt;this.types=wnContactTypes;',ctx);
  assert.deepEqual([...ctx.types({contactCategories:['meds','asthma']})],['Medications','Asthma']);
  assert.deepEqual([...ctx.types({conditions:['Chronic Pain']})],['Chronic Pain']);
- const text=JSON.stringify(ctx.bt({contacts:[{id:'1',name:'Dr Lee',contactCategories:['meds']},{id:'2',name:'Physio',conditions:['Chronic Pain']}],onBack(){},onAdd(){},onEdit(){},onDelete(){}}));
+ const text=JSON.stringify(ctx.bt({contacts:[{id:'1',name:'Dr Lee',contactCategories:['meds']},{id:'2',name:'Physio',conditions:['Chronic Pain']},{id:'3',name:'Mum',emerg:true},{id:'4',name:'Ambo',role:'Emergency contact'}],onBack(){},onAdd(){},onEdit(){},onDelete(){}}));
+ const order=['Mum','Ambo','Dr Lee','Physio'].map(name=>text.indexOf('"children":["'+name));
+ assert.ok(order.every(i=>i>0)&&order.every((v,i)=>i===0||v>order[i-1]),'emergency contacts first, others keep their order');
  assert.match(text,/"children":"Medications"/);
  assert.match(text,/"children":"Chronic Pain"/);
  assert.deepEqual([...ctx.types({contactCategories:['gp']})],['GP']);
