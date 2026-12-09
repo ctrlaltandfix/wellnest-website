@@ -22,3 +22,20 @@ test('production injects both controls, preserves other views and refreshes cach
  const entry=await worker.fetch(new Request('https://wellnest.services/assets/index-calendar-20261117-wn3.js'),env);
  assert.match(await entry.text(),/carecircle=20261116/);
 });
+
+test('care circle list shows each contact type chosen for the contact', async () => {
+ const {careCircleSource}=await import('../cloudflare/care-circle.js');
+ const {readFileSync}=await import('node:fs');
+ const vm=await import('node:vm');
+ const src=careCircleSource(readFileSync(new URL('../assets/dashboardbeta-calendar-20261107-wn2.js',import.meta.url),'utf8'));
+ const pick=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
+ const code=[pick('xe=[','function Se('),pick('function Se(','function Ce('),pick('function bt(','var xt='),pick('function wnContactTypes(','\n}\n')+'\n}\n'].join(';\n');
+ const jsx=(type,props)=>({type,...props});
+ const ctx=vm.createContext({$:{jsx,jsxs:jsx,Fragment:'fragment'},K:{useState:v=>[v,()=>{}]},WnContactView:()=>null,WnContactPrint:()=>null,F:'F',c:'c',i:'i',o:'o',r:'r',W:'W',ue:'ue'});
+ vm.runInContext('var '+code.replace(/^xe=/,'xe=')+';this.bt=bt;this.types=wnContactTypes;',ctx);
+ assert.deepEqual([...ctx.types({contactCategories:['meds','asthma']})],['Medications','Asthma']);
+ assert.deepEqual([...ctx.types({conditions:['Chronic Pain']})],['Chronic Pain']);
+ const text=JSON.stringify(ctx.bt({contacts:[{id:'1',name:'Dr Lee',contactCategories:['meds']},{id:'2',name:'Physio',conditions:['Chronic Pain']}],onBack(){},onAdd(){},onEdit(){},onDelete(){}}));
+ assert.match(text,/"children":"Medications"/);
+ assert.match(text,/"children":"Chronic Pain"/);
+});
