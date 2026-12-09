@@ -57,3 +57,35 @@
 #hb-main .hb-intro-grid { grid-template-columns: 1fr; }
 .hb-brand { transform: translateY(0); }
 .hb-brand-icon { transform: translateY(3px); }
+
+/* Native disclosures also support touch and keyboard navigation. */
+#hb-features .wn-feature-details {
+  position: relative;
+  z-index: 1;
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #234c3533;
+  border-radius: 14px;
+  background: #ffffff70;
+  color: #203c2e;
+  min-width: 0;
+}
+#hb-features .wn-feature-details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+#hb-features .wn-feature-details summary:focus-visible {
+  outline: 3px solid #276649;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+#hb-features .wn-feature-details ul {
+  margin: 0.9rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+#hb-features .wn-feature-details li + li { margin-top: 0.75rem; }
+#hb-features .hb-card-mint .wn-feature-details { grid-column: 1 / -1; }
