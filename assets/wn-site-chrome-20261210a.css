@@ -230,3 +230,11 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro
   .gp-page .wn-story-photo { width: 132px; height: 132px; padding: 5px; }
   .gp-page .wn-story-copy p { font-size: 16px; }
 }
+
+/* Medication list: no "Free tools" back button; heading spacing matches the
+   Free tools page. */
+html[data-wn-chrome] .gp-page .gp-back[href*="/free-tools"] { display: none !important; }
+html[data-wn-chrome] .gp-page.gp-main-navigation .gp-back[href*="/free-tools"] + .gp-hero { padding-top: 52px; }
+@media (max-width: 900px) {
+  html[data-wn-chrome] .gp-page.gp-main-navigation .gp-back[href*="/free-tools"] + .gp-hero { padding-top: 38px; }
+}
