@@ -352,3 +352,13 @@ html body #hb-colour-quest .cqx-banner-all { left: 0; right: 1%; width: auto; }
 #root .hb-site #hb-features.hb-section { padding-top: 56px; }
 @media (max-width: 980px) { #root .hb-site #hb-features.hb-section { padding-top: 44px; } }
 @media (max-width: 768px) { #root .hb-site #hb-features.hb-section { padding-top: 32px; } }
+
+/* Scrolling "One space for" strip: the same space on the right as on the left,
+   and an even gap where the list repeats. */
+html body #homebeta .hb-ticker { --wn-ticker-side: max(32px, 50vw - 650px); --wn-ticker-gap: 30px; }
+@media (max-width: 650px) {
+  html body #homebeta .hb-ticker { --wn-ticker-side: 18px; --wn-ticker-gap: 22px; }
+}
+html body #homebeta .hb-ticker-label { padding-left: var(--wn-ticker-side); }
+html body #homebeta .hb-ticker-viewport { margin-right: var(--wn-ticker-side); }
+html body #homebeta .hb-ticker-set { gap: var(--wn-ticker-gap); padding-right: var(--wn-ticker-gap); }
