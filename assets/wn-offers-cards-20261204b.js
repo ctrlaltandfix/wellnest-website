@@ -7,7 +7,7 @@
       audience: 'For patients',
       heading: 'Spend less time remembering and more time being understood.',
       text: 'Track what matters, understand your health patterns and share your journey with confidence at your next appointment.',
-      links: [['Start a 30-day free trial', '/login?mode=signup'], ['Try the free diary', '/chronic-pain-diary']],
+      links: [['Start free', '/signup'], ['Try the free diary', '/chronic-pain-diary']],
     },
     {
       audience: 'For GPs',

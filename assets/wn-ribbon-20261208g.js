@@ -184,7 +184,7 @@
       if (anchor) anchor.after(buildCard());
     }
     if (!document.getElementById('wn-founder')) {
-      document.getElementById('wn-ribbon')?.before(buildFounder());
+      (document.getElementById('hb-how') || document.getElementById('wn-ribbon'))?.before(buildFounder());
     }
     const brand = document.querySelector('.hb-header .hb-brand');
     const nav = brand?.parentElement;

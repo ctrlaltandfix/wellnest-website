@@ -10,8 +10,8 @@
 //   9  Landing page: "Get the free appointment-prep kit" email box.
 (() => {
   const ON = {
-    2: false,
-    9: false,
+    2: true,
+    9: true,
   };
 
   const SIGNUP = '/wellnest-website/signup';

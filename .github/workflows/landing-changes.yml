@@ -15,7 +15,7 @@ on:
           - '3 - New headline'
           - '5 - Founder story higher up'
           - '6 - Fewer distractions (kids banner, ribbon, Ember)'
-          - '7 - All "Start free" buttons go to sign-up'
+          - '7 - Sign-up buttons go straight to sign-up'
           - '8 - "Try it without signing up" button'
           - '9 - Free kit email box'
           - 'all - every change above'

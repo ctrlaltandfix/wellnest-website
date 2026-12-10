@@ -47,8 +47,21 @@
   .wn-kit-row { flex-direction: column; }
 }
 
-/* [5] Story moved up: off */
+/* Hero price line: wraps inside its column (the newer wording is longer). */
+.hb-site .hb-hero .hb-hero-price { white-space: normal !important; max-width: 560px !important; text-wrap: pretty; }
 
-/* [6] Fewer distractions: off */
+/* [5] Story moved up: on */
+#wn-founder.wn-founder-section { padding: 72px 0; }
+@media (max-width: 760px) { #wn-founder.wn-founder-section { padding: 44px 0; } }
+/* [5] end */
 
-/* [8] Preview button: off */
+/* [6] Fewer distractions: on */
+#hb-colour-quest { display: none !important; }
+#wn-ribbon .wn-ribbon-copy > p:nth-of-type(2), #wn-ribbon .wn-ribbon-note { display: none !important; }
+#hb-ember .hb-ember-feature-grid { display: none !important; }
+/* [6] end */
+
+/* [8] Preview button: on */
+.hb-site .hb-hero-demo-link { margin-top: 6px; padding: 12px 20px; border: 1px solid rgba(227, 245, 230, .38); border-radius: 999px; background: rgba(255, 255, 255, .04); text-decoration: none !important; transition: background .2s, border-color .2s; }
+.hb-site .hb-hero-demo-link:hover { background: rgba(255, 255, 255, .1); border-color: #d8fb96; }
+/* [8] end */

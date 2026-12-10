@@ -7,21 +7,51 @@
    "edits": [
     {
      "file": "index.html",
-     "count": 3,
-     "before": "Start your 30-day free trial",
-     "after": "Start free"
+     "count": 1,
+     "before": "Start your 30-day free trial<!-- -->",
+     "after": "Start free<!-- -->"
     },
     {
      "file": "404.html",
-     "count": 3,
-     "before": "Start your 30-day free trial",
-     "after": "Start free"
+     "count": 1,
+     "before": "Start your 30-day free trial<!-- -->",
+     "after": "Start free<!-- -->"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<strong>Start your 30-day free trial</strong>",
+     "after": "<strong>Start free</strong>"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "<strong>Start your 30-day free trial</strong>",
+     "after": "<strong>Start free</strong>"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "Start your 30-day free trial <span>",
+     "after": "Start free <span>"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "Start your 30-day free trial <span>",
+     "after": "Start free <span>"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 3,
-     "before": "Start your 30-day free trial",
-     "after": "Start free"
+     "count": 2,
+     "before": "free`:`Start your 30-day free trial`",
+     "after": "free`:`Start free`"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": "hb-button-dark`,children:[`Start your 30-day free trial `",
+     "after": "hb-button-dark`,children:[`Start free `"
     },
     {
      "file": "index.html",
@@ -165,7 +195,7 @@
   },
   {
    "id": 7,
-   "title": "Every \"Start free\" button goes to sign-up (and \"Discover WellNest\" becomes \"Start free\")",
+   "title": "Every sign-up button goes straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\")",
    "edits": [
     {
      "file": "index.html",
@@ -195,19 +225,19 @@
      "file": "index.html",
      "count": 1,
      "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Start free"
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Try WellNest free"
     },
     {
      "file": "404.html",
      "count": 1,
      "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Start free"
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Try WellNest free"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": "{href:`/pricing`,className:`hb-button hb-button-white`,children:[`Discover WellNest `",
-     "after": "{href:`/signup`,className:`hb-button hb-button-white`,children:[`Start free `"
+     "after": "{href:`/signup`,className:`hb-button hb-button-white`,children:[`Try WellNest free `"
     },
     {
      "file": "index.html",

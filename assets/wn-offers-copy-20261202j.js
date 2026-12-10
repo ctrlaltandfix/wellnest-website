@@ -13,7 +13,7 @@
   };
   // Link and button labels in the cards.
   const LABELS = {
-    'Start my 30-day free trial': 'Start a 30-day free trial',
+    'Start my 30-day free trial': 'Start free',
   };
   const norm = (t) => t.replace(/\s+/g, ' ').replace(/'/g, '’').trim();
   const KEYS = new Map(Object.entries(SWAPS).map(([k, v]) => [norm(k), v]));
