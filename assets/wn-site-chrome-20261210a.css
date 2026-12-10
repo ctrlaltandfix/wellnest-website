@@ -82,6 +82,12 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
 @media (max-width: 900px) {
   html[data-wn-chrome] .gp-page .gp-hero { padding-top: 130px; }
 }
+/* Free tools page: its header already takes up its own space, so the hero
+   doesn't need to clear it again. */
+html[data-wn-chrome] .gp-resource-page.gp-main-navigation :not(.gp-back) + .gp-hero { padding-top: 52px; }
+@media (max-width: 900px) {
+  html[data-wn-chrome] .gp-resource-page.gp-main-navigation :not(.gp-back) + .gp-hero { padding-top: 38px; }
+}
 
 /* Header without the page links: logo, Sign in and Sign up only. On phones
    Sign in shows beside Sign up instead of the menu button. */
