@@ -165,3 +165,28 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro
 @media (max-width: 760px) {
   html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro { padding-top: 40px !important; }
 }
+
+/* Sign in / sign up page: the landing hero's eucalypt-ranges background. */
+#root .si-page {
+  background-color: #0c2824 !important;
+  background-image:
+    linear-gradient(90deg, rgb(7 26 24 / 74%), rgb(8 30 26 / 30%) 58%, rgb(7 28 25 / 10%)),
+    url("../landing/eucalypt-ranges.webp") !important;
+  background-position: center, center 56% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+#root .si-page > .si-ambient,
+#root .si-page > .si-grain { display: none !important; }
+@media (max-width: 700px) {
+  #root .si-page {
+    background-image:
+      linear-gradient(180deg, rgb(8 28 25 / 30%), rgb(8 28 25 / 62%) 70%, #0c2824),
+      url("../landing/eucalypt-ranges-mobile.webp") !important;
+    background-position: top, top !important;
+    background-size: 100% max(830px, 100svh), auto max(830px, 100svh) !important;
+  }
+}
+@media (forced-colors: active), print {
+  #root .si-page { background-image: none !important; }
+}

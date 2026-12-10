@@ -85,6 +85,10 @@
 #hb-features .wn-peek.is-up .wn-peek-pop::before { top: auto; bottom: -6px; transform: rotate(225deg); }
 #hb-features .wn-peek-pop::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 #hb-features .wn-peek.is-up .wn-peek-pop::after { top: auto; bottom: -12px; }
+#hb-features .wn-peek.is-right .wn-peek-pop { top: var(--wn-pop-top, 0px); bottom: auto; left: calc(100% + 14px); transform: translateX(-4px); }
+#hb-features .wn-peek.is-right.is-open .wn-peek-pop { transform: none; }
+#hb-features .wn-peek.is-right .wn-peek-pop::before { left: -6px; top: var(--wn-arrow-top, 50%); bottom: auto; transform: translateY(-50%) rotate(-45deg); }
+#hb-features .wn-peek.is-right .wn-peek-pop::after { top: 0; bottom: 0; left: -16px; right: auto; width: 16px; height: auto; }
 #hb-features .wn-peek-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 #hb-features .wn-peek-list li {
   display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start;
@@ -119,10 +123,27 @@
     const pop = peek.querySelector('.wn-peek-pop');
     if (open) {
       if (openPeek && openPeek !== peek) setOpen(openPeek, false);
-      // Open upwards when the card would clip the panel below the pill.
       const card = peek.closest('.hb-feature-card');
-      peek.classList.remove('is-up');
-      if (card) {
+      peek.classList.remove('is-up', 'is-right');
+      pop.style.removeProperty('--wn-pop-top');
+      pop.style.removeProperty('--wn-arrow-top');
+      let placed = false;
+      if (card && peek.dataset.side === 'right') {
+        // Beside the pill, vertically centred on it and kept inside the card.
+        const c = card.getBoundingClientRect();
+        const b = btn.getBoundingClientRect();
+        const box = peek.getBoundingClientRect();
+        if (c.right - b.right >= pop.offsetWidth + 30) {
+          const h = pop.offsetHeight;
+          const top = Math.max(c.top + 12 - box.top, Math.min((b.height - h) / 2, c.bottom - 12 - h - box.top));
+          pop.style.setProperty('--wn-pop-top', top + 'px');
+          pop.style.setProperty('--wn-arrow-top', (b.height / 2 - top) + 'px');
+          peek.classList.add('is-right');
+          placed = true;
+        }
+      }
+      // Otherwise below the pill, or above it when the card would clip it.
+      if (card && !placed) {
         const room = card.getBoundingClientRect().bottom - btn.getBoundingClientRect().bottom;
         if (room < pop.offsetHeight + 18) peek.classList.add('is-up');
       }
@@ -138,6 +159,7 @@
   const buildPeek = (cls, points) => {
     const peek = document.createElement('div');
     peek.className = 'wn-peek';
+    if (cls === 'hb-card-mint') peek.dataset.side = 'right';
     const id = 'wn-peek-' + cls.replace('hb-card-', '');
     peek.innerHTML = `<button type="button" class="wn-peek-btn" aria-expanded="false" aria-controls="${id}">${PLUS}<span>What’s included</span></button>`
       + `<div class="wn-peek-pop" id="${id}" role="region" aria-label="What’s included"><ul class="wn-peek-list"></ul></div>`;
