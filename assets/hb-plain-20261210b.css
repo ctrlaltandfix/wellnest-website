@@ -326,3 +326,15 @@ html body #hb-colour-quest .cqx-banner-all { left: 0; right: 1%; width: auto; }
   font-style: normal !important;
   letter-spacing: -0.035em !important;
 }
+
+/* "what matters most." in the privacy heading: the hero's lime styling, deepened to
+   #4a7a14 so it stays readable (4.5:1) on the pale section background. */
+.hb-site .hb-privacy #hb-privacy-heading em,
+#homebeta .hb-privacy #hb-privacy-heading em {
+  color: #4a7a14 !important;
+  -webkit-text-fill-color: #4a7a14 !important;
+  font-family: "Bricolage Grotesque", Geist, sans-serif !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -0.035em !important;
+}
