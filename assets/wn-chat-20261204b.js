@@ -67,14 +67,6 @@
     }
   });
 
-  // Sit above the homepage's sticky "Start your free trial" bar on phones.
-  const lift = () => {
-    const bar = document.querySelector('.hb-sticky-cta.is-on');
-    const style = bar && getComputedStyle(bar);
-    const on = bar && style.display !== 'none' && style.visibility !== 'hidden' && bar.offsetHeight;
-    root.style.setProperty('--wn-chat-bottom', on ? `${Math.round(bar.offsetHeight + (parseFloat(style.bottom) || 0) + 12)}px` : '');
-  };
-  new MutationObserver(lift).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', lift); addEventListener('scroll', lift, { passive: true });
-  lift();
+  // On phones the bubble moves above the homepage's trial bar with CSS alone
+  // (wn-landing-phone), so nothing has to be measured while scrolling.
 })();

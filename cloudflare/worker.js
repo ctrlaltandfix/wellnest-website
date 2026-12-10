@@ -3123,6 +3123,10 @@ var worker_default = {
       res.headers.set("Cache-Control", IMAGE_CACHE);
       if (image) res.headers.set("Vary", "Accept");
     }
+    if (res.status === 200 && /^\/landing\/fonts\/[^/]+\.woff2$/.test(url.pathname)) {
+      res = new Response(res.body, res);
+      res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
     const route = url.pathname.replace(/\/+$/, "").split("/")[1] || "";
     if (res.status === 404 && APP_ROUTES.has(route)) {
       res = new Response(res.body, { status: 200, headers: res.headers });

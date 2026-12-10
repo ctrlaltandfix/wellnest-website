@@ -9,7 +9,9 @@
 // The app and other scripts render parts of the page later, so new elements are
 // picked up as they appear. Nothing happens with reduced motion.
 (() => {
-  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  // Phones show everything straight away: a fast flick outruns a fade-in and
+  // leaves blank gaps on screen.
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 701px)');
   if (!motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
   const STEP = 90, MAX = 360;            // stagger between neighbours (ms)

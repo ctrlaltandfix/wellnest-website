@@ -1,0 +1,190 @@
+/* Landing page on phones and tablets: smooth scrolling first, then a tidier,
+   shorter layout. Desktop is not affected (the link carries a media query, and
+   the layout part below is for phones only). */
+
+/* ---------- Smoothness (phones and tablets) ----------
+   Anything that repaints on every frame, or re-blurs the page while it
+   scrolls, is switched off or drawn once. */
+#homebeta .hb-ambient,
+#homebeta .hb-hero-grain,
+#homebeta .hb-fc-glow,
+html body #wn-visit-offers::before { display: none !important; }
+
+/* Moving highlight round card edges and pulsing dots: drawn once, still. */
+#homebeta .hb-fc::before,
+#homebeta .hb-fc-shimmer::before,
+html body #wn-visit-offers article::before,
+html body #wn-visit-offers article + article::before,
+#homebeta .hb-pulse,
+#homebeta .hb-fc-pulse { animation: none !important; }
+html body #wn-visit-offers article::before { display: none; }
+
+/* Ember: the gentle bob stays (it costs nothing); the live blurs go. */
+#homebeta .hb-ember-mascot-glow {
+  animation: none;
+  filter: none;
+  inset: 0;
+  background: radial-gradient(closest-side, #4ad36550, #4ad36500);
+}
+#homebeta .hb-ember-mascot img,
+#homebeta .hb-fc-line,
+#homebeta .hb-feature-card svg,
+#homebeta .wn-ribbon-art-icon { filter: none !important; }
+html body #wn-visit-offers article,
+html body #wn-visit-offers article + article { box-shadow: 0 18px 36px -24px rgba(1, 13, 15, .55); }
+
+/* Header and trial bar: solid instead of frosted glass. */
+#homebeta .hb-header[data-hb-fixed]::before,
+.wn-chrome-head .hb-header::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #0a211d !important;
+  box-shadow: none;
+}
+.wn-mobile-trial { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #07221e !important; }
+
+/* Sections are simply there when you reach them: no fading in late. */
+.hb-site.hb-motion-enabled [data-hb-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* Touch screens keep :hover "stuck" after a tap; don't move things for it. */
+@media (hover: none) {
+  #homebeta :is(.hb-button, .hb-nav-cta, .hb-condition, .hb-hero-chip, .hb-feature-card):hover,
+  .wn-chat-toggle:hover { transform: none !important; }
+}
+
+/* ---------- Layout (phones) ---------- */
+@media (max-width: 700px) {
+  /* One bar at the bottom, not two stacked. It slides in once the hero's own
+     buttons have scrolled away (the app marks the old bar .is-on then), and
+     the chat bubble moves up out of its way. */
+  html:has(.wn-mobile-trial) .hb-sticky-cta { display: none !important; }
+  .wn-mobile-trial { transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s .3s; box-shadow: 0 10px 26px rgba(0, 0, 0, .26) !important; }
+  html:has(.hb-sticky-cta.is-on) .wn-mobile-trial { transform: none; visibility: visible; transition-delay: 0s; }
+  .wn-chat { bottom: 14px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  html:has(.hb-sticky-cta.is-on) .wn-chat { transform: translateY(-72px); }
+  .wn-chat-toggle { width: 48px; height: 48px; }
+
+  /* Less empty space between and inside sections. */
+  html body #root #homebeta .hb-section { padding-block: 44px; }
+  html body #root #homebeta #hb-how { padding-block: 0 44px; }
+  html body #root #homebeta #hb-conditions { padding-block: 44px 20px; }
+  html body #root #homebeta #hb-features:has(+ .hb-product-tour) { padding-bottom: 0; }
+  html body #root #homebeta .hb-section-intro h2 { margin: 0 0 14px; }
+  html body #root #homebeta :is(.hb-section-intro p, .hb-hero-lead) { line-height: 1.6; }
+
+  /* Feature cards */
+  html body #homebeta .hb-feature-card { gap: 12px; padding: 20px; }
+  html body #homebeta .hb-feature-card h3 { margin: 4px 0 12px; font-size: 1.75rem; }
+  html body #homebeta .hb-feature-card .wn-feature-tags { margin: 0 0 14px; }
+  html body #homebeta .hb-feature-card .hb-text-link { margin-block: 0 4px; }
+  html body #homebeta .hb-feature-card .wn-peek { margin: 4px 0 6px; }
+  html body #homebeta .hb-feature-card :is(.hb-chart-art, .hb-report-art) { margin-top: 4px; }
+  html body #homebeta .hb-feature-card .hb-report-art { padding-top: 14px; }
+  html body #homebeta .hb-feature-card .hb-stack-visual { padding-top: 6px; gap: 10px; }
+
+  /* Product tour: the caption keeps room for two lines, so the page below
+     doesn't jump as the tour moves on. */
+  #homebeta .wn-tour-caption { min-height: 84px; align-content: start; }
+  #homebeta .wn-tour-list { overscroll-behavior-x: contain; }
+
+  /* Report preview */
+  html body #homebeta .hb-night-content h2 { margin: 0 0 18px; }
+  html body #homebeta .hb-night-content > p { margin-bottom: 24px; }
+
+  /* Three steps: number beside the heading, tighter rows. */
+  html body #homebeta .hb-how-grid { margin-top: 24px; gap: 10px; }
+  html body #homebeta .hb-how-grid article { position: relative; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; padding: 16px; }
+  html body #homebeta .hb-how-grid article .hb-step-number { position: absolute; top: 16px; right: 16px; width: auto; }
+  html body #homebeta .hb-how-grid article .hb-step-icon { grid-row: 1 / span 2; grid-column: 1; margin: 2px 0 0; align-self: start; }
+  html body #homebeta .hb-how-grid article h3 { grid-column: 2; margin: 0 36px 2px 0; font-size: 20px; }
+  html body #homebeta .hb-how-grid article p { grid-column: 2; line-height: 1.5; }
+
+  /* Conditions: two by two. */
+  html body #homebeta .hb-condition-header { margin-bottom: 24px; }
+  html body #root #homebeta .hb-condition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html body #root #homebeta .hb-condition { display: flex; flex-direction: column; gap: 10px; padding: 16px 14px; min-height: 0; }
+  html body #root #homebeta .hb-condition-icon { width: 42px; height: 42px; margin: 0; }
+  html body #root #homebeta .hb-condition h3 { font-size: 19px; margin: 0 0 4px; }
+  html body #root #homebeta .hb-condition p { font-size: 13.5px; line-height: 1.45; }
+
+  /* My story: photo beside the heading. */
+  html body #homebeta .wn-founder-card { grid-template-columns: 84px minmax(0, 1fr); gap: 16px 16px; padding: 22px 20px; }
+  html body #homebeta .wn-founder-copy { display: contents; }
+  html body #homebeta .wn-founder-photo { width: 84px; height: 84px; padding: 4px; }
+  html body #homebeta .wn-founder-name { margin: 0; align-self: center; gap: 8px; }
+  html body #homebeta .wn-founder-card p { grid-column: 1 / -1; margin: 0; line-height: 1.55; }
+
+  /* Ribbon: small ribbon, then the words. */
+  html body #homebeta .wn-ribbon-card { padding: 22px 20px; gap: 4px; }
+  html body #homebeta .wn-ribbon-art { width: 72px; height: 72px; }
+  html body #homebeta .wn-ribbon-art svg { width: 38px; height: auto; }
+  html body #homebeta .wn-ribbon-copy > p { line-height: 1.55; }
+  html body #homebeta .wn-ribbon-points { margin-top: 14px; gap: 8px; }
+  html body #homebeta .wn-ribbon-note { margin-top: 14px; }
+
+  /* Ember: the four features as one simple list. */
+  html body #homebeta .hb-ember-section { padding-top: 12px; }
+  html body #homebeta .hb-ember-card { padding: 24px 20px; }
+  html body #homebeta .hb-ember-intro h2 { margin-bottom: 10px; font-size: clamp(2rem, 9vw, 2.6rem); }
+  html body #homebeta .hb-ember-intro > p { font-size: 15.5px; line-height: 1.55; }
+  html body #homebeta .hb-ember-mascot { width: min(54%, 200px); margin-top: 18px; }
+  html body #homebeta .hb-ember-feature-grid { gap: 0; margin-top: 12px; padding-top: 4px; }
+  html body #homebeta .hb-ember-feature { padding: 14px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  html body #homebeta .hb-ember-feature + .hb-ember-feature { border-top: 1px solid rgba(221, 247, 227, .14); }
+  html body #homebeta .hb-ember-feature p { font-size: 14px; line-height: 1.5; }
+  html body #homebeta .hb-ember-disclaimer { margin-top: 6px; padding-top: 14px; font-size: 12px; }
+
+  /* For patients / For GPs: same edges as everything else. */
+  html body #wn-visit-offers { width: calc(100% - 2 * clamp(16px, 4vw, 24px)); gap: 14px; }
+  html body #wn-visit-offers article { padding: 22px 20px; border-radius: 20px; }
+  html body #wn-visit-offers h2 { margin: 14px 0 8px; font-size: 1.5rem; }
+  html body #wn-visit-offers p { font-size: 15.5px; line-height: 1.55; }
+  html body #wn-visit-offers .actions { padding-top: 18px; gap: 10px 20px; }
+
+  /* Privacy cards: icon, label and heading closer together. */
+  html body #homebeta .hb-privacy-header { margin-bottom: 24px; }
+  html body #homebeta .hb-privacy-header h2 { margin: 0 0 14px; font-size: clamp(2rem, 9.2vw, 2.5rem); }
+  html body #homebeta .hb-privacy-header > p { font-size: 16px; line-height: 1.6; }
+  html body #homebeta .hb-privacy-card { min-height: 0; padding: 22px 20px; }
+  html body #homebeta .hb-privacy-icon { width: 46px; height: 46px; border-radius: 13px; }
+  html body #homebeta .hb-privacy-card h3 { margin: 16px 0 10px; font-size: 1.7rem; line-height: 1.15; }
+  html body #homebeta .hb-privacy-card p { margin-bottom: 18px; font-size: 15px; line-height: 1.55; }
+
+  /* Closing card */
+  html body #homebeta .hb-final-section { padding-bottom: 40px; }
+  html body #homebeta .hb-final-card { min-height: 0; padding: 30px 22px; }
+  html body #homebeta .hb-final-card h2 { margin: 0 0 14px; font-size: clamp(2rem, 9.4vw, 2.5rem); line-height: 1.08; }
+  html body #homebeta .hb-final-card .hb-final-content > p { font-size: 16px; margin-bottom: 22px; }
+
+  /* Footer: easier to read and tap, in two even columns. */
+  html body #homebeta .hb-footer { padding-top: 8px; }
+  html body #homebeta .hb-footer-top { gap: 24px; padding-block: 24px; }
+  html body #homebeta .hb-footer-social { gap: 8px; }
+  html body #homebeta .hb-footer-social a { font-size: 15px !important; padding: 8px 14px; }
+  html body #homebeta .hb-footer-links { gap: 20px 16px; }
+  html body #homebeta .hb-footer-links > div { gap: 0; }
+  html body #homebeta :is(.hb-footer-links, .hb-footer-more) a { font-size: 14px; line-height: 1.3; min-height: 36px; }
+  html body #homebeta :is(.hb-footer-links, .hb-footer-more) span { font-size: 13px; }
+  html body #homebeta .hb-footer-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding-bottom: 20px; }
+  html body #homebeta .hb-footer-more > span { grid-column: 1 / -1; }
+  html body #homebeta .hb-footer-bottom { font-size: 12px; padding-top: 18px; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .wn-mobile-trial, .wn-chat { transition: none !important; }
+}
+/* Very narrow phones */
+@media (max-width: 340px) {
+  html body #root #homebeta .hb-condition-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .wn-mobile-trial strong { font-size: .8rem !important; }
+  .wn-mobile-trial { font-size: .72rem !important; }
+  html:has(.hb-sticky-cta.is-on) .wn-chat { transform: translateY(-92px); }
+}
+
+/* Small text links are easier to hit: a taller tap area, same look. */
+@media (max-width: 700px) {
+  #homebeta :is(.hb-nav-signin, .hb-text-link, .hb-hero-demo-link, .hb-fc-link, #wn-visit-offers .actions a) { position: relative; }
+  #homebeta :is(.hb-nav-signin, .hb-text-link, .hb-hero-demo-link, #wn-visit-offers .actions a)::after { content: ""; position: absolute; inset: -11px -8px; }
+  #homebeta .hb-hero-demo-link { width: max-content; max-width: 100%; align-self: center; }
+}

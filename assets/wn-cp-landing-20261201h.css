@@ -7,7 +7,6 @@
    Everything is scoped to .cp-page, so linking this on other pages is
    harmless. Selectors start with `html` so they outrank the template's own
    style block, which sits later in the page. */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap');
 
 html .cp-page {
   --cp-ink: #16372f;
