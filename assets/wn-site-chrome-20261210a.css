@@ -231,10 +231,18 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro
   .gp-page .wn-story-copy p { font-size: 16px; }
 }
 
-/* Medication list: no "Free tools" back button; heading spacing matches the
-   Free tools page. */
-html[data-wn-chrome] .gp-page .gp-back[href*="/free-tools"] { display: none !important; }
-html[data-wn-chrome] .gp-page.gp-main-navigation .gp-back[href*="/free-tools"] + .gp-hero { padding-top: 52px; }
+/* No back button at the top of these pages ("Free tools" / "Back to home");
+   the heading spacing matches the Free tools page. */
+html[data-wn-chrome] .gp-page .gp-back { display: none !important; }
+html[data-wn-chrome] .gp-page .gp-back + .gp-hero { padding-top: 52px !important; }
 @media (max-width: 900px) {
-  html[data-wn-chrome] .gp-page.gp-main-navigation .gp-back[href*="/free-tools"] + .gp-hero { padding-top: 38px; }
+  html[data-wn-chrome] .gp-page .gp-back + .gp-hero { padding-top: 38px !important; }
+}
+/* Guide pages: the header floats over the page, so clear it first. */
+html[data-wn-chrome] .gp-page:not(.gp-main-navigation) .gp-back + .gp-hero { padding-top: 150px !important; }
+@media (max-width: 900px) {
+  html[data-wn-chrome] .gp-page:not(.gp-main-navigation) .gp-back + .gp-hero { padding-top: 120px !important; }
+}
+@media (max-width: 600px) {
+  html[data-wn-chrome] .gp-page:not(.gp-main-navigation) .gp-back + .gp-hero { padding-top: 114px !important; }
 }
