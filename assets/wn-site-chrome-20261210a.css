@@ -106,24 +106,18 @@ html[data-wn-chrome] .gp-page .gp-hero { padding-top: 170px; }
   background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'><path fill='%239fd8f7' stroke='%234aa3d6' stroke-width='1.2' stroke-linejoin='round' d='M12 1.6c-3.4 0-5.3 2.7-5.3 5.7 0 2.7 1.6 5.8 3.3 8.6L3.6 27.4l3.8 2.7 4.6-8.8 4.6 8.8 3.8-2.7L14 15.9c1.7-2.8 3.3-5.9 3.3-8.6 0-3-1.9-5.7-5.3-5.7zm0 3.3c1.3 0 2 1.1 2 2.5 0 1.5-.9 3.5-2 5.4-1.1-1.9-2-3.9-2-5.4 0-1.4.7-2.5 2-2.5z'/></svg>") center / contain no-repeat;
 }
 
-/* Footer: the logo mark sits level with the wellnest wordmark and ribbon. */
-.hb-site .hb-footer .hb-brand .hb-brand-mark { transform: translateY(-1px); }
-
 /* Ribbon a little closer to the wordmark: a small gap between them. The brand
    is a flex row, so its own gap (9px in the header, 3px in the footer) is
    part of the space. */
 .wn-chrome-head .hb-header .hb-brand::after { margin-left: 3px; transform: translateY(1px); }
-.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 7px; transform: translateY(0); }
 
 /* Header and footer logo mark level with the wellnest wordmark and ribbon.
    The server lifts every logo 2px for the app's own headers; that is
    replaced here. Safari (Mac and iPhone) sets this font about 2px lower
    than Chrome, so it gets its own offsets. */
-.hb-site .hb-header .hb-brand-mark { translate: 0 -6px; }
-.hb-site .hb-footer .hb-brand-mark { translate: 0 -4px; }
+.hb-site :is(.hb-header, .hb-footer) .hb-brand-mark { translate: 0 -6px; }
 @supports (font: -apple-system-body) {
-  .hb-site .hb-header .hb-brand-mark { translate: 0 -2px; }
-  .hb-site .hb-footer .hb-brand-mark { translate: none; }
+  .hb-site :is(.hb-header, .hb-footer) .hb-brand-mark { translate: 0 -2px; }
 }
 
 /* Sign in / sign up page: its own header (logo and Back to home) gives way
@@ -149,6 +143,17 @@ html[data-wn-chrome] #root .si-page > .si-nav {
 }
 #homebeta .hb-header .hb-brand-icon,
 .wn-chrome-head .hb-header .hb-brand-icon { transform: translateY(3px); }
+
+/* Footer logo, wordmark and ribbon: spaced exactly like the header's (the
+   header's 2px gap comes from the server's wn-header-brand-gap style). */
+#homebeta .hb-footer .hb-brand,
+.wn-chrome-foot .hb-footer .hb-brand { column-gap: 2px; }
+#homebeta .hb-footer .hb-brand-icon,
+.wn-chrome-foot .hb-footer .hb-brand-icon { transform: translateY(3px); }
+#homebeta .hb-footer .hb-brand .hb-brand-mark,
+.wn-chrome-foot .hb-footer .hb-brand .hb-brand-mark { transform: none; }
+#homebeta .hb-footer .hb-brand::after,
+.wn-chrome-foot .hb-footer .hb-brand::after { margin-left: 3px; transform: translateY(1px); }
 
 /* Free tools and similar pages carry their own copy of the landing header in the
    page flow: keep its space so the content doesn't move, but hide it. */
