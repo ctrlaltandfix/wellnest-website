@@ -131,7 +131,9 @@ test('homepage links (page and app) reach every sitemap page', async () => {
   const sitemap = readFileSync(root + 'sitemap.xml', 'utf8');
   const pages = [...sitemap.matchAll(/<loc>https:\/\/wellnest\.services(\/[^<]*)<\/loc>/g)].map(m => m[1]).filter(p => p !== '/');
   const inPage = new Set([...home.matchAll(/href="\/wellnest-website(\/[^"#?]*)"/g)].map(m => m[1].replace(/\.html$/, '')));
-  const missing = pages.filter(p => !inPage.has(p));
+  // Deliberately not in the footer (removed at the owner's request).
+  const unlinked = new Set(['/colour-quest']);
+  const missing = pages.filter(p => !inPage.has(p) && !unlinked.has(p));
   assert.deepEqual(missing, [], 'homepage HTML has no link to: ' + missing.join(', '));
   for (const p of ['/pain-scale-chart', '/symptom-tracker-app', '/wellnest-vs-bearable', '/crps-symptoms-guide']) {
     assert.ok(app.includes('href:`' + p + '`'), 'app homepage has no link to ' + p);
