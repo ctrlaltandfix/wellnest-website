@@ -278,6 +278,8 @@ html body .hb-night-section:has(+ #hb-how) { margin-bottom: 0; }
 /* App banner artwork: its top and bottom edges already match the sections above
    and below. Phones get their own tall version. */
 html body #root #hb-how { padding-top: 0; }
+/* Nudged up a pixel and backed by the neighbouring colours so no hairline shows at part-pixel heights. */
+html body #hb-how .hb-how-banner { top: -1px; background: linear-gradient(#102e29 50%, #f8f8f3 50%); }
 html body #hb-how .hb-how-banner img { aspect-ratio: 3024 / 1104; object-fit: cover; }
 /* The App Store button is part of the artwork; this link sits exactly over it. */
 html body #hb-how .hb-how-badge { position: absolute; z-index: 2; left: 42.99%; top: 69.51%; width: 14.02%; height: 11.05%; border-radius: clamp(7px, .95vw, 18px); transition: box-shadow .25s, background-color .25s; }
