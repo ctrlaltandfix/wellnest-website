@@ -197,3 +197,25 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-workspace-intro
 @media (forced-colors: active), print {
   #root .si-page { background-image: none !important; }
 }
+
+/* "My story" founder card on inner pages, as on the landing page (its styles
+   there come from wn-ribbon-20261208g.js). A little wider than the article. */
+.gp-page .wn-story {
+  --wn-story-w: min(1000px, 100vw - 40px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center;
+  width: var(--wn-story-w); margin: 48px 0 40px calc((100% - var(--wn-story-w)) / 2); padding: 40px 48px; box-sizing: border-box;
+  border-radius: 28px; background: #fff; border: 1px solid #d5e6da; color: #12352b;
+}
+.gp-page section > .wn-story:first-child { margin-top: 8px; }
+.gp-page .wn-story-photo { width: 190px; height: 190px; border-radius: 50%; padding: 6px; box-sizing: border-box; flex: none; background: linear-gradient(140deg, #9fd8f7, #d8fb96); box-shadow: 0 14px 34px rgba(18, 53, 43, .14); }
+.gp-page .wn-story-photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-sizing: border-box; }
+.gp-page .wn-story-name { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; padding: 0; border: 0; }
+.gp-page .wn-story-name strong { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: #12352b; }
+.gp-page .wn-story-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font: 700 13px/1.5 Geist, Inter, sans-serif; letter-spacing: .02em; }
+.gp-page .wn-story-copy p { margin: 0 0 12px; max-width: 720px; font-family: Geist, Inter, sans-serif; font-size: 17px; line-height: 1.6; color: #3c5a51; }
+.gp-page .wn-story-copy p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .gp-page .wn-story { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 24px; border-radius: 22px; }
+  .gp-page .wn-story-photo { width: 132px; height: 132px; padding: 5px; }
+  .gp-page .wn-story-copy p { font-size: 16px; }
+}
