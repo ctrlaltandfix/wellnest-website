@@ -1,0 +1,105 @@
+// Sign-up improvements for the landing page and pricing page (Dec 2026).
+//
+// Each numbered part can be switched off on its own. Easiest: on GitHub, open
+// Actions > "Landing page changes" > Run workflow, pick the change and "undo".
+// By hand: change its number below from true to false (or run
+// node tools/landing-changes.mjs undo <number>). The full list of changes is in
+// tools/landing-changes.json.
+//
+//   2  Pricing page: a "Start free" free-plan card above the paid plans.
+//   9  Landing page: "Get the free appointment-prep kit" email box.
+(() => {
+  const ON = {
+    2: false,
+    9: false,
+  };
+
+  const SIGNUP = '/wellnest-website/signup';
+  const clean = (p) => (p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/');
+  const path = () => clean(location.pathname);
+
+  // 2. Free plan card on the pricing page.
+  const freePlan = () => {
+    const page = document.querySelector('.wp-pricing');
+    const grid = page?.querySelector('.pricing-grid');
+    if (!grid || page.querySelector('.wn-free-plan')) return;
+    const box = document.createElement('section');
+    box.className = 'wn-free-plan';
+    box.setAttribute('aria-labelledby', 'wn-free-plan-title');
+    box.innerHTML = `<div class="wn-free-plan-copy">
+<p class="wn-free-plan-kicker">Free plan · A$0</p>
+<h2 id="wn-free-plan-title">Not ready to choose? Start free.</h2>
+<p>Every account gets 30 days of Premium, then keeps logging for free. No card needed, and you can upgrade any time.</p>
+</div>
+<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Start free <span aria-hidden="true">→</span></a>`;
+    box.querySelector('a').addEventListener('click', () => {
+      if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });
+    });
+    grid.before(box);
+  };
+
+  // 9. Free kit email box on the landing page, for visitors who aren't ready.
+  const kitBox = () => {
+    if (document.getElementById('wn-kit')) return;
+    const anchor = document.querySelector('#root .hb-privacy');
+    if (!anchor) return;
+    const section = document.createElement('section');
+    section.id = 'wn-kit';
+    section.className = 'wn-kit-section';
+    section.setAttribute('aria-labelledby', 'wn-kit-title');
+    section.innerHTML = `<div class="hb-container"><div class="wn-kit-card">
+<div class="wn-kit-copy">
+<p class="wn-kit-kicker">Not ready to sign up?</p>
+<h2 id="wn-kit-title">Get the free appointment-prep kit.</h2>
+<p>Sent straight to your inbox. No account needed.</p>
+<ul class="wn-kit-list"><li>Printable 0–10 pain scale chart</li><li>Words that help you describe pain</li><li>Specialist appointment checklist</li><li>One-page symptom summary maker</li></ul>
+</div>
+<form class="wn-kit-form" novalidate>
+<label class="wn-kit-label" for="wn-kit-email">Your email address</label>
+<div class="wn-kit-row"><input id="wn-kit-email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><button type="submit">Email me the kit</button></div>
+<label class="wn-kit-consent"><input type="checkbox" required><span>Email me the kit and occasional WellNest tips. Unsubscribe anytime. No health information is asked for. See our <a href="/wellnest-website/privacypolicy">Privacy Policy</a>.</span></label>
+<div class="wn-kit-honey" aria-hidden="true"><label>Website<input type="text" tabindex="-1" autocomplete="off"></label></div>
+<p class="wn-kit-msg" role="status" aria-live="polite"></p>
+</form>
+</div></div>`;
+    const form = section.querySelector('form');
+    const email = form.querySelector('input[type=email]');
+    const consent = form.querySelector('input[type=checkbox]');
+    const honey = form.querySelector('.wn-kit-honey input');
+    const button = form.querySelector('button');
+    const msg = form.querySelector('.wn-kit-msg');
+    const say = (text, kind) => { msg.textContent = text; msg.className = 'wn-kit-msg' + (kind ? ' is-' + kind : ''); };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { say('Please enter a valid email address.', 'error'); email.focus(); return; }
+      if (!consent.checked) { say('Tick the box so we can email you the kit.', 'error'); consent.focus(); return; }
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const res = await fetch('/api/functions/freeKit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), consent: true, source: '/', website: honey.value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success !== true) throw new Error(data.error || 'Something went wrong. Please try again.');
+        say('Done! Check your inbox for the kit (and your junk folder, just in case).', 'success');
+        form.reset();
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_source: 'free_kit', page_path: '/' });
+      } catch (error) {
+        say(error.message || 'Something went wrong. Please try again.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+    anchor.before(section);
+  };
+
+  const place = () => {
+    const p = path();
+    if (ON[2] && p === '/pricing') freePlan();
+    if (ON[9] && p === '/') kitBox();
+  };
+  new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
+  place();
+})();

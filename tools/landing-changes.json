@@ -1,0 +1,269 @@
+{
+ "note": "Landing page sign-up changes, Dec 2026. Switch with: node tools/landing-changes.mjs undo|redo <id>. Change 4 (reviews) was not made: no real reviews exist yet.",
+ "changes": [
+  {
+   "id": 1,
+   "title": "Say \"Start free\" instead of \"30-day free trial\"",
+   "edits": [
+    {
+     "file": "index.html",
+     "count": 3,
+     "before": "Start your 30-day free trial",
+     "after": "Start free"
+    },
+    {
+     "file": "404.html",
+     "count": 3,
+     "before": "Start your 30-day free trial",
+     "after": "Start free"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 3,
+     "before": "Start your 30-day free trial",
+     "after": "Start free"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": " Keep your data after trial",
+     "after": " Free plan included"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": " Keep your data after trial",
+     "after": " Free plan included"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": " Keep your data after trial",
+     "after": " Free plan included"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "Try WellNest free for 30 days</strong>No card needed · cancel anytime",
+     "after": "Start WellNest free</strong>Free plan · no card needed"
+    },
+    {
+     "file": "assets/wn-offers-cards-20261204b.js",
+     "count": 1,
+     "before": "'Start a 30-day free trial'",
+     "after": "'Start free'"
+    },
+    {
+     "file": "assets/wn-offers-copy-20261202j.js",
+     "count": 1,
+     "before": "'Start a 30-day free trial'",
+     "after": "'Start free'"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Pricing page: free plan card above the paid plans",
+   "edits": [
+    {
+     "file": "assets/wn-landing-boost-20261211.js",
+     "count": 1,
+     "before": "    2: false,",
+     "after": "    2: true,"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Headline: \"Your health story, ready for every appointment.\"",
+   "edits": [
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
+     "after": "<span class=\"hb-hero-headline-line\">Your health story, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
+     "after": "<span class=\"hb-hero-headline-line\">Your health story, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": "children:`Your `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`Chronic Health `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`Tracker`}",
+     "after": "children:`Your health story, `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`ready for every `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`appointment.`}"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+     "after": " Chronic Health Tracker · Web & iPhone"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+     "after": " Chronic Health Tracker · Web & iPhone"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+     "after": " Chronic Health Tracker · Web & iPhone"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Founder story (\"My story\") moved higher up the page",
+   "edits": [
+    {
+     "file": "assets/wn-ribbon-20261208g.js",
+     "count": 1,
+     "before": "document.getElementById('wn-ribbon')?.before(buildFounder());",
+     "after": "(document.getElementById('hb-how') || document.getElementById('wn-ribbon'))?.before(buildFounder());"
+    },
+    {
+     "file": "assets/wn-landing-boost-20261211.css",
+     "count": 1,
+     "before": "/* [5] Story moved up: off */",
+     "after": "/* [5] Story moved up: on */\n#wn-founder.wn-founder-section { padding: 72px 0; }\n@media (max-width: 760px) { #wn-founder.wn-founder-section { padding: 44px 0; } }\n/* [5] end */"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Fewer distractions: hide the kids apps banner, shorter ribbon and Ember sections",
+   "edits": [
+    {
+     "file": "assets/wn-landing-boost-20261211.css",
+     "count": 1,
+     "before": "/* [6] Fewer distractions: off */",
+     "after": "/* [6] Fewer distractions: on */\n#hb-colour-quest { display: none !important; }\n#wn-ribbon .wn-ribbon-copy > p:nth-of-type(2), #wn-ribbon .wn-ribbon-note { display: none !important; }\n#hb-ember .hb-ember-feature-grid { display: none !important; }\n/* [6] end */"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Every \"Start free\" button goes to sign-up (and \"Discover WellNest\" becomes \"Start free\")",
+   "edits": [
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\">",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-lime\">"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\">",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-lime\">"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-dark\">"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-dark\">"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Start free"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
+     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Start free"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": "{href:`/pricing`,className:`hb-button hb-button-white`,children:[`Discover WellNest `",
+     "after": "{href:`/signup`,className:`hb-button hb-button-white`,children:[`Start free `"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "<a href=\"/wellnest-website/pricing\">Start free</a>",
+     "after": "<a href=\"/wellnest-website/signup\">Start free</a>"
+    },
+    {
+     "file": "assets/wn-offers-cards-20261204b.js",
+     "count": 1,
+     "before": "'/login?mode=signup'",
+     "after": "'/signup'"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "\"Try it without signing up\" shown as a button in the hero",
+   "edits": [
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": " Try interactive preview without signup ",
+     "after": " Try it without signing up "
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": " Try interactive preview without signup ",
+     "after": " Try it without signing up "
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": " Try interactive preview without signup ",
+     "after": " Try it without signing up "
+    },
+    {
+     "file": "assets/wn-landing-boost-20261211.css",
+     "count": 1,
+     "before": "/* [8] Preview button: off */",
+     "after": "/* [8] Preview button: on */\n.hb-site .hb-hero-demo-link { margin-top: 6px; padding: 12px 20px; border: 1px solid rgba(227, 245, 230, .38); border-radius: 999px; background: rgba(255, 255, 255, .04); text-decoration: none !important; transition: background .2s, border-color .2s; }\n.hb-site .hb-hero-demo-link:hover { background: rgba(255, 255, 255, .1); border-color: #d8fb96; }\n/* [8] end */"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Landing page: \"Get the free appointment-prep kit\" email box",
+   "edits": [
+    {
+     "file": "assets/wn-landing-boost-20261211.js",
+     "count": 1,
+     "before": "    9: false,",
+     "after": "    9: true,"
+    }
+   ]
+  }
+ ]
+}

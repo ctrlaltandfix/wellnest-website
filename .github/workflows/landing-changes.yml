@@ -1,0 +1,57 @@
+# Undo or redo one of the Dec 2026 landing page changes from GitHub:
+# Actions > "Landing page changes" > Run workflow > pick the change and undo/redo.
+# The site updates by itself a couple of minutes later.
+name: Landing page changes
+on:
+  workflow_dispatch:
+    inputs:
+      change:
+        description: Which change
+        required: true
+        type: choice
+        options:
+          - '1 - "Start free" instead of "30-day free trial"'
+          - '2 - Pricing page free plan card'
+          - '3 - New headline'
+          - '5 - Founder story higher up'
+          - '6 - Fewer distractions (kids banner, ribbon, Ember)'
+          - '7 - All "Start free" buttons go to sign-up'
+          - '8 - "Try it without signing up" button'
+          - '9 - Free kit email box'
+          - 'all - every change above'
+      action:
+        description: Undo (switch off) or redo (switch back on)
+        required: true
+        type: choice
+        options: [undo, redo]
+permissions:
+  contents: write
+concurrency:
+  group: landing-changes
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Switch the change
+        env:
+          CHANGE: ${{ inputs.change }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          id="${CHANGE%% *}"
+          node tools/landing-changes.mjs "$ACTION" "$id"
+          node tools/landing-changes.mjs status
+      - run: node --test tests/*.test.mjs
+      - name: Publish
+        env:
+          CHANGE: ${{ inputs.change }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          if git diff --quiet; then echo "Nothing to change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Landing page: $ACTION change $CHANGE"
+          git push

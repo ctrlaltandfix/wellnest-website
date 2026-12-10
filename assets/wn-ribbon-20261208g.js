@@ -125,9 +125,9 @@
     section.className = 'wn-founder-section';
     section.setAttribute('aria-labelledby', 'wn-founder-title');
     section.innerHTML = `<div class="hb-container"><article class="wn-founder-card">
-<div class="wn-founder-photo"><img src="${IMG_BASE}/landing/founder-cg.webp" alt="CG, founder of WellNest" width="480" height="480" loading="lazy" decoding="async"></div>
+<div class="wn-founder-photo"><img src="${IMG_BASE}/landing/founder-cg.webp" alt="Chris, founder of WellNest" width="480" height="480" loading="lazy" decoding="async"></div>
 <div class="wn-founder-copy">
-<h2 class="wn-founder-name" id="wn-founder-title"><strong>My story</strong><span>CG · Founder, WellNest</span></h2>
+<h2 class="wn-founder-name" id="wn-founder-title"><strong>My story</strong><span>Chris · Founder, WellNest</span></h2>
 <p>WellNest began as CRPSense, a small app for keeping track of CRPS. It grew into a home for the everyday details of chronic health: pain and flares, asthma, seizures, medications and appointments.</p>
 <p>I built it because so much of living with an ongoing condition is remembering: what happened, when it started and what helped, by the time you’re sitting in front of your doctor. WellNest is the calm, private place to keep it all, so you can spend less time remembering and more time being understood.</p>
 </div>
