@@ -56,7 +56,7 @@
   const HEADER = `<header class="hb-header"><div class="hb-container hb-nav">
 <a href="/" class="hb-brand hb-brand-light" aria-label="WellNest homepage">${logo}</a>
 <nav id="wn-chrome-navigation" class="hb-nav-links" aria-label="Main navigation"><a href="/#hb-features">Explore</a><a href="/#hb-how">How it works</a><a href="/#hb-conditions">For you</a><a href="/free-tools">Free tools</a><a href="/pricing">Pricing</a><a href="/dashboard" class="hb-mobile-signin">Sign in</a></nav>
-<div class="hb-nav-actions"><a class="hb-nav-signin" href="/dashboard">Sign in</a><a class="hb-nav-cta" href="/signup">Sign up</a><button type="button" class="hb-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="wn-chrome-navigation">${menuIcon}</button></div>
+<div class="hb-nav-actions"><a class="hb-nav-signin" href="/dashboard">Sign in</a><a class="hb-nav-cta" href="/pricing">Sign up</a><button type="button" class="hb-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="wn-chrome-navigation">${menuIcon}</button></div>
 </div></header>`;
 
   const fb = (href, label, path, color) => `<a href="${href}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="${color}" fill-rule="evenodd" d="${path}"></path></svg>${label}</a>`;
@@ -122,6 +122,8 @@
       });
       head.querySelector('.hb-nav-links').addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
     }
+    // Sign up opens the plans; on the pricing page itself it goes on to sign-up.
+    head.querySelector('.hb-nav-cta').href = norm(location.pathname) === '/pricing' ? '/signup' : '/pricing';
     if (head.nextElementSibling !== root) root.before(head);
     if (withFooter) {
       if (!foot) foot = make('wn-chrome-foot', FOOTER);
