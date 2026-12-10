@@ -6,6 +6,7 @@
 import { json, fail, rateLimited } from './lib.js';
 
 const MAX_MESSAGE = 2000;
+export const ADMIN_INBOX = 'admin@wellnest.services';
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const clean = (s, max) => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max);
@@ -47,9 +48,12 @@ export async function handleSiteQuestion(request, env) {
   await env.DB.prepare('INSERT INTO site_questions (id, created, name, email, message, page) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(id, Date.now(), name, email, message, page).run();
 
-  const inbox = env.CHAT_INBOX;
-  if (!inbox || !env.RESEND_API_KEY) {
-    console.error('Site question saved but not emailed: CHAT_INBOX or RESEND_API_KEY is missing', id);
+  // Alerts go to the CHAT_INBOX secret (one or more addresses, comma-separated)
+  // and always to the public admin inbox.
+  const inbox = [...new Set([...String(env.CHAT_INBOX || '').split(/[\s,;]+/), ADMIN_INBOX]
+    .map(a => a.trim().toLowerCase()).filter(a => EMAIL_RE.test(a)))];
+  if (!env.RESEND_API_KEY) {
+    console.error('Site question saved but not emailed: RESEND_API_KEY is missing', id);
     return json({ ok: true });
   }
   const who = name ? `${name} <${email}>` : email;
@@ -65,7 +69,7 @@ export async function handleSiteQuestion(request, env) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': 'site-question-' + id },
     body: JSON.stringify({
       from: env.EMAIL_FROM || 'WellNest <hello@wellnest.services>',
-      to: [inbox],
+      to: inbox,
       reply_to: email,
       subject: `WellNest question from ${name || email}`.slice(0, 140),
       text, html,
