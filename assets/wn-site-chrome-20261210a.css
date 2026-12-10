@@ -137,11 +137,18 @@ html[data-wn-chrome] #root .si-page > .si-nav {
   padding-bottom: 0;
 }
 
-/* Pricing and chronic pain diary pages only: header logo mark 2px lower than elsewhere. */
-html:has(link[rel="canonical"]:is([href$="/pricing"], [href$="/chronic-pain-diary"])) .wn-chrome-head .hb-header .hb-brand-mark { translate: 0 -4px; }
-@supports (font: -apple-system-body) {
-  html:has(link[rel="canonical"]:is([href$="/pricing"], [href$="/chronic-pain-diary"])) .wn-chrome-head .hb-header .hb-brand-mark { translate: none; }
+/* One header position on every page, the landing page's: the logo, wordmark,
+   ribbon, Sign in and Sign up line up with the window edges (not the 1300px
+   column used by the rest of the page), and the logo mark sits at one height. */
+@media (min-width: 64rem) {
+  #homebeta .hb-header .hb-nav,
+  .wn-chrome-head .hb-header .hb-nav {
+    width: min(calc(100% - clamp(3rem, 9vw, 12rem)), 120rem);
+    margin-inline: auto;
+  }
 }
+#homebeta .hb-header .hb-brand-icon,
+.wn-chrome-head .hb-header .hb-brand-icon { transform: translateY(3px); }
 
 /* Free tools and similar pages carry their own copy of the landing header in the
    page flow: keep its space so the content doesn't move, but hide it. */
