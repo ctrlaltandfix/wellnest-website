@@ -1,0 +1,141 @@
+/* Landing artwork. The scene sits behind the existing HTML, including the
+   interactive preview. Both uses of the landscape share one cached image. */
+#homebeta {
+  --wn-ranges: url("../landing/eucalypt-ranges.webp");
+}
+
+#homebeta .hb-dark-surface {
+  background-color: #0c2824;
+  background-image:
+    linear-gradient(90deg, rgb(7 26 24 / 72%), rgb(8 30 26 / 26%) 60%, rgb(7 28 25 / 8%)),
+    var(--wn-ranges);
+  background-position: center, center 56%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#homebeta .hb-hero-lead {
+  color: #e0ece3;
+}
+
+/* Stage the live preview as a foreground instrument on the landscape. */
+#homebeta #hb-main .hb-fc-stage::before {
+  background: none;
+}
+
+#homebeta #hb-main .hb-fc-glow {
+  opacity: 0;
+}
+
+#homebeta #hb-main .hb-fc {
+  background: linear-gradient(150deg, #1c4940, #102f2b 57%, #0b2623);
+  border-color: #729182;
+  box-shadow: inset 0 1px rgb(239 252 232 / 14%), 0 18px 42px -22px #061914;
+}
+
+#homebeta .hb-fc-tabs {
+  background-color: #122f2a;
+  box-shadow: inset 0 0 0 1px rgb(215 238 220 / 15%);
+}
+
+#homebeta .hb-fc-tab.is-active {
+  background-color: #36564b;
+}
+
+#homebeta .hb-fc-stat {
+  background: linear-gradient(160deg, #25483f, #193b33);
+  border-color: rgb(179 209 187 / 20%);
+}
+
+#homebeta #hb-main .hb-fc-chart,
+#homebeta .hb-features .hb-chart-art {
+  background-color: #102e29;
+  background-image:
+    linear-gradient(90deg, rgb(193 228 198 / 8%) 1px, transparent 1px),
+    linear-gradient(rgb(193 228 198 / 10%) 1px, transparent 1px);
+  background-size: 12.5% 100%, 100% 25%;
+  background-position: center;
+}
+
+#homebeta .hb-fc-line,
+#homebeta .hb-features .hb-sample-chart path[stroke-linecap] {
+  filter: drop-shadow(0 1px 2px rgb(13 36 27 / 70%));
+}
+
+#homebeta .hb-fc-actions .hb-fc-btn {
+  background-color: #d8fa8d;
+  color: #143327;
+  box-shadow: inset 0 1px rgb(255 255 255 / 35%);
+}
+
+#homebeta .hb-fc-actions .hb-fc-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Give the report and medication illustrations the finish of printed paper. */
+#homebeta .hb-features .hb-report-paper {
+  background: linear-gradient(135deg, #fffef9, #f4f7ee);
+  border-color: #c0cec0;
+  box-shadow: 3px 4px #dce7d8, 4px 5px #b9cabb, 0 16px 32px -18px #24483466;
+}
+
+#homebeta .hb-features .hb-report-bars {
+  background: repeating-linear-gradient(to top, #58796624 0 1px, transparent 1px 25%);
+}
+
+#homebeta .hb-features .hb-stack-item {
+  background: #fffef8;
+  border-color: #c6d6c9;
+  box-shadow: inset 3px 0 #90ac98, 0 8px 22px -17px #183d31;
+}
+
+#homebeta .hb-features .hb-stack-item:nth-child(2) {
+  box-shadow: inset 3px 0 #8ba7b2, 0 8px 22px -17px #183d31;
+}
+
+#homebeta .hb-features .hb-stack-item:nth-child(3) {
+  box-shadow: inset 3px 0 #bc9c78, 0 8px 22px -17px #183d31;
+}
+
+/* Echo the hero on the open side of the final invitation. */
+#homebeta .hb-final-card {
+  background-color: #d4efa7;
+}
+
+#homebeta .hb-final-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--wn-ranges) center 68% / cover no-repeat;
+  mask-image: linear-gradient(95deg, transparent 27%, #0003 52%, #000 100%);
+  mix-blend-mode: multiply;
+  opacity: .68;
+}
+
+@media (max-width: 700px) {
+  #homebeta {
+    --wn-ranges: url("../landing/eucalypt-ranges-mobile.webp");
+  }
+
+  #homebeta .hb-dark-surface {
+    background-image:
+      linear-gradient(180deg, rgb(8 28 25 / 30%), rgb(8 28 25 / 62%) 70%, #0c2824),
+      var(--wn-ranges);
+    background-position: top, top;
+    background-size: 100% max(830px, 100svh), auto max(830px, 100svh);
+  }
+
+  #homebeta .hb-final-card::before {
+    mask-image: linear-gradient(180deg, transparent 38%, #0003 70%, #000 100%);
+    opacity: .45;
+  }
+}
+
+@media (forced-colors: active), print {
+  #homebeta .hb-dark-surface,
+  #homebeta .hb-final-card::before {
+    background-image: none;
+  }
+}
