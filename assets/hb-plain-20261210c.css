@@ -273,14 +273,21 @@ html body #hb-how { padding-bottom: 56px; margin-bottom: 0; }
 html body #hb-how .hb-how-banner { margin-bottom: 36px; }
 html body #hb-how + #hb-conditions { padding-top: 56px; }
 
-/* Smoother hand-off from the dark "Discover WellNest" section into the app
-   banner, and from the banner into the cream symptom diary section. */
+/* No gap between the dark "Discover WellNest" section and the app banner. */
 html body .hb-night-section:has(+ #hb-how) { margin-bottom: 0; }
-html body #hb-how .hb-how-banner::before,
-html body #hb-how .hb-how-banner::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-html body #hb-how .hb-how-banner::before { top: 0; height: min(22%, 120px); background: linear-gradient(to bottom, rgb(16, 46, 41), rgba(16, 46, 41, 0)); }
-html body #hb-how .hb-how-banner::after { bottom: 0; height: min(26%, 140px); background: linear-gradient(to bottom, rgba(248, 248, 243, 0), rgb(248, 248, 243)); }
-html body #hb-how .hb-how-appstore-group { z-index: 2; }
+/* App banner artwork: its top and bottom edges already match the sections above
+   and below. Phones get their own tall version. */
+html body #root #hb-how { padding-top: 0; }
+html body #hb-how .hb-how-banner img { aspect-ratio: 3024 / 1104; object-fit: cover; }
+/* The App Store button is part of the artwork; this link sits exactly over it. */
+html body #hb-how .hb-how-badge { position: absolute; z-index: 2; left: 42.99%; top: 69.51%; width: 14.02%; height: 11.05%; border-radius: clamp(7px, .95vw, 18px); transition: box-shadow .25s, background-color .25s; }
+html body #hb-how .hb-how-badge::after { content: ""; position: absolute; inset: -8px; }
+html body #hb-how .hb-how-badge:hover { background-color: rgb(255 255 255 / 8%); box-shadow: 0 0 0 2px #d8fa8d, 0 10px 34px rgb(216 250 141 / 22%); }
+html body #hb-how .hb-how-badge:focus-visible { outline: 3px solid #d8fa8d; outline-offset: 4px; }
+@media (max-width: 700px) {
+  html body #hb-how .hb-how-banner img { aspect-ratio: 390 / 920; }
+  html body #hb-how .hb-how-badge { left: 24.62%; top: 37.34%; width: 50.77%; height: 6.2%; border-radius: 3.4vw; }
+}
 
 /* Symptom diary section intro on one line where there's room */
 @media (min-width: 1300px) {
