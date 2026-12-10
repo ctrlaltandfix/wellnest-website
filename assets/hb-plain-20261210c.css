@@ -338,3 +338,8 @@ html body #hb-colour-quest .cqx-banner-all { left: 0; right: 1%; width: auto; }
   font-style: normal !important;
   letter-spacing: -0.035em !important;
 }
+
+/* Less space between the ticker and "Everything that matters to your health". */
+#root .hb-site #hb-features.hb-section { padding-top: 56px; }
+@media (max-width: 980px) { #root .hb-site #hb-features.hb-section { padding-top: 44px; } }
+@media (max-width: 768px) { #root .hb-site #hb-features.hb-section { padding-top: 32px; } }
