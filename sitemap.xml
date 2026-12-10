@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://wellnest.services/medication-tracker</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://wellnest.services/symptom-diary-guide</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://wellnest.services/symptom-diary-template.png</image:loc></image:image>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://wellnest.services/free-medication-list</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
