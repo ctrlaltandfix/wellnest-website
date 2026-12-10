@@ -2,6 +2,8 @@
 // shows a small "What does the [ribbon] mean?" bubble. The ribbon and bubble
 // link to a card further down the page explaining the ribbon.
 (() => {
+  if (window.__wnRibbon) return;
+  window.__wnRibbon = true;
   const LANDING = ['/', '/index.html', '/wellnest-website/', '/wellnest-website/index.html'];
   const onLanding = () => LANDING.includes(location.pathname) && document.getElementById('homebeta');
 
