@@ -201,7 +201,7 @@
       document.head.append(style);
     }
     if (!document.getElementById('wn-pricing')) {
-      const anchor = document.querySelector('#homebeta .hb-final-section') || document.querySelector('#homebeta footer');
+      const anchor = document.querySelector('#homebeta #hb-ember') || document.querySelector('#homebeta .hb-final-section') || document.querySelector('#homebeta footer');
       if (!anchor) return;
       anchor.before(build());
     }
