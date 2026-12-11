@@ -18,11 +18,10 @@ export function RecordsCard({ onPreview }: { onPreview: () => void }) {
         aria-labelledby="records-card-title" className="records-care-card relative isolate flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-ring/20 bg-card px-ds-md py-ds-lg shadow-[0_var(--ds-space-lg)_var(--ds-space-xl)_calc(-1*var(--ds-space-md))_color-mix(in_srgb,var(--secondary)_15%,transparent)] hover:border-ring/35 hover:shadow-[inset_0_1px_0_var(--card),0_var(--ds-space-lg)_var(--ds-space-2xl)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_20%,transparent)] focus-within:border-ring/35 motion-safe:transition-[box-shadow,border-color,translate] motion-safe:duration-500 sm:p-ds-lg lg:p-ds-xl">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,color-mix(in_srgb,var(--primary)_38%,transparent),transparent_55%),linear-gradient(145deg,transparent_45%,color-mix(in_srgb,var(--muted)_40%,transparent))]" />
         <div aria-hidden="true" className="records-care-light pointer-events-none absolute -inset-ds-md -z-10 bg-[radial-gradient(ellipse_at_85%_5%,color-mix(in_srgb,var(--primary)_20%,transparent),transparent_55%)] opacity-0" />
-        <div className="flex items-center justify-between gap-ds-md">
-          <p className="type-caption flex items-center gap-ds-sm text-muted-foreground"><span className="h-px w-6 bg-ring/45" aria-hidden="true" />01 / APPOINTMENT-READY</p>
+        <div className="flex items-center justify-end gap-ds-md">
           <FileCheck2 aria-hidden="true" className="size-6 text-ring" strokeWidth={1.5} />
         </div>
-        <h3 id="records-card-title" className="type-heading mt-ds-lg max-w-lg text-balance text-[length:calc(var(--text-heading)*0.75)] text-foreground sm:text-heading sm:text-wrap">Your records,<br />ready to share.</h3>
+        <h3 id="records-card-title" className="type-heading -mt-ds-sm max-w-lg text-balance text-[length:calc(var(--text-heading)*0.75)] text-foreground sm:text-heading sm:text-wrap">Your records,<br />ready to share.</h3>
         <ul aria-label="Report features" className="mt-ds-md flex flex-wrap gap-x-ds-md gap-y-ds-sm sm:mt-ds-lg sm:gap-x-ds-lg">
           <li className="type-caption flex items-center gap-ds-xs text-muted-foreground"><Check className="size-4 text-ring" aria-hidden="true" />Dated PDFs</li>
           <li className="type-caption flex items-center gap-ds-xs text-muted-foreground"><Check className="size-4 text-ring" aria-hidden="true" />Print or share</li>
@@ -31,7 +30,7 @@ export function RecordsCard({ onPreview }: { onPreview: () => void }) {
 
         <div className="relative mt-ds-lg flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-ds-md self-center rounded-lg border border-ring/10 bg-background/70 p-ds-xs sm:mt-ds-xl sm:flex-row sm:gap-0 sm:p-ds-md xl:max-w-none xl:p-ds-lg">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-ds-xl bottom-ds-md top-ds-xl rotate-2 rounded-lg border border-ring/10 bg-muted/70" />
-          <figure className="relative w-full rounded-lg border border-ring/20 bg-card p-ds-md shadow-[0_var(--ds-space-md)_var(--ds-space-lg)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_14%,transparent)] transition-transform duration-300 hover:rotate-0 sm:-rotate-1 sm:p-ds-lg motion-reduce:transform-none motion-reduce:transition-none">
+          <figure className="relative w-full rounded-lg border border-ring/20 bg-card p-ds-md shadow-[0_var(--ds-space-md)_var(--ds-space-lg)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_14%,transparent)] sm:p-ds-lg motion-reduce:transform-none motion-reduce:transition-none">
             <div className="flex flex-wrap items-center justify-between gap-ds-sm border-b border-border pb-ds-md sm:gap-ds-md">
               <p className="type-caption flex items-center gap-ds-sm font-semibold text-foreground"><Asterisk className="size-5 text-ring" aria-hidden="true" />WELLNEST / SUMMARY</p>
               <span className="type-caption rounded-full bg-background px-ds-sm py-ds-xs text-muted-foreground">Example data</span>

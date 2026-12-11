@@ -1,4 +1,5 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
+import { useReducedMotion } from "framer-motion";
 import { motion } from "framer-motion";
 import { ArrowDownToLine, ArrowUpRight, Asterisk, CalendarDays, Check, ChevronDown, Clock3, FileCheck2, FileText, Pill, Plus, ScanLine, Wallet } from "lucide-react";
 import { useLandingReveal } from "../lib/landing-reveal";
@@ -8,6 +9,20 @@ export function EverydayCareCard({ onPreview }: { onPreview: () => void }) {
   const reveal = useLandingReveal();
   const [careView, setCareView] = useState<CareView>("medications");
   const [doseTaken, setDoseTaken] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+
+  // Cycle Medications -> Appointments -> Health costs every 5 seconds; pauses while
+  // the pointer or keyboard focus is inside the card, or the tab is hidden.
+  useEffect(() => {
+    if (reducedMotion || paused || focusWithin) return;
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState !== "visible") return;
+      setCareView(current => current === "medications" ? "appointments" : current === "appointments" ? "costs" : "medications");
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [careView, reducedMotion, paused, focusWithin]);
 
   const handleCareKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     const views: CareView[] = ["medications", "appointments", "costs"];
@@ -24,14 +39,17 @@ export function EverydayCareCard({ onPreview }: { onPreview: () => void }) {
   };
   return (
     <motion.article {...reveal}
+        onPointerEnter={event => { if (event.pointerType !== "touch") setPaused(true); }}
+        onPointerLeave={() => setPaused(false)}
+        onFocusCapture={() => setFocusWithin(true)}
+        onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusWithin(false); }}
         aria-labelledby="care-card-title" className="records-care-card relative isolate flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-ring bg-secondary px-ds-md py-ds-lg text-secondary-foreground shadow-[0_var(--ds-space-lg)_var(--ds-space-xl)_calc(-1*var(--ds-space-md))_color-mix(in_srgb,var(--secondary)_24%,transparent)] hover:border-primary/40 hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--primary)_12%,transparent),0_var(--ds-space-lg)_var(--ds-space-2xl)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_32%,transparent)] focus-within:border-primary/40 motion-safe:transition-[box-shadow,border-color,translate] motion-safe:duration-500 sm:p-ds-lg lg:p-ds-xl">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,color-mix(in_srgb,var(--ring)_70%,transparent),transparent_65%),radial-gradient(ellipse_at_0%_100%,color-mix(in_srgb,var(--primary)_9%,transparent),transparent_60%)]" />
         <div aria-hidden="true" className="records-care-light pointer-events-none absolute -inset-ds-md -z-10 bg-[radial-gradient(ellipse_at_85%_5%,color-mix(in_srgb,var(--primary)_8%,transparent),transparent_60%)] opacity-0" />
-        <div className="flex items-center justify-between gap-ds-md">
-          <p className="type-caption flex items-center gap-ds-sm text-secondary-foreground/65"><span className="h-px w-6 bg-primary/60" aria-hidden="true" />02 / EVERYDAY CARE</p>
+        <div className="flex items-center justify-end gap-ds-md">
           <span className="flex size-6 items-center justify-center rounded-full border border-primary/40"><Plus className="size-4 text-primary" aria-hidden="true" /></span>
         </div>
-        <h3 id="care-card-title" className="type-heading mt-ds-lg max-w-xl text-balance text-[length:calc(var(--text-heading)*0.75)] text-secondary-foreground sm:text-heading sm:text-wrap">Medications, appointments and <span className="text-primary">health costs.</span></h3>
+        <h3 id="care-card-title" className="type-heading -mt-ds-sm max-w-xl text-balance text-[length:calc(var(--text-heading)*0.75)] text-secondary-foreground sm:text-heading sm:text-wrap">Medications, appointments and <span className="text-primary">health costs.</span></h3>
         <ul aria-label="Everyday care features" className="mt-ds-md flex flex-wrap gap-x-ds-md gap-y-ds-sm sm:mt-ds-lg sm:gap-x-ds-lg">
           <li className="type-caption text-secondary-foreground/75">Daily routines</li>
           <li className="type-caption border-l border-secondary-foreground/25 pl-ds-md text-secondary-foreground/75 sm:pl-ds-lg">eScripts &amp; refills</li>
