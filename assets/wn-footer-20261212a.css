@@ -82,3 +82,12 @@ html #homebeta .hb-footer-top > div:first-child { border: 0 !important; }
 html body #homebeta .hb-footer .hb-footer-social { gap: 8px !important; border: 0 !important; border-top: 0 !important; padding: 0 !important; }
 html #homebeta .hb-footer-social a { font-size: 13px !important; font-weight: 600 !important; padding: 7px 12px !important; min-height: 0 !important; gap: 6px !important; }
 html #homebeta .hb-footer-social svg { width: 15px !important; height: 15px !important; }
+
+/* Card spans the same width as the top bar (logo edge to Sign up edge). */
+html #homebeta .hb-final-section > .hb-container,
+html #homebeta .hb-footer > .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
+html #homebeta .hb-final-card { width: 100% !important; max-width: none !important; }
+@media (max-width: 860px) {
+  html #homebeta .hb-final-section > .hb-container,
+  html #homebeta .hb-footer > .hb-container { width: calc(100% - 24px) !important; }
+}
