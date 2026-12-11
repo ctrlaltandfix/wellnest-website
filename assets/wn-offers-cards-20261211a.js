@@ -59,24 +59,39 @@
   // "How it works" in the header scrolls to the "Track. Understand. Take Control."
   // heading (below the iPhone banner in #hb-how), clear of the fixed top bar.
   const howTarget = () => document.querySelector('#hb-how .hb-section-intro') || document.getElementById('hb-how');
+  let howAnimation = 0;
   const goToHow = (smooth) => {
     const target = howTarget();
     if (!target) return false;
     const header = document.querySelector('.hb-header');
     const offset = (header ? header.getBoundingClientRect().height : 80) + 28;
-    const y = () => Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+    const y = () => Math.max(0, Math.min(target.getBoundingClientRect().top + window.scrollY - offset, document.documentElement.scrollHeight - window.innerHeight));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animate = smooth && !reduce;
-    window.scrollTo({ top: y(), behavior: animate ? 'smooth' : 'auto' });
-    // Images above can finish loading mid-scroll; once scrolling stops, settle on the heading.
-    let done = false;
-    const settle = () => {
-      if (done) return;
-      done = true;
-      if (Math.abs(target.getBoundingClientRect().top - offset) > 4) window.scrollTo({ top: y(), behavior: 'auto' });
+    cancelAnimationFrame(howAnimation);
+    if (!smooth || reduce) {
+      window.scrollTo({ top: y(), behavior: 'instant' });
+      setTimeout(() => window.scrollTo({ top: y(), behavior: 'instant' }), 200);
+      return true;
+    }
+    // Our own short animation: re-aims at the heading every frame (content above
+    // can still be loading) and stops if the visitor scrolls themselves.
+    const start = window.scrollY;
+    const startTime = performance.now();
+    const duration = Math.min(1000, 350 + Math.abs(y() - start) / 8);
+    let cancelled = false;
+    const cancel = () => { cancelled = true; cancelAnimationFrame(howAnimation); };
+    const stopEvents = ['wheel', 'touchstart', 'keydown'];
+    stopEvents.forEach((type) => window.addEventListener(type, cancel, { once: true, passive: true }));
+    const step = (now) => {
+      if (cancelled) return;
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      window.scrollTo({ top: start + (y() - start) * eased, behavior: 'instant' });
+      if (progress < 1) { howAnimation = requestAnimationFrame(step); return; }
+      stopEvents.forEach((type) => window.removeEventListener(type, cancel));
+      setTimeout(() => { if (!cancelled && Math.abs(target.getBoundingClientRect().top - offset) > 2) window.scrollTo({ top: y(), behavior: 'instant' }); }, 250);
     };
-    if (animate && 'onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
-    setTimeout(settle, animate ? 1600 : 150);
+    howAnimation = requestAnimationFrame(step);
     return true;
   };
   const fixHowItWorks = () => {
