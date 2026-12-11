@@ -77,3 +77,8 @@ html #homebeta .hb-final-card { min-height: 0 !important; }
 html #homebeta .hb-final-card::before, html #homebeta .hb-final-card::after { display: none !important; }
 html #homebeta .hb-final-content .hb-kicker { display: block !important; }
 html #homebeta .hb-final-actions .hb-button > span { display: inline-flex !important; align-items: center; }
+html #homebeta .hb-footer-top p { border: 0 !important; padding-bottom: 0 !important; margin-bottom: 22px !important; }
+html #homebeta .hb-footer-top > div:first-child { border: 0 !important; }
+html #homebeta .hb-footer-social { gap: 8px !important; border: 0 !important; padding: 0 !important; }
+html #homebeta .hb-footer-social a { font-size: 13px !important; font-weight: 600 !important; padding: 7px 12px !important; min-height: 0 !important; gap: 6px !important; }
+html #homebeta .hb-footer-social svg { width: 15px !important; height: 15px !important; }
