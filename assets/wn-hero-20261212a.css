@@ -82,3 +82,11 @@ html body #homebeta #hb-main .hb-ticker-viewport {
 @media (max-width: 1024px) {
   html body #homebeta #hb-main .hb-ticker-label { padding-left: 22px !important; padding-right: 18px !important; }
 }
+
+/* "Everything that matters…" section: same width as the hero card and top bar. */
+html body #homebeta #hb-features > .hb-container,
+html body #homebeta #hb-features .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
+html body #homebeta #hb-features :is(.hb-section-intro, .hb-feature-grid, .hb-features-grid, .hb-feature-stack, .hb-bento) { max-width: none !important; }
+@media (max-width: 1024px) {
+  html body #homebeta #hb-features .hb-container { width: calc(100% - 24px) !important; }
+}
