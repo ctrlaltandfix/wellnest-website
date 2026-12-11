@@ -23,6 +23,12 @@
     footer.href = url('wn-footer-20261212a.css');
     document.head.append(footer);
   }
+  if (!document.querySelector('link[href*="wn-hero-20261212a.css"]')) {
+    const hero = document.createElement('link');
+    hero.rel = 'stylesheet';
+    hero.href = url('wn-hero-20261212a.css');
+    document.head.append(hero);
+  }
   if (!document.querySelector('script[src*="wn-footer-20261212a.js"]')) {
     const footerJs = document.createElement('script');
     footerJs.src = url('wn-footer-20261212a.js');

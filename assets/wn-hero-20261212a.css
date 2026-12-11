@@ -1,0 +1,67 @@
+/* Landing hero as a rounded dark-green card (Dec 2026 design), with a light
+   preview window on the right and the scrolling banner inside the card.
+   Content unchanged; styling only. The banner is moved inside the card by
+   wn-footer-20261212a.js. Loaded from index.html and by
+   wn-landing-boost-loader-20261212a.js on other entry pages. */
+
+/* Page around the card: light, no photo. */
+html #homebeta .hb-dark-surface { background: transparent !important; background-image: none !important; padding-top: 96px !important; padding-bottom: 0 !important; min-height: 0 !important; }
+html #homebeta .hb-dark-surface::before, html #homebeta .hb-dark-surface::after { display: none !important; }
+html #homebeta .hb-dark-surface > .hb-ambient, html #homebeta .hb-dark-surface > .hb-hero-grain { display: none !important; }
+
+/* The card. */
+html #homebeta #hb-main {
+  display: block; position: relative; overflow: hidden;
+  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem); margin: 0 auto 32px;
+  border-radius: 32px;
+  background: radial-gradient(120% 90% at 100% 0%, #24604a 0%, rgba(36, 96, 74, 0) 55%), linear-gradient(160deg, #143b33 0%, #0e2c27 55%, #0b2420 100%) !important;
+  box-shadow: 0 30px 60px -40px rgba(6, 25, 20, .55);
+}
+html #homebeta #hb-main::before, html #homebeta #hb-main::after { display: none !important; }
+html #homebeta #hb-main .hb-hero.hb-container {
+  width: 100% !important; max-width: none !important; margin: 0 !important;
+  padding: 64px 64px 48px !important; min-height: 0 !important;
+  background: none !important;
+}
+html #homebeta #hb-main .hb-hero::before, html #homebeta #hb-main .hb-hero::after { display: none !important; }
+
+/* Scrolling banner, inside the bottom of the card. */
+html #homebeta #hb-main .hb-ticker {
+  background: rgba(255, 255, 255, .035) !important; border: 0 !important; border-top: 1px solid rgba(231, 239, 233, .12) !important;
+  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html #homebeta #hb-main .hb-ticker, html #homebeta #hb-main .hb-ticker * { color: #dbe7df !important; }
+html #homebeta #hb-main .hb-ticker .hb-ticker-label { color: #defba0 !important; }
+html #homebeta #hb-main .hb-ticker::before, html #homebeta #hb-main .hb-ticker::after,
+html #homebeta #hb-main .hb-ticker-viewport::before, html #homebeta #hb-main .hb-ticker-viewport::after { background: none !important; }
+html #homebeta #hb-main .hb-ticker-label { background: transparent !important; }
+
+/* Light preview window. */
+html #homebeta .hb-hero .hb-fc-glow { display: none !important; }
+html #homebeta .hb-hero .hb-fc {
+  background: #f4f8f2 !important; background-image: none !important; color: #133a30 !important;
+  border: 1px solid #d3e3cc !important;
+  box-shadow: 0 0 0 8px rgba(196, 232, 150, .14), 0 30px 60px -30px rgba(0, 0, 0, .6) !important;
+}
+html #homebeta .hb-hero .hb-fc :is(.hb-fc-title, .hb-fc-top, .hb-fc-stat, .hb-fc-row, .hb-fc-rows, .hb-fc-day, .hb-fc-time, .hb-fc-when, .hb-fc-where, .hb-fc-zone, .hb-fc-zone-head, .hb-fc-week, .hb-fc-panel, .hb-fc-insights, .hb-fc-tags, .hb-fc-actions),
+html #homebeta .hb-hero .hb-fc :is(strong, b, h2, h3, li) { color: #133a30 !important; }
+html #homebeta .hb-hero .hb-fc :is(.hb-fc-label, .hb-fc-axis, .hb-fc-day-val, .hb-fc-zone-labels, .hb-fc-note, .hb-fc-range) { color: #5b7368 !important; }
+html #homebeta .hb-hero .hb-fc :is(.hb-fc-delta, .hb-fc-zone-pct) { color: #2f7a3a !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-share { color: #1d4d3e !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-tabs { background: #e5ece3 !important; border-color: transparent !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-tab { color: #3f574c !important; border-color: transparent !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-tab:is([aria-selected="true"], .is-active, .active) { background: #e0fa9e !important; color: #0d2925 !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-tab-bar { background: #1d4d3e !important; }
+html #homebeta .hb-hero .hb-fc :is(.hb-fc-stat, .hb-fc-chart, .hb-fc-row, .hb-fc-week, .hb-fc-zone) {
+  background: #ffffff !important; background-image: none !important; border: 1px solid #dfe8de !important; box-shadow: none !important;
+}
+html #homebeta .hb-hero .hb-fc .hb-fc-line { stroke: #1d4d3e !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-day-bar { background: linear-gradient(#d6f0ae, #9fcf72) !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-status { background: rgba(42, 157, 102, .12) !important; color: #1f7a52 !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-zone-marker { border: 2px solid #1d4d3e !important; }
+
+@media (max-width: 1024px) {
+  html #homebeta .hb-dark-surface { padding-top: 84px !important; }
+  html #homebeta #hb-main { width: calc(100% - 24px); border-radius: 24px; margin-bottom: 20px; }
+  html #homebeta #hb-main .hb-hero.hb-container { padding: 40px 22px 32px !important; }
+}

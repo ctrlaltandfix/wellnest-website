@@ -23,11 +23,18 @@
     column.append(box);
     footer.classList.add('wn-has-guides');
   };
+  // Hero: the scrolling banner sits inside the hero card (wn-hero-20261212a.css).
+  const ticker = () => {
+    const main = document.querySelector('#homebeta #hb-main');
+    const bar = document.querySelector('#homebeta > .hb-ticker');
+    if (main && bar && main.querySelector('.hb-hero')) main.append(bar);
+  };
+  const run = () => { ticker(); place(); };
   let queued = false;
   new MutationObserver(() => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; place(); });
+    requestAnimationFrame(() => { queued = false; run(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  place();
+  run();
 })();
