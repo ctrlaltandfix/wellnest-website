@@ -23,6 +23,11 @@
     footer.href = url('wn-footer-20261212a.css');
     document.head.append(footer);
   }
+  if (!document.querySelector('script[src*="wn-footer-20261212a.js"]')) {
+    const footerJs = document.createElement('script');
+    footerJs.src = url('wn-footer-20261212a.js');
+    document.head.append(footerJs);
+  }
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
     script.src = url(JS);

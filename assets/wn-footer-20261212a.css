@@ -91,3 +91,35 @@ html #homebeta .hb-final-card { width: 100% !important; max-width: none !importa
   html #homebeta .hb-final-section > .hb-container,
   html #homebeta .hb-footer > .hb-container { width: calc(100% - 24px) !important; }
 }
+
+/* Shorter footer: tighter spacing, four link columns in one row. */
+html #homebeta .hb-final-card { padding: 48px 56px 36px !important; }
+html #homebeta .hb-final-content .hb-kicker { margin-bottom: 16px !important; }
+html #homebeta .hb-final-content h2 { margin-bottom: 14px !important; font-size: clamp(38px, 5vw, 64px) !important; }
+html #homebeta .hb-footer > .hb-container { padding: 0 56px 28px !important; }
+html #homebeta .hb-footer-top { padding: 36px 0 28px !important; display: grid !important; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr) !important; gap: 40px !important; align-items: start; }
+html #homebeta .hb-footer-top p { margin: 12px 0 16px !important; font-size: 15px !important; }
+html #homebeta .hb-footer-links { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
+html #homebeta .hb-footer-links > div { gap: 10px !important; display: flex; flex-direction: column; }
+html #homebeta .hb-footer-links a { font-size: 13.5px !important; margin: 0 !important; }
+html #homebeta .hb-footer.wn-has-guides .hb-footer-more { display: none !important; }
+html #homebeta .hb-footer-bottom { padding-top: 20px !important; }
+
+/* Guides & trackers: collapsed under Free resources. */
+#homebeta .wn-guides { margin-top: 6px; }
+#homebeta .wn-guides summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #defba0; font-size: 13.5px; font-weight: 700; }
+#homebeta .wn-guides summary::-webkit-details-marker { display: none; }
+#homebeta .wn-guides summary svg { transition: transform .2s; }
+#homebeta .wn-guides[open] summary svg { transform: rotate(180deg); }
+#homebeta .wn-guides summary:focus-visible { outline: 2px solid #defba0; outline-offset: 3px; border-radius: 4px; }
+#homebeta .wn-guides-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-left: 10px; border-left: 1px solid rgba(231, 239, 233, .14); }
+html #homebeta .wn-guides-list a { color: #a9bfb5 !important; font-weight: 500 !important; font-size: 13px !important; }
+
+@media (max-width: 1024px) {
+  html #homebeta .hb-footer-top { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+@media (max-width: 860px) {
+  html #homebeta .hb-final-card { padding: 36px 22px 28px !important; }
+  html #homebeta .hb-footer > .hb-container { padding: 0 22px 24px !important; }
+  html #homebeta .hb-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
