@@ -65,3 +65,8 @@ html #homebeta .hb-hero .hb-fc .hb-fc-zone-marker { border: 2px solid #1d4d3e !i
   html #homebeta #hb-main { width: calc(100% - 24px); border-radius: 24px; margin-bottom: 20px; }
   html #homebeta #hb-main .hb-hero.hb-container { padding: 40px 22px 32px !important; }
 }
+
+/* Light window: small text, tags, chart line. */
+html #homebeta .hb-hero .hb-fc small { color: #5b7368 !important; }
+html #homebeta .hb-hero .hb-fc :is(.hb-fc-where, .hb-fc-tags) span { color: #3f574c !important; background: #eef3ec !important; border-color: #dfe8de !important; }
+html #homebeta .hb-hero .hb-fc .hb-fc-line { filter: none !important; }
