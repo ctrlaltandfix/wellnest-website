@@ -215,6 +215,10 @@
       const quest = document.getElementById('hb-colour-quest');
       (quest && quest.previousElementSibling === ember ? quest : ember).after(kit);
     }
+    const offers = document.getElementById('wn-visit-offers');
+    const after = document.getElementById('wn-kit') || document.getElementById('hb-colour-quest') || ember;
+    if (ember && offers && after && after.nextElementSibling !== offers
+      && (ember.compareDocumentPosition(offers) & Node.DOCUMENT_POSITION_PRECEDING)) after.after(offers);
     if (arrivedForPricing) {
       arrivedForPricing = false;
       const settle = () => setTimeout(() => goToPricing(false), 60);
