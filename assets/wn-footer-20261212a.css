@@ -1,0 +1,73 @@
+/* Landing page: the closing call-to-action and the footer as one dark rounded card
+   (Dec 2026 design). Content is unchanged; styling only. Loaded by
+   wn-landing-boost-loader-20261212a.js. */
+#homebeta .hb-final-section { padding-bottom: 0 !important; margin-bottom: 0 !important; background: transparent !important; }
+#homebeta .hb-final-card {
+  position: relative; overflow: hidden;
+  background: #0d2925 !important; background-image: none !important;
+  color: #e7efe9 !important;
+  border: 0 !important; box-shadow: none !important;
+  border-radius: 32px 32px 0 0 !important;
+  padding: 64px 64px 48px !important; margin: 0 !important;
+  transform: none !important;
+}
+#homebeta .hb-final-shape, #homebeta .hb-final-flower { display: none !important; }
+#homebeta .hb-final-content {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: center;
+  max-width: none !important; text-align: left !important; padding: 0 !important;
+}
+#homebeta .hb-final-content > * { grid-column: 1; }
+#homebeta .hb-final-content .hb-kicker {
+  color: #defba0 !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: .04em !important;
+  margin: 0 0 22px !important; background: none !important; padding: 0 !important; border: 0 !important;
+}
+#homebeta .hb-final-content .hb-kicker-line { display: none !important; }
+#homebeta .hb-final-content h2 {
+  color: #ffffff !important; margin: 0 0 18px !important;
+  font-family: "Bricolage Grotesque", Inter, sans-serif !important; font-weight: 800 !important;
+  font-size: clamp(42px, 6vw, 76px) !important; line-height: .98 !important; letter-spacing: -.045em !important;
+}
+#homebeta .hb-final-content h2 em { color: #defba0 !important; font-style: normal !important; font-family: inherit !important; font-weight: 800 !important; }
+#homebeta .hb-final-content > p { color: #a9bfb5 !important; margin: 0 !important; font-size: 16px !important; max-width: 520px; }
+#homebeta .hb-final-actions {
+  grid-column: 2 !important; grid-row: 1 / span 3; align-self: center;
+  display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; margin: 0 !important;
+}
+#homebeta .hb-final-actions .hb-button {
+  background: #e0fa9e !important; color: #0d2925 !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 999px !important; min-height: 56px; padding: 0 22px 0 28px !important; gap: 36px !important;
+  font-weight: 700 !important; font-size: 16px !important;
+}
+#homebeta .hb-final-actions .hb-button span { background: transparent !important; color: inherit !important; }
+#homebeta .hb-final-actions .hb-button:hover { background: #d3f57f !important; }
+#homebeta .hb-appstore-link { color: #a9bfb5 !important; font-size: 14px !important; text-decoration: none !important; }
+#homebeta .hb-appstore-link:hover { color: #ffffff !important; }
+
+#homebeta .hb-footer { background: transparent !important; padding: 0 0 48px !important; margin: 0 !important; border: 0 !important; }
+#homebeta .hb-footer > .hb-container {
+  background: #0d2925 !important; color: #a9bfb5 !important;
+  border-radius: 0 0 32px 32px !important; padding: 0 64px 40px !important;
+}
+#homebeta .hb-footer-top {
+  border-top: 1px solid rgba(231, 239, 233, .14) !important; padding: 48px 0 40px !important; margin: 0 !important;
+}
+#homebeta .hb-footer .hb-brand, #homebeta .hb-footer .hb-brand span { color: #ffffff !important; }
+#homebeta .hb-footer .hb-brand-emphasis { color: #ffffff !important; }
+#homebeta .hb-footer-top p { color: #a9bfb5 !important; font-size: 17px !important; line-height: 1.5 !important; }
+#homebeta .hb-footer-social a { color: #c9d8d0 !important; background: rgba(255, 255, 255, .06) !important; border-color: rgba(231, 239, 233, .14) !important; }
+#homebeta .hb-footer-links span { color: #defba0 !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; }
+#homebeta .hb-footer-links a { color: #d6e2dc !important; font-weight: 600 !important; }
+#homebeta .hb-footer-links a:hover, #homebeta .hb-footer-more a:hover { color: #ffffff !important; }
+#homebeta .hb-footer-more { border-top: 1px solid rgba(231, 239, 233, .14) !important; border-bottom: 0 !important; padding: 28px 0 !important; margin: 0 !important; }
+#homebeta .hb-footer-more span { color: #defba0 !important; }
+#homebeta .hb-footer-more a { color: #a9bfb5 !important; }
+#homebeta .hb-footer-bottom { border-top: 1px solid rgba(231, 239, 233, .14) !important; padding: 28px 0 0 !important; margin: 0 !important; color: #8fa69c !important; }
+#homebeta .hb-footer-bottom span { color: #8fa69c !important; }
+
+@media (max-width: 860px) {
+  #homebeta .hb-final-card { padding: 44px 24px 36px !important; border-radius: 24px 24px 0 0 !important; }
+  #homebeta .hb-final-content { grid-template-columns: 1fr; }
+  #homebeta .hb-final-actions { grid-column: 1 !important; grid-row: auto; margin-top: 28px !important; }
+  #homebeta .hb-footer > .hb-container { padding: 0 24px 32px !important; border-radius: 0 0 24px 24px !important; }
+  #homebeta .hb-footer { padding-bottom: 24px !important; }
+}

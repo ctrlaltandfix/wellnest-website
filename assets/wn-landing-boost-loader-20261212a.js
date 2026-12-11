@@ -17,6 +17,12 @@
     link.href = url(CSS);
     document.head.append(link);
   }
+  if (!document.querySelector('link[href*="wn-footer-20261212a.css"]')) {
+    const footer = document.createElement('link');
+    footer.rel = 'stylesheet';
+    footer.href = url('wn-footer-20261212a.css');
+    document.head.append(footer);
+  }
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
     script.src = url(JS);
