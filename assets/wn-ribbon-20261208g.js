@@ -90,6 +90,7 @@
 .wn-founder-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
 .wn-founder-card p { margin: 0 0 12px; max-width: 720px; font-size: 17px; line-height: 1.6; color: #3c5a51; }
 .wn-founder-card p:last-child { margin-bottom: 0; }
+#homebeta .hb-night-section:has(+ #wn-founder) { margin-bottom: 0 !important; }
 .wn-ribbon-section { padding-top: 56px !important; }
 @media (max-width: 760px) { .wn-ribbon-section { padding-top: 40px !important; } }
 @media (max-width: 760px) {
