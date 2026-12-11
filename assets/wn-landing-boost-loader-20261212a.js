@@ -1,0 +1,25 @@
+// Makes sure the landing page sign-up changes (wn-landing-boost) are on every page
+// that runs the site's main script, not only the homepage file. Without this, a
+// visitor the app sends to the homepage without a full page load (for example
+// /dashboard while signed out) saw the long Ember card, the kids apps banner and
+// no free kit email box. Loaded from the end of index-calendar-20261117-wn3.js.
+//
+// If the wn-landing-boost files are ever renamed, update the two names below.
+(() => {
+  if (window.__wnBoostLoader) return;
+  window.__wnBoostLoader = true;
+  const CSS = 'wn-landing-boost-20261211.css';
+  const JS = 'wn-landing-boost-20261211.js';
+  const url = (name) => new URL('./' + name, import.meta.url).href;
+  if (!document.querySelector(`link[href*="${CSS}"]`)) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url(CSS);
+    document.head.append(link);
+  }
+  if (!document.querySelector(`script[src*="${JS}"]`)) {
+    const script = document.createElement('script');
+    script.src = url(JS);
+    document.head.append(script);
+  }
+})();
