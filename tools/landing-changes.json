@@ -96,7 +96,7 @@
      "after": "Start WellNest free</strong>Free plan · no card needed"
     },
     {
-     "file": "assets/wn-offers-cards-20261204b.js",
+     "file": "assets/wn-offers-cards-20261211a.js",
      "count": 1,
      "before": "'Start a 30-day free trial'",
      "after": "'Start free'"
@@ -246,7 +246,7 @@
      "after": "<a href=\"/wellnest-website/signup\">Start free</a>"
     },
     {
-     "file": "assets/wn-offers-cards-20261204b.js",
+     "file": "assets/wn-offers-cards-20261211a.js",
      "count": 1,
      "before": "'/login?mode=signup'",
      "after": "'/signup'"

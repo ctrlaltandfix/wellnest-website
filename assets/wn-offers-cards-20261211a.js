@@ -56,21 +56,46 @@
 // "How it works" link and homepage link tracking (moved from the retired
 // wellnest-home-offers worker).
 (() => {
-  // "How it works" in the header scrolls to the features section.
+  // "How it works" in the header scrolls to the "Track. Understand. Take Control."
+  // heading (below the iPhone banner in #hb-how), clear of the fixed top bar.
+  const howTarget = () => document.querySelector('#hb-how .hb-section-intro') || document.getElementById('hb-how');
+  const goToHow = (smooth) => {
+    const target = howTarget();
+    if (!target) return false;
+    const header = document.querySelector('.hb-header');
+    const offset = (header ? header.getBoundingClientRect().height : 80) + 28;
+    const y = () => Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = smooth && !reduce;
+    window.scrollTo({ top: y(), behavior: animate ? 'smooth' : 'auto' });
+    // Images above can finish loading mid-scroll; once scrolling stops, settle on the heading.
+    let done = false;
+    const settle = () => {
+      if (done) return;
+      done = true;
+      if (Math.abs(target.getBoundingClientRect().top - offset) > 4) window.scrollTo({ top: y(), behavior: 'auto' });
+    };
+    if (animate && 'onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
+    setTimeout(settle, animate ? 1600 : 150);
+    return true;
+  };
   const fixHowItWorks = () => {
     const link = [...document.querySelectorAll('a')].find((a) => a.textContent.trim().toLowerCase() === 'how it works' && !a.dataset.wnHow);
     if (!link) return;
     link.dataset.wnHow = '1';
-    link.href = '#hb-features';
+    link.href = '#hb-how';
     link.addEventListener('click', (e) => {
-      const target = document.getElementById('hb-features');
-      if (!target) return;
+      if (!howTarget()) return;
       e.preventDefault();
-      target.style.scrollMarginTop = '24px';
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', '#hb-features');
+      goToHow(true);
+      history.replaceState(null, '', '#hb-how');
     });
   };
+  // Arriving from another page via /#hb-how.
+  if (location.hash === '#hb-how') {
+    const tryLanding = (n) => { if (!goToHow(false) && n > 0) setTimeout(() => tryLanding(n - 1), 250); };
+    window.addEventListener('load', () => setTimeout(() => tryLanding(12), 50), { once: true });
+  }
 
   new MutationObserver(fixHowItWorks).observe(document.documentElement, { childList: true, subtree: true });
   fixHowItWorks();

@@ -335,3 +335,6 @@ html body .wn-chrome-head .hb-header::before { background: transparent !importan
     backdrop-filter: none;
   }
 }
+
+/* "How it works" (/#hb-how) lands with the section heading clear of the fixed bar. */
+#homebeta #hb-how { scroll-margin-top: 92px; }
