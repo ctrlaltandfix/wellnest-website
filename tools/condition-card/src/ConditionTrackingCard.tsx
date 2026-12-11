@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Activity, ArrowUpRight, Asterisk, Check, ChevronDown, Pause, Play } from "lucide-react";
 
 type Props = { onPreview: () => void };
@@ -35,18 +35,21 @@ function createChart(values: WeekValues, min: number, max: number, discrete = fa
 const conditionDetails = {
   pain: {
     name: "Pain & CRPS", title: "Pain level · 0–10", metric: "Pain level",
+    included: { heading: "Pain & CRPS", text: "Severity, location and colour changes" },
     description: "Illustrative daily pain entries on a scale from 0 to 10.",
     format: (value: number) => `${value}/10`,
     ...createChart([3, 7, 4, 8, 5, 6, 4], 0, 10),
   },
   asthma: {
     name: "Asthma", title: "Peak flow · L/min", metric: "Peak flow",
+    included: { heading: "Asthma", text: "Peak flow, inhaler use and triggers" },
     description: "Illustrative daily peak-flow entries in litres per minute. Chart range: 200 to 600 L/min.",
     format: (value: number) => `${value} L/min`,
     ...createChart([360, 390, 350, 420, 400, 440, 410], 200, 600),
   },
   epilepsy: {
     name: "Epilepsy", title: "Seizure entries · per day", metric: "Seizures recorded",
+    included: { heading: "Seizures", text: "Type, duration and recovery" },
     description: "Illustrative seizure counts for each day, shown as a step chart on a scale from 0 to 4.",
     format: (value: number) => `${value} ${value === 1 ? "seizure" : "seizures"}`,
     ...createChart([0, 1, 0, 2, 1, 0, 1], 0, 4, true),
@@ -137,11 +140,11 @@ export function ConditionTrackingCard({ onPreview }: Props) {
       onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusWithin(false);
       }}
-      className="relative isolate mb-ds-xl overflow-hidden rounded-xl border border-ring bg-secondary bg-[radial-gradient(ellipse_at_0%_0%,color-mix(in_srgb,var(--ring)_70%,transparent),transparent_60%),radial-gradient(ellipse_at_100%_100%,color-mix(in_srgb,var(--ring)_35%,transparent),transparent_55%)] text-secondary-foreground shadow-[0_var(--ds-space-sm)_var(--ds-space-lg)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_10%,transparent),0_var(--ds-space-lg)_var(--ds-space-2xl)_calc(-1*var(--ds-space-lg))_color-mix(in_srgb,var(--secondary)_18%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_12%,transparent)] lg:mb-ds-2xl"
+      className="relative isolate overflow-hidden rounded-xl border border-ring bg-secondary bg-[radial-gradient(ellipse_at_0%_0%,color-mix(in_srgb,var(--ring)_70%,transparent),transparent_60%),radial-gradient(ellipse_at_100%_100%,color-mix(in_srgb,var(--ring)_35%,transparent),transparent_55%)] text-secondary-foreground shadow-[0_var(--ds-space-sm)_var(--ds-space-lg)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_10%,transparent),0_var(--ds-space-lg)_var(--ds-space-2xl)_calc(-1*var(--ds-space-lg))_color-mix(in_srgb,var(--secondary)_18%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_12%,transparent)] "
     >
       <div aria-hidden="true" className="pointer-events-none absolute left-ds-xl right-ds-xl top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-      <div className="grid items-center gap-ds-lg p-ds-md sm:gap-ds-xl sm:p-ds-lg md:p-ds-xl md:max-lg:gap-ds-lg lg:grid-cols-[0.85fr_1.15fr] lg:gap-ds-2xl lg:p-ds-2xl">
+      <div className="grid items-center gap-ds-lg p-ds-md sm:gap-ds-lg sm:p-ds-lg md:p-ds-lg lg:grid-cols-[0.85fr_1.15fr] lg:gap-ds-xl lg:px-ds-xl lg:py-ds-lg">
         <div className="min-w-0">
           <p className="type-caption mb-ds-md flex items-center gap-ds-sm text-secondary-foreground/70 sm:mb-ds-lg">
             <Activity aria-hidden="true" className="size-4 shrink-0 text-primary" />
@@ -151,7 +154,7 @@ export function ConditionTrackingCard({ onPreview }: Props) {
             Track each condition <span className="text-primary">in detail.</span>
           </h3>
 
-          <div role="group" aria-label="Choose a condition to explore" className="mt-ds-lg grid w-full max-w-full grid-cols-3 gap-ds-xs rounded-lg border border-secondary-foreground/20 bg-secondary/50 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_4%,transparent),transparent)] p-ds-xs shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_50%,transparent),0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_6%,transparent)] sm:mt-ds-xl sm:inline-flex sm:w-auto sm:flex-wrap sm:rounded-full md:max-lg:mt-ds-lg">
+          <div role="group" aria-label="Choose a condition to explore" className="mt-ds-lg grid w-full max-w-full grid-cols-3 gap-ds-xs rounded-lg border border-secondary-foreground/20 bg-secondary/50 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_4%,transparent),transparent)] p-ds-xs shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_50%,transparent),0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_6%,transparent)] sm:mt-ds-lg sm:inline-flex sm:w-auto sm:flex-wrap sm:rounded-full md:max-lg:mt-ds-lg">
             <button
               type="button"
               aria-pressed={condition === "pain"}
@@ -172,7 +175,19 @@ export function ConditionTrackingCard({ onPreview }: Props) {
             >Epilepsy</button>
           </div>
 
-          <div className="mt-ds-lg flex flex-col items-stretch gap-ds-sm sm:mt-ds-xl sm:flex-row sm:flex-wrap sm:items-center sm:gap-ds-md md:max-lg:mt-ds-lg">
+          <div id={`${id}-included`} hidden={!expanded} className="mt-ds-md min-h-[3.25rem]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={condition} aria-live="polite"
+                initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-start gap-ds-sm">
+                <span className="mt-px flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary"><Check aria-hidden="true" className="size-4" /></span>
+                <div><p className="type-label text-secondary-foreground">{selected.included.heading}</p><p className="type-caption mt-ds-xs text-secondary-foreground/65">{selected.included.text}</p></div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-ds-lg flex flex-col items-stretch gap-ds-sm sm:mt-ds-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-ds-md md:max-lg:mt-ds-lg">
             <button type="button" onClick={onPreview} className="group/preview ds-button ds-button-primary min-h-11 w-full gap-ds-sm whitespace-normal border-primary bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_30%,transparent),transparent_75%)] px-ds-md py-ds-md shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_65%,transparent),0_var(--ds-space-xs)_var(--ds-space-md)_color-mix(in_srgb,var(--secondary)_30%,transparent),0_0_var(--ds-space-lg)_color-mix(in_srgb,var(--primary)_16%,transparent)] transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out sm:w-auto sm:gap-ds-md sm:whitespace-nowrap sm:px-ds-lg hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_70%,transparent),0_var(--ds-space-xs)_var(--ds-space-md)_color-mix(in_srgb,var(--secondary)_30%,transparent),0_0_var(--ds-space-xl)_color-mix(in_srgb,var(--primary)_22%,transparent)] focus-visible:outline-primary focus-visible:outline-offset-4 motion-reduce:transform-none motion-reduce:transition-none">
               Explore symptom tracking <span aria-hidden="true" className="relative flex size-4 shrink-0 items-center justify-center"><span className="pointer-events-none absolute -inset-ds-sm rounded-full border border-primary-foreground/25 bg-primary-foreground/12 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_35%,transparent)] transition-colors duration-300 group-hover/preview:border-primary-foreground/40 group-hover/preview:bg-primary-foreground/20 group-focus-visible/preview:border-primary-foreground/40 group-focus-visible/preview:bg-primary-foreground/20 motion-reduce:transition-none" /><ArrowUpRight className="relative size-4 transition-transform duration-300 ease-out group-hover/preview:-translate-y-px group-hover/preview:translate-x-px group-focus-visible/preview:-translate-y-px group-focus-visible/preview:translate-x-px motion-reduce:transform-none motion-reduce:translate-none motion-reduce:transition-none" strokeWidth={2.25} /></span>
             </button>
@@ -334,22 +349,6 @@ export function ConditionTrackingCard({ onPreview }: Props) {
         </figure>
       </div>
 
-      <div id={`${id}-included`} hidden={!expanded}>
-        <ul aria-label="Included symptom tracking" className="grid gap-ds-md border-t border-secondary-foreground/15 bg-secondary/30 p-ds-md sm:p-ds-lg md:grid-cols-3 md:gap-ds-lg md:px-ds-xl md:py-ds-lg lg:px-ds-2xl">
-          <li className="flex items-start gap-ds-sm lg:gap-ds-md">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary"><Check aria-hidden="true" className="size-4" /></span>
-            <div><h4 className="type-label text-secondary-foreground">Pain &amp; CRPS</h4><p className="type-caption mt-ds-xs text-secondary-foreground/65">Severity, location and colour changes</p></div>
-          </li>
-          <li className="flex items-start gap-ds-sm max-md:border-t max-md:border-secondary-foreground/10 max-md:pt-ds-md md:border-l md:border-secondary-foreground/15 md:pl-ds-md lg:gap-ds-md lg:pl-ds-lg">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary"><Check aria-hidden="true" className="size-4" /></span>
-            <div><h4 className="type-label text-secondary-foreground">Asthma</h4><p className="type-caption mt-ds-xs text-secondary-foreground/65">Peak flow, inhaler use and triggers</p></div>
-          </li>
-          <li className="flex items-start gap-ds-sm max-md:border-t max-md:border-secondary-foreground/10 max-md:pt-ds-md md:border-l md:border-secondary-foreground/15 md:pl-ds-md lg:gap-ds-md lg:pl-ds-lg">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary"><Check aria-hidden="true" className="size-4" /></span>
-            <div><h4 className="type-label text-secondary-foreground">Seizures</h4><p className="type-caption mt-ds-xs text-secondary-foreground/65">Type, duration and recovery</p></div>
-          </li>
-        </ul>
-      </div>
     </article>
   );
 }
