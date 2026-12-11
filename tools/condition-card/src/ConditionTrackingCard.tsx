@@ -144,13 +144,13 @@ export function ConditionTrackingCard({ onPreview }: Props) {
     >
       <div aria-hidden="true" className="pointer-events-none absolute left-ds-xl right-ds-xl top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-      <div className="grid items-center gap-ds-lg p-ds-md sm:gap-ds-lg sm:p-ds-lg md:p-ds-lg lg:grid-cols-[0.85fr_1.15fr] lg:gap-ds-xl lg:px-ds-xl lg:py-ds-lg">
-        <div className="min-w-0">
+      <div className="grid items-center gap-ds-lg p-ds-md sm:gap-ds-lg sm:p-ds-lg md:p-ds-lg lg:grid-cols-[1fr_1.1fr] lg:gap-ds-xl lg:px-ds-xl lg:py-ds-lg">
+        <div className="@container min-w-0">
           <p className="type-caption mb-ds-md flex items-center gap-ds-sm text-secondary-foreground/70 sm:mb-ds-lg">
             <Activity aria-hidden="true" className="size-4 shrink-0 text-primary" />
             CONDITION BY CONDITION. DAY BY DAY.
           </p>
-          <h3 id={`${id}-heading`} className="type-heading max-w-lg text-secondary-foreground max-sm:text-[length:calc(var(--text-heading)*8/11)]">
+          <h3 id={`${id}-heading`} className="type-heading text-secondary-foreground max-sm:text-[length:calc(var(--text-heading)*8/11)] sm:whitespace-nowrap sm:text-[length:min(var(--text-heading),7cqi)]">
             Track each condition <span className="text-primary">in detail.</span>
           </h3>
 
