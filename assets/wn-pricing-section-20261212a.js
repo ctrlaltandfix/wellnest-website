@@ -174,7 +174,7 @@
 
   // Top bar "Pricing" -> the landing section.
   const isPricingLink = (a) => {
-    try { return /^\/(wellnest-website\/)?pricing\/?$/i.test(new URL(a.href, location.href).pathname); } catch { return false; }
+    try { return /^\/pricing\/?$/i.test(new URL(a.href, location.href).pathname.replace('/wellnest-website/', '/')); } catch { return false; }
   };
   const fixNav = () => {
     document.querySelectorAll('.hb-header .hb-nav-links a').forEach((a) => {
