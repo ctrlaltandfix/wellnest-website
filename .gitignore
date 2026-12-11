@@ -2,3 +2,5 @@
 node_modules/
 dist-cloudflare/
 .dev.vars
+tools/condition-card/node_modules
+tools/condition-card/dist
