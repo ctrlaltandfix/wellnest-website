@@ -151,3 +151,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   html body #homebeta #hb-features .hb-section-intro .wn-intro-heading { padding-left: 0; }
   html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { padding: 0 !important; border-left: 0 !important; font-size: 16px !important; }
 }
+
+/* Slideshow card: same width as the hero and feature cards. */
+html body #homebeta section.hb-product-tour > .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
+@media (max-width: 1024px) { html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; } }
+html body #homebeta #wn-tour-card { display: block; }
