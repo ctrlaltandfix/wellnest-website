@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowDownToLine, ArrowUpRight, Asterisk, CalendarDays, Check, ChevronDown, Clock3, FileCheck2, FileText, Pill, Plus, ScanLine, Wallet } from "lucide-react";
 import { useLandingReveal } from "../lib/landing-reveal";
 type CareView = "medications" | "appointments" | "costs";
-import "./RecordsAndCareCards.css";
 
 export function EverydayCareCard({ onPreview }: { onPreview: () => void }) {
   const reveal = useLandingReveal();

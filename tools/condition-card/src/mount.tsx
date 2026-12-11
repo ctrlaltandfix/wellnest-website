@@ -7,7 +7,9 @@ import { ConditionTrackingCard } from "./ConditionTrackingCard";
 import { RecordsCard } from "./records/components/RecordsCard";
 import { EverydayCareCard } from "./records/components/EverydayCareCard";
 import conditionCss from "./condition-card.css?inline";
-import recordsCss from "./records/theme.css?inline";
+import recordsTheme from "./records/theme.css?inline";
+import recordsExtra from "./records/components/RecordsAndCareCards.css?inline";
+const recordsCss = recordsTheme + "\n" + recordsExtra;
 
 const base = location.pathname.startsWith("/wellnest-website/") ? "/wellnest-website" : "";
 const goPreview = () => { location.href = base + "/chronic-pain-diary"; };
