@@ -1,0 +1,19 @@
+.wellnest-tour-progress-fill[data-playing="true"] {
+  animation: wellnest-tour-progress 10000ms linear both;
+  animation-play-state: paused;
+}
+
+.wellnest-tour-progress-fill[data-playing="true"][data-running="true"] {
+  animation-play-state: running;
+}
+
+@keyframes wellnest-tour-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wellnest-tour-progress-fill[data-playing="true"] {
+    animation: none;
+  }
+}
