@@ -6,7 +6,7 @@ export default defineConfig({
   define: { "process.env.NODE_ENV": '"production"' },
   build: {
     outDir: "dist", emptyOutDir: true, minify: true,
-    lib: { entry: "src/mount.tsx", formats: ["es"], fileName: () => "wn-condition-card-20261212a.js" },
+    lib: { entry: "src/mount.tsx", formats: ["es"], fileName: () => "wn-landing-cards-20261212b.js" },
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
 });

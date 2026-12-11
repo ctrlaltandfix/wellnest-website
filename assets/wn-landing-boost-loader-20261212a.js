@@ -34,13 +34,13 @@
     footerJs.src = url('wn-footer-20261212a.js');
     document.head.append(footerJs);
   }
-  // Condition-tracking card (React, in a shadow root), landing page only.
+  // Landing feature cards (React, in shadow roots), landing page only.
   const onLanding = () => /^\/(index\.html)?$/.test(location.pathname.replace('/wellnest-website/', '/'));
   let card = false;
   const loadCard = () => {
     if (card || !onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
     card = true;
-    import('./wn-condition-card-20261212a.js').catch(() => { card = false; });
+    import('./wn-landing-cards-20261212b.js').catch(() => { card = false; });
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();

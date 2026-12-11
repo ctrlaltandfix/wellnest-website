@@ -1,0 +1,31 @@
+/* Independent translate keeps hover movement separate from the reveal transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .records-care-action {
+    transition: background-color 220ms ease, border-color 220ms ease,
+      color 220ms ease, box-shadow 320ms ease, transform 220ms ease;
+  }
+
+  .records-care-action-arrow {
+    transition: translate 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .records-care-card:hover {
+    translate: 0 calc(-1 * var(--ds-space-xs));
+  }
+
+  .records-care-light {
+    transition: opacity 600ms ease, translate 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .records-care-card:hover > .records-care-light {
+    opacity: 1;
+    translate: calc(-1 * var(--ds-space-sm)) var(--ds-space-xs);
+  }
+
+  .records-care-action:hover .records-care-action-arrow,
+  .records-care-action:focus-visible .records-care-action-arrow {
+    translate: var(--ds-space-xs) calc(-1 * var(--ds-space-xs));
+  }
+}

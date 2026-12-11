@@ -1,32 +1,44 @@
-// Mounts the WellNest condition-tracking card on the landing page in place of the
-// "Track each condition in detail" feature card. Rendered inside a shadow root so
-// its Tailwind styles cannot affect (or be affected by) the rest of the page.
+// Mounts the supplied React cards on the landing page in place of the original
+// feature cards. Each renders inside its own shadow root so its Tailwind styles
+// cannot affect (or be affected by) the rest of the page.
+import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { ConditionTrackingCard } from "./ConditionTrackingCard";
-import css from "./condition-card.css?inline";
+import { RecordsCard } from "./records/components/RecordsCard";
+import { EverydayCareCard } from "./records/components/EverydayCareCard";
+import conditionCss from "./condition-card.css?inline";
+import recordsCss from "./records/theme.css?inline";
 
 const base = location.pathname.startsWith("/wellnest-website/") ? "/wellnest-website" : "";
+const goPreview = () => { location.href = base + "/chronic-pain-diary"; };
 
-function mount() {
-  const old = document.querySelector<HTMLElement>("#homebeta #hb-features .hb-card-mint");
-  if (!old || document.getElementById("wn-condition-card")) return;
+type Slot = { selector: string; id: string; css: string; full?: boolean; render: () => ReactNode };
+const slots: Slot[] = [
+  { selector: ".hb-card-mint", id: "wn-condition-card", css: conditionCss, full: true, render: () => <ConditionTrackingCard onPreview={goPreview} /> },
+  { selector: ".hb-card-lilac", id: "wn-records-card", css: recordsCss, render: () => <RecordsCard onPreview={goPreview} /> },
+  { selector: ".hb-card-peach", id: "wn-care-card", css: recordsCss, render: () => <EverydayCareCard onPreview={goPreview} /> },
+];
+
+function mountSlot(slot: Slot) {
+  const old = document.querySelector<HTMLElement>(`#homebeta #hb-features ${slot.selector}`);
+  if (!old || document.getElementById(slot.id)) return;
   const host = document.createElement("div");
-  host.id = "wn-condition-card";
-  host.style.gridColumn = "1 / -1";
+  host.id = slot.id;
+  host.className = "wn-react-card";
   host.style.minWidth = "0";
+  if (slot.full) host.style.gridColumn = "1 / -1";
   old.before(host);
   old.style.display = "none";
   old.setAttribute("data-wn-replaced", "1");
   const shadow = host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
-  style.textContent = css + "\n.wn-cc-root{color:var(--foreground);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}";
+  style.textContent = slot.css + "\n.wn-cc-root{height:100%;color:var(--foreground);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}\n.wn-cc-root>*{height:100%;}";
   const root = document.createElement("div");
   root.className = "wn-cc-root";
   shadow.append(style, root);
-  createRoot(root).render(
-    <ConditionTrackingCard onPreview={() => { location.href = base + "/chronic-pain-diary"; }} />
-  );
+  createRoot(root).render(slot.render());
 }
 
+const mount = () => slots.forEach(mountSlot);
 new MutationObserver(mount).observe(document.documentElement, { childList: true, subtree: true });
 mount();
