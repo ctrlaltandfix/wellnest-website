@@ -47,7 +47,11 @@
     const privacy = document.getElementById('hb-privacy');
     if (!privacy) return;
     const offers = document.getElementById('wn-visit-offers') || build();
-    if (privacy.previousElementSibling !== offers) privacy.before(offers);
+    // Sits right after the free kit box when it's there (the privacy section
+    // now sits above the Ember card), otherwise just before privacy.
+    const kit = document.getElementById('wn-kit');
+    if (kit) { if (kit.nextElementSibling !== offers) kit.after(offers); }
+    else if (privacy.previousElementSibling !== offers) privacy.before(offers);
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
