@@ -180,8 +180,10 @@
       document.head.append(style);
     }
     if (!document.getElementById('wn-ribbon')) {
+      const questions = document.querySelector('#homebeta .hb-questions');
       const anchor = document.getElementById('hb-conditions');
-      if (anchor) anchor.after(buildCard());
+      if (questions) questions.before(buildCard());
+      else if (anchor) anchor.after(buildCard());
     }
     if (!document.getElementById('wn-founder')) {
       (document.getElementById('hb-how') || document.getElementById('wn-ribbon'))?.before(buildFounder());
