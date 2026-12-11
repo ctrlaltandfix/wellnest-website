@@ -123,3 +123,10 @@ html #homebeta .wn-guides-list a { color: #a9bfb5 !important; font-weight: 500 !
   html #homebeta .hb-footer > .hb-container { padding: 0 22px 24px !important; }
   html #homebeta .hb-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* Closing call-to-action removed: the footer is its own rounded card. */
+html #homebeta .hb-final-section { display: none !important; }
+html #homebeta .hb-footer { padding-top: 24px !important; }
+html #homebeta .hb-footer > .hb-container { border-radius: 32px !important; padding-top: 8px !important; }
+html #homebeta .hb-footer-top { border-top: 0 !important; }
+@media (max-width: 860px) { html #homebeta .hb-footer > .hb-container { border-radius: 24px !important; } }
