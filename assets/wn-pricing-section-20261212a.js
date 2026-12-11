@@ -111,7 +111,7 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/signup?from_url=%2Fpricing"><span>Start my 30-day free trial</span>${ARROW}</a>
+<a class="wn-price-cta" href="${base}/pricing"><span>Start my 30-day free trial</span>${ARROW}</a>
 <p class="wn-price-fine">Continue to WellNest to create your account.</p>
 </div>
 </div></div>`;
@@ -127,12 +127,11 @@
       section.querySelector('.wn-price-note').textContent = plan.note;
     };
     section.querySelectorAll('.wn-price-toggle button').forEach((b) => b.addEventListener('click', () => show(b.dataset.plan)));
-    // Same hand-off as the pricing page: remember the plan, then create the account.
+    // Goes to the full pricing page to pick a plan there.
     section.querySelector('.wn-price-cta').addEventListener('click', () => {
       const plan = PLANS[current];
-      try { localStorage.setItem('wn_pending_plan', plan.key); } catch {}
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'account_setup', source: 'landing_pricing' });
+        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'pricing_page', source: 'landing_pricing' });
       }
     });
     show('monthly');
