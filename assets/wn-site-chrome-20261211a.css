@@ -246,3 +246,92 @@ html[data-wn-chrome] .gp-page:not(.gp-main-navigation) .gp-back + .gp-hero { pad
 @media (max-width: 600px) {
   html[data-wn-chrome] .gp-page:not(.gp-main-navigation) .gp-back + .gp-hero { padding-top: 114px !important; }
 }
+
+/* Sleek light top bar (Dec 2026): light frosted bar, dark wordmark, centre links
+   on desktop, plain Sign in and a lime pill Sign up. Covers the landing header
+   (#homebeta) and the shared header on other pages (.wn-chrome-head). */
+html :is(#homebeta, .wn-chrome-head) .hb-header { background: #f2f7f0 !important; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav { border-bottom: 0 !important; }
+@media (min-width: 769px) {
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav { min-height: 80px !important; }
+}
+html :is(#homebeta, .wn-chrome-head) .hb-header::before {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid rgb(22 55 47 / 9%) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+html #homebeta .hb-header[data-hb-glass]::before,
+html .wn-chrome-head[data-wn-glass] .hb-header::before {
+  box-shadow: 0 12px 30px -24px rgb(7 33 25 / 55%) !important;
+}
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-brand,
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-brand .hb-brand-emphasis { color: #0f2e27 !important; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-links a,
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-signin {
+  color: #16372f !important;
+  font-family: Geist, Inter, system-ui, sans-serif;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-links a:hover,
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-signin:hover { color: #4a7a14 !important; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-actions { gap: 28px; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-cta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 22px 0 26px !important;
+  border-radius: 999px !important;
+  background: #e0fa9e !important;
+  color: #0f2e27 !important;
+  font-family: Geist, Inter, system-ui, sans-serif;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .15s ease;
+}
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-cta:hover { background: #d2f27f !important; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-cta svg { display: inline-block !important; width: 16px; height: 16px; flex: none; }
+html :is(#homebeta, .wn-chrome-head) .hb-header :is(a, button):focus-visible { outline: 2px solid #4a7a14; outline-offset: 3px; border-radius: 8px; }
+html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-cta:focus-visible { border-radius: 999px; }
+@media (min-width: 1024px) {
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-links {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(28px, 3.4vw, 52px);
+    margin: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-links a { padding: 8px 0; border: 0; }
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-links :is(a[href$="free-tools"], .hb-mobile-signin) { display: none !important; }
+}
+@media (max-width: 480px) {
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-actions { gap: 16px; }
+  html :is(#homebeta, .wn-chrome-head) .hb-header .hb-nav-cta { min-height: 42px; padding: 0 16px 0 18px !important; gap: 10px; font-size: 14px !important; }
+}
+
+/* Phones and tablets: solid light bar, no live blur (keeps scrolling smooth). The
+   phone stylesheet paints a dark layer behind the header; keep it clear. */
+html body #homebeta .hb-header[data-hb-fixed]::before,
+html body .wn-chrome-head .hb-header::before { background: transparent !important; }
+@media (max-width: 1024px) {
+  html :is(#homebeta, .wn-chrome-head) .hb-header {
+    background: #f2f7f0 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
