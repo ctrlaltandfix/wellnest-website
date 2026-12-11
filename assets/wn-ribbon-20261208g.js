@@ -90,7 +90,8 @@
 .wn-founder-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
 .wn-founder-card p { margin: 0 0 12px; max-width: 720px; font-size: 17px; line-height: 1.6; color: #3c5a51; }
 .wn-founder-card p:last-child { margin-bottom: 0; }
-.wn-ribbon-section { padding-top: 0 !important; }
+.wn-ribbon-section { padding-top: 56px !important; }
+@media (max-width: 760px) { .wn-ribbon-section { padding-top: 40px !important; } }
 @media (max-width: 760px) {
   .wn-founder-section { padding: 4px 0 16px; }
   .wn-founder-card { grid-template-columns: 1fr; gap: 20px; padding: 30px 24px; border-radius: 22px; }
