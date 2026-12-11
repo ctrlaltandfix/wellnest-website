@@ -71,3 +71,9 @@
   #homebeta .hb-footer > .hb-container { padding: 0 24px 32px !important; border-radius: 0 0 24px 24px !important; }
   #homebeta .hb-footer { padding-bottom: 24px !important; }
 }
+
+/* Overrides for older landing rules. */
+html #homebeta .hb-final-card { min-height: 0 !important; }
+html #homebeta .hb-final-card::before, html #homebeta .hb-final-card::after { display: none !important; }
+html #homebeta .hb-final-content .hb-kicker { display: block !important; }
+html #homebeta .hb-final-actions .hb-button > span { display: inline-flex !important; align-items: center; }
