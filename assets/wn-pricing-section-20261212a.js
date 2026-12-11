@@ -205,6 +205,16 @@
       if (!anchor) return;
       anchor.before(build());
     }
+    // "A private place for what matters most." sits above the Ember card,
+    // and the free kit box stays below Ember.
+    const ember = document.querySelector('#homebeta #hb-ember');
+    const privacy = document.querySelector('#homebeta #hb-privacy');
+    if (ember && privacy && privacy.nextElementSibling !== ember) ember.before(privacy);
+    const kit = document.getElementById('wn-kit');
+    if (ember && kit && (ember.compareDocumentPosition(kit) & Node.DOCUMENT_POSITION_PRECEDING)) {
+      const quest = document.getElementById('hb-colour-quest');
+      (quest && quest.previousElementSibling === ember ? quest : ember).after(kit);
+    }
     if (arrivedForPricing) {
       arrivedForPricing = false;
       const settle = () => setTimeout(() => goToPricing(false), 60);
