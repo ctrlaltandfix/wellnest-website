@@ -338,3 +338,11 @@ html body .wn-chrome-head .hb-header::before { background: transparent !importan
 
 /* "How it works" (/#hb-how) lands with the section heading clear of the fixed bar. */
 #homebeta #hb-how { scroll-margin-top: 92px; }
+
+/* Pricing page: no dark band under the light top bar. Its own (hidden) header
+   keeps exactly the bar's height so the plans start right below it. */
+html[data-wn-chrome] #root .wp-pricing .wp-top { background: transparent !important; }
+html[data-wn-chrome] #root .wp-pricing .wp-header .hb-nav { min-height: 80px !important; border-bottom: 0 !important; }
+@media (max-width: 768px) {
+  html[data-wn-chrome] #root .wp-pricing .wp-header .hb-nav { min-height: 68px !important; }
+}
