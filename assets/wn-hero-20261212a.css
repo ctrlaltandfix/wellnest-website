@@ -156,3 +156,11 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 html body #homebeta section.hb-product-tour > .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
 @media (max-width: 1024px) { html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; } }
 html body #homebeta #wn-tour-card { display: block; }
+
+/* Intro card on phones/tablets: one column (overrides the v2 desktop grid). */
+@media (max-width: 900px) {
+  html body #homebeta #hb-features .hb-section-intro { grid-template-columns: 1fr !important; padding: 30px 24px !important; border-radius: 22px !important; row-gap: 14px; }
+  html body #homebeta #hb-features .hb-section-intro .wn-intro-heading { grid-column: 1 !important; padding: 0 !important; max-width: none !important; font-size: clamp(28px, 7.4vw, 40px) !important; }
+  html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { grid-column: 1 !important; padding: 0 !important; border-left: 0 !important; font-size: 16px !important; }
+  html body #homebeta #hb-features .hb-section-intro::before { top: 24px; bottom: 24px; }
+}
