@@ -12388,10 +12388,12 @@ const O1 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
   location.href = H1 + "/chronic-pain-diary";
 }, K1 = [
   { selector: "#hb-features .hb-card-mint", id: "wn-condition-card", css: $1, full: !0, render: () => /* @__PURE__ */ v.jsx(N1, { onPreview: Ml }) },
-  { selector: "#hb-features .hb-card-lilac", id: "wn-records-card", css: cm, render: () => /* @__PURE__ */ v.jsx(L1, { onPreview: Ml }) },
+  { selector: "#hb-features .hb-card-lilac", id: "wn-records-card", css: cm + `
+article[aria-labelledby='records-card-title']{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}`, render: () => /* @__PURE__ */ v.jsx(L1, { onPreview: Ml }) },
   { selector: "#hb-features .hb-card-peach", id: "wn-care-card", css: cm, render: () => /* @__PURE__ */ v.jsx(V1, { onPreview: Ml }) },
   { selector: "section.hb-product-tour .wn-tour", id: "wn-tour-card", css: O1 + `
-` + B1, render: () => /* @__PURE__ */ v.jsx(F1, {}) }
+` + B1 + `
+section[data-expanded='false']{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}`, render: () => /* @__PURE__ */ v.jsx(F1, {}) }
 ];
 function Y1(t) {
   const a = document.querySelector(`#homebeta ${t.selector}`);

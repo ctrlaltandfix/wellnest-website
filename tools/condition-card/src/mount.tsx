@@ -20,9 +20,9 @@ const goPreview = () => { location.href = base + "/chronic-pain-diary"; };
 type Slot = { selector: string; id: string; css: string; full?: boolean; render: () => ReactNode };
 const slots: Slot[] = [
   { selector: "#hb-features .hb-card-mint", id: "wn-condition-card", css: conditionCss, full: true, render: () => <ConditionTrackingCard onPreview={goPreview} /> },
-  { selector: "#hb-features .hb-card-lilac", id: "wn-records-card", css: recordsCss + "\narticle[aria-labelledby="records-card-title"]{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}", render: () => <RecordsCard onPreview={goPreview} /> },
+  { selector: "#hb-features .hb-card-lilac", id: "wn-records-card", css: recordsCss + "\narticle[aria-labelledby='records-card-title']{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}", render: () => <RecordsCard onPreview={goPreview} /> },
   { selector: "#hb-features .hb-card-peach", id: "wn-care-card", css: recordsCss, render: () => <EverydayCareCard onPreview={goPreview} /> },
-  { selector: "section.hb-product-tour .wn-tour", id: "wn-tour-card", css: tourTheme + "\n" + tourExtra + "\nsection[data-expanded="false"]{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}", render: () => <TourSlot /> },
+  { selector: "section.hb-product-tour .wn-tour", id: "wn-tour-card", css: tourTheme + "\n" + tourExtra + "\nsection[data-expanded='false']{border:1.5px solid color-mix(in srgb, var(--ring) 42%, transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 6%, transparent),0 24px 48px -32px color-mix(in srgb, var(--secondary) 35%, transparent) !important;}", render: () => <TourSlot /> },
 ];
 
 function mountSlot(slot: Slot) {
