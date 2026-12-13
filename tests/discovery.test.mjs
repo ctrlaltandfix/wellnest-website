@@ -28,13 +28,18 @@ test('HTTP public pages permanently consolidate on HTTPS while retaining attribu
 test('signup and price links keep their own destinations on search landing pages', () => {
   for (const [, path] of read('sitemap.xml').matchAll(/<loc>https:\/\/wellnest\.services\/([^<]*)<\/loc>/g)) {
     const html = built((path || 'index') + '.html');
-    assert.doesNotMatch(html, /<a [^>]*href="\/pricing"[^>]*>(?:<span>)?Start (?:a )?free/, path);
+    // The landing page's Start free buttons open pricing (owner's choice).
+    if (path) assert.doesNotMatch(html, /<a [^>]*href="\/pricing"[^>]*>(?:<span>)?Start (?:a )?free/, path);
     assert.doesNotMatch(html, /<a [^>]*href="\/signup"[^>]*>Pricing/, path);
   }
   assert.ok(built('crps-tracker.html').includes('href="/signup" class="cp-hero-trial"'));
   // Header Sign up opens the plans (owner's choice); the pricing page sends it on to sign-up.
   assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/pricing">Sign up'));
   assert.ok(built('index.html').includes('<title>WellNest | Symptom Tracker App for Chronic Illness</title>'));
+  // Landing page: every sign-up style button opens the pricing page.
+  const home = built('index.html');
+  assert.doesNotMatch(home, /<a [^>]*href="\/signup"[^>]*>\s*(?:<span>)?(?:Start free|Sign up|Try WellNest free)/);
+  assert.ok(home.includes('<a href="/pricing">Start free</a>'));
 });
 
 test('weekly printable, report preview and signup survive hydration', () => {

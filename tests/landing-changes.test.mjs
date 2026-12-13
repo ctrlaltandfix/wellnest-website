@@ -22,7 +22,7 @@ test('free signup comes before optional examples in both HTML and the app', () =
     const start = html.indexOf('hb-hero-ctas');
     assert.ok(start >= 0 && start < html.indexOf('hb-hero-picker'), page);
     if (page.endsWith('.html')) {
-      assert.equal(html.match(/<a class="hb-fc-btn" href="\/signup">/g)?.length, 4);
+      assert.equal(html.match(/<a class="hb-fc-btn" href="\/pricing">/g)?.length, 4); // opens pricing (owner's choice)
       assert.ok(html.includes('wellnest-sample-pain-report.pdf'));
     }
   }

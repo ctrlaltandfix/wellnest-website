@@ -24,9 +24,11 @@ const style = '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 
 export function discovery(text, file) {
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && !file.endsWith('.html')) return text;
-  if (!app) {
-    // Leave price, terms, comparison and checkout links untouched.
-    text = text.replace(/<a\b[^>]*href="\/pricing"[^>]*>\s*(?:<span>)?(?:Start (?:a )?free\b|Get started\b|Sign up\b)/g,
+  if (!app && !/^(?:index|404)\.html$/.test(file)) {
+    // Leave price, terms, comparison and checkout links untouched. The landing
+    // page's buttons and the top bar's Sign up open the pricing page (owner's
+    // choice, Dec 2026), so they are not switched to sign-up here.
+    text = text.replace(/<a\b[^>]*href="\/pricing"[^>]*>\s*(?:<span>)?(?:Start (?:a )?free\b|Get started\b)/g,
       tag => tag.replace('href="/pricing"', 'href="/signup"'));
   }
   if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;

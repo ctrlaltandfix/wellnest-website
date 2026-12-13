@@ -68,11 +68,11 @@ class Pick:
 def dot_list(*items):
     return E("ul", {"className": "hb-fc-insights"}, *[E("li", {}, E("span", {"className": "hb-fc-dot", "aria-hidden": "true"}), t) for t in items])
 
-def actions(primary, secondary, href="/signup"):
+def actions(primary, secondary, href="/pricing"):
     attrs = {"className": "hb-fc-btn"}
     if href:
         attrs["href"] = href
-    if href == "/signup":
+    if href == "/pricing":
         attrs["onClick"] = Raw('()=>q_("hero_cta_click",{placement:"preview"})')
     action = E("a" if href else "span", attrs, primary, ARROW)
     return E("div", {"className": "hb-fc-actions"}, action, E("span", {"className": "hb-fc-share"}, secondary))

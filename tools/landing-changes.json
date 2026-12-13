@@ -195,55 +195,25 @@
   },
   {
    "id": 7,
-   "title": "Lower \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button, the hero Start free and the price card's Start free always open pricing",
+   "title": "Dark section button says \"Try WellNest free\" instead of \"Discover WellNest\" (every sign-up button on the landing page opens pricing, whichever way this is set)",
    "edits": [
     {
      "file": "index.html",
      "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-dark\">"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-dark\">"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
      "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Try WellNest free"
+     "after": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Try WellNest free"
     },
     {
      "file": "404.html",
      "count": 1,
      "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-white\">Try WellNest free"
+     "after": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">Try WellNest free"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": "{href:`/pricing`,className:`hb-button hb-button-white`,children:[`Discover WellNest `",
-     "after": "{href:`/signup`,className:`hb-button hb-button-white`,children:[`Try WellNest free `"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\">Start free</a>",
-     "after": "<a href=\"/wellnest-website/signup\">Start free</a>"
-    },
-    {
-     "file": "assets/wn-offers-cards-20261211a.js",
-     "count": 1,
-     "before": "'/login?mode=signup'",
-     "after": "'/signup'"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "getStartedRef:s,startHref:`/pricing`",
-     "after": "getStartedRef:s,startHref:`/signup`"
+     "after": "{href:`/pricing`,className:`hb-button hb-button-white`,children:[`Try WellNest free `"
     }
    ]
   },
