@@ -122,8 +122,21 @@
       });
       head.querySelector('.hb-nav-links').addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
     }
-    // Sign up opens the plans; on the pricing page itself it goes on to sign-up.
-    head.querySelector('.hb-nav-cta').href = norm(location.pathname) === '/pricing' ? '/signup' : '/pricing';
+    // Sign up always opens the plans; on the pricing page itself it scrolls down to them.
+    const signUp = head.querySelector('.hb-nav-cta');
+    signUp.href = '/pricing';
+    if (!signUp.dataset.wnPlans) {
+      signUp.dataset.wnPlans = '1';
+      signUp.addEventListener('click', (event) => {
+        if (norm(location.pathname) !== '/pricing') return;
+        const plans = document.querySelector('.wn-free-plan, .pricing-grid');
+        if (!plans) return;
+        event.preventDefault();
+        closeMenu();
+        const top = plans.getBoundingClientRect().top + window.scrollY - (head.offsetHeight + 20);
+        window.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }
     if (head.nextElementSibling !== root) root.before(head);
     if (withFooter) {
       if (!foot) foot = make('wn-chrome-foot', FOOTER);
