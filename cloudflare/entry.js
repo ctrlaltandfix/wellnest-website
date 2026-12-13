@@ -1,6 +1,7 @@
 // Preserve the existing service entrypoint used by Doodleverse email sign-in.
 export { ScribblesphereMailer } from './doodleverse-mailer.js';
 import worker from './worker.js';
+import { publicHttpsRedirect } from './seo.js';
 import { handleOutreach } from './outreach.js';
 import { corsHeaders, fail } from './lib.js';
 import { handleSiteQuestion } from './site-questions.js';
@@ -55,6 +56,8 @@ export default {
 };
 
 async function route(request, env, ctx, url) {
+    const redirect = publicHttpsRedirect(request.method, url);
+    if (redirect) return redirect;
     if (['GET', 'HEAD'].includes(request.method) && /^\/(?:auth\/)?signup\/?$/.test(url.pathname)) {
       url.pathname = '/login';
       url.searchParams.set('mode', 'signup');

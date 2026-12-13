@@ -1,10 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import { discovery } from '../tools/discovery.mjs';
 import worker from '../cloudflare/worker.js';
 const env={ASSETS:{fetch:async req=>{
  const p=new URL(req.url).pathname;
- if(p==='/chronic-pain-diary')return new Response('<html><head></head><body><h1>Your story,<br/><em>a little clearer.</em></h1></body></html>',{headers:{'Content-Type':'text/html'}});
+ if(p==='/chronic-pain-diary')return new Response(discovery(readFileSync('chronic-pain-diary.html','utf8'),'chronic-pain-diary.html'),{headers:{'Content-Type':'text/html'}});
  return new Response('missing',{status:404});
 }}};
 test('production entry preserves calendar workaround pages',async()=>{
@@ -15,7 +16,7 @@ test('production entry preserves calendar workaround pages',async()=>{
 });
 test('production entry serves matching SEO copy and canonical alias',async()=>{
  const r=await worker.fetch(new Request('https://wellnest.services/chronic-pain-diary'),env);
- assert.match(await r.text(),/Free health diary\.<br\/><em>Downloadable PDF reports/);
+ assert.match(await r.text(),/Chronic pain tracker<br\/><em>and free diary/);
  const alias=await worker.fetch(new Request('https://wellnest.services/chronic-health-tracker'),env);
  assert.equal(alias.status,301);assert.equal(alias.headers.get('Location'),'https://wellnest.services/chronic-illness-tracker');
 });
