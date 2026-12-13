@@ -346,3 +346,60 @@ html[data-wn-chrome] #root .wp-pricing .wp-header .hb-nav { min-height: 80px !im
 @media (max-width: 768px) {
   html[data-wn-chrome] #root .wp-pricing .wp-header .hb-nav { min-height: 68px !important; }
 }
+
+/* Footer on every page but the landing page: the landing page's dark rounded
+   footer card (wn-footer-20261212a.css), on its own, so rounded at the top too
+   and with no divider above the logo. Same width as the top bar. */
+.wn-chrome-foot .hb-footer { background: transparent !important; padding: 32px 0 48px !important; margin: 0 !important; border: 0 !important; }
+html .wn-chrome-foot .hb-footer > .hb-container {
+  background: #0d2925 !important; color: #a9bfb5 !important;
+  border-radius: 32px !important; padding: 0 56px 28px !important;
+  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; margin-inline: auto !important;
+}
+html .wn-chrome-foot .hb-footer-top {
+  border-top: 0 !important; padding: 44px 0 28px !important; margin: 0 !important;
+  display: grid !important; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr) !important; gap: 40px !important; align-items: start;
+}
+html .wn-chrome-foot .hb-footer-top > div:first-child { border: 0 !important; }
+.wn-chrome-foot .hb-footer .hb-brand, .wn-chrome-foot .hb-footer .hb-brand span, .wn-chrome-foot .hb-footer .hb-brand-emphasis { color: #ffffff !important; }
+html .wn-chrome-foot .hb-footer-top p { color: #a9bfb5 !important; font-size: 15px !important; line-height: 1.5 !important; border: 0 !important; padding-bottom: 0 !important; margin: 12px 0 16px !important; }
+html body .wn-chrome-foot .hb-footer .hb-footer-social { gap: 8px !important; border: 0 !important; padding: 0 !important; }
+html .wn-chrome-foot .hb-footer-social a {
+  color: #c9d8d0 !important; background: rgba(255, 255, 255, .06) !important; border-color: rgba(231, 239, 233, .14) !important;
+  font-size: 13px !important; font-weight: 600 !important; padding: 7px 12px !important; min-height: 0 !important; gap: 6px !important;
+}
+html .wn-chrome-foot .hb-footer-social svg { width: 15px !important; height: 15px !important; }
+html .wn-chrome-foot .hb-footer-links { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
+html .wn-chrome-foot .hb-footer-links > div { gap: 10px !important; display: flex; flex-direction: column; }
+.wn-chrome-foot .hb-footer-links span { color: #defba0 !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; }
+html .wn-chrome-foot .hb-footer-links a { color: #d6e2dc !important; font-weight: 600 !important; font-size: 13.5px !important; margin: 0 !important; }
+.wn-chrome-foot .hb-footer-links a:hover { color: #ffffff !important; }
+html .wn-chrome-foot .hb-footer.wn-has-guides .hb-footer-more { display: none !important; }
+html .wn-chrome-foot .hb-footer-bottom { border-top: 1px solid rgba(231, 239, 233, .14) !important; padding: 20px 0 0 !important; margin: 0 !important; color: #8fa69c !important; }
+.wn-chrome-foot .hb-footer-bottom span { color: #8fa69c !important; }
+.wn-chrome-foot .wn-guides { margin-top: 6px; }
+.wn-chrome-foot .wn-guides summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #defba0; font-size: 13.5px; font-weight: 700; }
+.wn-chrome-foot .wn-guides summary::-webkit-details-marker { display: none; }
+.wn-chrome-foot .wn-guides summary svg { transition: transform .2s; }
+.wn-chrome-foot .wn-guides[open] summary svg { transform: rotate(180deg); }
+.wn-chrome-foot .wn-guides summary:focus-visible { outline: 2px solid #defba0; outline-offset: 3px; border-radius: 4px; }
+.wn-chrome-foot .wn-guides-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-left: 10px; border-left: 1px solid rgba(231, 239, 233, .14); }
+html .wn-chrome-foot .wn-guides-list a { color: #a9bfb5 !important; font-weight: 500 !important; font-size: 13px !important; }
+@media (max-width: 1024px) {
+  html .wn-chrome-foot .hb-footer-top { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+@media (max-width: 860px) {
+  html .wn-chrome-foot .hb-footer > .hb-container { width: calc(100% - 24px) !important; padding: 0 24px 32px !important; border-radius: 24px !important; }
+  .wn-chrome-foot .hb-footer { padding: 24px 0 24px !important; }
+  html .wn-chrome-foot .hb-footer-top { padding-top: 36px !important; }
+}
+/* Phones: two even link columns and larger tap targets, as on the landing page. */
+@media (max-width: 700px) {
+  html .wn-chrome-foot .hb-footer > .hb-container { padding: 0 22px 24px !important; }
+  html .wn-chrome-foot .hb-footer-top { gap: 24px !important; padding: 32px 0 24px !important; }
+  html .wn-chrome-foot .hb-footer-social a { font-size: 15px !important; padding: 7px 12px !important; }
+  html .wn-chrome-foot .hb-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 16px !important; }
+  html .wn-chrome-foot .hb-footer-links > div { gap: 10px !important; }
+  html .wn-chrome-foot .hb-footer-links a { display: flex; align-items: center; min-height: 36px; line-height: 1.3; }
+  html .wn-chrome-foot .hb-footer-bottom { font-size: 12px; padding-top: 18px !important; }
+}

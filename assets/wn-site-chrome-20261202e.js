@@ -14,8 +14,8 @@
     '/symptom-tracker-app': 'dark',
     '/best-chronic-illness-tracker-apps': 'light',
     '/pricing': 'light',
-    // Sign in / sign up page: header only, no footer.
-    '/login': { top: 'dark', footer: false },
+    // Sign in / sign up page.
+    '/login': 'dark',
     // Condition and product pages (.cp-page template).
     '/chronic-illness-tracker': 'dark',
     '/crps-tracker': 'dark',
@@ -66,15 +66,18 @@
     fb('https://www.youtube.com/@WellNestServices', 'YouTube', 'M23 7a3 3 0 0 0-2.2-2.2C18.8 4.3 12 4.3 12 4.3s-6.8 0-8.8.5A3 3 0 0 0 1 7a30 30 0 0 0 0 10 3 3 0 0 0 2.2 2.2c2 .5 8.8.5 8.8.5s6.8 0 8.8-.5A3 3 0 0 0 23 17a30 30 0 0 0 0-10M10 15.5v-7l6 3.5z', '#c90000'),
   ].join('');
   const links = (items) => items.map(([h, t, ext]) => ext ? `<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>` : `<a href="${h}">${t}</a>`).join('');
-  const FOOTER = `<footer class="hb-footer"><div class="hb-container">
-<div class="hb-footer-top"><div><a href="/" class="hb-brand" aria-label="WellNest homepage">${logo}</a><p>A calmer place for the details<br>that matter to you.</p><div class="hb-footer-social" role="group" aria-label="WellNest on social media">${SOCIAL}</div></div>
+  const GUIDES = [['/symptom-tracker-app', 'Symptom tracker app'], ['/pain-scale-chart', 'Pain scale chart 1–10'], ['/medication-tracker', 'Medication tracker'], ['/fibromyalgia-tracker', 'Fibromyalgia tracker'], ['/medical-expense-tracker', 'Medical expense tracker'], ['/emergency-action-plan', 'Emergency action plan'], ['/how-to-describe-pain-to-your-doctor', 'Describing pain to your doctor'], ['/flare-up-diary-guide', 'Flare-up diary guide'], ['/symptom-diary-guide', 'Symptom diary guide'], ['/crps-symptoms-guide', 'CRPS symptoms guide'], ['/asthma-action-plan-guide', 'Asthma action plan guide'], ['/seizure-first-aid-and-diary', 'Seizure first aid &amp; diary'], ['/chronic-health-tracker-guide', 'Chronic health tracker guide'], ['/best-chronic-illness-tracker-apps', 'Best chronic illness tracker apps'], ['/wellnest-vs-bearable', 'WellNest vs Bearable'], ['/wellnest-vs-careclinic', 'WellNest vs CareClinic'], ['/wellnest-vs-manage-my-pain', 'WellNest vs Manage My Pain'], ['/press', 'Press']];
+  // Footer logo: the landing page footer's mark (light on the dark card).
+  const footLogo = '<span class="hb-brand-icon" aria-hidden="true"><img class="hb-brand-mark" src="/landing/homebeta-header-mark.webp" alt="" width="35" height="35" decoding="async"></span><span>well<span class="hb-brand-emphasis">nest</span></span>';
+  const FOOTER = `<footer class="hb-footer wn-has-guides"><div class="hb-container">
+<div class="hb-footer-top"><div><a href="/" class="hb-brand" aria-label="WellNest homepage">${footLogo}</a><p>A calmer place for the details<br>that matter to you.</p><div class="hb-footer-social" role="group" aria-label="WellNest on social media">${SOCIAL}</div></div>
 <div class="hb-footer-links">
 <div><span>Explore</span>${links([['/pricing', 'Plans &amp; pricing'], ['/chronic-pain-diary', 'Interactive preview'], ['/dashboard', 'Your dashboard']])}</div>
-<div><span>Free resources</span>${links([['/free-tools', 'All free tools'], ['/free-medication-list', 'Printable medication list'], ['/free-symptom-summary-maker', 'Appointment summary maker'], ['/appointment-prep-checklist', 'Appointment checklist'], ['/guides', 'All guides &amp; tools'], ['/for-clinicians', 'For clinicians']])}</div>
+<div><span>Free resources</span>${links([['/free-tools', 'All free tools'], ['/free-medication-list', 'Printable medication list'], ['/free-symptom-summary-maker', 'Appointment summary maker'], ['/appointment-prep-checklist', 'Appointment checklist'], ['/guides', 'All guides &amp; tools'], ['/for-clinicians', 'For clinicians']])}<details class="wn-guides"><summary>Guides &amp; trackers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="wn-guides-list">${links(GUIDES)}</div></details></div>
 <div><span>Information</span>${links([['/about', 'About WellNest'], ['/contact', 'Contact'], ['/privacypolicy', 'Privacy policy'], ['/termsofservice', 'Terms of service']])}</div>
 <div><span>Available on</span>${links([['https://apps.apple.com/au/app/wellnest/id6759418128', 'App Store ↗', true], ['/dashboard', 'Web app ↗']])}</div>
 </div></div>
-<nav class="hb-footer-more" aria-label="Guides and trackers"><span>Guides &amp; trackers</span>${links([['/symptom-tracker-app', 'Symptom tracker app'], ['/pain-scale-chart', 'Pain scale chart 1–10'], ['/medication-tracker', 'Medication tracker'], ['/fibromyalgia-tracker', 'Fibromyalgia tracker'], ['/medical-expense-tracker', 'Medical expense tracker'], ['/emergency-action-plan', 'Emergency action plan'], ['/how-to-describe-pain-to-your-doctor', 'Describing pain to your doctor'], ['/flare-up-diary-guide', 'Flare-up diary guide'], ['/symptom-diary-guide', 'Symptom diary guide'], ['/crps-symptoms-guide', 'CRPS symptoms guide'], ['/asthma-action-plan-guide', 'Asthma action plan guide'], ['/seizure-first-aid-and-diary', 'Seizure first aid &amp; diary'], ['/chronic-health-tracker-guide', 'Chronic health tracker guide'], ['/best-chronic-illness-tracker-apps', 'Best chronic illness tracker apps'], ['/wellnest-vs-bearable', 'WellNest vs Bearable'], ['/wellnest-vs-careclinic', 'WellNest vs CareClinic'], ['/wellnest-vs-manage-my-pain', 'WellNest vs Manage My Pain'], ['/press', 'Press']])}</nav>
+<nav class="hb-footer-more" aria-label="Guides and trackers"><span>Guides &amp; trackers</span>${links(GUIDES)}</nav>
 <div class="hb-footer-bottom"><span>© 2026 WellNest. Thoughtfully made for everyday life.</span><span>WellNest does not replace professional medical advice.</span></div>
 </div></footer>`;
 
