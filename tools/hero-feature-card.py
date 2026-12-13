@@ -68,10 +68,12 @@ class Pick:
 def dot_list(*items):
     return E("ul", {"className": "hb-fc-insights"}, *[E("li", {}, E("span", {"className": "hb-fc-dot", "aria-hidden": "true"}), t) for t in items])
 
-def actions(primary, secondary, href=None):
+def actions(primary, secondary, href="/signup"):
     attrs = {"className": "hb-fc-btn"}
     if href:
         attrs["href"] = href
+    if href == "/signup":
+        attrs["onClick"] = Raw('()=>q_("hero_cta_click",{placement:"preview"})')
     action = E("a" if href else "span", attrs, primary, ARROW)
     return E("div", {"className": "hb-fc-actions"}, action, E("span", {"className": "hb-fc-share"}, secondary))
 
@@ -115,7 +117,7 @@ SLIDES = [
       E("span", {"className": "hb-fc-label"}, "Where it hurts"),
       E("span", {"className": "hb-fc-tags"}, E("span", {}, "Lower back"), E("span", {}, "Left hand · CRPS"), E("span", {}, "Knees"))),
     dot_list("Pain is lower on days you pace your activity", "Heat helped in 4 of your last 5 flares"),
-    actions("Log pain now", "Pain history"),
+    actions("Start a pain diary free", "Pain history"),
   ]),
   ("Meds", [
     top("3 of 4 doses taken today", "Today"),
@@ -128,7 +130,7 @@ SLIDES = [
       for t, name, dose, ok in [("8:00", "Gabapentin", "600 mg · 1 tablet", True), ("12:30", "Panadol", "1000 mg · 2 tablets", True),
                                 ("14:00", "Magnesium", "500 mg · 1 tablet", True), ("20:00", "Gabapentin", "600 mg · 1 tablet", False)]]),
     dot_list("Catapres refill due in 5 days — reminder on", "On time 96% of the time this month"),
-    actions("Log a dose", "Medication history"),
+    actions("Track medications free", "Medication history"),
   ]),
   ("Seizures", [
     top("Seizure diary", "Last 90 days"),
@@ -144,7 +146,7 @@ SLIDES = [
       for d, tm, kind, tags in [("3 Nov", "9:42 pm", "Focal aware · 1m 12s", ["Poor sleep", "Missed dose"]),
                                 ("21 Oct", "7:15 am", "Tonic-clonic · 2m 05s", ["Stress", "Flashing lights"])]]),
     dot_list("Most seizures followed nights under 6 hours' sleep"),
-    actions("Share with my neurologist", "First aid plan"),
+    actions("Start a seizure diary free", "First aid plan"),
   ]),
   ("Asthma", [
     top("Green zone today", "This week"),
@@ -161,7 +163,7 @@ SLIDES = [
       stat("Night symptoms", "0", None, "Nights this week", True),
       stat("Triggers", "2", None, "Pollen · cold air")),
     dot_list("Peak flow dips on high-pollen days"),
-    actions("Open my action plan", "Share with GP"),
+    actions("Track asthma free", "Share with GP"),
   ]),
 ]
 N, DUR = len(SLIDES), 7000
@@ -192,7 +194,7 @@ CARD = E("div", {"className": "hb-hero-visual hb-fc-stage",
                  "onMouseEnter": Raw("()=>r(!0)"), "onMouseLeave": Raw("()=>r(!1)"),
                  "onFocus": Raw("()=>r(!0)"), "onBlur": Raw("c=>{c.currentTarget.contains(c.relatedTarget)||r(!1)}")},
   E("div", {"className": "hb-fc-glow", "aria-hidden": "true"}),
-  E("article", {"className": Raw('"hb-fc"+(n?" is-paused":"")', "hb-fc")}, TABS, PANELS, E("p", {"className": "hb-fc-note"}, "Illustrative preview · Example data")),
+  E("article", {"className": Raw('"hb-fc"+(n||o||topic?" is-paused":"")', "hb-fc")}, TABS, PANELS, E("p", {"className": "hb-fc-note"}, "Illustrative preview · Example data")),
   E("div", {"className": "hb-fc-chip hb-fc-chip-dose", "aria-hidden": "true"},
     Pick([E("div", {"className": "hb-fc-chip-in", "__key": f"d{i}"},
             E("span", {"className": "hb-fc-check"}, CHECK),
@@ -203,9 +205,12 @@ CARD = E("div", {"className": "hb-hero-visual hb-fc-stage",
           for i, (_, _, c, d) in enumerate(CHIPS)])),
 )
 
-COMPONENT_JS = ("function tv(){let[e,t]=(0,p.useState)(0),[n,r]=(0,p.useState)(!1),[o,a]=(0,p.useState)(!1);"
+COMPONENT_JS = ("function tv({topic,onTopic}){let[slide,setSlide]=(0,p.useState)(0),[n,r]=(0,p.useState)(!1),[o,a]=(0,p.useState)(!1);"
+  # Explicit choices stay on screen. Both controls use the same topic.
+  'const ids=[null,"pain","meds","epilepsy","asthma"],e=topic?ids.indexOf(topic.focus):slide;'
+  'const t=index=>{setSlide(0);a(true);onTopic(topic?.focus===ids[index]?topic:K_.find(item=>item.focus===ids[index])||null)};'
   '(0,p.useEffect)(()=>{try{a(window.matchMedia("(prefers-reduced-motion: reduce)").matches)}catch{}},[]);'
-  f"(0,p.useEffect)(()=>{{if(n||o)return;let s=setTimeout(()=>t(c=>(c+1)%{N}),{DUR});return()=>clearTimeout(s)}},[e,n,o]);"
+  f"(0,p.useEffect)(()=>{{if(n||o||topic)return;let s=setTimeout(()=>setSlide(c=>(c+1)%{N}),{DUR});return()=>clearTimeout(s)}},[e,n,o,topic]);"
   "return @@JSX@@}")
 
 # ---------- render to React calls (bundle) and HTML (prerender) ----------
@@ -280,7 +285,7 @@ STYLES = """
 .hb-fc-glow{position:absolute;inset:8% 6% 12%;border-radius:50%;background:radial-gradient(closest-side,#d8fa8d40,#d8fa8d12 55%,transparent);filter:blur(30px);z-index:0;animation:hb-fc-breathe 7s ease-in-out infinite}
 @property --hb-fc-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 .hb-fc{position:relative;z-index:2;width:min(100%,480px);padding:26px 26px 20px;border-radius:28px;color:#f3faf0;background:linear-gradient(155deg,#15463c 0%,#0e3029 45%,#0a2420 100%);box-shadow:0 40px 90px #010d0f8c,0 0 0 1px #d8fa8d2e,inset 0 1px 0 #ffffff1f;isolation:isolate}
-.hb-fc:before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--hb-fc-angle),#d8fa8d00 0deg,#d8fa8d 60deg,#d8fa8d00 130deg,#d8fa8d00 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hb-fc-spin 6s linear infinite;pointer-events:none;z-index:-1}
+.hb-fc:before,.hb-fc-shimmer:before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--hb-fc-angle),#d8fa8d00 0deg,#d8fa8d 60deg,#d8fa8d00 130deg,#d8fa8d00 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hb-fc-spin 6s linear infinite;pointer-events:none;z-index:-1}
 .hb-fc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hb-fc-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;background:#d8fa8d;color:#0b2621;font:700 12px/1 Geist,Inter,system-ui,sans-serif;letter-spacing:.01em}
 .hb-fc-pulse{width:8px;height:8px;border-radius:50%;background:#1f7a52;box-shadow:0 0 0 0 #1f7a5299;animation:hb-fc-pulse 2s ease-out infinite}
@@ -376,13 +381,13 @@ STYLES = """
 @keyframes hb-fc-breathe{0%,to{opacity:.75;scale:1}50%{opacity:1;scale:1.05}}
 @media (width<=900px){.hb-hero-visual.hb-fc-stage{min-height:0;margin:20px auto 0;padding:52px 0 52px;transform:none}}
 @media (width<=650px){.hb-hero-visual.hb-fc-stage{padding:0 0 64px}.hb-fc{padding:22px 18px 18px;border-radius:24px;transform:none}.hb-fc-stats{gap:6px}.hb-fc-stat{padding:10px 9px}.hb-fc-stat strong{font-size:23px}.hb-fc-delta{font-size:10.5px}.hb-fc-chip-dose{left:4px;bottom:0;padding:9px 12px}.hb-fc-chip-streak{right:4px;top:auto;bottom:0;padding:8px 12px;transform:rotate(3deg)}.hb-fc-chip-streak strong{font-size:24px}.hb-fc-note{text-align:left}.hb-fc-tab{font-size:11.5px;padding:8px 10px 9px}.hb-fc-row{grid-template-columns:44px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.hb-fc-row-log{grid-template-columns:54px minmax(0,1fr)}.hb-fc-zone-head strong{font-size:27px}}
-@media (prefers-reduced-motion:reduce){.hb-fc-chip-in,.hb-fc,.hb-fc:before,.hb-fc-glow,.hb-fc-chip,.hb-fc-pulse,.hb-fc-panel.is-active>*,.hb-fc-panel.is-active .hb-fc-day-bar{animation:none}.hb-fc-panel.is-active .hb-fc-line{animation:none}.hb-fc-line{stroke-dashoffset:0}.hb-fc-tab.is-active .hb-fc-tab-bar{animation:none;transform:scaleX(1)}.hb-fc-panel{transition:none}}
+@media (prefers-reduced-motion:reduce){.hb-fc-chip-in,.hb-fc,.hb-fc:before,.hb-fc-shimmer:before,.hb-fc-glow,.hb-fc-chip,.hb-fc-pulse,.hb-fc-panel.is-active>*,.hb-fc-panel.is-active .hb-fc-day-bar{animation:none}.hb-fc-panel.is-active .hb-fc-line{animation:none}.hb-fc-line{stroke-dashoffset:0}.hb-fc-tab.is-active .hb-fc-tab-bar{animation:none;transform:scaleX(1)}.hb-fc-panel{transition:none}}
 /* hb-feature-card:end */
 """
 
 # ---------- apply ----------
 bundle = BUNDLE.read_text(encoding="utf-8")
-i, j = bundle.find("function tv(){"), bundle.find("function nv(){")
+i, j = bundle.find("function tv("), bundle.find("function nv(){")
 if i < 0 or j < i:
     sys.exit("hero component tv() not found in the bundle")
 bundle = bundle[:i] + COMPONENT_JS.replace("@@JSX@@", jsx(CARD)) + bundle[j:]
@@ -410,6 +415,10 @@ for page in PAGES:
     print(f"{page.name}: prerendered hero replaced")
 
 css = CSS.read_text(encoding="utf-8")
-css = re.sub(r"\n?/\* hb-feature-card:start \*/.*?/\* hb-feature-card:end \*/\n?", "", css, flags=re.S)
-CSS.write_text(css.rstrip() + "\n" + STYLES.strip() + "\n", encoding="utf-8")
+# Keep later site overrides later in the cascade when rebuilding.
+block = r"/\* hb-feature-card:start \*/.*?/\* hb-feature-card:end \*/"
+css, replaced = re.subn(block, lambda _: STYLES.strip(), css, flags=re.S)
+if not replaced:
+    css = css.rstrip() + "\n" + STYLES.strip() + "\n"
+CSS.write_text(css, encoding="utf-8")
 print("bundle + styles updated")

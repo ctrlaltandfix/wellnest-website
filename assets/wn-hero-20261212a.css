@@ -164,3 +164,42 @@ html body #homebeta #wn-tour-card { display: block; }
   html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { grid-column: 1 !important; padding: 0 !important; border-left: 0 !important; font-size: 16px !important; }
   html body #homebeta #hb-features .hb-section-intro::before { top: 24px; bottom: 24px; }
 }
+
+/* Put the offer before optional examples and keep its terms together. */
+#homebeta #hb-main .hb-hero-ctas { gap: 10px; }
+#homebeta #hb-main .hb-hero-price { margin: 0; font-size: 14px; line-height: 1.5; }
+#homebeta #hb-main .hb-hero-risk { font-size: 14px; gap: 6px 16px; }
+#homebeta #hb-main .hb-hero-picker { margin: 20px 0 0; }
+#homebeta #hb-main .hb-hero-picker-label { color: #d1e6db; font-size: 14px; }
+#homebeta #hb-main .hb-hero-chip { padding-inline: 12px; }
+#homebeta #hb-main .hb-hero-demo-link { margin-top: 3px; max-width: 100%; text-align: center; }
+#homebeta #hb-main .hb-hero-demo-link::after { inset: 0; }
+#homebeta #hb-main :is(.hb-hero-chip, .hb-hero-demo-link, .hb-fc-btn):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#homebeta #hb-main .hb-fc-btn:hover { background-color: #c5ee78; }
+@media (max-width: 650px) {
+  html #homebeta #hb-main .hb-hero.hb-container { padding: 28px 20px 22px !important; }
+  #homebeta #hb-main .hb-hero-lead { margin-bottom: 18px; }
+  #homebeta #hb-main .hb-hero-primary-actions { gap: 8px; }
+  #homebeta #hb-main .hb-hero-primary-actions .hb-button { padding-inline: 14px; }
+  #homebeta #hb-main .hb-hero-risk { gap: 5px 12px; font-size: 13px; }
+  #homebeta #hb-main .hb-hero-demo-link { padding-inline: 12px; }
+  #homebeta #hb-main .hb-hero-trust { display: none; }
+}
+
+/* Fit both account links on small phones. Keep every preview tab visible. */
+@media (max-width: 389px) {
+  html body #homebeta .hb-header .hb-nav { gap: 8px; }
+  html body #homebeta .hb-header .hb-nav-actions { gap: 14px; }
+  html body #homebeta .hb-header .hb-nav-cta { padding-inline: 13px !important; }
+  html body #homebeta .hb-header .hb-nav-cta svg { display: none !important; }
+  html body #homebeta .hb-header .hb-brand { font-size: 22px !important; }
+  #homebeta #hb-main .hb-hero-eyebrow { letter-spacing: .06em; }
+  #homebeta #hb-main .hb-hero-copy h1 { font-size: 9vw !important; }
+}
+@media (max-width: 480px) {
+  #homebeta #hb-main .hb-fc-tabs {
+    display: flex; flex-wrap: wrap; border-radius: 18px; width: 100%;
+    justify-content: center; gap: 4px; overflow: visible;
+  }
+  #homebeta #hb-main .hb-fc-tab { min-height: 40px; flex: 1 0 auto; font-size: 13px; }
+}
