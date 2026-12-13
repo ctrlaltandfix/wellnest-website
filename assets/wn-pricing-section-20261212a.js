@@ -113,7 +113,7 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/signup"><span>Start free</span>${ARROW}</a>
+<a class="wn-price-cta" href="${base}/pricing"><span>Start free</span>${ARROW}</a>
 <p class="wn-price-fine">No card needed. <a href="${base}/pricing">View subscription options</a></p>
 </div>
 </div></div>`;
@@ -133,7 +133,7 @@
     section.querySelector('.wn-price-cta').addEventListener('click', () => {
       const plan = PLANS[current];
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'signup', source: 'landing_pricing' });
+        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'pricing', source: 'landing_pricing' });
       }
     });
     show('monthly');

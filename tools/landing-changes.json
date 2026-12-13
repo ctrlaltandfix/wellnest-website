@@ -195,7 +195,7 @@
   },
   {
    "id": 7,
-   "title": "In-page \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button always opens pricing",
+   "title": "In-page \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button and the price card's Start free always open pricing",
    "edits": [
     {
      "file": "index.html",
@@ -256,12 +256,6 @@
      "count": 1,
      "before": "getStartedRef:s,startHref:`/pricing`",
      "after": "getStartedRef:s,startHref:`/signup`"
-    },
-    {
-     "file": "assets/wn-pricing-section-20261212a.js",
-     "count": 1,
-     "before": "class=\"wn-price-cta\" href=\"${base}/pricing\"",
-     "after": "class=\"wn-price-cta\" href=\"${base}/signup\""
     }
    ]
   },
