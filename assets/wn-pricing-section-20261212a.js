@@ -11,15 +11,13 @@
   const base = location.pathname.startsWith('/wellnest-website/') ? '/wellnest-website' : '';
 
   const PLANS = {
-    monthly: { key: 'fullaccess', amount: '4.99', period: 'month', note: 'Billed monthly after your 30-day free trial.' },
-    yearly: { key: 'yearly', amount: '44.99', period: 'year', note: 'That’s about A$3.75 a month, billed yearly after your trial.' },
+    monthly: { key: 'fullaccess', amount: '4.99', period: 'month', note: 'If you subscribe, billing starts after your trial.' },
+    yearly: { key: 'yearly', amount: '44.99', period: 'year', note: 'Save A$14.89 over 12 monthly payments. Billed yearly.' },
   };
   const FEATURES = [
-    'Symptom, pain and wellbeing tracking',
-    'Medications, appointments and health history',
-    'Clear, appointment-ready PDF reports',
-    'Care-circle sharing and cloud access',
-    'On the web and iPhone',
+    'Bring dated PDF reports to appointments',
+    'Share updates with your Care Circle',
+    'Access backed-up records across devices',
   ];
   const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
@@ -55,7 +53,7 @@
 #wn-pricing .wn-price-name { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 18px/1.2 Geist, Inter, system-ui, sans-serif; color: #12352b; }
 #wn-pricing .wn-price-name svg { color: #2f7a4e; }
 #wn-pricing .wn-price-badge { padding: 7px 13px; border-radius: 999px; background: #e0fa9e; color: #12352b; font-size: 13px; font-weight: 600; }
-#wn-pricing .wn-price-toggle { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 18px; border-radius: 999px; background: #eef4ec; }
+#wn-pricing .wn-price-toggle { display: inline-flex; max-width: 100%; gap: 4px; padding: 4px; margin-bottom: 18px; border-radius: 999px; background: #eef4ec; }
 #wn-pricing .wn-price-toggle button {
   appearance: none; border: 0; margin: 0; cursor: pointer; padding: 9px 18px; border-radius: 999px;
   background: transparent; color: #2b4a40; font: 700 14px/1.2 Geist, Inter, system-ui, sans-serif;
@@ -78,7 +76,11 @@
   font: 700 16px/1.2 Geist, Inter, system-ui, sans-serif; text-decoration: none; transition: background-color .15s ease;
 }
 #wn-pricing .wn-price-cta:hover { background: #d2f27f; }
+#wn-pricing .wn-price-fine a { color: #164932; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 #wn-pricing .wn-price-fine { margin: 12px 0 0; text-align: center; color: #4b675c; font-size: 13.5px; }
+@media (max-width: 440px) {
+  #wn-pricing .wn-price-toggle button { padding: 10px 11px; font-size: 13px; }
+}
 @media (max-width: 900px) {
   #wn-pricing .wn-price-grid { grid-template-columns: 1fr; }
   #wn-pricing .wn-price-card { padding: 22px 20px 18px; }
@@ -92,27 +94,27 @@
     section.setAttribute('aria-labelledby', 'wn-pricing-title');
     section.innerHTML = `<div class="hb-container"><div class="wn-price-grid">
 <div class="wn-price-copy">
-<p class="wn-price-kicker">A small step towards feeling more in control</p>
-<h2 id="wn-pricing-title">A clearer picture.<br>A simple price.</h2>
-<p class="wn-price-lead">Start with 30 days of Premium, on us. Take your time, find your rhythm and see if WellNest feels right for you.</p>
+<p class="wn-price-kicker">Free plan · A$0</p>
+<h2 id="wn-pricing-title">Start free.<br>Upgrade when you’re ready.</h2>
+<p class="wn-price-lead">Try Premium for 30 days without a card. If you don’t subscribe, your account switches to the free plan automatically.</p>
 <ul class="wn-price-checks">
-<li>${CHECK}No card needed to try it</li>
-<li>${CHECK}Your records stay yours after the trial</li>
-<li>${CHECK}Keep logging free, or choose Premium</li>
+<li>${CHECK}Keep logging symptoms for free</li>
+<li>${CHECK}Keep your existing records</li>
+<li>${CHECK}Pay only if you choose to subscribe</li>
 </ul>
-<a class="wn-price-preview" href="${base}/chronic-pain-diary">Rather explore first? Try the interactive <span style="white-space:nowrap">preview${ARROW}</span></a>
+<a class="wn-price-preview" href="${base}/wellnest-sample-pain-report.pdf" target="_blank" rel="noopener">See a sample pain report <span style="white-space:nowrap">(PDF)${ARROW}</span></a>
 </div>
 <div class="wn-price-card">
 <div class="wn-price-head"><p class="wn-price-name">${SPROUT}WellNest Premium</p><span class="wn-price-badge">Your first 30 days are free</span></div>
 <div class="wn-price-toggle" role="group" aria-label="Billing period">
 <button type="button" data-plan="monthly" aria-pressed="true">Monthly</button>
-<button type="button" data-plan="yearly" aria-pressed="false">Yearly · save 25%</button>
+<button type="button" data-plan="yearly" aria-pressed="false">Yearly · save A$14.89</button>
 </div>
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/pricing"><span>Start my 30-day free trial</span>${ARROW}</a>
-<p class="wn-price-fine">Continue to WellNest to create your account.</p>
+<a class="wn-price-cta" href="${base}/signup"><span>Start free</span>${ARROW}</a>
+<p class="wn-price-fine">No card needed. <a href="${base}/pricing">View subscription options</a></p>
 </div>
 </div></div>`;
 
@@ -127,11 +129,11 @@
       section.querySelector('.wn-price-note').textContent = plan.note;
     };
     section.querySelectorAll('.wn-price-toggle button').forEach((b) => b.addEventListener('click', () => show(b.dataset.plan)));
-    // Goes to the full pricing page to pick a plan there.
+    // The toggle compares prices only. A free account never preselects a paid plan.
     section.querySelector('.wn-price-cta').addEventListener('click', () => {
       const plan = PLANS[current];
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'pricing_page', source: 'landing_pricing' });
+        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'signup', source: 'landing_pricing' });
       }
     });
     show('monthly');

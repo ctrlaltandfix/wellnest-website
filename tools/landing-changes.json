@@ -56,38 +56,38 @@
     {
      "file": "index.html",
      "count": 1,
-     "before": " Keep your data after trial",
-     "after": " Free plan included"
+     "before": " Keep your data after trial</span>",
+     "after": " 30 days of Premium</span>"
     },
     {
      "file": "404.html",
      "count": 1,
-     "before": " Keep your data after trial",
-     "after": " Free plan included"
+     "before": " Keep your data after trial</span>",
+     "after": " 30 days of Premium</span>"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
-     "before": " Keep your data after trial",
-     "after": " Free plan included"
+     "before": " Keep your data after trial`]",
+     "after": " 30 days of Premium`]"
     },
     {
      "file": "index.html",
      "count": 1,
      "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+     "after": "Keep logging free after the trial, or choose Premium for "
     },
     {
      "file": "404.html",
      "count": 1,
      "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+     "after": "Keep logging free after the trial, or choose Premium for "
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Free to start: 30 days of Premium, then keep logging free. Premium is optional at "
+     "after": "Keep logging free after the trial, or choose Premium for "
     },
     {
      "file": "index.html",
@@ -250,30 +250,66 @@
      "count": 1,
      "before": "'/login?mode=signup'",
      "after": "'/signup'"
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"",
+     "after": "class=\"hb-nav-cta\" href=\"/wellnest-website/signup\""
+    },
+    {
+     "file": "index.html",
+     "count": 1,
+     "before": "href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up",
+     "after": "href=\"/wellnest-website/signup\" tabindex=\"-1\">Sign up"
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"",
+     "after": "class=\"hb-nav-cta\" href=\"/wellnest-website/signup\""
+    },
+    {
+     "file": "404.html",
+     "count": 1,
+     "before": "href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up",
+     "after": "href=\"/wellnest-website/signup\" tabindex=\"-1\">Sign up"
+    },
+    {
+     "file": "assets/index-calendar-20261117-wn3.js",
+     "count": 1,
+     "before": "getStartedRef:s,startHref:`/pricing`",
+     "after": "getStartedRef:s,startHref:`/signup`"
+    },
+    {
+     "file": "assets/wn-pricing-section-20261212a.js",
+     "count": 1,
+     "before": "class=\"wn-price-cta\" href=\"${base}/pricing\"",
+     "after": "class=\"wn-price-cta\" href=\"${base}/signup\""
     }
    ]
   },
   {
    "id": 8,
-   "title": "\"Try it without signing up\" shown as a button in the hero",
+   "title": "Offer a no-signup pain diary preview in the hero",
    "edits": [
     {
      "file": "index.html",
      "count": 1,
      "before": " Try interactive preview without signup ",
-     "after": " Try it without signing up "
+     "after": " Try the pain diary without signing up "
     },
     {
      "file": "404.html",
      "count": 1,
      "before": " Try interactive preview without signup ",
-     "after": " Try it without signing up "
+     "after": " Try the pain diary without signing up "
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": " Try interactive preview without signup ",
-     "after": " Try it without signing up "
+     "after": " Try the pain diary without signing up "
     },
     {
      "file": "assets/wn-landing-boost-20261211.css",
