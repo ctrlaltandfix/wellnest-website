@@ -32,7 +32,8 @@ test('signup and price links keep their own destinations on search landing pages
     assert.doesNotMatch(html, /<a [^>]*href="\/signup"[^>]*>Pricing/, path);
   }
   assert.ok(built('crps-tracker.html').includes('href="/signup" class="cp-hero-trial"'));
-  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/signup">Sign up'));
+  // Header Sign up opens the plans (owner's choice); the pricing page sends it on to sign-up.
+  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/pricing">Sign up'));
   assert.ok(built('index.html').includes('<title>WellNest | Symptom Tracker App for Chronic Illness</title>'));
 });
 

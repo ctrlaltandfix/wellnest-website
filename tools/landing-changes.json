@@ -195,7 +195,7 @@
   },
   {
    "id": 7,
-   "title": "Every sign-up button goes straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\")",
+   "title": "In-page \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button always opens pricing",
    "edits": [
     {
      "file": "index.html",
@@ -250,30 +250,6 @@
      "count": 1,
      "before": "'/login?mode=signup'",
      "after": "'/signup'"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"",
-     "after": "class=\"hb-nav-cta\" href=\"/wellnest-website/signup\""
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up",
-     "after": "href=\"/wellnest-website/signup\" tabindex=\"-1\">Sign up"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"",
-     "after": "class=\"hb-nav-cta\" href=\"/wellnest-website/signup\""
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up",
-     "after": "href=\"/wellnest-website/signup\" tabindex=\"-1\">Sign up"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
