@@ -11,6 +11,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFi
 import { join, relative, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripBase } from "../cloudflare/sitepaths.js";
+import { discovery } from "./discovery.mjs";
 import { trackerComparison } from "./tracker-comparison.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,8 +54,9 @@ function walk(dir) {
     files++;
     if (TEXT.has(extname(name))) {
       const text = readFileSync(src, "utf8");
-      let out = trackerComparison(stripBase(text), rel.split("\\").join("/"));
-      if (extname(name) === ".html") out = addStats(out, rel.split("\\").join("/"));
+      const file = rel.split("\\").join("/");
+      let out = discovery(trackerComparison(stripBase(text), file), file);
+      if (extname(name) === ".html") out = addStats(out, file);
       if (out !== text) changed++;
       writeFileSync(dest, out);
     } else {

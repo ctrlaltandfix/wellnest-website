@@ -76,3 +76,12 @@ export async function scheduledIndexNow(env) {
   } else console.error("IndexNow", result.status, result.detail);
   return result;
 }
+
+// Search engines have seen both schemes. Keep the path and campaign parameters intact.
+export function publicHttpsRedirect(method, url) {
+  if (url.protocol !== 'http:' || url.host !== HOST || !['GET', 'HEAD'].includes(method)
+      || /^\/(?:api|admin|auth|\.well-known)(?:\/|$)/.test(url.pathname)) return null;
+  const target = new URL(url);
+  target.protocol = 'https:';
+  return Response.redirect(target, 301);
+}

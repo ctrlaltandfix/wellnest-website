@@ -35,15 +35,17 @@
       if (d > 0) send({ t: "l", id: view, d: d });
     };
     var start = function () {
-      if (location.pathname === lastPath) return;
-      flush();
-      lastPath = location.pathname;
       var q = new URLSearchParams(location.search);
+      // /signup redirects to the login component. Record only the form being viewed.
+      var path = location.pathname === "/login" && q.get("mode") === "signup" ? "/signup" : location.pathname;
+      if (path === lastPath) return;
+      flush();
+      lastPath = path;
       view = rid();
       shown = 0;
       visibleSince = document.visibilityState === "visible" ? Date.now() : 0;
       send({
-        t: "v", id: view, s: session, p: location.pathname,
+        t: "v", id: view, s: session, p: path,
         r: firstView ? document.referrer : location.origin,
         u: q.get("utm_source") || (q.get("gclid") ? "google-ads" : ""),
         c: q.get("utm_campaign") || "",

@@ -1,0 +1,60 @@
+// This site ships prerendered HTML plus a compiled React client. Keep the
+// indexed content and the interactive version identical on Cloudflare.
+const copy = [
+  ['Chronic Health Tracker & Symptom Diary App | WellNest', 'WellNest | Symptom Tracker App for Chronic Illness'],
+  ['Pain Scale Chart 1–10 (0–10): Free Printable PDF | WellNest', 'Free Printable Pain Scale Chart 0–10 & 7-Day Diary | WellNest'],
+  ['Free printable 1–10 pain scale chart (0 = no pain) with a plain-English description for every level, so your pain scores mean the same to you and your doctor.',
+   'Print a free 0–10 pain scale with plain English descriptions for scores 1–10. Download a 7-day pain diary or try a digital entry. No account needed.'],
+  ['Pain scale chart 0–10 (free printable)', 'Free printable pain scale chart (0–10)'],
+  ['A plain-English 0–10 pain scale you can print, save as a PDF or keep on your phone, so every pain score you give your doctor – or write in your diary – means the same thing.',
+   'Use the chart to describe your pain from 1 to 10, or choose 0 for no pain. Print it or save the PDF on your phone.'],
+  ['Chronic Pain Tracker & Diary: Free Report Preview | WellNest', 'Chronic Pain Tracker & Free Pain Diary PDF | WellNest'],
+  ['FREE CHRONIC PAIN DIARY', 'WELLNEST / FREE PREVIEW'],
+  ['See how WellNest, a chronic pain tracker and health diary, turns the details you choose to record into a helpful appointment summary. Try one entry, then download your own PDF — free, with no account needed.',
+   'Log one day of pain and download a free PDF for your next appointment. Create an account to keep a diary over time.'],
+  ['No signup. No payment. Your entries stay in this browser tab.', 'No account needed for the preview. Your entry stays in this tab.'],
+  ['Sign up for 30 days for 30 days', 'Start free for 30 days'],
+];
+const diary = '/seven-day-pain-diary.pdf';
+const printLabel = 'Print a 7-day pain diary (PDF)';
+const demoLabel = 'Try a digital entry free →';
+const bridge = 'Track your scores over time';
+const style = '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
+
+export function discovery(text, file) {
+  const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
+  if (!app && !file.endsWith('.html')) return text;
+  if (!app) {
+    // Leave price, terms, comparison and checkout links untouched.
+    text = text.replace(/<a\b[^>]*href="\/pricing"[^>]*>\s*(?:<span>)?(?:Start (?:a )?free\b|Get started\b|Sign up\b)/g,
+      tag => tag.replace('href="/pricing"', 'href="/signup"'));
+  }
+  if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;
+  const encode = s => app ? s : s.replaceAll('&', '&amp;');
+  for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
+  text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
+  if (!app) {
+    return text
+      .replace('<script defer src="/assets/wn-cpd-20261206a.js"></script>', '')
+      .replace('Your story,<br/><em>a little clearer.</em>', 'Chronic pain tracker<br/><em>and free diary</em>')
+      .replace('href="/pricing">Explore plans ', 'href="/signup">Start a free account ')
+      .replace('<div id="wn-ps-source"', '<div class="wn-ps-path"><strong>' + bridge + '</strong><a href="' + diary + '" download>' + printLabel + '</a><a href="/chronic-pain-diary">' + demoLabel + '</a></div><div id="wn-ps-source"');
+  }
+  return text
+    // This shared function supplies trial buttons on guides, tools and condition pages.
+    .replace('function xv(e,t){return`/pricing`}', 'function xv(e,t){return`/signup`}')
+    .replaceAll('children:`Sign up trial`', 'children:`Start free trial`')
+    .replaceAll('`Sign up for 30 days', '`Start free for 30 days')
+    .replace('href:`/pricing`,className:`wn-tool-primary`', 'href:`/signup`,className:`wn-tool-primary`')
+    .replace('href:`/pricing`,onClick:()=>qv(`wellnest_summary_to_pricing`)', 'href:`/signup`,onClick:()=>qv(`wellnest_summary_to_signup`)')
+    .replace('destination:`pricing`,placement:`pain_scale_chart`', 'destination:`signup`,placement:`pain_scale_chart`')
+    .replace(/href:`\/pricing`(?=,onClick:[^}]+placement:`pain_scale_chart`)/, 'href:`/signup`')
+    .replace('`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})', '`Chronic pain tracker`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`and free diary`})')
+    .replace('href:`/pricing`,children:[`Explore plans ', 'href:`/signup`,children:[`Start a free account ')
+    .replace(/href:`\/pricing`(?=,onClick:[^}]+wellnest_demo_to_pricing)/, 'href:`/signup`')
+    .replaceAll('wellnest_demo_to_pricing', 'wellnest_demo_to_signup')
+    .replace('That was a single entry. With a WellNest account you can build a dated history across appointments and export updated reports whenever you need them.',
+      'Keep your PDF. This preview stays in this tab. Start a new diary with a free account and get 30 days of Premium without a card.')
+    .replace('Keep a running diary · See plans →', 'Start my free diary →')
+    .replace('(0,R.jsx)(`div`,{id:`wn-ps-source`', '(0,R.jsxs)(`div`,{className:`wn-ps-path`,children:[(0,R.jsx)(`strong`,{children:`' + bridge + '`}),(0,R.jsx)(`a`,{href:`' + diary + '`,download:``,children:`' + printLabel + '`}),(0,R.jsx)(`a`,{href:`/chronic-pain-diary`,children:`' + demoLabel + '`})]}),(0,R.jsx)(`div`,{id:`wn-ps-source`');
+}
