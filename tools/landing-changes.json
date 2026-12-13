@@ -195,20 +195,8 @@
   },
   {
    "id": 7,
-   "title": "In-page \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button and the price card's Start free always open pricing",
+   "title": "Lower \"Start free\" buttons go straight to sign-up (\"Discover WellNest\" becomes \"Try WellNest free\"); the top Sign up button, the hero Start free and the price card's Start free always open pricing",
    "edits": [
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\">",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-lime\">"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\">",
-     "after": "<a href=\"/wellnest-website/signup\" class=\"hb-button hb-button-lime\">"
-    },
     {
      "file": "index.html",
      "count": 1,
