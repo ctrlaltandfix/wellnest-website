@@ -35,21 +35,21 @@ function createChart(values: WeekValues, min: number, max: number, discrete = fa
 const conditionDetails = {
   pain: {
     name: "Pain & CRPS", title: "Pain level · 0–10", metric: "Pain level",
-    included: { heading: "Pain & CRPS", text: "Severity, location and colour changes" },
+    included: { heading: "What changed during a flare?", text: "Rate your pain from 0 to 10 and note where it hurts. Record swelling or changes in skin colour and temperature so you can show your specialist how a flare unfolded." },
     description: "Illustrative daily pain entries on a scale from 0 to 10.",
     format: (value: number) => `${value}/10`,
     ...createChart([3, 7, 4, 8, 5, 6, 4], 0, 10),
   },
   asthma: {
     name: "Asthma", title: "Peak flow · L/min", metric: "Peak flow",
-    included: { heading: "Asthma", text: "Peak flow, inhaler use and triggers" },
+    included: { heading: "When did breathing feel harder?", text: "Log your peak flow, symptoms and inhaler use alongside possible triggers like pollen or exercise. Review these notes with your GP to see when symptoms were worse." },
     description: "Illustrative daily peak-flow entries in litres per minute. Chart range: 200 to 600 L/min.",
     format: (value: number) => `${value} L/min`,
     ...createChart([360, 390, 350, 420, 400, 440, 410], 200, 600),
   },
   epilepsy: {
     name: "Epilepsy", title: "Seizure entries · per day", metric: "Seizures recorded",
-    included: { heading: "Seizures", text: "Type, duration and recovery" },
+    included: { heading: "What happened before and after a seizure?", text: "Record the seizure type, how long it lasted and any possible triggers. Add notes about your recovery so you can give your neurologist a clearer timeline." },
     description: "Illustrative seizure counts for each day, shown as a step chart on a scale from 0 to 4.",
     format: (value: number) => `${value} ${value === 1 ? "seizure" : "seizures"}`,
     ...createChart([0, 1, 0, 2, 1, 0, 1], 0, 4, true),
