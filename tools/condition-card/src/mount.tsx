@@ -6,6 +6,8 @@ import { createRoot } from "react-dom/client";
 import { ConditionTrackingCard } from "./ConditionTrackingCard";
 import { RecordsCard } from "./records/components/RecordsCard";
 import { EverydayCareCard } from "./records/components/EverydayCareCard";
+import { AppointmentCard } from "./appointment/AppointmentCard";
+import appointmentCss from "./appointment/appointment.css?inline";
 import { TourSlot } from "./tour/TourSlot";
 import tourTheme from "./tour/theme.css?inline";
 import tourExtra from "./tour/ProductTourGallery.css?inline";
@@ -22,6 +24,7 @@ const slots: Slot[] = [
   { selector: "#hb-features .hb-card-mint", id: "wn-condition-card", css: conditionCss, full: true, render: () => <ConditionTrackingCard onPreview={goPreview} /> },
   { selector: "#hb-features .hb-card-lilac", id: "wn-records-card", css: recordsCss, render: () => <RecordsCard /> },
   { selector: "#hb-features .hb-card-peach", id: "wn-care-card", css: recordsCss, render: () => <EverydayCareCard onPreview={goPreview} /> },
+  { selector: ".hb-night-section .hb-night-layout", id: "wn-appointment-card", css: appointmentCss, render: () => <AppointmentCard base={base} /> },
   { selector: "section.hb-product-tour .wn-tour", id: "wn-tour-card", css: tourTheme + "\n" + tourExtra, render: () => <TourSlot /> },
 ];
 

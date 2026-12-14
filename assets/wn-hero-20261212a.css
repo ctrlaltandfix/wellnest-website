@@ -320,3 +320,19 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   html #homebeta #hb-main .hb-hero.hb-container::before { display: none !important; }
   #homebeta #hb-main .hb-hero-trust { clip-path: none; box-shadow: none; }
 }
+
+/* Match the product tour's edges while leaving the original fallback intact. */
+#root #homebeta .hb-night-section:has(> #wn-appointment-card) {
+  background: linear-gradient(#f8f8f3, #eaf2ec);
+  padding: 0 !important;
+}
+#root #homebeta .hb-product-tour:has(+ .hb-night-section > #wn-appointment-card) {
+  padding-bottom: clamp(16px, 1.2vw, 22px);
+}
+#homebeta #wn-appointment-card {
+  width: min(100% - clamp(3rem,9vw,12rem),120rem);
+  margin-inline: auto;
+}
+@media (max-width: 1024px) {
+  #homebeta #wn-appointment-card { width: calc(100% - 24px); }
+}
