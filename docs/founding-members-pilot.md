@@ -2,6 +2,7 @@
 
 ## Launch gate
 - Merge PR 216 only after reviewing its changes and resolving any conflicts.
+- Restore the GitHub production environment deployment credentials (CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID); do not store credentials in source or documentation.
 - Verify the deployed /founding-members.html URL returns the actual page rather than the application fallback.
 - Test both CTAs on mobile and desktop, and confirm free signup, report preview and mailbox links work. Verify pricing and privacy terms live.
 - Keep noindex during the targeted feedback pilot; do not add to sitemap until a permanent public campaign is warranted.
@@ -27,7 +28,7 @@ I'm Chris, the founder of WellNest. I've spent the past few years building an Au
 Record aggregate weekly counts: people invited, opt-in testers, reported first-use completion, voluntary feedback, repeat use, and independently verified first payments. Use GA4 only if properly configured and consent-respecting; campaign referral tags are fixed generic strings, not condition names or person identifiers. Avoid collecting health information. Keep identifiable replies in the business mailbox, not this public repository. For first pilot use a simple manual count rather than a new database.
 
 ## Outreach status
-Chronic Pain Australia and Painaustralia: sent 15 December 2026, no response found in initial check. Purple Bucket Foundation: draft prepared, not sent. No additional external messages published by this change.
+Chronic Pain Australia and Painaustralia: sent 15 December 2026, no response found in initial check. Purple Bucket Foundation: sent 15 December 2026; response not yet confirmed. No additional external messages published by this change.
 
 ## Decision at day 30
 If users return and identify a clear valuable paid feature, test an upgrade offer; if they struggle to activate, prioritise onboarding. If recruitment fails, test another permitted channel before assuming no demand. Do not launch Kickstarter until a specific costed project and evidence of initial interest exist.
