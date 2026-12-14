@@ -281,7 +281,7 @@
 
 /* Larger screenshots with persistent controls and native dialog focus handling. */
 .wn-cc-root > .tour-dialog {
-  height: auto;
+  height: fit-content;
   margin: auto; padding: 0; border: 0; border-radius: 24px;
   width: min(96vw,1500px); max-width: none; max-height: 94dvh;
   overscroll-behavior: contain;
