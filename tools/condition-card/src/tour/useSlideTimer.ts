@@ -12,7 +12,7 @@ export function useSlideTimer(index: number, running: boolean, advance: () => vo
   useLayoutEffect(() => {
     remaining.current = slideDuration * 1000;
     setSeconds(slideDuration);
-    if (fill.current) fill.current.style.transform = "scaleX(1)";
+    if (fill.current) fill.current.style.transform = "scaleX(0)";
   }, [index]);
 
   useLayoutEffect(() => {
@@ -26,7 +26,7 @@ export function useSlideTimer(index: number, running: boolean, advance: () => vo
         advance();
         return;
       }
-      if (fill.current) fill.current.style.transform = `scaleX(${left / (slideDuration * 1000)})`;
+      if (fill.current) fill.current.style.transform = `scaleX(${1 - left / (slideDuration * 1000)})`;
       const next = Math.ceil(left / 1000);
       if (displayed !== next) { displayed = next; setSeconds(next); }
       frame = requestAnimationFrame(tick);

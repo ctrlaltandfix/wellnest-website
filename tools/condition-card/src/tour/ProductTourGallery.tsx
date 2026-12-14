@@ -135,8 +135,8 @@ export function ProductTourGallery({ active, setActive, onExpand, onClose }: Pro
         </div>
         <p>{current.description}</p>
         <div className="tour-clock">
-          <div role="progressbar" aria-label="Time remaining on this slide" aria-valuemin={0}
-            aria-valuemax={slideDuration} aria-valuenow={seconds} aria-valuetext={timeLabel}>
+          <div role="progressbar" aria-label="Current slide progress" aria-valuemin={0}
+            aria-valuemax={slideDuration} aria-valuenow={slideDuration - seconds} aria-valuetext={timeLabel}>
             <span ref={fill}/>
           </div>
           <span className="tour-seconds">{timeLabel}</span>
