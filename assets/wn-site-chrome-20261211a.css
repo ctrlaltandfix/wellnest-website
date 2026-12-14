@@ -259,10 +259,14 @@ html :is(#homebeta, .wn-chrome-head) .hb-header::before {
   background: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  border-bottom: 1px solid rgb(22 55 47 / 9%) !important;
   box-shadow: none !important;
   opacity: 1 !important;
 }
+html :is(#homebeta, .wn-chrome-head) .hb-header::before,
+html #homebeta #hb-how .hb-how-banner {
+  border-bottom: 1px solid rgb(22 55 47 / 9%) !important;
+}
+html #homebeta #hb-how .hb-how-banner,
 html #homebeta .hb-header[data-hb-glass]::before,
 html .wn-chrome-head[data-wn-glass] .hb-header::before {
   box-shadow: 0 12px 30px -24px rgb(7 33 25 / 55%) !important;
