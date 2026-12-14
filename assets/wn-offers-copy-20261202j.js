@@ -35,7 +35,7 @@
 // paragraph whenever the page changes, so the original is hidden and the new
 // wording sits in its own paragraph straight after it.
 (() => {
-  const NEW_INTRO = 'Keep a clear record of your symptoms, medications and daily wellbeing. Build a meaningful health history that helps you better understand your health and feel more prepared for your next appointment.';
+  const NEW_INTRO = 'When did the flare start? Did it happen again? Explore the examples below to see how daily notes about pain, asthma, seizures and medication can help you answer those questions.';
   const place = () => {
     const intro = document.querySelector('#hb-features .hb-section-intro');
     if (!intro) return;
@@ -54,7 +54,7 @@
 
 // "How it works" heading, handled the same way as the intro paragraph above.
 (() => {
-  const NEW_HEADING = 'Everything that matters to your health, <em>in one place.</em>';
+  const NEW_HEADING = 'What changed <em>between visits?</em>';
   const place = () => {
     const intro = document.querySelector('#hb-features .hb-section-intro');
     if (!intro) return;
