@@ -1,32 +1,26 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ProductTourGallery } from "./ProductTourGallery";
 
-type Props = { onClose: () => void; initialSlide?: number };
+type Props = { onClose: () => void; active: number; setActive: (index: number) => void };
 
-export function ProductPreview({ onClose, initialSlide = 0 }: Props) {
+export function ProductPreview({ onClose, active, setActive }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (!dialogRef.current?.open) dialogRef.current?.showModal();
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
     const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
+      dialog.close();
       document.body.style.overflow = previousOverflow;
-      previousFocus?.focus({ preventScroll: true });
     };
   }, []);
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-label="WellNest product tour"
-      onClose={onClose}
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
-      className="fixed inset-0 m-auto max-h-[94dvh] w-[96%] max-w-[1600px] overflow-y-auto rounded-xl border-0 bg-card p-0 font-body text-foreground shadow-2xl backdrop:bg-secondary/75 backdrop:backdrop-blur-md"
-    >
-      <ProductTourGallery initialSlide={initialSlide} onClose={onClose} />
+    <dialog ref={dialogRef} className="tour-dialog" aria-label="WellNest product tour"
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <ProductTourGallery active={active} setActive={setActive} onClose={onClose}/>
     </dialog>
   );
 }

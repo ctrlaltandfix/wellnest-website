@@ -2,13 +2,14 @@ import { useState } from "react";
 import { ProductTourGallery } from "./ProductTourGallery";
 import { ProductPreview } from "./ProductPreview";
 
-// Landing-page slideshow plus its expanded-view dialog.
+// Keep the same slide selected when the visitor returns from the dialog.
 export function TourSlot() {
-  const [expanded, setExpanded] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   return (
     <>
-      <ProductTourGallery onExpand={setExpanded} />
-      {expanded !== null && <ProductPreview initialSlide={expanded} onClose={() => setExpanded(null)} />}
+      <ProductTourGallery active={active} setActive={setActive} onExpand={() => setExpanded(true)} />
+      {expanded && <ProductPreview active={active} setActive={setActive} onClose={() => setExpanded(false)} />}
     </>
   );
 }
