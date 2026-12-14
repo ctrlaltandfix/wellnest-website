@@ -167,7 +167,8 @@
   text-wrap: pretty;
 }
 .wn-founder-quote svg { width: 1.6em; flex: none; fill: #dcfa97; }
-.wn-founder-quote strong { color: #dcfa97; font-weight: 800; }
+.wn-founder-quote strong { font-weight: 800; }
+.wn-founder-quote strong span { color: #dcfa97; }
 @media (max-width: 1100px) {
   #homebeta #wn-founder .wn-founder-card {
     grid-template-columns: 24% minmax(0, 1fr);
@@ -256,7 +257,7 @@
     <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
       <path d="M0 21C0 10 6 3 17 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Zm24 0C24 10 30 3 41 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Z"/>
     </svg>
-    <span>WellNest is the calm, private place to keep it all, so you can spend <strong>less time remembering and more time being understood.</strong></span>
+    <span>I created <strong>WellNest to be a calm, private place to keep track of multiple chronic health conditions more easily, so you can spend <span>less time remembering and more time being understood.</span></strong></span>
   </blockquote>
 </article>`;
     return section;
