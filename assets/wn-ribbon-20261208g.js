@@ -250,7 +250,7 @@
     <span class="wn-founder-byline">Chris · Founder, WellNest</span>
   </div>
   <div class="wn-founder-text">
-    <p>WellNest began as CRPSense, a small app for keeping track of CRPS. It grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
+    <p>WellNest began as CRPSense (created in 2023), a small app for keeping track of CRPS. It grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
     <p>I built it because by the time you sit down with your doctor, it can be hard to remember what happened, when it started and what helped.</p>
   </div>
   <blockquote class="wn-founder-quote">
