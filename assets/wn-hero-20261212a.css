@@ -1,205 +1,231 @@
-/* Landing hero as a rounded dark-green card (Dec 2026 design), with a light
-   preview window on the right and the scrolling banner inside the card.
-   Content unchanged; styling only. The banner is moved inside the card by
-   wn-footer-20261212a.js. Loaded from index.html and by
-   wn-landing-boost-loader-20261212a.js on other entry pages. */
-
-/* Page around the card: light, no photo. */
-html #homebeta .hb-dark-surface { background: transparent !important; background-image: none !important; padding-top: 96px !important; padding-bottom: 0 !important; min-height: 0 !important; }
-html #homebeta .hb-dark-surface::before, html #homebeta .hb-dark-surface::after { display: none !important; }
-html #homebeta .hb-dark-surface > .hb-ambient, html #homebeta .hb-dark-surface > .hb-hero-grain { display: none !important; }
-
-/* The card. */
-html #homebeta #hb-main {
-  display: block; position: relative; overflow: hidden;
-  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem); margin: 0 auto 32px;
-  border-radius: 32px;
-  background: radial-gradient(120% 90% at 100% 0%, #24604a 0%, rgba(36, 96, 74, 0) 55%), linear-gradient(160deg, #143b33 0%, #0e2c27 55%, #0b2420 100%) !important;
-  box-shadow: 0 30px 60px -40px rgba(6, 25, 20, .55);
+/* Homepage only. The header is fixed by the shared site chrome. */
+#homebeta {
+  --wn-serif: "Instrument Serif", Georgia, serif;
+  --wn-body: Geist, Inter, system-ui, sans-serif;
+  --wn-ink: #113d33;
+  --wn-lime: #dcfa97;
+  --wn-width: min(88%, 1320px);
 }
-html #homebeta #hb-main::before, html #homebeta #hb-main::after { display: none !important; }
+html #homebeta .hb-dark-surface {
+  padding: 80px 0 0 !important; min-height: 0 !important; background: #f4f7f0 !important;
+}
+html #homebeta .hb-dark-surface::before, html #homebeta .hb-dark-surface::after,
+html #homebeta :is(.hb-ambient,.hb-hero-grain,.hb-scroll-note,.hb-fc-glow,.hb-fc-chip,.hb-ticker),
+html #homebeta #hb-main::before, html #homebeta #hb-main::after,
+#homebeta #hb-main .hb-hero::before, #homebeta #hb-main .hb-hero::after { display: none !important; }
+#homebeta .hb-header .hb-nav { width: var(--wn-width) !important; max-width: none !important; }
+html body #homebeta .hb-header .hb-nav-cta { background: var(--wn-ink) !important; color: white !important; }
+html body #homebeta .hb-header .hb-nav-cta:hover { background: #28624c !important; }
+#homebeta #hb-main {
+  position: relative; width: 100%; margin: 0; overflow: hidden;
+  background: linear-gradient(90deg, #052721d9, #092b2455 55%, #08292012),
+    var(--wn-ranges) center 62% / cover no-repeat, #0c3028 !important;
+}
 html #homebeta #hb-main .hb-hero.hb-container {
-  width: 100% !important; max-width: none !important; margin: 0 !important;
-  padding: 64px 64px 48px !important; min-height: 0 !important;
+  display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0, .96fr);
+  align-items: center; gap: clamp(40px, 3.7vw, 72px) 6%;
+  width: var(--wn-width) !important; max-width: none !important; min-height: 0 !important;
+  padding: clamp(40px, 3.7vw, 72px) 0 0 !important; margin: auto !important;
   background: none !important;
 }
-html #homebeta #hb-main .hb-hero::before, html #homebeta #hb-main .hb-hero::after { display: none !important; }
-
-/* Scrolling banner, inside the bottom of the card. */
-html #homebeta #hb-main .hb-ticker {
-  background: rgba(255, 255, 255, .035) !important; border: 0 !important; border-top: 1px solid rgba(231, 239, 233, .12) !important;
-  margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+#homebeta #hb-main :is(.hb-hero-copy,.hb-fc-stage) {
+  opacity: 1 !important; transform: none !important; min-width: 0; width: 100%;
+  padding: 0 !important; margin: 0 !important; max-width: none; text-align: left;
 }
-html #homebeta #hb-main .hb-ticker, html #homebeta #hb-main .hb-ticker * { color: #dbe7df !important; }
-html #homebeta #hb-main .hb-ticker .hb-ticker-label { color: #defba0 !important; }
-html #homebeta #hb-main .hb-ticker::before, html #homebeta #hb-main .hb-ticker::after,
-html #homebeta #hb-main .hb-ticker-viewport::before, html #homebeta #hb-main .hb-ticker-viewport::after { background: none !important; }
-html #homebeta #hb-main .hb-ticker-label { background: transparent !important; }
-
-/* Light preview window. */
-html #homebeta .hb-hero .hb-fc-glow { display: none !important; }
-html #homebeta .hb-hero .hb-fc {
-  background: #f4f8f2 !important; background-image: none !important; color: #133a30 !important;
-  border: 1px solid #d3e3cc !important;
-  box-shadow: 0 0 0 8px rgba(196, 232, 150, .14), 0 30px 60px -30px rgba(0, 0, 0, .6) !important;
+#homebeta #hb-main .hb-hero-eyebrow {
+  padding: 0; margin: 0; background: none; border: none; box-shadow: none; gap: 12px;
+  font: 600 12px/1.45 var(--wn-body); text-transform: uppercase; letter-spacing: .13em; color: #e6f7db;
 }
-html #homebeta .hb-hero .hb-fc :is(.hb-fc-title, .hb-fc-top, .hb-fc-stat, .hb-fc-row, .hb-fc-rows, .hb-fc-day, .hb-fc-time, .hb-fc-when, .hb-fc-where, .hb-fc-zone, .hb-fc-zone-head, .hb-fc-week, .hb-fc-panel, .hb-fc-insights, .hb-fc-tags, .hb-fc-actions),
-html #homebeta .hb-hero .hb-fc :is(strong, b, h2, h3, li) { color: #133a30 !important; }
-html #homebeta .hb-hero .hb-fc :is(.hb-fc-label, .hb-fc-axis, .hb-fc-day-val, .hb-fc-zone-labels, .hb-fc-note, .hb-fc-range) { color: #5b7368 !important; }
-html #homebeta .hb-hero .hb-fc :is(.hb-fc-delta, .hb-fc-zone-pct) { color: #2f7a3a !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-share { color: #1d4d3e !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-tabs { background: #e5ece3 !important; border-color: transparent !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-tab { color: #3f574c !important; border-color: transparent !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-tab:is([aria-selected="true"], .is-active, .active) { background: #e0fa9e !important; color: #0d2925 !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-tab-bar { background: #1d4d3e !important; }
-html #homebeta .hb-hero .hb-fc :is(.hb-fc-stat, .hb-fc-chart, .hb-fc-row, .hb-fc-week, .hb-fc-zone) {
-  background: #ffffff !important; background-image: none !important; border: 1px solid #dfe8de !important; box-shadow: none !important;
+#homebeta #hb-main .hb-pulse { background: var(--wn-lime); animation: none; box-shadow: 0 0 0 5px #d6fb9020; }
+#homebeta #hb-main .hb-hero-copy h1 {
+  margin: 14px 0 18px; padding: 0; font-size: clamp(56px, 6.55vw, 98px) !important;
+  line-height: .98 !important; max-width: none;
 }
-html #homebeta .hb-hero .hb-fc .hb-fc-line { stroke: #1d4d3e !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-day-bar { background: linear-gradient(#d6f0ae, #9fcf72) !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-status { background: rgba(42, 157, 102, .12) !important; color: #1f7a52 !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-zone-marker { border: 2px solid #1d4d3e !important; }
-
-@media (max-width: 1024px) {
-  html #homebeta .hb-dark-surface { padding-top: 84px !important; }
-  html #homebeta #hb-main { width: calc(100% - 24px); border-radius: 24px; margin-bottom: 20px; }
-  html #homebeta #hb-main .hb-hero.hb-container { padding: 40px 22px 32px !important; }
+html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-line {
+  display: block; font: 400 1em/.98 var(--wn-serif) !important; letter-spacing: -.025em !important;
+  color: #fffef4 !important; background: none !important; animation: none !important;
+  -webkit-text-fill-color: currentColor !important; white-space: normal !important; text-wrap: balance;
 }
-
-/* Light window: small text, tags, chart line. */
-html #homebeta .hb-hero .hb-fc small { color: #5b7368 !important; }
-html #homebeta .hb-hero .hb-fc :is(.hb-fc-where, .hb-fc-tags) span { color: #3f574c !important; background: #eef3ec !important; border-color: #dfe8de !important; }
-html #homebeta .hb-hero .hb-fc .hb-fc-line { filter: none !important; }
-
-/* Banner runs edge to edge inside the card (the old page-width insets made it
-   narrow on large screens). */
-html body #homebeta #hb-main .hb-ticker-label { padding-left: 64px !important; padding-right: 28px !important; }
-html body #homebeta #hb-main .hb-ticker-viewport {
-  margin-right: 0 !important;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 64px), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 64px), transparent 100%);
+html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-live {
+  font-style: italic !important; color: var(--wn-lime) !important;
 }
-@media (max-width: 1024px) {
-  html body #homebeta #hb-main .hb-ticker-label { padding-left: 22px !important; padding-right: 18px !important; }
+html body #root #homebeta #hb-main .hb-hero-lead {
+  font: 400 clamp(17px,1.34vw,20px)/1.55 var(--wn-body) !important; color: #eff6ee;
+  max-width: 47ch; margin: 0 0 26px; text-wrap: pretty;
 }
-
-/* "Everything that matters…" section: same width as the hero card and top bar. */
-html body #homebeta #hb-features > .hb-container,
-html body #homebeta #hb-features .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
-html body #homebeta #hb-features :is(.hb-section-intro, .hb-feature-grid, .hb-features-grid, .hb-feature-stack, .hb-bento) { max-width: none !important; }
-@media (max-width: 1024px) {
-  html body #homebeta #hb-features .hb-container { width: calc(100% - 24px) !important; }
+#homebeta #hb-main .hb-hero-lead strong { font-weight: inherit; }
+#homebeta #hb-main .hb-hero-lead a { text-decoration-color: #ddeede77 !important; }
+#homebeta #hb-main .hb-hero-lead a:hover { text-decoration-color: currentColor !important; }
+#homebeta #hb-main .hb-hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+#homebeta #hb-main .hb-hero-primary-actions { display: flex; flex-flow: row wrap; width: 100%; gap: 12px; }
+#homebeta #hb-main .hb-hero-primary-actions .hb-button {
+  border-radius: 999px !important; min-height: 54px; padding: 10px 22px; width: auto;
+  font: 650 16px/1.3 var(--wn-body); gap: 10px;
 }
+#homebeta #hb-main .hb-button-lime { min-width: 168px; color: #102f25; background: var(--wn-lime); }
+#homebeta #hb-main .hb-button-lime span { position: static !important; display: inline-grid !important; place-items: center; transform: none !important; }
+#homebeta #hb-main .hb-button-appstore { border: 1px solid #e1f0e570; background: #ffffff0d; color: white; }
+#homebeta #hb-main .hb-button-appstore:hover { background: #ffffff26; }
+#homebeta #hb-main .hb-hero-risk { margin: 0; font: 450 14px/1.45 var(--wn-body); gap: 6px 18px; color: #ecf5ed; }
+#homebeta #hb-main .hb-hero-risk svg { color: var(--wn-lime); }
+#homebeta #hb-main .hb-hero-price { margin: -8px 0 0; font: 400 14px/1.5 var(--wn-body); color: #e1eddf; }
+#homebeta #hb-main .hb-hero-demo-link {
+  align-self: flex-start; border: none; background: none; color: white;
+  margin: 0; padding: 6px 0; min-height: 44px; font: 550 15px/1.4 var(--wn-body); gap: 11px;
+}
+#homebeta #hb-main .hb-hero-demo-link svg:first-child { width: 30px; height: 30px; padding: 8px 7px 8px 9px; background: #ffffff20; color: var(--wn-lime); border-radius: 50%; }
+#homebeta #hb-main .hb-hero-demo-link svg:last-child { display: none; }
+#homebeta #hb-main .hb-hero-demo-link:hover { color: var(--wn-lime); }
+#homebeta #hb-main .hb-hero-demo-link::after { inset: 0; }
+#homebeta #hb-main :is(a,button):focus-visible { outline: 3px solid var(--wn-lime); outline-offset: 3px; }
+#homebeta #hb-main .hb-hero-trust {
+  grid-column: 1/-1; display: flex; align-items: center; justify-content: space-evenly;
+  margin: 0; padding: 25px 0; width: 100%; max-width: none; gap: 0; border: none;
+  background: #eff5e9; box-shadow: 0 0 0 100vmax #eff5e9; clip-path: inset(0 -100vmax);
+}
+#homebeta #hb-main .hb-hero-trust li {
+  color: var(--wn-ink); font: 550 clamp(14px,1.18vw,18px)/1.4 var(--wn-body);
+  gap: 12px; padding: 0 4%; margin: 0; justify-content: center;
+}
+#homebeta #hb-main .hb-hero-trust li+li { border-left: 1px solid #c4d6c7; }
+#homebeta #hb-main .hb-hero-trust li svg { width: 23px; height: 23px; stroke-width: 1.7; color: #2b705a; }
 
-/* "Everything that matters…" intro as a light card: heading left, text right. */
+/* Interactive report. All five examples share the same tab strip. */
+#homebeta #hb-main .hb-fc-stage { min-height: 0; height: auto; }
+#homebeta #hb-main .hb-fc {
+  width: 100%; max-width: none; border-radius: 26px; padding: clamp(20px,2vw,32px);
+  background: #fffefa !important; color: var(--wn-ink); border: 1px solid #ffffffe0;
+  box-shadow: 0 30px 75px -22px #001d19a8, 0 0 0 7px #ffffff1c;
+}
+#homebeta #hb-main .hb-fc::before, #homebeta #hb-main .hb-fc::after,
+#homebeta #hb-main :is(.hb-fc-tab-bar,.hb-fc-share,.hb-fc-shimmer) { display: none; }
+#homebeta #hb-main .hb-fc .hb-fc-tabs {
+  display: flex; flex-direction: row; width: 100%; background: #eef3ec; border-radius: 14px; box-shadow: none;
+  margin: 0 0 23px; padding: 4px; gap: 1px; border: none;
+}
+#homebeta #hb-main .hb-fc .hb-fc-tab {
+  color: #3d574d; padding: 8px 5px; flex: auto; border-radius: 11px; border: none;
+  font: 600 14px/1.3 var(--wn-body); min-height: 38px;
+}
+#homebeta #hb-main .hb-fc-tab:hover { background: #dbe8db; }
+#homebeta #hb-main .hb-fc .hb-fc-tab.is-active { background: var(--wn-ink); color: white; }
+#homebeta #hb-main .hb-fc :is(a,button):focus-visible { outline-color: #238963; }
+#homebeta #hb-main .hb-fc :is(.hb-fc-title,.hb-fc-title em,.hb-fc-insights li,.hb-fc-stat strong,.hb-fc-rows,.hb-fc-day,.hb-fc-row,.hb-fc-where,.hb-fc-zone,.hb-fc-week,.hb-fc-top,.hb-fc-time,.hb-fc-when,strong,b) { color: var(--wn-ink) !important; }
+#homebeta #hb-main .hb-fc :is(.hb-fc-label,.hb-fc-axis,.hb-fc-day-val,.hb-fc-zone-labels,.hb-fc-note,.hb-fc-range,small) { color: #516a61 !important; }
+#homebeta #hb-main .hb-fc :is(.hb-fc-delta,.hb-fc-zone-pct) { color: #32684c !important; }
+#homebeta #hb-main .hb-fc :is(.hb-fc-row,.hb-fc-week,.hb-fc-zone) { background: #f6f9f3; border: 1px solid #dae7da; }
+#homebeta #hb-main .hb-fc .hb-fc-day-bar { background: linear-gradient(#a9db95,#448960); }
+#homebeta #hb-main .hb-fc .hb-fc-status { background: #daefe3; color: #1c6445; }
+#homebeta #hb-main .hb-fc .hb-fc-zone-marker { border: 2px solid var(--wn-ink); }
+#homebeta #hb-main .hb-fc :is(.hb-fc-where,.hb-fc-tags) span { color: #3f574c; background: #eef3ec; border-color: #dfe8de; }
+#homebeta #hb-main .hb-fc-panel.is-active>* { animation: none; }
+#homebeta #hb-main .hb-fc-badge { background: none; color: #25674b; padding: 0; font-size: 13px; }
+#homebeta #hb-main .hb-fc-pulse { background: #408462; animation: none; }
+#homebeta #hb-main .hb-fc-range { font: 500 13px/1.4 var(--wn-body); text-transform: none; letter-spacing: 0; }
+#homebeta #hb-main .hb-fc-title { font: 600 clamp(25px,2.28vw,36px)/1.15 var(--wn-body) !important; letter-spacing: -.04em; margin: 9px 0 18px; }
+#homebeta #hb-main .hb-fc-stat {
+  background: #e5f5e8; border: none; padding: 14px 12px; border-radius: 14px; gap: 6px;
+}
+#homebeta #hb-main .hb-fc-stat:nth-child(2) { background: #e7f0fb; }
+#homebeta #hb-main .hb-fc-stat:nth-child(3) { background: #fff0dd; }
+#homebeta #hb-main .hb-fc-label { font: 550 13px/1.25 var(--wn-body); }
+#homebeta #hb-main .hb-fc-stat strong { font: 600 30px/1 var(--wn-body); }
+#homebeta #hb-main .hb-fc-delta { font: 500 12px/1.3 var(--wn-body); white-space: normal; }
+#homebeta #hb-main .hb-fc-chart { margin: 19px 0 0; padding: 0 4px; border: none; background: none; }
+#homebeta #hb-main .wn-trend { font: 600 14px/1.4 var(--wn-body); }
+#homebeta #hb-main .hb-fc-chart svg {
+  background: linear-gradient(#dce9df 1px, transparent 1px) left bottom / 100% 33.33%;
+  height: clamp(78px,7.2vw,108px); margin: 6px 0; border-bottom: 1px solid #dce9df;
+}
+#homebeta #hb-main .hb-fc-line { stroke: #218156; stroke-width: 2.8; animation: none; stroke-dasharray: none; filter: none; }
+#homebeta #hb-main .hb-fc-chart stop { stop-color: #66cb89; }
+#homebeta #hb-main .hb-fc-chart circle { transform-box: fill-box; transform-origin: center; transform: scaleX(.73); fill: #fff; stroke: #218156; stroke-width: 2; vector-effect: non-scaling-stroke; }
+#homebeta #hb-main .hb-fc-axis { text-transform: none; font: 450 12px/1.3 var(--wn-body); letter-spacing: 0; }
+#homebeta #hb-main .hb-fc-dot { background: #428160; }
+#homebeta #hb-main .hb-fc-panel { display: flex; flex-direction: column; }
+#homebeta #hb-main .hb-fc-actions { margin-top: auto; padding-top: 18px; }
+#homebeta #hb-main .hb-fc-panel .hb-fc-insights { margin-top: 15px; }
+#homebeta #hb-main .hb-fc-btn { background: #e4f3df; color: #124c34; box-shadow: none; min-height: 44px; }
+#homebeta #hb-main .hb-fc-btn:hover { background: #c8efad; }
+#homebeta #hb-main .hb-fc-note { font: 450 12px/1.4 var(--wn-body); margin: 0; position: absolute; right: 6%; bottom: calc(clamp(20px,2vw,32px) + 14px); }
+
+/* Feature introduction and tour */
+html body #homebeta #hb-features .hb-container,
+html body #homebeta section.hb-product-tour > .hb-container {
+  width: min(100% - clamp(3rem,9vw,12rem),120rem) !important; max-width: none !important;
+}
+html body #homebeta #hb-features :is(.hb-section-intro,.hb-feature-grid,.hb-features-grid,.hb-feature-stack,.hb-bento) { max-width: none !important; }
+html body #homebeta #wn-tour-card { display: block; }
 html body #homebeta #hb-features .hb-intro-grid { display: block !important; margin-bottom: 40px !important; }
 html body #homebeta #hb-features .hb-intro-aside, html body #homebeta #hb-features .hb-section-intro > .hb-kicker { display: none !important; }
 html body #homebeta #hb-features .hb-section-intro {
-  position: relative; overflow: hidden;
-  display: grid !important; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; column-gap: 0;
-  margin: 0 !important; padding: 52px 64px !important;
-  border-radius: 28px; border: 1px solid rgba(21, 61, 50, .06);
-  background: radial-gradient(70% 120% at 0% 0%, rgba(232, 250, 205, .55) 0%, rgba(255, 255, 255, 0) 60%), #ffffff !important;
-  box-shadow: 0 20px 50px -30px rgba(21, 61, 50, .28), 0 2px 6px rgba(21, 61, 50, .04);
-}
-html body #homebeta #hb-features .hb-section-intro::before {
-  content: ""; position: absolute; left: 0; top: 16%; bottom: 16%; width: 3px; border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, rgba(47, 122, 92, 0), #4e8a6f 30%, #4e8a6f 70%, rgba(47, 122, 92, 0));
+  display: grid !important; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%;
+  padding: 0 2%; margin: 0 !important;
 }
 html body #homebeta #hb-features .hb-section-intro .wn-intro-heading {
-  grid-column: 1; margin: 0 !important; padding-right: 48px; max-width: 640px;
-  font-family: Inter, system-ui, sans-serif !important; font-weight: 800 !important;
-  font-size: clamp(30px, 2.8vw, 46px) !important; line-height: 1.1 !important; letter-spacing: -.035em !important; color: #10302a !important;
+  font: 400 clamp(42px,4.6vw,72px)/1.04 var(--wn-serif) !important; color: var(--wn-ink) !important;
+  margin: 0 !important; letter-spacing: -.02em !important; max-width: none !important;
 }
-html body #homebeta #hb-features .hb-section-intro .wn-intro-heading em { font-style: normal !important; color: inherit !important; font-family: inherit !important; font-weight: inherit !important; }
-html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
-  grid-column: 2; margin: 0 !important; padding: 8px 0 8px 48px; max-width: none !important;
-  border-left: 1px solid rgba(21, 61, 50, .1);
-  font-size: 16px !important; line-height: 1.6 !important; color: #4b6157 !important;
+html body #homebeta #hb-features .hb-section-intro .wn-intro-heading em { color: #347552 !important; font: italic 400 1em/1.04 var(--wn-serif) !important; }
+html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { font: 400 18px/1.6 var(--wn-body) !important; color: #405e50 !important; margin: 0; }
+@media (max-width: 1150px) {
+  #homebeta { --wn-width: 92%; }
+  #homebeta #hb-main .wn-crps { display: none; }
+  #homebeta #hb-main .hb-fc .hb-fc-tab { font-size: 13px; }
+  #homebeta #hb-main .hb-fc-stat { padding: 11px 8px; }
+  #homebeta #hb-main .hb-fc-delta { font-size: 11px; }
+  #homebeta #hb-main .hb-fc-note { position: static; margin-top: 12px; text-align: center; }
 }
-@media (max-width: 900px) {
-  html body #homebeta #hb-features .hb-section-intro { grid-template-columns: 1fr; padding: 32px 26px !important; border-radius: 22px; row-gap: 16px; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-heading { padding-right: 0; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { grid-column: 1; border-left: 0; padding: 0; }
+@media (max-width: 1024px) {
+  html body #homebeta #hb-features .hb-container, html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; }
+  #homebeta #hb-main .hb-hero-primary-actions .hb-button { padding-inline: 18px; font-size: 15px; }
+  #homebeta #hb-main .hb-button-lime { min-width: 140px; }
+  #homebeta #hb-main .hb-hero-trust li { padding-inline: 3%; }
 }
-
-/* Intro card, v2: glossier light finish, larger type. */
-html body #homebeta #hb-features .hb-section-intro {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
-  padding: 58px 64px 58px 72px !important; border-radius: 30px !important;
-  border: 1px solid rgba(255, 255, 255, .9) !important;
-  background:
-    radial-gradient(55% 140% at 4% 0%, rgba(226, 250, 190, .75) 0%, rgba(240, 252, 225, .35) 38%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(60% 120% at 100% 100%, rgba(226, 232, 236, .7) 0%, rgba(255, 255, 255, 0) 65%),
-    linear-gradient(180deg, #fdfef9 0%, #ffffff 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 28px 60px -34px rgba(21, 61, 50, .38), 0 6px 18px -8px rgba(21, 61, 50, .12) !important;
+@media (max-width: 940px) {
+  html #homebeta #hb-main .hb-hero.hb-container { grid-template-columns: minmax(0,1fr); gap: 36px; width: min(88%, 580px) !important; }
+  #homebeta #hb-main .hb-hero-copy h1 { font-size: clamp(48px,11.9vw,80px) !important; }
+  #homebeta #hb-main .hb-hero-trust { flex-wrap: wrap; gap: 16px; }
+  #homebeta #hb-main .hb-hero-trust li+li { border: none; }
+  html body #homebeta #hb-features .hb-section-intro { grid-template-columns: 1fr; gap: 16px; padding-inline: 4%; }
+  html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { font-size: 16px !important; }
 }
-html body #homebeta #hb-features .hb-section-intro::before {
-  top: 16%; bottom: 16%; width: 4px; border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, rgba(120, 160, 140, 0), rgba(120, 160, 140, .75) 35%, rgba(120, 160, 140, .75) 65%, rgba(120, 160, 140, 0));
-}
-html body #homebeta #hb-features .hb-section-intro .wn-intro-heading {
-  padding-left: 0; padding-right: 40px; max-width: 720px;
-  font-size: clamp(32px, 3.1vw, 52px) !important; line-height: 1.12 !important; letter-spacing: -.04em !important; color: #10302a !important;
-}
-html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
-  padding: 14px 0 14px 30px !important; border-left: 1px solid rgba(21, 61, 50, .08) !important;
-  font-size: 17px !important; line-height: 1.65 !important; color: #4b6157 !important; max-width: 640px !important;
-}
-@media (max-width: 900px) {
-  html body #homebeta #hb-features .hb-section-intro { padding: 34px 26px !important; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-heading { padding-left: 0; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { padding: 0 !important; border-left: 0 !important; font-size: 16px !important; }
-}
-
-/* Slideshow card: same width as the hero and feature cards. */
-html body #homebeta section.hb-product-tour > .hb-container { width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important; max-width: none !important; }
-@media (max-width: 1024px) { html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; } }
-html body #homebeta #wn-tour-card { display: block; }
-
-/* Intro card on phones/tablets: one column (overrides the v2 desktop grid). */
-@media (max-width: 900px) {
-  html body #homebeta #hb-features .hb-section-intro { grid-template-columns: 1fr !important; padding: 30px 24px !important; border-radius: 22px !important; row-gap: 14px; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-heading { grid-column: 1 !important; padding: 0 !important; max-width: none !important; font-size: clamp(28px, 7.4vw, 40px) !important; }
-  html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { grid-column: 1 !important; padding: 0 !important; border-left: 0 !important; font-size: 16px !important; }
-  html body #homebeta #hb-features .hb-section-intro::before { top: 24px; bottom: 24px; }
-}
-
-/* Put the offer before optional examples and keep its terms together. */
-#homebeta #hb-main .hb-hero-ctas { gap: 10px; }
-#homebeta #hb-main .hb-hero-price { margin: 0; font-size: 14px; line-height: 1.5; }
-#homebeta #hb-main .hb-hero-risk { font-size: 14px; gap: 6px 16px; }
-#homebeta #hb-main .hb-hero-picker { margin: 20px 0 0; }
-#homebeta #hb-main .hb-hero-picker-label { color: #d1e6db; font-size: 14px; }
-#homebeta #hb-main .hb-hero-chip { padding-inline: 12px; }
-#homebeta #hb-main .hb-hero-demo-link { margin-top: 3px; max-width: 100%; text-align: center; }
-#homebeta #hb-main .hb-hero-demo-link::after { inset: 0; }
-#homebeta #hb-main :is(.hb-hero-chip, .hb-hero-demo-link, .hb-fc-btn):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-#homebeta #hb-main .hb-fc-btn:hover { background-color: #c5ee78; }
-@media (max-width: 650px) {
-  html #homebeta #hb-main .hb-hero.hb-container { padding: 28px 20px 22px !important; }
-  #homebeta #hb-main .hb-hero-lead { margin-bottom: 18px; }
+@media (max-width: 700px) {
+  #homebeta #hb-main .hb-fc-chart circle { transform: none; }
+  html #homebeta .hb-dark-surface { padding-top: 68px !important; }
+  #homebeta #hb-main { background: linear-gradient(#06292280, #082a24ad 55%, #0c3028 85%), var(--wn-ranges) center top / 100% auto no-repeat, #0c3028 !important; }
+  html #homebeta #hb-main .hb-hero.hb-container { padding-top: 36px !important; gap: 28px; }
+  #homebeta #hb-main .hb-hero-eyebrow { font-size: clamp(9px,2.7vw,12px); letter-spacing: .1em; }
+  #homebeta #hb-main .hb-hero-copy h1 { font-size: min(13vw,74px) !important; margin: 15px 0 18px; }
+  html body #root #homebeta #hb-main .hb-hero-lead { font-size: 16px !important; margin-bottom: 20px; }
+  #homebeta #hb-main .hb-hero-ctas { gap: 12px; }
   #homebeta #hb-main .hb-hero-primary-actions { gap: 8px; }
-  #homebeta #hb-main .hb-hero-primary-actions .hb-button { padding-inline: 14px; }
-  #homebeta #hb-main .hb-hero-risk { gap: 5px 12px; font-size: 13px; }
-  #homebeta #hb-main .hb-hero-demo-link { padding-inline: 12px; }
-  #homebeta #hb-main .hb-hero-trust { display: none; }
+  #homebeta #hb-main .hb-hero-primary-actions .hb-button { flex: 1 0 auto; font-size: 14px; padding: 10px 12px; min-width: 0; gap: 6px; min-height: 48px; }
+  #homebeta #hb-main .hb-button-lime span { width: 25px; height: 25px; }
+  #homebeta #hb-main .hb-button-lime span svg { width: 16px; height: 16px; }
+  #homebeta #hb-main .hb-hero-risk { font-size: 13px; gap: 8px 12px; }
+  #homebeta #hb-main .hb-hero-price { font-size: 13px; }
+  #homebeta #hb-main .hb-hero-demo-link { font-size: 14px; gap: 9px; }
+  #homebeta #hb-main .hb-hero-trust { display: grid !important; justify-content: start; gap: 18px; padding: 28px 0; }
+  #homebeta #hb-main .hb-hero-trust li { padding: 0; justify-content: flex-start; }
+  #homebeta #hb-main .hb-fc { border-radius: 20px; padding: 16px; }
+  #homebeta #hb-main .hb-fc .hb-fc-tabs { gap: 0; margin-bottom: 18px; flex-wrap: wrap; }
+  #homebeta #hb-main .hb-fc .hb-fc-tab { min-height: 40px; font-size: 12px; padding-inline: 4px; }
+  #homebeta #hb-main .hb-fc-stat strong { font-size: 24px; }
+  #homebeta #hb-main .hb-fc-label { font-size: 12px; }
+  #homebeta #hb-main .hb-fc-badge, #homebeta #hb-main .hb-fc-range { font-size: 12px; }
 }
-
-/* Fit both account links on small phones. Keep every preview tab visible. */
 @media (max-width: 389px) {
   html body #homebeta .hb-header .hb-nav { gap: 8px; }
   html body #homebeta .hb-header .hb-nav-actions { gap: 14px; }
   html body #homebeta .hb-header .hb-nav-cta { padding-inline: 13px !important; }
   html body #homebeta .hb-header .hb-nav-cta svg { display: none !important; }
   html body #homebeta .hb-header .hb-brand { font-size: 22px !important; }
-  #homebeta #hb-main .hb-hero-eyebrow { letter-spacing: .06em; }
-  #homebeta #hb-main .hb-hero-copy h1 { font-size: 9vw !important; }
+  #homebeta #hb-main .hb-fc { padding: 12px; }
+  #homebeta #hb-main .hb-fc-stat { padding-inline: 6px; }
+  #homebeta #hb-main .hb-hero-demo-link { font-size: 13px; }
 }
-@media (max-width: 480px) {
-  #homebeta #hb-main .hb-fc-tabs {
-    display: flex; flex-wrap: wrap; border-radius: 18px; width: 100%;
-    justify-content: center; gap: 4px; overflow: visible;
-  }
-  #homebeta #hb-main .hb-fc-tab { min-height: 40px; flex: 1 0 auto; font-size: 13px; }
+@media (forced-colors: active), print {
+  #homebeta #hb-main { background: none !important; }
+  #homebeta #hb-main .hb-hero-trust { clip-path: none; box-shadow: none; }
 }
