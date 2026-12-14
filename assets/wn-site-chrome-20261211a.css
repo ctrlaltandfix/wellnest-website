@@ -412,9 +412,10 @@ html .wn-chrome-foot .wn-guides-list a { color: #a9bfb5 !important; font-weight:
   top: 0;
   width: min(100% - clamp(3rem, 9vw, 12rem), 120rem);
   margin-inline: auto;
-  border: clamp(5px, .5vw, 9px) solid #f2f7f0;
+  padding: 0;
+  border: 1px solid #f2f7f0;
   border-radius: clamp(20px, 2.4vw, 30px);
-  background: #f2f7f0;
+  background: #102e29;
   box-shadow: 0 0 0 1px rgb(22 55 47 / 18%), 0 12px 30px -24px rgb(7 33 25 / 55%);
   overflow: hidden;
 }
