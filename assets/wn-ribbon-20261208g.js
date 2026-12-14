@@ -74,31 +74,132 @@
   .wn-ribbon-art-icon { width: 58px; height: 78px; }
   .wn-ribbon-card p { font-size: 16px; }
 }
-.wn-founder-section { background: #eaf2ec; padding: 8px 0 20px; scroll-margin-top: 96px; }
-.wn-founder-card {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center;
-  padding: 40px 48px; border-radius: 28px; background: #ffffff; border: 1px solid #d5e6da; color: #12352b;
+#homebeta #wn-founder {
+  background: #eaf2ec;
+  padding: clamp(16px, 1.2vw, 22px) 0;
+  scroll-margin-top: 96px;
 }
-.wn-founder-photo {
-  width: 190px; height: 190px; border-radius: 50%; padding: 6px; flex: none;
-  background: linear-gradient(140deg, #9fd8f7, #d8fb96);
-  box-shadow: 0 14px 34px rgba(18, 53, 43, 0.14);
+#homebeta #wn-founder .wn-founder-card {
+  box-sizing: border-box;
+  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr) 30%;
+  grid-template-areas: "portrait title quote" "portrait story quote";
+  align-items: center;
+  gap: 16px clamp(24px, 2.6vw, 50px);
+  padding: clamp(24px, 2.35vw, 40px);
+  overflow: hidden;
+  border-radius: clamp(20px, 2.4vw, 30px);
+  border: 1px solid #18573830;
+  background: radial-gradient(ellipse at 0 0, #dcfa97ad, transparent 48%),
+    linear-gradient(120deg, #eefbe3, #f7fff4 44%, #d6f0df);
+  color: #103b30;
 }
-.wn-founder-photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-sizing: border-box; }
-.wn-founder-name { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
-.wn-founder-name strong { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
-.wn-founder-name span { padding: 6px 12px; border-radius: 999px; background: #eaf2ec; color: #1d5a44; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
-.wn-founder-card p { margin: 0 0 12px; max-width: 720px; font-size: 17px; line-height: 1.6; color: #3c5a51; }
-.wn-founder-card p:last-child { margin-bottom: 0; }
+#wn-founder .wn-founder-portrait {
+  grid-area: portrait;
+  position: relative;
+  width: 76%;
+  max-width: 264px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.wn-founder-orbits { position: absolute; width: 152%; height: 124%; inset: -12% -26%; }
+.wn-founder-portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: clamp(4px, .48vw, 8px) solid #fff;
+  box-shadow: 0 3px 0 #76c79b, 0 14px 28px #19593930;
+}
+.wn-founder-heart {
+  position: absolute;
+  width: 30%;
+  bottom: 0;
+  right: 0;
+  filter: drop-shadow(0 4px 4px #103b302e);
+}
+.wn-founder-heading {
+  grid-area: title;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+#homebeta #wn-founder-title {
+  margin: 0;
+  font-size: clamp(36px, 3.35vw, 60px);
+  line-height: 1.04;
+  color: #103b30;
+}
+#homebeta #wn-founder-title em { color: #1b7450; }
+.wn-founder-byline { color: #205e46; font-size: clamp(14px, 1vw, 17px); font-weight: 700; }
+.wn-founder-text { grid-area: story; align-self: start; }
+#wn-founder .wn-founder-text p {
+  margin: 0;
+  font-size: clamp(16px, 1.12vw, 20px);
+  line-height: 1.55;
+  color: #34584a;
+  text-wrap: pretty;
+}
+#wn-founder .wn-founder-text p + p { margin-top: .75em; }
+#wn-founder .wn-founder-quote {
+  grid-area: quote;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(22px, 2vw, 38px);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 20% 0, #287859, transparent 72%), linear-gradient(125deg, #114539, #092b25);
+  color: #f7fff3;
+  font-size: clamp(21px, 1.55vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.23;
+  text-wrap: pretty;
+}
+.wn-founder-quote svg { width: 1.6em; flex: none; fill: #dcfa97; }
+.wn-founder-quote strong { color: #dcfa97; font-weight: 800; }
+@media (max-width: 1100px) {
+  #homebeta #wn-founder .wn-founder-card {
+    grid-template-columns: 24% minmax(0, 1fr);
+    grid-template-areas: "portrait title" "portrait story" "quote quote";
+  }
+  #wn-founder .wn-founder-quote { flex-direction: row; align-items: center; gap: 20px; }
+}
+@media (max-width: 1024px) {
+  #homebeta #wn-founder .wn-founder-card { width: calc(100% - 24px); }
+}
+@media (max-width: 700px) {
+  #homebeta #wn-founder .wn-founder-card {
+    grid-template-columns: clamp(78px, 22vw, 112px) minmax(0, 1fr);
+    grid-template-areas: "portrait title" "story story" "quote quote";
+    padding: clamp(16px, 4.5vw, 24px);
+    gap: 18px;
+  }
+  #wn-founder .wn-founder-portrait { width: 90%; }
+  .wn-founder-heading { align-self: center; flex-direction: column; align-items: start; gap: 5px; }
+  #homebeta #wn-founder-title { font-size: clamp(30px, 8.5vw, 42px); }
+  #wn-founder .wn-founder-quote {
+    align-items: start;
+    font-size: 19px;
+    padding: 18px;
+    gap: 12px;
+    border-radius: 15px;
+  }
+  .wn-founder-quote svg { width: 1.2em; }
+}
 #homebeta .hb-night-section:has(+ #wn-founder) { margin-bottom: 0 !important; }
 .wn-ribbon-section { padding-top: 56px !important; }
 @media (max-width: 760px) { .wn-ribbon-section { padding-top: 40px !important; } }
-@media (max-width: 760px) {
-  .wn-founder-section { padding: 4px 0 16px; }
-  .wn-founder-card { grid-template-columns: 1fr; gap: 20px; padding: 30px 24px; border-radius: 22px; }
-  .wn-founder-photo { width: 132px; height: 132px; padding: 5px; }
-  .wn-founder-card p { font-size: 16px; }
-}
 @media (prefers-reduced-motion: reduce) { .wn-ribbon-tip { transition: none; } }
 `;
 
@@ -126,14 +227,38 @@
     section.id = 'wn-founder';
     section.className = 'wn-founder-section';
     section.setAttribute('aria-labelledby', 'wn-founder-title');
-    section.innerHTML = `<div class="hb-container"><article class="wn-founder-card">
-<div class="wn-founder-photo"><img src="${IMG_BASE}/landing/founder-cg.webp" alt="Chris, founder of WellNest" width="480" height="480" loading="lazy" decoding="async"></div>
-<div class="wn-founder-copy">
-<h2 class="wn-founder-name" id="wn-founder-title"><strong>My story</strong><span>Chris · Founder, WellNest</span></h2>
-<p>WellNest began as CRPSense, a small app for keeping track of CRPS. It grew into a home for the everyday details of chronic health: pain and flares, asthma, seizures, medications and appointments.</p>
-<p>I built it because so much of living with an ongoing condition is remembering: what happened, when it started and what helped, by the time you’re sitting in front of your doctor. WellNest is the calm, private place to keep it all, so you can spend less time remembering and more time being understood.</p>
-</div>
-</article></div>`;
+    section.innerHTML = `<article class="wn-founder-card">
+  <div class="wn-founder-portrait">
+    <svg class="wn-founder-orbits" viewBox="0 0 380 310" aria-hidden="true" focusable="false">
+      <g transform="rotate(-23 190 155)" stroke="#278358" stroke-opacity=".32" stroke-width="1.5" fill="none">
+        <ellipse cx="190" cy="155" rx="192" ry="112"/>
+        <ellipse cx="190" cy="155" rx="175" ry="99"/>
+      </g>
+      <path fill="#237558" d="M55 55q2 19 20 20-18 2-20 20-2-18-20-20 18-1 20-20ZM324 138q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13Z"/>
+      <path fill="#79bc57" d="M75 239q2 14 15 15-13 1-15 15-1-14-15-15 14-1 15-15ZM305 29q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z"/>
+    </svg>
+    <img src="${IMG_BASE}/landing/founder-cg.webp" alt="Chris, founder of WellNest" width="480" height="480" loading="lazy" decoding="async">
+    <svg class="wn-founder-heart" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+      <circle cx="40" cy="40" r="37" fill="#dcfa97" stroke="white" stroke-width="5"/>
+      <path fill="#15563e" d="M40 61C34 56 17 45 17 33a13 13 0 0 1 23-8 13 13 0 0 1 23 8C63 45 46 56 40 61Z"/>
+      <path d="M22 39h10l4-9 7 17 4-8h11" fill="none" stroke="#dcfa97" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="wn-founder-heading">
+    <h2 id="wn-founder-title">My <em>story</em></h2>
+    <span class="wn-founder-byline">Chris · Founder, WellNest</span>
+  </div>
+  <div class="wn-founder-text">
+    <p>WellNest began as CRPSense, a small app for keeping track of CRPS. It grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
+    <p>I built it because by the time you sit down with your doctor, it can be hard to remember what happened, when it started and what helped.</p>
+  </div>
+  <blockquote class="wn-founder-quote">
+    <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
+      <path d="M0 21C0 10 6 3 17 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Zm24 0C24 10 30 3 41 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Z"/>
+    </svg>
+    <span>WellNest is the calm, private place to keep it all, so you can spend <strong>less time remembering and more time being understood.</strong></span>
+  </blockquote>
+</article>`;
     return section;
   };
 
