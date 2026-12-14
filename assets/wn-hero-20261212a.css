@@ -1,10 +1,40 @@
 /* Homepage only. The header is fixed by the shared site chrome. */
 #homebeta {
-  --wn-serif: "Instrument Serif", Georgia, serif;
-  --wn-body: Geist, Inter, system-ui, sans-serif;
+  --wn-body: "Bricolage Grotesque", Geist, sans-serif;
   --wn-ink: #113d33;
   --wn-lime: #dcfa97;
   --wn-width: min(88%, 1320px);
+}
+/* Use the existing variable font across the landing page only. The feature
+   cards and product tour expose their type settings through their hosts. */
+#root #homebeta, #root #homebeta *,
+body:has(#homebeta) :is(.wn-mobile-trial,.wn-chat),
+body:has(#homebeta) :is(.wn-mobile-trial,.wn-chat) * {
+  font-family: "Bricolage Grotesque", Geist, sans-serif !important;
+}
+#homebeta .wn-react-card {
+  --ds-font-inter: var(--wn-body);
+  --font-weight-display: 800;
+  --font-weight-heading: 800;
+}
+#root #homebeta :is(h1,h2,h3),
+#root #homebeta :is(h1,h2,h3) em,
+#root #homebeta .hb-night-headline-line,
+#root #homebeta .wn-founder-name strong {
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -.035em;
+}
+/* Long headings and care tabs must fit when their columns narrow. */
+#root #homebeta :is(#hb-conditions,#hb-how) .hb-section-intro :is(h2,p) {
+  white-space: normal !important; text-wrap: balance;
+}
+@media (min-width: 701px) and (max-width: 840px) {
+  #homebeta #wn-care-card {
+    --ds-space-lg: .875rem;
+    --ds-space-md: .5rem;
+    --ds-space-xs: .125rem;
+  }
 }
 html #homebeta .hb-dark-surface {
   padding: 96px 0 0 !important; min-height: 0 !important; background: #f4f7f0 !important;
@@ -50,16 +80,16 @@ html #homebeta #hb-main .hb-hero.hb-container {
 }
 #homebeta #hb-main .hb-pulse { background: var(--wn-lime); animation: none; box-shadow: 0 0 0 5px #d6fb9020; }
 #homebeta #hb-main .hb-hero-copy h1 {
-  margin: 14px 0 18px; padding: 0; font-size: clamp(56px, 6.55vw, 98px) !important;
-  line-height: .98 !important; max-width: none;
+  margin: 14px 0 18px; padding: 0; font-size: clamp(44px, 4.75vw, 74px) !important;
+  line-height: 1.05 !important; max-width: none;
 }
 html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-line {
-  display: block; font: 400 1em/.98 var(--wn-serif) !important; letter-spacing: -.025em !important;
+  display: block; font: 800 1em/1.05 var(--wn-body) !important; letter-spacing: -.035em !important;
   color: #fffef4 !important; background: none !important; animation: none !important;
   -webkit-text-fill-color: currentColor !important; white-space: normal !important; text-wrap: balance;
 }
 html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-live {
-  font-style: italic !important; color: var(--wn-lime) !important;
+  color: var(--wn-lime) !important;
 }
 html body #root #homebeta #hb-main .hb-hero-lead {
   font: 400 clamp(17px,1.34vw,20px)/1.55 var(--wn-body) !important; color: #eff6ee;
@@ -134,7 +164,7 @@ html body #root #homebeta #hb-main .hb-hero-lead {
 #homebeta #hb-main .hb-fc-badge { background: none; color: #25674b; padding: 0; font-size: 13px; }
 #homebeta #hb-main .hb-fc-pulse { background: #408462; animation: none; }
 #homebeta #hb-main .hb-fc-range { font: 500 13px/1.4 var(--wn-body); text-transform: none; letter-spacing: 0; }
-#homebeta #hb-main .hb-fc-title { font: 600 clamp(25px,2.28vw,36px)/1.15 var(--wn-body) !important; letter-spacing: -.04em; margin: 9px 0 18px; }
+#homebeta #hb-main .hb-fc-title { font: 800 clamp(25px,2.28vw,36px)/1.15 var(--wn-body) !important; letter-spacing: -.04em; margin: 9px 0 18px; }
 #homebeta #hb-main .hb-fc-stat {
   background: #e5f5e8; border: none; padding: 14px 12px; border-radius: 14px; gap: 6px;
 }
@@ -182,10 +212,10 @@ html body #homebeta #hb-features .hb-section-intro {
   padding: 0 2%; margin: 0 !important;
 }
 html body #homebeta #hb-features .hb-section-intro .wn-intro-heading {
-  font: 400 clamp(42px,4.6vw,72px)/1.04 var(--wn-serif) !important; color: var(--wn-ink) !important;
-  margin: 0 !important; letter-spacing: -.02em !important; max-width: none !important;
+  font: 800 clamp(32px,3.45vw,54px)/1.08 var(--wn-body) !important; color: var(--wn-ink) !important;
+  margin: 0 !important; letter-spacing: -.035em !important; max-width: none !important;
 }
-html body #homebeta #hb-features .hb-section-intro .wn-intro-heading em { color: #347552 !important; font: italic 400 1em/1.04 var(--wn-serif) !important; }
+html body #homebeta #hb-features .hb-section-intro .wn-intro-heading em { color: #347552 !important; font: inherit !important; }
 html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { font: 400 18px/1.6 var(--wn-body) !important; color: #405e50 !important; margin: 0; }
 @media (max-width: 1150px) {
   #homebeta { --wn-width: 92%; }
@@ -207,7 +237,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { font: 400 18
   html #homebeta #hb-main .hb-hero.hb-container { grid-template-columns: minmax(0,1fr); gap: 36px; width: min(100% - clamp(48px, 14vw, 64px), 580px) !important; }
   html #homebeta #hb-main .hb-hero.hb-container::before { grid-row: 1 / 3; }
   #homebeta #hb-main .hb-hero-trust { margin-top: 20px; }
-  #homebeta #hb-main .hb-hero-copy h1 { font-size: clamp(48px,11.9vw,80px) !important; }
+  #homebeta #hb-main .hb-hero-copy h1 { font-size: clamp(36px,9.7vw,69px) !important; }
   #homebeta #hb-main .hb-hero-trust { flex-wrap: wrap; gap: 16px; }
   #homebeta #hb-main .hb-hero-trust li+li { border: none; }
   html body #homebeta #hb-features .hb-section-intro { grid-template-columns: 1fr; gap: 16px; padding-inline: 4%; }
@@ -219,7 +249,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy { font: 400 18
   html #homebeta #hb-main .hb-hero.hb-container::before { background: linear-gradient(#06292280, #082a24ad 55%, #0c3028 85%), var(--wn-ranges) center top / 100% auto no-repeat, #0c3028 !important; }
   html #homebeta #hb-main .hb-hero.hb-container { --hero-pad: 32px; gap: 28px; }
   #homebeta #hb-main .hb-hero-eyebrow { font-size: clamp(9px,2.7vw,12px); letter-spacing: .1em; }
-  #homebeta #hb-main .hb-hero-copy h1 { font-size: min(13vw,74px) !important; margin: 15px 0 18px; }
+  #homebeta #hb-main .hb-hero-copy h1 { font-size: min(9.8vw,69px) !important; margin: 15px 0 18px; }
   html body #root #homebeta #hb-main .hb-hero-lead { font-size: 16px !important; margin-bottom: 20px; }
   #homebeta #hb-main .hb-hero-ctas { gap: 12px; }
   #homebeta #hb-main .hb-hero-primary-actions { gap: 8px; }
