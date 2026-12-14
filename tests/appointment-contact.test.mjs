@@ -13,6 +13,7 @@ test('contact picker is wired to account contacts and preserves existing save fl
  assert.ok(patched.includes('specialist:contact.name||``'));
  assert.ok(patched.includes('...current,specialist:'));
  assert.ok(patched.includes('notes:t.notes||``},i=e.findIndex'));
+ assert.ok(patched.includes('value:WnAppointmentTime(l.time)'));
 });
 test('selects saved contacts by ID, filters invalid entries, sorts, and leaves manual details untouched',()=>{
  const selected=[];const {tree,state}=mount([{id:2,name:'Zoe',address:'Clinic'},{id:1,name:'Ada'},{id:3,name:'Removed',deleted:true},null],contact=>selected.push(contact));
@@ -21,3 +22,8 @@ test('selects saved contacts by ID, filters invalid entries, sorts, and leaves m
  select.onChange({target:{value:''}});assert.equal(selected.length,1);assert.deepEqual(state,['2','']);
 });
 test('empty contact list still allows manual entry',()=>{const {tree}=mount([],()=>{});assert.equal(tree.children[1].children.length,1);assert.match(tree.children[2].children,/No saved contacts/);});
+
+test('appointment time accepts browser format and normalizes saved twelve hour times',()=>{
+ const normalize=new Function(patched.slice(patched.indexOf('function WnAppointmentTime('),patched.indexOf('function WnAppointmentContactPicker('))+';return WnAppointmentTime;')();
+ for(const [input,expected] of [['01:30 pm','13:30'],['1:30 PM','13:30'],['12:00 am','00:00'],['12:00 PM','12:00'],['13:30','13:30'],['25:00',''],['','']])assert.equal(normalize(input),expected,input);
+});
