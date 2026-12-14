@@ -276,15 +276,19 @@ html body .hb-night-section:has(+ #hb-how) { margin-bottom: 0; }
 html body #root #hb-how { padding-top: 0; }
 /* Nudged up a pixel and backed by the neighbouring colours so no hairline shows at part-pixel heights. */
 html body #hb-how .hb-how-banner { top: -1px; background: linear-gradient(#102e29 50%, #f8f8f3 50%); }
+/* Clip the baked-in white fade at the bottom. Scale link coordinates
+   against the visible height while keeping the full image top-aligned. */
+html body #hb-how .hb-how-banner picture { display: block; aspect-ratio: 3024 / 1056; overflow: hidden; }
 html body #hb-how .hb-how-banner img { aspect-ratio: 3024 / 1104; object-fit: cover; }
 /* The App Store button is part of the artwork; this link sits exactly over it. */
-html body #hb-how .hb-how-badge { position: absolute; z-index: 2; left: 42.99%; top: 69.51%; width: 14.02%; height: 11.05%; border-radius: clamp(7px, .95vw, 18px); transition: box-shadow .25s, background-color .25s; }
+html body #hb-how .hb-how-badge { position: absolute; z-index: 2; left: 42.99%; top: calc(69.51% * 1104 / 1056); width: 14.02%; height: calc(11.05% * 1104 / 1056); border-radius: clamp(7px, .95vw, 18px); transition: box-shadow .25s, background-color .25s; }
 html body #hb-how .hb-how-badge::after { content: ""; position: absolute; inset: -8px; }
 html body #hb-how .hb-how-badge:hover { background-color: rgb(255 255 255 / 8%); box-shadow: 0 0 0 2px #d8fa8d, 0 10px 34px rgb(216 250 141 / 22%); }
 html body #hb-how .hb-how-badge:focus-visible { outline: 3px solid #d8fa8d; outline-offset: 4px; }
 @media (max-width: 700px) {
+  html body #hb-how .hb-how-banner picture { aspect-ratio: 390 / 878; }
   html body #hb-how .hb-how-banner img { aspect-ratio: 390 / 920; }
-  html body #hb-how .hb-how-badge { left: 24.62%; top: 37.34%; width: 50.77%; height: 6.2%; border-radius: 3.4vw; }
+  html body #hb-how .hb-how-badge { left: 24.62%; top: calc(37.34% * 920 / 878); width: 50.77%; height: calc(6.2% * 920 / 878); border-radius: 3.4vw; }
 }
 
 /* Symptom diary section intro on one line where there's room */
