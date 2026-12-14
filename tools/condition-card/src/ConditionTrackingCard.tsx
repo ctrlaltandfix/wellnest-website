@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Activity, ArrowUpRight, Asterisk, Check, ChevronDown, Pause, Play } from "lucide-react";
+import { Activity, ArrowUpRight, Brain, Check, Wind, ChevronDown, Pause, Play } from "lucide-react";
 
 type Props = { onPreview: () => void };
 type Condition = "pain" | "asthma" | "epilepsy";
@@ -129,7 +129,7 @@ export function ConditionTrackingCard({ onPreview }: Props) {
   const activePointKey = hoveredPoint ?? focusedPoint;
   const activePoint = activePointKey ? chartPoints[activePointKey] : null;
   const entryPoint = activePoint ?? chartPoints.sat;
-  const entryLabel = `${entryPoint.day} · ${selected.metric}: ${selected.format(entryPoint.value)}`;
+
 
   return (
     <article
@@ -140,42 +140,45 @@ export function ConditionTrackingCard({ onPreview }: Props) {
       onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusWithin(false);
       }}
-      className="relative isolate overflow-hidden rounded-xl border border-ring bg-secondary bg-[radial-gradient(ellipse_at_0%_0%,color-mix(in_srgb,var(--ring)_70%,transparent),transparent_60%),radial-gradient(ellipse_at_100%_100%,color-mix(in_srgb,var(--ring)_35%,transparent),transparent_55%)] text-secondary-foreground shadow-[0_var(--ds-space-sm)_var(--ds-space-lg)_calc(-1*var(--ds-space-sm))_color-mix(in_srgb,var(--secondary)_10%,transparent),0_var(--ds-space-lg)_var(--ds-space-2xl)_calc(-1*var(--ds-space-lg))_color-mix(in_srgb,var(--secondary)_18%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_12%,transparent)] "
+      className="tracker"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute left-ds-xl right-ds-xl top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-      <div className="grid items-center gap-ds-lg p-ds-md sm:gap-ds-lg sm:p-ds-lg md:p-ds-lg lg:grid-cols-[1fr_1.1fr] lg:gap-ds-xl lg:px-ds-xl lg:py-ds-lg">
-        <div className="@container min-w-0">
-          <p className="type-caption mb-ds-md flex items-center gap-ds-sm text-secondary-foreground/70 sm:mb-ds-lg">
-            <Activity aria-hidden="true" className="size-4 shrink-0 text-primary" />
-            CONDITION BY CONDITION. DAY BY DAY.
-          </p>
-          <h3 id={`${id}-heading`} className="type-heading text-secondary-foreground max-sm:text-[length:calc(var(--text-heading)*8/11)] sm:whitespace-nowrap sm:text-[length:min(var(--text-heading),7cqi)]">
-            Track each condition <span className="text-primary">in detail.</span>
-          </h3>
-
-          <div role="group" aria-label="Choose a condition to explore" className="mt-ds-lg grid w-full max-w-full grid-cols-3 gap-ds-xs rounded-lg border border-secondary-foreground/20 bg-secondary/50 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_4%,transparent),transparent)] p-ds-xs shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_50%,transparent),0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_6%,transparent)] sm:mt-ds-lg sm:inline-flex sm:w-auto sm:flex-wrap sm:rounded-full md:max-lg:mt-ds-lg">
-            <button
-              type="button"
-              aria-pressed={condition === "pain"}
-              onClick={() => selectCondition("pain")}
-              className="ds-button min-h-11 min-w-0 whitespace-normal border-transparent bg-transparent px-ds-sm py-ds-sm text-secondary-foreground/70 transition-[background-color,border-color,color,box-shadow,transform,translate,scale] duration-200 ease-out sm:whitespace-nowrap sm:px-ds-md hover:-translate-y-px hover:transform-none hover:border-secondary-foreground/25 hover:bg-secondary-foreground/10 hover:text-secondary-foreground hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_10%,transparent)] active:translate-y-0 active:scale-[0.98] active:bg-secondary-foreground/15 aria-pressed:border-primary/70 aria-pressed:bg-primary aria-pressed:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_24%,transparent),transparent_65%)] aria-pressed:text-primary-foreground aria-pressed:shadow-[0_var(--ds-space-xs)_var(--ds-space-sm)_color-mix(in_srgb,var(--secondary)_35%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_45%,transparent)] aria-pressed:hover:border-primary aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground aria-pressed:active:shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_20%,transparent)] focus-visible:outline-primary focus-visible:outline-offset-2 motion-reduce:transform-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none"
-            >Pain &amp; CRPS</button>
-            <button
-              type="button"
-              aria-pressed={condition === "asthma"}
-              onClick={() => selectCondition("asthma")}
-              className="ds-button min-h-11 min-w-0 whitespace-normal border-transparent bg-transparent px-ds-sm py-ds-sm text-secondary-foreground/70 transition-[background-color,border-color,color,box-shadow,transform,translate,scale] duration-200 ease-out sm:whitespace-nowrap sm:px-ds-md hover:-translate-y-px hover:transform-none hover:border-secondary-foreground/25 hover:bg-secondary-foreground/10 hover:text-secondary-foreground hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_10%,transparent)] active:translate-y-0 active:scale-[0.98] active:bg-secondary-foreground/15 aria-pressed:border-primary/70 aria-pressed:bg-primary aria-pressed:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_24%,transparent),transparent_65%)] aria-pressed:text-primary-foreground aria-pressed:shadow-[0_var(--ds-space-xs)_var(--ds-space-sm)_color-mix(in_srgb,var(--secondary)_35%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_45%,transparent)] aria-pressed:hover:border-primary aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground aria-pressed:active:shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_20%,transparent)] focus-visible:outline-primary focus-visible:outline-offset-2 motion-reduce:transform-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none"
-            >Asthma</button>
-            <button
-              type="button"
-              aria-pressed={condition === "epilepsy"}
-              onClick={() => selectCondition("epilepsy")}
-              className="ds-button min-h-11 min-w-0 whitespace-normal border-transparent bg-transparent px-ds-sm py-ds-sm text-secondary-foreground/70 transition-[background-color,border-color,color,box-shadow,transform,translate,scale] duration-200 ease-out sm:whitespace-nowrap sm:px-ds-md hover:-translate-y-px hover:transform-none hover:border-secondary-foreground/25 hover:bg-secondary-foreground/10 hover:text-secondary-foreground hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_10%,transparent)] active:translate-y-0 active:scale-[0.98] active:bg-secondary-foreground/15 aria-pressed:border-primary/70 aria-pressed:bg-primary aria-pressed:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_24%,transparent),transparent_65%)] aria-pressed:text-primary-foreground aria-pressed:shadow-[0_var(--ds-space-xs)_var(--ds-space-sm)_color-mix(in_srgb,var(--secondary)_35%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_45%,transparent)] aria-pressed:hover:border-primary aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground aria-pressed:active:shadow-[inset_0_1px_var(--ds-space-xs)_color-mix(in_srgb,var(--secondary)_20%,transparent)] focus-visible:outline-primary focus-visible:outline-offset-2 motion-reduce:transform-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none"
-            >Epilepsy</button>
+      <div className="tracker-layout">
+        <div className="tracker-copy">
+          <header>
+            <svg className="pulse-art" viewBox="0 0 210 146" aria-hidden="true" fill="none">
+              <defs>
+                <linearGradient id={id+"-heart"} x2=".5" y2="1">
+                  <stop stopColor="#f6ffd6"/><stop offset="1" stopColor="#bdef68"/>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-22 105 72)" stroke="#d8ffac" opacity=".23">
+                <ellipse cx="105" cy="72" rx="98" ry="43"/>
+                <ellipse cx="105" cy="72" rx="111" ry="55"/>
+                <ellipse cx="105" cy="72" rx="124" ry="67"/>
+              </g>
+              <g transform="rotate(-10 105 74)">
+                <path d="M105 135C91 126 43 91 43 60a35 35 0 0 1 62-23 35 35 0 0 1 62 23c0 31-48 66-62 75" fill="#5bb580"/>
+                <path d="M105 127C91 118 43 83 43 52a35 35 0 0 1 62-23 35 35 0 0 1 62 23c0 31-48 66-62 75" fill={`url(#${id}-heart)`}/>
+                <path d="M56 45q5-16 23-17" stroke="white" strokeWidth="6" strokeLinecap="round"/>
+                <path d="M64 68h19l10-20 13 42 11-30 6 8h20" stroke="#166346" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+              </g>
+              <path fill="#e5ffa8" d="M23 35q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M179 8q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9M42 111q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/>
+              <circle cx="157" cy="102" r="23" fill="#f6fff9" stroke="#b6e7c8" strokeWidth="3"/>
+              <path d="M147 102h20m-10-10v20" stroke="#20795a" strokeWidth="7" strokeLinecap="round"/>
+            </svg>
+            <p><Activity aria-hidden="true"/>Condition by condition. Day by day.</p>
+            <h3 id={`${id}-heading`}>Track each condition <span>in detail.</span></h3>
+          </header>
+          <div role="group" aria-label="Choose a condition to explore" className="conditions">
+            {(["pain", "asthma", "epilepsy"] as const).map(key => {
+              const Icon = { pain: Activity, asthma: Wind, epilepsy: Brain }[key];
+              return <button key={key} type="button" aria-pressed={condition === key} onClick={() => selectCondition(key)}>
+                <Icon aria-hidden="true"/>{conditionDetails[key].name}
+              </button>;
+            })}
           </div>
 
-          <div id={`${id}-included`} hidden={!expanded} className="mt-ds-md min-h-[3.25rem]">
+          <div id={`${id}-included`} hidden={!expanded} className="included">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={condition} aria-live="polite"
                 initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
@@ -187,9 +190,9 @@ export function ConditionTrackingCard({ onPreview }: Props) {
             </AnimatePresence>
           </div>
 
-          <div className="mt-ds-lg flex flex-col items-stretch gap-ds-sm sm:mt-ds-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-ds-md md:max-lg:mt-ds-lg">
-            <button type="button" onClick={onPreview} className="group/preview ds-button ds-button-primary min-h-11 w-full gap-ds-sm whitespace-normal border-primary bg-[linear-gradient(180deg,color-mix(in_srgb,var(--secondary-foreground)_30%,transparent),transparent_75%)] px-ds-md py-ds-md shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_65%,transparent),0_var(--ds-space-xs)_var(--ds-space-md)_color-mix(in_srgb,var(--secondary)_30%,transparent),0_0_var(--ds-space-lg)_color-mix(in_srgb,var(--primary)_16%,transparent)] transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out sm:w-auto sm:gap-ds-md sm:whitespace-nowrap sm:px-ds-lg hover:shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_70%,transparent),0_var(--ds-space-xs)_var(--ds-space-md)_color-mix(in_srgb,var(--secondary)_30%,transparent),0_0_var(--ds-space-xl)_color-mix(in_srgb,var(--primary)_22%,transparent)] focus-visible:outline-primary focus-visible:outline-offset-4 motion-reduce:transform-none motion-reduce:transition-none">
-              Explore symptom tracking <span aria-hidden="true" className="relative flex size-4 shrink-0 items-center justify-center"><span className="pointer-events-none absolute -inset-ds-sm rounded-full border border-primary-foreground/25 bg-primary-foreground/12 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--secondary-foreground)_35%,transparent)] transition-colors duration-300 group-hover/preview:border-primary-foreground/40 group-hover/preview:bg-primary-foreground/20 group-focus-visible/preview:border-primary-foreground/40 group-focus-visible/preview:bg-primary-foreground/20 motion-reduce:transition-none" /><ArrowUpRight className="relative size-4 transition-transform duration-300 ease-out group-hover/preview:-translate-y-px group-hover/preview:translate-x-px group-focus-visible/preview:-translate-y-px group-focus-visible/preview:translate-x-px motion-reduce:transform-none motion-reduce:translate-none motion-reduce:transition-none" strokeWidth={2.25} /></span>
+          <div className="tracker-actions">
+            <button type="button" onClick={onPreview} className="ds-button ds-button-primary">
+              Explore symptom tracking <ArrowUpRight size={18} aria-hidden="true"/>
             </button>
             <button
               type="button"
@@ -233,8 +236,8 @@ export function ConditionTrackingCard({ onPreview }: Props) {
               <desc id={`${id}-chart-desc`}>{`${selected.description} These are example data, not medical advice or predicted outcomes.`}</desc>
               <defs>
                 <linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.18" />
-                  <stop offset="65%" stopColor="var(--primary)" stopOpacity="0.05" />
+                  <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.38" />
+                  <stop offset="65%" stopColor="var(--primary)" stopOpacity="0.12" />
                   <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
                 </linearGradient>
                 <linearGradient id={`${id}-grid`} x1="12" y1="0" x2="708" y2="0" gradientUnits="userSpaceOnUse">
@@ -274,7 +277,7 @@ export function ConditionTrackingCard({ onPreview }: Props) {
               <motion.path variants={chartAreaReveal} custom={!!reducedMotion} d={`${chartPath} L708 232 L12 232Z`} fill={`url(#${id}-area)`} />
               <motion.path variants={chartPointReveal} custom={reducedMotion ? -1 : 1.4} d={`M${entryPoint.x} ${entryPoint.y}V250`} stroke={`url(#${id}-guide)`} strokeWidth="1" />
               <motion.path variants={chartLineReveal} transition={lineTransition} d={chartPath} fill="none" stroke="var(--primary)" strokeOpacity="0.28" strokeWidth="7" strokeLinecap="round" filter={`url(#${id}-line-glow)`} />
-              <motion.path variants={chartLineReveal} transition={lineTransition} d={chartPath} fill="none" stroke={`url(#${id}-line)`} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <motion.path variants={chartLineReveal} transition={lineTransition} d={chartPath} fill="none" stroke={`url(#${id}-line)`} strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
               <g fill="var(--secondary)" stroke="var(--primary)" strokeWidth="2" strokeOpacity="0.8">
                 <motion.circle variants={chartPointReveal} custom={reducedMotion ? -1 : 0.08} cx="12" cy={chartPoints.mon.y} r="4" />
                 <motion.circle variants={chartPointReveal} custom={reducedMotion ? -1 : 0.52} cx="128" cy={chartPoints.tue.y} r="4" />
@@ -339,12 +342,9 @@ export function ConditionTrackingCard({ onPreview }: Props) {
             </div>
           </div>
 
-          <figcaption className="mt-ds-md flex flex-col justify-between gap-ds-sm border-t border-secondary-foreground/10 pt-ds-md sm:mt-ds-lg sm:flex-row sm:items-center sm:gap-ds-md">
-            <div aria-live="polite" aria-atomic="true">
-              <p className="type-label text-secondary-foreground">{selected.name}</p>
-              <p className="type-caption mt-ds-xs text-secondary-foreground/65">{entryLabel}</p>
-            </div>
-            <p className="type-caption flex shrink-0 items-center gap-ds-sm text-primary"><Asterisk aria-hidden="true" className="size-5" />Every entry adds context</p>
+          <figcaption>
+            <div><strong>{selected.name}</strong><span>{entryPoint.day} · {selected.metric}</span></div>
+            <b>{selected.format(entryPoint.value)}</b>
           </figcaption>
         </figure>
       </div>
