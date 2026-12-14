@@ -12457,7 +12457,7 @@ function qb(r) {
   const n = document.querySelector(`#homebeta ${r.selector}`);
   if (!n || document.getElementById(r.id)) return;
   const i = document.createElement("div");
-  i.id = r.id, i.className = "wn-react-card", i.style.minWidth = "0", r.full && (i.style.gridColumn = "1 / -1"), n.before(i), n.style.display = "none", n.setAttribute("data-wn-replaced", "1");
+  i.id = r.id, i.className = "wn-react-card", i.style.minWidth = "0", r.full && (i.style.gridColumn = "1 / -1"), r.id === "wn-condition-card" ? n.parentElement.append(i) : n.before(i), n.style.display = "none", n.setAttribute("data-wn-replaced", "1");
   const s = i.attachShadow({ mode: "open" }), c = document.createElement("style");
   c.textContent = r.css + `
 .wn-cc-root{height:100%;color:var(--foreground);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}

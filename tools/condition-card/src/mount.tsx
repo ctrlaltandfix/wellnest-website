@@ -33,7 +33,9 @@ function mountSlot(slot: Slot) {
   host.className = "wn-react-card";
   host.style.minWidth = "0";
   if (slot.full) host.style.gridColumn = "1 / -1";
-  old.before(host);
+  // Keep the tracker after the two smaller cards in both reading and tab order.
+  if (slot.id === "wn-condition-card") old.parentElement!.append(host);
+  else old.before(host);
   old.style.display = "none";
   old.setAttribute("data-wn-replaced", "1");
   const shadow = host.attachShadow({ mode: "open" });
