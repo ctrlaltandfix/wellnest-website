@@ -262,11 +262,9 @@ html :is(#homebeta, .wn-chrome-head) .hb-header::before {
   box-shadow: none !important;
   opacity: 1 !important;
 }
-html :is(#homebeta, .wn-chrome-head) .hb-header::before,
-html #homebeta #hb-how .hb-how-banner {
+html :is(#homebeta, .wn-chrome-head) .hb-header::before {
   border-bottom: 1px solid rgb(22 55 47 / 9%) !important;
 }
-html #homebeta #hb-how .hb-how-banner,
 html #homebeta .hb-header[data-hb-glass]::before,
 html .wn-chrome-head[data-wn-glass] .hb-header::before {
   box-shadow: 0 12px 30px -24px rgb(7 33 25 / 55%) !important;
@@ -406,4 +404,20 @@ html .wn-chrome-foot .wn-guides-list a { color: #a9bfb5 !important; font-weight:
   html .wn-chrome-foot .hb-footer-links > div { gap: 10px !important; }
   html .wn-chrome-foot .hb-footer-links a { display: flex; align-items: center; min-height: 36px; line-height: 1.3; }
   html .wn-chrome-foot .hb-footer-bottom { font-size: 12px; padding-top: 18px !important; }
+}
+
+/* Frame the iPhone artwork in the header colour, aligned with the founder card. */
+#homebeta #hb-how .hb-how-banner {
+  box-sizing: border-box;
+  top: 0;
+  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem);
+  margin-inline: auto;
+  border: clamp(5px, .5vw, 9px) solid #f2f7f0;
+  border-radius: clamp(20px, 2.4vw, 30px);
+  background: #f2f7f0;
+  box-shadow: 0 0 0 1px rgb(22 55 47 / 18%), 0 12px 30px -24px rgb(7 33 25 / 55%);
+  overflow: hidden;
+}
+@media (max-width: 1024px) {
+  #homebeta #hb-how .hb-how-banner { width: calc(100% - 24px); }
 }
