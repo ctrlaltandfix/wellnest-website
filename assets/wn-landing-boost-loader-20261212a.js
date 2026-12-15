@@ -11,24 +11,28 @@
   const CSS = 'wn-landing-boost-20261211.css';
   const JS = 'wn-landing-boost-20261211.js';
   const url = (name) => new URL('./' + name, import.meta.url).href;
-  if (!document.querySelector(`link[href*="${CSS}"]`)) {
+  function ensureStyle(name) {
+    const file = name.split('?')[0];
+    if (document.querySelector(`link[rel="stylesheet"][href*="/${file}"]`)) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = url(CSS);
+    link.href = url(name);
     document.head.append(link);
   }
-  if (!document.querySelector('link[href*="wn-footer-20261212a.css"]')) {
-    const footer = document.createElement('link');
-    footer.rel = 'stylesheet';
-    footer.href = url('wn-footer-20261212a.css');
-    document.head.append(footer);
-  }
-  if (!document.querySelector('link[href*="wn-hero-20261212a.css"]')) {
-    const hero = document.createElement('link');
-    hero.rel = 'stylesheet';
-    hero.href = url('wn-hero-20261212a.css');
-    document.head.append(hero);
-  }
+  ensureStyle(CSS);
+  ensureStyle('wn-footer-20261212a.css');
+
+  // Client-side navigation can render the home screen in another page's document.
+  // Install the same ordered styles as index.html once the home screen appears.
+  const homeStyles = [
+    'wn-hero-20261212a.css?v=20261216',
+    'wn-how.css?v=20261216',
+    'wn-conditions.css?v=20261216',
+    'wn-privacy-ember-kit.css?v=20261216',
+    'wn-audience.css?v=20261216',
+    'wn-card-spacing.css?v=20261216'
+  ];
+  let stylesReady = false;
   if (!document.querySelector('script[src*="wn-footer-20261212a.js"]')) {
     const footerJs = document.createElement('script');
     footerJs.src = url('wn-footer-20261212a.js');
@@ -38,7 +42,12 @@
   const onLanding = () => /^\/(index\.html)?$/.test(location.pathname.replace('/wellnest-website/', '/'));
   let card = false;
   const loadCard = () => {
-    if (card || !onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
+    if (card) return;
+    if (!stylesReady && document.getElementById('homebeta')) {
+      homeStyles.forEach(ensureStyle);
+      stylesReady = true;
+    }
+    if (!onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
     card = true;
     import('./wn-landing-cards-20261212b.js?v=tour3').catch(() => { card = false; });
   };
