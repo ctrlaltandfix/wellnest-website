@@ -28,6 +28,7 @@
 #homebeta .wn-kit-copy::before {
   content: "";
   display: block;
+  width: 100%;
   aspect-ratio: 216 / 156;
   background: var(--panel-art) center var(--frame, 0%) / 100% 500% no-repeat;
   pointer-events: none;
@@ -334,6 +335,13 @@
   #wn-kit .wn-kit-row { flex-direction: row; }
 }
 @media (max-width: 700px) {
+  /* Keep the kit controls clear when the phone keyboard is open. */
+  html:has(#wn-kit .wn-kit-form:focus-within) .wn-mobile-trial {
+    visibility: hidden;
+    transition: none;
+  }
+  html:has(#wn-kit .wn-kit-form:focus-within) .wn-chat { transform: none; }
+  #wn-kit .wn-kit-form :is(input,button,a) { scroll-margin-block: 90px; }
   #root #homebeta :is(#hb-privacy,#hb-ember,#wn-kit) { --panel-pad: clamp(16px, 4.5vw, 24px); }
   #homebeta #hb-privacy .hb-privacy-grid { grid-template-columns: 1fr; }
   #homebeta #hb-privacy .hb-privacy-card { padding: var(--panel-pad); }
