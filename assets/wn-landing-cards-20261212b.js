@@ -12801,13 +12801,24 @@ const n2 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
 .tour-dismiss:hover{background:#dcfa97}
 .tour-overview>.tour{clear:both}
 @media(max-width:960px){.tour-overview .tour-art{right:26px}.tour-overview header{padding-right:30px}}
-`, render: host => p.jsx(t2, {host}) }
+`, render: host => p.jsx(t2, {host}) },
+  { selector: ".cp-page[data-tracker] .tracker-preview", id: "wn-tracker-tour", css: n2 + `
+` + r2 + `
+.wn-cc-root>.tour{width:100%;min-width:0}
+.wn-cc-root .tour-art{display:none}
+.wn-cc-root .tour-main{grid-template-columns:minmax(0,1fr)}
+.wn-cc-root .tour-screen{max-height:48vh}
+.wn-cc-root .tour-controls{flex-wrap:wrap}
+.wn-cc-root .tour-dialog{margin:auto;max-width:98vw;max-height:96dvh;overflow:auto}
+.wn-cc-root .tour-dialog .tour{width:min(94vw,1646px);min-width:0}
+.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)}
+@media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}`, render: () => p.jsx(gh, {}) }
 ];
 function l2(n) {
-  const r = document.querySelector(`#homebeta ${n.selector}`);
+  const r = document.querySelector(n.selector.startsWith(".cp-page") ? n.selector : `#homebeta ${n.selector}`);
   if (!r || document.getElementById(n.id)) return;
   const o = document.createElement("div");
-  o.id = n.id, o.className = "wn-react-card", o.style.minWidth = "0", n.full && (o.style.gridColumn = "1 / -1"), n.id === "wn-condition-card" ? r.parentElement.append(o) : r.before(o), r.style.display = "none", r.setAttribute("data-wn-replaced", "1");
+  o.id = n.id, o.className = n.id === "wn-tracker-tour" ? "wn-react-card tracker-preview" : "wn-react-card", o.style.minWidth = "0", n.full && (o.style.gridColumn = "1 / -1"), n.id === "wn-condition-card" ? r.parentElement.append(o) : r.before(o), r.style.display = "none", r.setAttribute("data-wn-replaced", "1");
   if (n.id === "wn-tour-card") {
     const section = r.closest(".hb-product-tour");
     section.before(o);
