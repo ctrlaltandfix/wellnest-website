@@ -12812,8 +12812,9 @@ const n2 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
 .wn-cc-root .tour-dialog{margin:auto;max-width:98vw;max-height:96dvh;overflow:auto}
 .wn-cc-root .tour-dialog .tour{width:min(94vw,1646px);min-width:0}
 .wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)}
-@media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}`, render: () => p.jsx(gh, {}) }
+@media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}`, render: () => p.jsx(trackerTourSlot, {}) }
 ];
+function trackerTourSlot(){const [n,r]=R.useState(0),[o,a]=R.useState(false);return o?p.jsx(e2,{active:n,setActive:r,overview:true,onClose:()=>a(false)}):p.jsx(fg,{active:n,setActive:r,onExpand:()=>a(true)})}
 function l2(n) {
   const r = document.querySelector(n.selector.startsWith(".cp-page") ? n.selector : `#homebeta ${n.selector}`);
   if (!r || document.getElementById(n.id)) return;
