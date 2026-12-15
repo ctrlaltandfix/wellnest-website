@@ -7,7 +7,7 @@
 }
 /* Use the existing variable font across the landing page only. The feature
    cards and product tour expose their type settings through their hosts. */
-#root #homebeta, #root #homebeta *,
+#root #homebeta, #root #homebeta *:not(:where(.hb-header, .hb-header *)),
 body:has(#homebeta) :is(.wn-mobile-trial,.wn-chat),
 body:has(#homebeta) :is(.wn-mobile-trial,.wn-chat) * {
   font-family: "Bricolage Grotesque", Geist, sans-serif !important;
@@ -43,9 +43,9 @@ html #homebeta .hb-dark-surface::before, html #homebeta .hb-dark-surface::after,
 html #homebeta :is(.hb-ambient,.hb-hero-grain,.hb-scroll-note,.hb-fc-glow,.hb-fc-chip,.hb-ticker),
 html #homebeta #hb-main::before, html #homebeta #hb-main::after,
 #homebeta #hb-main .hb-hero::after { display: none !important; }
-#homebeta .hb-header .hb-nav { width: var(--wn-width) !important; max-width: none !important; }
-html body #homebeta .hb-header .hb-nav-cta { background: var(--wn-ink) !important; color: white !important; }
-html body #homebeta .hb-header .hb-nav-cta:hover { background: #28624c !important; }
+/* Use the shared site header's width, typography and lime sign-up pill.
+   The homepage alone supplies an extra arrow in the button. */
+#root #homebeta .hb-header .hb-nav-cta svg { display: none !important; }
 #homebeta #hb-main {
   position: relative; width: 100%; margin: 0; overflow: hidden;
   background: transparent !important;
@@ -386,7 +386,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   html body #homebeta .hb-header .hb-nav { gap: 8px; }
   html body #homebeta .hb-header .hb-nav-actions { gap: 14px; }
   html body #homebeta .hb-header .hb-nav-cta { padding-inline: 13px !important; }
-  html body #homebeta .hb-header .hb-nav-cta svg { display: none !important; }
   html body #homebeta .hb-header .hb-brand { font-size: 22px !important; }
   #homebeta #hb-main .hb-fc { padding: 12px; }
   #homebeta #hb-main .hb-hero-demo-link { font-size: 13px; }
