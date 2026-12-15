@@ -5,13 +5,15 @@
   const CARDS = [
     {
       audience: 'For patients',
-      heading: 'Spend less time remembering and more time being understood.',
+      heading: 'Spend less time remembering and',
+      emphasis: 'more time being understood.',
       text: 'Track what matters, understand your health patterns and share your journey with confidence at your next appointment.',
       links: [['Start free', '/pricing'], ['Try the free diary', '/chronic-pain-diary']],
     },
     {
       audience: 'For GPs',
-      heading: 'See the whole picture in one report.',
+      heading: 'See the whole picture',
+      emphasis: 'in one report.',
       text: 'Better understand your patient’s health journey with a clear overview of their symptoms, medications and appointments. Bring it all together in one downloadable report to support more productive consultations and informed care decisions.',
       links: [['How it works for clinicians', '/for-clinicians'], ['Contact us', '/contact']],
     },
@@ -27,7 +29,9 @@
       label.className = 'audience';
       label.textContent = card.audience;
       const h2 = document.createElement('h2');
-      h2.textContent = card.heading;
+      const accent = document.createElement('em');
+      accent.textContent = card.emphasis;
+      h2.append(card.heading, ' ', accent);
       const p = document.createElement('p');
       p.textContent = card.text;
       const actions = document.createElement('div');
