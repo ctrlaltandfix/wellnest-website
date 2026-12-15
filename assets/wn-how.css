@@ -37,7 +37,7 @@
 #root #homebeta #hb-how .hb-section-intro h2 em {
   display: block;
   font: inherit;
-  color: var(--wn-lime);
+  color: var(--wn-lime) !important;
 }
 #root #homebeta #hb-how .hb-section-intro p {
   max-width: none;
