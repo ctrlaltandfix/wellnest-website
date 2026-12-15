@@ -12804,15 +12804,29 @@ const n2 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
 `, render: host => p.jsx(t2, {host}) },
   { selector: ".cp-page[data-tracker] .tracker-preview", id: "wn-tracker-tour", css: n2 + `
 ` + r2 + `
-.wn-cc-root>.tour{width:100%;min-width:0}
+.wn-cc-root>.tour{width:100%;min-width:0;grid-template-areas:"intro screen" "player screen";grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:12px;padding:12px;border-radius:20px}
 .wn-cc-root .tour-art{display:none}
-.wn-cc-root .tour-main{grid-template-columns:minmax(0,1fr)}
-.wn-cc-root .tour-screen{max-height:48vh}
-.wn-cc-root .tour-controls{flex-wrap:wrap}
+.wn-cc-root .tour-tabs{display:none}
+.wn-cc-root .tour-player{padding:14px;border-radius:16px}
+.wn-cc-root .tour-title{gap:6px}
+.wn-cc-root .tour-title svg{width:20px;height:20px}
+.wn-cc-root .tour-title h3{font-size:clamp(18px,4.2cqw,24px)}
+.wn-cc-root .tour-title output{font-size:12px;padding:4px 8px}
+.wn-cc-root .tour-player p{font-size:clamp(13px,2.8cqw,16px);line-height:1.35}
+.wn-cc-root .tour-clock{margin:12px 0;gap:8px}
+.wn-cc-root .tour-clock [role=progressbar]{min-width:0}
+.wn-cc-root .tour-seconds{font-size:13px;min-width:4.5em}
+.wn-cc-root .tour-controls{gap:6px;flex-wrap:wrap}
+.wn-cc-root .tour-controls button{min-width:36px;min-height:36px;padding-inline:8px;font-size:13px;gap:6px}
+.wn-cc-root .tour-controls .tour-play{min-width:96px}
+.wn-cc-root .tour-controls .tour-expand{margin-left:auto}
+.wn-cc-root .tour-view{min-width:0;padding:10px;border-radius:16px}
+.wn-cc-root .tour-stage{width:100%;max-height:100%;border-radius:10px}
 .wn-cc-root .tour-dialog{margin:auto;max-width:98vw;max-height:96dvh;overflow:auto}
 .wn-cc-root .tour-dialog .tour{width:min(94vw,1646px);min-width:0}
 .wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)}
-@media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}`, render: () => p.jsx(trackerTourSlot, {}) }
+@media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:480px){.wn-cc-root>.tour{grid-template-areas:"intro" "player" "screen";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(240px,auto)}.wn-cc-root .tour-view{min-height:280px}}`, render: () => p.jsx(trackerTourSlot, {}) }
 ];
 function trackerTourSlot(){const [n,r]=R.useState(0),[o,a]=R.useState(false);return o?p.jsx(e2,{active:n,setActive:r,overview:true,onClose:()=>a(false)}):p.jsx(fg,{active:n,setActive:r,onExpand:()=>a(true)})}
 function l2(n) {
