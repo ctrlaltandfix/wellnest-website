@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import { stripBase } from "../cloudflare/sitepaths.js";
+const source=readFileSync(new URL("../assets/index-calendar-20261117-wn3.js",import.meta.url),"utf8");
+const built=stripBase(source);
+const intent=built.match(/localStorage\.setItem\(`wn_pending_plan`,e\.productKey\),localStorage\.setItem\(`wn_pending_plan_at`,String\(Date\.now\(\)\)\),window\.location\.assign\(`[^`]+`\)/)?.[0];
+const resume=built.match(/let e=localStorage\.getItem\(`wn_pending_plan`\);if\(!e\)return;[\s\S]*?t&&y\(t\)/)?.[0];
+const callback=built.match(/let e=`\/dashboard`;try\{let t=localStorage\.getItem\(`wn_pending_plan`\)[\s\S]*?sessionStorage\.removeItem\(Wo\)\}catch\{\}/)?.[0];
+const storage=(entries={})=>{const m=new Map(Object.entries(entries));return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}};
+const now=1800000000000;
+test("both paid plans open the real signup route and retain pricing return",()=>{assert.ok(intent);for(const productKey of ["yearly","fullaccess"]){const localStorage=storage();let target;vm.runInNewContext(intent,{localStorage,e:{productKey},Date:{now:()=>now},window:{location:{assign:v=>target=v}}});const u=new URL(target,"https://wellnest.services");assert.equal(u.pathname,"/login");assert.equal(u.searchParams.get("mode"),"signup");assert.equal(u.searchParams.get("from_url"),"/pricing");assert.equal(localStorage.getItem("wn_pending_plan"),productKey);assert.equal(localStorage.getItem("wn_pending_plan_at"),String(now));}});
+test("confirmation in a new tab resumes fresh paid intent only; explicit auth return wins",()=>{assert.ok(callback);for(const [plan,age,explicit,expected] of [["yearly",1000,null,"/pricing"],["fullaccess",1000,null,"/pricing"],["yearly",864e5,null,"/dashboard"],["invalid",1000,null,"/dashboard"],[null,1000,null,"/dashboard"],["yearly",1000,"/dashboard","/dashboard"]]){const localStorage=storage(plan?{wn_pending_plan:plan,wn_pending_plan_at:String(now-age)}:{});const sessionStorage=storage(explicit?{wn_auth_return:explicit}:{});assert.equal(vm.runInNewContext(callback+";e",{localStorage,sessionStorage,Wo:"wn_oauth_attempt",Date:{now:()=>now}}),expected);}});
+test("pricing resumes correct plan once and discards expired intent",()=>{assert.ok(resume);for(const [plan,age,expected] of [["yearly",1000,["yearly"]],["fullaccess",1000,["fullaccess"]],["yearly",864e5,[]],["invalid",1000,[]]]){const localStorage=storage({wn_pending_plan:plan,wn_pending_plan_at:String(now-age)});const calls=[];const context={localStorage,Date:{now:()=>now},v:[{productKey:"yearly"},{productKey:"fullaccess"}],y:t=>calls.push(t.productKey)};vm.runInNewContext("(function(){"+resume+"})()",context);vm.runInNewContext("(function(){"+resume+"})()",context);assert.deepEqual(calls,expected);assert.equal(localStorage.getItem("wn_pending_plan"),null);assert.equal(localStorage.getItem("wn_pending_plan_at"),null);}});
+test("Stripe cancellation returns to the canonical pricing route",()=>{assert.ok(built.includes("cancelUrl:window.location.origin+`/pricing?`"));});
