@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".45" y2="1">
+      <stop stop-color="#f1ffbe"/><stop offset="1" stop-color="#b8ea65"/>
+    </linearGradient>
+    <linearGradient id="heart" x2=".4" y2="1">
+      <stop stop-color="#27946a"/><stop offset="1" stop-color="#0f4f3a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#072f23" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-21 120 85)" stroke="#daff96" opacity=".28">
+    <ellipse cx="120" cy="85" rx="108" ry="48"/>
+    <ellipse cx="120" cy="85" rx="122" ry="62"/>
+  </g>
+  <path fill="#dcfa97" d="M34 32q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14M208 95q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M195 11q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9M26 118q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/>
+  <g filter="url(#shadow)" transform="rotate(-7 120 85)">
+    <path d="M48 47q0-12 12-12h31l15 12h65q11 0 11 11v76q0 11-11 11H61q-13 0-13-13Z" fill="#63bf8a"/>
+    <rect x="64" y="27" width="101" height="94" rx="8" fill="#a8e6c8" transform="rotate(-7 115 74)"/>
+    <g transform="rotate(12 120 80)">
+      <rect x="72" y="16" width="99" height="105" rx="8" fill="#fcfffb"/>
+      <path d="M87 33h31m-31 12h56m-56 12h45" stroke="#94cdb2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 28v15m-7.5-7.5h15" stroke="#187955" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M49 134l8-58q2-10 13-10h115q13 0 11 13l-8 55q-2 12-13 12H61q-13 0-12-12Z" fill="#69b972"/>
+    <path d="M49 129l8-58q2-10 13-10h115q13 0 11 13l-8 55q-2 12-13 12H61q-13 0-12-12Z" fill="url(#cover)"/>
+    <path d="M69 69h38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <g transform="rotate(7 122 100)">
+      <path d="M122 128c-10-7-31-20-31-36a17 17 0 0 1 31-10 17 17 0 0 1 31 10c0 16-21 29-31 36Z" fill="url(#heart)"/>
+      <path d="M98 99h13l5-11 8 22 6-15 4 4h12" stroke="#efffc1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

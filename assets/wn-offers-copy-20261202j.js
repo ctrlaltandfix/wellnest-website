@@ -79,7 +79,7 @@
   const SWAPS = [
     ['#hb-how .hb-section-intro h2', 'Track. Understand.', 'Take Control.'],
     ['#hb-how .hb-section-intro p', 'Turn everyday health tracking into meaningful insights. Capture what matters, discover patterns in your health and feel more confident at every appointment.'],
-    ['#hb-conditions .hb-section-intro h2', 'Living with Chronic Health Conditions, Made Simpler.'],
+    ['#hb-conditions .hb-section-intro h2', 'Living with Chronic Health Conditions,', 'Made Simpler.'],
     ['#hb-conditions .hb-section-intro p', 'Understand your symptoms, recognise patterns and build a clearer picture of your chronic health conditions, one day at a time.'],
   ];
   const place = () => {

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 528" fill="none">
+  <defs>
+    <linearGradient id="violet" x2=".5" y2="1">
+      <stop stop-color="#c4a6ff"/><stop offset="1" stop-color="#7640bc"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".3" y2="1">
+      <stop stop-color="#ffdfa9"/><stop offset="1" stop-color="#fa8954"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".52" y2="1">
+      <stop stop-color="#9ee6ff"/><stop offset="1" stop-color="#3197d2"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".35" y2="1">
+      <stop stop-color="#93ecbe"/><stop offset="1" stop-color="#33b784"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#183a31" flood-opacity=".18"/>
+    </filter>
+    <g id="orbit">
+      <g transform="rotate(-19 96 66)" stroke="currentColor" opacity=".26">
+        <ellipse cx="96" cy="66" rx="87" ry="37"/>
+        <ellipse cx="96" cy="66" rx="98" ry="49"/>
+      </g>
+      <path fill="currentColor" d="M26 28q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M163 81q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M163 13q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7M32 94q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/>
+    </g>
+    <path id="heart" d="M96 111C78 99 42 73 42 48a29 29 0 0 1 54-15 29 29 0 0 1 54 15c0 25-36 51-54 63Z"/>
+    <path id="hand" d="M76 111Q64 106 59 94L43 70Q39 58 51 59L67 72 59 35Q58 23 70 25L81 58 76 19Q76 7 89 11L96 55 96 14Q100 3 109 13L111 56 116 26Q121 16 129 25L128 78Q128 100 117 110C110 118 84 118 76 111Z"/>
+    <path id="lung" d="M88 40q-3-16-15-7C53 49 43 80 43 99q0 16 16 11l22-8q9-3 9-15Z"/>
+    <path id="brain" d="M94 29c-2-18-27-17-30 2-11 0-20 10-17 23-10 8-10 26 1 32-3 12 7 22 20 21 6 12 26 10 26-4Z"/>
+  </defs>
+  <!-- Chronic pain -->
+  <use href="#orbit" color="#8251be"/>
+  <g transform="rotate(-8 96 66)" filter="url(#shadow)">
+    <use href="#heart" y="5" fill="#583099"/>
+    <use href="#heart" fill="url(#violet)"/>
+    <path d="M53 45q2-13 16-16" stroke="#efe8ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M57 65h18l9-19 14 37 11-28 7 10h17" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- CRPS -->
+  <g transform="translate(0 132)">
+    <use href="#orbit" color="#ba542c"/>
+    <g filter="url(#shadow)" transform="rotate(10 96 66)">
+      <use href="#hand" y="4" fill="#cb5b2c"/>
+      <use href="#hand" fill="url(#peach)" stroke="#e98244" stroke-width="1.5"/>
+      <circle cx="98" cy="80" r="20" fill="#fd6428" fill-opacity=".35" stroke="#fff0c8" stroke-width="2"/>
+      <circle cx="98" cy="80" r="12" fill="#ea532c" stroke="#fff0c8" stroke-width="3"/>
+      <circle cx="98" cy="80" r="4" fill="white"/>
+    </g>
+  </g>
+  <!-- Asthma -->
+  <g transform="translate(0 264)">
+    <use href="#orbit" color="#207cac"/>
+    <g filter="url(#shadow)">
+      <g id="left">
+        <use href="#lung" y="4" fill="#226f9d"/>
+        <use href="#lung" fill="url(#blue)"/>
+        <path d="M56 75q4-15 14-27" stroke="#c5f5ff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <use href="#left" transform="translate(192) scale(-1 1)"/>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M96 16v36L72 73m24-21 24 21" stroke="#155879" stroke-width="10"/>
+        <path d="M96 16v35L72 72m24-21 24 21" stroke="#edfcff" stroke-width="5"/>
+        <path d="M73 88l2-19-11 2m55 17-2-19 11 2" stroke="white" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+  <!-- Epilepsy -->
+  <g transform="translate(0 396)">
+    <use href="#orbit" color="#1e8662"/>
+    <g filter="url(#shadow)">
+      <g id="half">
+        <use href="#brain" y="4" fill="#136b50"/>
+        <use href="#brain" fill="url(#mint)" stroke="#238d66" stroke-width="2"/>
+        <path d="M64 31q-1 11 10 13M47 54q18-5 19 12m-18 20q6-9 16-6m4 27q-4-15 10-15" stroke="#228861" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <use href="#half" transform="translate(192) scale(-1 1)"/>
+      <path d="M104 34 77 71h17l-5 27 29-41h-18Z" fill="#ebff90" stroke="#12583f" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
