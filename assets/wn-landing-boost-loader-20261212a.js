@@ -40,7 +40,7 @@
   const loadCard = () => {
     if (card || !onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
     card = true;
-    import('./wn-landing-cards-20261212b.js?v=tour2').catch(() => { card = false; });
+    import('./wn-landing-cards-20261212b.js?v=tour3').catch(() => { card = false; });
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();
@@ -50,7 +50,7 @@
     if (!link || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const tour = document.getElementById('wn-tour-card');
-    if (!tour?.shadowRoot?.querySelector('.tour')) return;
+    if (!tour?.dataset.tourReady) return;
     event.preventDefault();
     link.focus({ preventScroll: true });
     tour.dispatchEvent(new Event('wn-pain-tour'));
