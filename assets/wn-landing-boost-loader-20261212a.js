@@ -44,6 +44,20 @@
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();
+  // Reuse the tour card's own controls so the hero opens the same dialog.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('#homebeta a.hb-hero-demo-link');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const tour = document.getElementById('wn-tour-card')?.shadowRoot;
+    const pain = tour?.querySelector('[role="tab"][id$="-tab-chronic-pain"]');
+    const expand = tour?.querySelector('button.tour-expand');
+    if (!pain || !expand) return;
+    event.preventDefault();
+    link.focus({ preventScroll: true });
+    pain.click();
+    expand.click();
+  });
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
     script.src = url(JS);
