@@ -231,19 +231,19 @@
      "file": "index.html",
      "count": 1,
      "before": " Try interactive preview without signup ",
-     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace. No sign-up needed.</span>"
+     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
     },
     {
      "file": "404.html",
      "count": 1,
      "before": " Try interactive preview without signup ",
-     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace. No sign-up needed.</span>"
+     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": "` Try interactive preview without signup `",
-     "after": "(0,R.jsxs)(\"span\",{style:{whiteSpace:\"normal\",textAlign:\"left\"},children:[\"Take a look \",(0,R.jsx)(\"em\",{style:{fontStyle:\"italic\"},children:\"inside.\"}),\" Explore WellNest at your own pace. No sign-up needed.\"]})"
+     "after": "(0,R.jsxs)(\"span\",{style:{whiteSpace:\"normal\",textAlign:\"left\"},children:[\"Take a look \",(0,R.jsx)(\"em\",{style:{fontStyle:\"italic\"},children:\"inside.\"}),\" Explore WellNest at your own pace.\"]})"
     },
     {
      "file": "assets/wn-landing-boost-20261211.css",
