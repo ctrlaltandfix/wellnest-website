@@ -14,7 +14,7 @@
     9: true,
   };
 
-  const SIGNUP = '/wellnest-website/signup';
+  const SIGNUP = '/wellnest-website/login?mode=signup&from_url=%2Fdashboard&free=1';
   const clean = (p) => (p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/');
   const path = () => clean(location.pathname);
 
@@ -33,6 +33,7 @@
 </div>
 <a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Start free <span aria-hidden="true">→</span></a>`;
     box.querySelector('a').addEventListener('click', () => {
+      try { localStorage.removeItem('wn_pending_plan'); localStorage.removeItem('wn_pending_plan_at'); } catch {}
       if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });
     });
     grid.before(box);
