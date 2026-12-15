@@ -45,6 +45,7 @@ html #homebeta #hb-main::before, html #homebeta #hb-main::after,
 #homebeta #hb-main .hb-hero::after { display: none !important; }
 /* Use the shared site header's width, typography and lime sign-up pill.
    The homepage alone supplies an extra arrow in the button. */
+#root #homebeta .hb-header .hb-brand { column-gap: 2px !important; }
 #root #homebeta .hb-header .hb-nav-cta svg { display: none !important; }
 #homebeta #hb-main {
   position: relative; width: 100%; margin: 0; overflow: hidden;
