@@ -1,5 +1,5 @@
 /* Vertical separation only. Each card keeps its own padding and column gap. */
-#homebeta { --wn-row-space: clamp(24px, 3vw, 40px); }
+#homebeta { --wn-row-space: clamp(36px, 4.5vw, 60px); }
 
 #root #homebeta #hb-features .hb-intro-grid {
   margin-bottom: var(--wn-row-space) !important;
