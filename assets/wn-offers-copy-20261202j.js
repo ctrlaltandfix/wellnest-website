@@ -77,13 +77,13 @@
 // script's element and show the new wording in a copy placed straight after it.
 (() => {
   const SWAPS = [
-    ['#hb-how .hb-section-intro h2', 'Track. Understand. Take Control.'],
+    ['#hb-how .hb-section-intro h2', 'Track. Understand.', 'Take Control.'],
     ['#hb-how .hb-section-intro p', 'Turn everyday health tracking into meaningful insights. Capture what matters, discover patterns in your health and feel more confident at every appointment.'],
     ['#hb-conditions .hb-section-intro h2', 'Living with Chronic Health Conditions, Made Simpler.'],
     ['#hb-conditions .hb-section-intro p', 'Understand your symptoms, recognise patterns and build a clearer picture of your chronic health conditions, one day at a time.'],
   ];
   const place = () => {
-    for (const [sel, text] of SWAPS) {
+    for (const [sel, text, emphasis] of SWAPS) {
       const orig = [...document.querySelectorAll(sel)].find((el) => !el.classList.contains('wn-swap'));
       if (!orig) continue;
       if (!orig.hidden) orig.hidden = true;
@@ -92,6 +92,11 @@
       const copy = document.createElement(orig.tagName);
       copy.className = (orig.className + ' wn-swap').trim();
       copy.textContent = text;
+      if (emphasis) {
+        const accent = document.createElement('em');
+        accent.textContent = emphasis;
+        copy.append(' ', accent);
+      }
       orig.after(copy);
     }
   };

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 144" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".4" y2="1">
+      <stop stop-color="#faffda"/><stop offset="1" stop-color="#b5ec63"/>
+    </linearGradient>
+    <linearGradient id="dial" x2=".6" y2="1">
+      <stop stop-color="#267a5c"/><stop offset="1" stop-color="#0e4034"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#dcfa97" opacity=".32" transform="rotate(-18 112 72)">
+    <ellipse cx="112" cy="72" rx="106" ry="46"/>
+    <ellipse cx="112" cy="72" rx="115" ry="56"/>
+  </g>
+  <path fill="#dcfa97" d="M38 26q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14M187 82q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M180 13q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8"/>
+  <circle cx="112" cy="78" r="60" fill="#072f25"/>
+  <circle cx="112" cy="75" r="59" fill="#58b384"/>
+  <circle cx="112" cy="69" r="59" fill="url(#rim)"/>
+  <circle cx="112" cy="69" r="49" fill="url(#dial)" stroke="#fff" stroke-width="2"/>
+  <g stroke="#c5ebce" stroke-width="3" stroke-linecap="round">
+    <path d="M112 26v7m0 72v7M69 69h7m72 0h7M82 39l4 4m52 52 4 4"/>
+    <circle cx="112" cy="69" r="41" stroke-dasharray="1 7" stroke-width="1.5" opacity=".55"/>
+  </g>
+  <g transform="rotate(45 112 69)" stroke-linejoin="round">
+    <path fill="#fff" d="M112 119 99 69h26Z"/>
+    <path fill="#b4e6cc" d="M112 119V69h13Z"/>
+    <path fill="#ddff92" d="M112 19 99 69h26Z"/>
+    <path fill="#a7dc52" d="M112 19v50h13Z"/>
+    <circle cx="112" cy="69" r="9" fill="#124737" stroke="#fff" stroke-width="4"/>
+  </g>
+  <path stroke="white" stroke-width="4" stroke-linecap="round" d="M62 52q6-17 22-28"/>
+</svg>
