@@ -12766,7 +12766,7 @@ function e2({ onClose: n, active: r, setActive: o, overview }) {
         : p.jsxs(p.Fragment, { children: [
             p.jsx("button", { className: "tour-dismiss", type: "button", autoFocus: true,
               "aria-label": "Close product tour", onClick: n, children: p.jsx(sg, {"aria-hidden":true}) }),
-            p.jsx(fg, { active: r, setActive: o, paused: true, onExpand: () => setExpanded(true) })
+            p.jsx(fg, { active: r, setActive: o, onExpand: () => setExpanded(true) })
           ] })
     }
   );
