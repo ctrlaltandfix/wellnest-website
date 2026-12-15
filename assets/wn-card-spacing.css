@@ -1,0 +1,29 @@
+/* Vertical separation only. Each card keeps its own padding and column gap. */
+#homebeta { --wn-row-space: clamp(24px, 3vw, 40px); }
+
+#root #homebeta #hb-features .hb-intro-grid {
+  margin-bottom: var(--wn-row-space) !important;
+}
+#root #homebeta #hb-features .hb-bento,
+#root #homebeta #hb-how .hb-how-grid,
+#root #homebeta #hb-conditions .hb-condition-grid,
+#root #homebeta #wn-pricing .wn-price-grid,
+#root #homebeta #hb-privacy .hb-privacy-grid,
+#root #homebeta #wn-visit-offers,
+#root #homebeta .hb-questions .hb-questions-layout {
+  row-gap: var(--wn-row-space);
+}
+
+#root #homebeta .hb-product-tour:has(+ .hb-night-section > #wn-appointment-card) {
+  padding-bottom: var(--wn-row-space);
+}
+#root #homebeta #wn-founder { padding-block: var(--wn-row-space); }
+#root #homebeta #hb-how .hb-how-banner { margin-bottom: max(36px, var(--wn-row-space)); }
+#root #homebeta #hb-how .hb-how-grid { margin-top: var(--wn-row-space); }
+html body #root #homebeta #hb-conditions.hb-section { padding-block: var(--wn-row-space); }
+#root #homebeta #hb-conditions .hb-condition-header,
+#root #homebeta #hb-privacy .hb-privacy-header { margin-bottom: var(--wn-row-space); }
+#root #homebeta #wn-pricing { padding-bottom: var(--wn-row-space); }
+html body #root #homebeta :is(#hb-privacy,#hb-ember,#wn-kit) { padding-bottom: var(--wn-row-space); }
+#root #homebeta #wn-visit-offers { margin-bottom: var(--wn-row-space) !important; }
+#root #homebeta #wn-ribbon.wn-ribbon-section { padding-bottom: var(--wn-row-space) !important; }
