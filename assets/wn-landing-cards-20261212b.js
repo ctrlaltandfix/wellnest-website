@@ -12804,9 +12804,12 @@ const n2 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
 `, render: host => p.jsx(t2, {host}) },
   { selector: ".cp-page[data-tracker] .tracker-preview", id: "wn-tracker-tour", css: n2 + `
 ` + r2 + `
-.wn-cc-root>.tour{width:100%;min-width:0;grid-template-areas:"intro screen" "player screen";grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:12px;padding:12px;border-radius:20px}
+.wn-cc-root>.tour{width:100%;min-width:0;grid-template-areas:"intro screen" "player screen" "tabs tabs";grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;gap:12px;padding:12px;border-radius:20px}
 .wn-cc-root .tour-art{display:none}
-.wn-cc-root .tour-tabs{display:none}
+.wn-cc-root .tour-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-self:stretch}
+.wn-cc-root .tour-tabs button{min-width:0;min-height:36px;padding:0 6px;gap:4px;font-size:clamp(10px,1.8cqw,12px);white-space:nowrap}
+.wn-cc-root .tour-tabs button:last-child{grid-column:auto}
+.wn-cc-root .tour-tabs svg{width:15px;height:15px}
 .wn-cc-root .tour-player{padding:14px;border-radius:16px}
 .wn-cc-root .tour-title{gap:6px}
 .wn-cc-root .tour-title svg{width:20px;height:20px}
@@ -12826,7 +12829,7 @@ const n2 = '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@la
 .wn-cc-root .tour-dialog .tour{width:min(94vw,1646px);min-width:0}
 .wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)}
 @media(max-width:960px){.wn-cc-root .tour-dialog .tour-main{grid-template-columns:minmax(0,1fr)}}
-@container (max-width:480px){.wn-cc-root>.tour{grid-template-areas:"intro" "player" "screen";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(240px,auto)}.wn-cc-root .tour-view{min-height:280px}}`, render: () => p.jsx(trackerTourSlot, {}) }
+@container (max-width:480px){.wn-cc-root>.tour{grid-template-areas:"intro" "player" "screen" "tabs";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(240px,auto) auto}.wn-cc-root .tour-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.wn-cc-root .tour-tabs button:last-child{grid-column:1/-1}.wn-cc-root .tour-view{min-height:280px}}`, render: () => p.jsx(trackerTourSlot, {}) }
 ];
 function trackerTourSlot(){const [n,r]=R.useState(0),[o,a]=R.useState(false);return o?p.jsx(e2,{active:n,setActive:r,overview:true,onClose:()=>a(false)}):p.jsx(fg,{active:n,setActive:r,onExpand:()=>a(true)})}
 function l2(n) {
