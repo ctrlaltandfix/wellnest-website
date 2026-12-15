@@ -40,23 +40,20 @@
   const loadCard = () => {
     if (card || !onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
     card = true;
-    import('./wn-landing-cards-20261212b.js').catch(() => { card = false; });
+    import('./wn-landing-cards-20261212b.js?v=tour2').catch(() => { card = false; });
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();
-  // Reuse the tour card's own controls so the hero opens the same dialog.
+  // Open the full card from the hero. Keep the diary URL as a fallback.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('#homebeta a.hb-hero-demo-link');
     if (!link || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const tour = document.getElementById('wn-tour-card')?.shadowRoot;
-    const pain = tour?.querySelector('[role="tab"][id$="-tab-chronic-pain"]');
-    const expand = tour?.querySelector('button.tour-expand');
-    if (!pain || !expand) return;
+    const tour = document.getElementById('wn-tour-card');
+    if (!tour?.shadowRoot?.querySelector('.tour')) return;
     event.preventDefault();
     link.focus({ preventScroll: true });
-    pain.click();
-    expand.click();
+    tour.dispatchEvent(new Event('wn-pain-tour'));
   });
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
