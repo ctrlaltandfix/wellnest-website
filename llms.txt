@@ -73,7 +73,7 @@ The HTML links below provide the complete public page content without running Ja
 
 ## Pricing & availability
 
-- Pricing (30 days of Premium free, no card; then free logging or optional Premium, prices in AUD): https://wellnest.services/pricing
+- Pricing (30 days of Premium free with no card; then free logging or optional Premium; check the page for current plan terms): https://wellnest.services/pricing
 - Privacy policy: https://wellnest.services/privacypolicy
 - iOS app on the App Store (Australia): https://apps.apple.com/au/app/wellnest/id6759418128
 
@@ -84,7 +84,7 @@ WellNest is built in Australia by CTRL ALT and FIX.
 - What it is: a personal chronic health tracker (web app and iPhone app) for people living with long-term conditions.
 - Built for: chronic pain, CRPS (Complex Regional Pain Syndrome), fibromyalgia, asthma and epilepsy. Also useful for carers and for preparing for GP and specialist appointments.
 - Made in: Australia, by founder Chris Greenfield, who lives with chronic illness (ABN 54 632 545 705).
-- Price: WellNest Premium is AU$4.99 per month or AU$44.99 per year, with 30 days of Premium free for new web accounts, no card needed. Logging stays free afterwards; Premium is optional. Free browser tools and guides need no sign-up.
+- Price: New web accounts receive 30 days of Premium with no card needed. Logging stays free afterwards; Premium is optional. See the pricing page for current plan terms. Free browser tools and guides need no sign-up.
 - Platforms: web browser and iPhone (App Store). There is no Android app yet.
 - Privacy: users' health data is never sold, and users can export or delete their data at any time.
 - Coming soon: Ember, an AI assistant that will answer questions about a user's own logs, highlight possible patterns and prepare appointment summaries. Ember is designed to support users and their care team, not to diagnose.
@@ -103,7 +103,7 @@ WellNest is built in Australia by CTRL ALT and FIX.
 
 ## Frequently asked questions
 
-- Is WellNest free? New web accounts receive 30 days of Premium free with no card needed, then free logging or optional Premium at AU$4.99/month or AU$44.99/year. The free tools directory, medication-list maker, appointment summary maker, interactive report preview and pain scale need no sign-up.
+- Is WellNest free? New web accounts receive 30 days of Premium free with no card needed, then free logging or optional Premium; see the pricing page for current plan terms. The free tools directory, medication-list maker, appointment summary maker, interactive report preview and pain scale need no sign-up.
 - Is WellNest available on Android? Not yet. It works in a web browser and on iPhone.
 - Can I share my records with my doctor? Yes. WellNest exports PDF reports, and the user chooses what to share.
 - Does WellNest diagnose conditions or give medical advice? No. It is a record-keeping tool, not a medical device or emergency service. In an emergency in Australia call 000.

@@ -43,6 +43,51 @@ test('signup and price links keep their own destinations on search landing pages
   assert.ok(home.includes('<a href="/pricing">Pricing</a>'));
 });
 
+test('comparison summaries, source note and AI facts stay aligned in generated output', () => {
+  const oldPreviewAside = 'No account or payment card for the preview. The full app is free for 30 days with no card needed; after that, logging stays free and Premium is AU$4.99/month or AU$44.99/year.';
+  const currentPreviewAside = 'No account or payment card for the preview. The full app is free for 30 days with no card needed; after that, logging stays free and Premium is optional; see the pricing page for current terms.';
+  const oldPriceCopy = 'Optional Premium costs AU$4.99/month or AU$44.99/year.';
+  const oldPreviewPriceCopy = 'Premium is AU$4.99/month or AU$44.99/year.';
+  const comparison = built('best-chronic-illness-tracker-apps.html');
+  assert.equal(comparison, built('best-chronic-illness-tracker-apps/index.html'));
+  assert.equal(read('best-chronic-illness-tracker-apps.html').split(oldPreviewAside).length - 1, 1);
+  assert.equal(read('assets/index-calendar-20261117-wn3.js').split(oldPreviewAside).length - 1, 1);
+  assert.equal(comparison.split(currentPreviewAside).length - 1, 1);
+  assert.equal(read('best-chronic-illness-tracker-apps.html').split(oldPriceCopy).length - 1, 2);
+  assert.equal(read('assets/index-calendar-20261117-wn3.js').split(oldPriceCopy).length - 1, 1);
+  const rows = [...comparison.matchAll(/<tr><td>([^<]+)<\/td>/g)].map(([, name]) => name);
+  assert.deepEqual(rows, [
+    'WellNest', 'Visible', 'Human Health', 'Chronic Insights', 'Flaredown',
+    'Bearable', 'Guava', 'Rox', 'Manage My Pain', 'CareClinic',
+  ]);
+  assert.ok(comparison.includes("Human Health's official product page describes a free chronic-illness symptom tracker."));
+  assert.ok(comparison.includes("Bearable's official page describes symptom and mood tracking, reports, and correlations or patterns across tracked information."));
+  assert.ok(comparison.includes('reviewed 16 December 2026'));
+  assert.ok(comparison.includes('not independent product testing'));
+  assert.ok(comparison.includes('Other competitor feature, plan, export and platform details retain earlier review dates'));
+  assert.ok(comparison.includes('This comparison is published by WellNest, which is included.'));
+  assert.ok(comparison.includes('href="https://www.human.health/"'));
+  assert.ok(comparison.includes('href="https://bearable.app/"'));
+  assert.ok(comparison.includes('Premium is optional; see the pricing page for current terms.'));
+  assert.doesNotMatch(comparison, /AU\$4\.99\/month|AU\$44\.99\/year/);
+
+  const guide = built('chronic-health-tracker-guide.html');
+  assert.ok(guide.includes('href="/best-chronic-illness-tracker-apps#tracker-comparison"'));
+  const app = built('assets/index-calendar-20261117-wn3.js');
+  assert.ok(app.includes("Bearable's official page describes symptom and mood tracking"));
+  assert.ok(app.includes('Free symptom tracking for chronic illness'));
+  assert.equal(app.split(currentPreviewAside).length - 1, 1);
+  assert.equal(app.split(oldPreviewAside).length - 1, 0);
+  assert.equal(app.split(oldPriceCopy).length - 1, 0);
+  assert.equal(app.split(oldPreviewPriceCopy).length - 1, 1);
+  assert.ok(app.includes('Your chosen tracker opens after signup. You get every Premium feature free for 30 days, with no card needed. After that, logging stays free and Premium is AU$4.99/month or AU$44.99/year.'));
+
+  const llms = read('llms.txt') + read('llms-full.txt');
+  assert.doesNotMatch(llms, /A?U?\$4\.99|A?U?\$44\.99/);
+  assert.ok(llms.includes('30 days of Premium'));
+  assert.ok(read('llms-full.txt').includes('checkout may start billing immediately'));
+});
+
 test('weekly printable, report preview and signup survive hydration', () => {
   const app = built('assets/index-calendar-20261117-wn3.js');
   assert.ok(app.includes('function xv(e,t){return`/signup`}'));
