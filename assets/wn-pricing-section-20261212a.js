@@ -271,21 +271,34 @@
 #wn-pricing .wn-plan-comparison thead th { color: #155c43; font-weight: 800; }
 #wn-pricing .wn-plan-comparison tbody th { width: 22%; color: #103b30; font-weight: 750; }
 #wn-pricing .wn-plan-comparison tbody td { color: #34584a; }
-#wn-pricing .wn-start-clarity {
-  max-width: 620px;
-  margin: 16px 0 0;
-  padding: 14px 16px;
-  border: 1px solid #d8fa8d55;
-  border-radius: 16px;
-  background: #0a2420e8;
-  color: #e3f5e6;
-  font-size: 15px;
-  line-height: 1.55;
+#homebeta #wn-start-clarity {
+  max-width: 38rem;
+  margin-block-start: .5rem;
+  color: #edf8ed;
 }
-#wn-pricing .wn-start-clarity p { margin: 0; }
-#wn-pricing .wn-start-clarity p + p { margin-top: 8px; }
-#wn-pricing .wn-start-clarity a { color: #e3ffa5; font-weight: 700; text-underline-offset: 3px; }
-#wn-pricing .wn-start-clarity-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px !important; }
+#wn-start-clarity > summary {
+  display: list-item;
+  width: fit-content;
+  cursor: pointer;
+  padding-block: .35rem;
+  color: #e3ffa5;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#wn-start-clarity summary:focus-visible,
+#wn-start-clarity a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#wn-start-clarity .wn-start-body {
+  margin-block-start: .35rem;
+  padding: .85rem 1rem;
+  border: 1px solid #d8fa8d55;
+  border-radius: 14px;
+  background: #0a2420;
+}
+#homebeta #wn-start-clarity p { margin: 0; color: inherit; font-size: .95rem; line-height: 1.5; }
+#homebeta #wn-start-clarity p + p { margin-block-start: .6rem; }
+#wn-start-clarity a { color: #e3ffa5; text-decoration: underline; text-underline-offset: 3px; }
+#wn-start-clarity .wn-start-clarity-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 #wn-pricing .wn-sample-explainer { max-width: 42rem; margin-top: 10px !important; color: #34584a; font-size: 14px; line-height: 1.5; }
 @media (max-width: 1024px) {
   #homebeta #wn-pricing > .hb-container { width: calc(100% - 24px) !important; }
@@ -424,11 +437,11 @@
     if (!onLanding()) return;
     const heroActions = document.querySelector('#homebeta .hb-hero-ctas');
     if (heroActions && !document.getElementById('wn-start-clarity')) {
-      const notice = document.createElement('aside');
+      const notice = document.createElement('details');
       notice.id = 'wn-start-clarity';
       notice.className = 'wn-start-clarity';
-      notice.setAttribute('aria-label', 'Free start, privacy and examples');
-      notice.innerHTML = `<p><strong>30 days of Premium are included. No card at sign-up.</strong> After day 30, your account stays Free unless you subscribe.</p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p>`;
+      notice.innerHTML = `<summary>Free trial, privacy &amp; examples</summary>
+        <div class="wn-start-body"><p><strong>30 days of Premium are included. No card at sign-up.</strong> After day 30, your account stays Free unless you subscribe.</p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p></div>`;
       heroActions.after(notice);
     }
     if (!document.getElementById('wn-pricing-style')) {
