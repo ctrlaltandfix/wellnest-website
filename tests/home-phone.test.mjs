@@ -1,0 +1,86 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+
+const home = readFileSync('index.html', 'utf8');
+const pricing = readFileSync('assets/wn-pricing-section-20261212a.js', 'utf8');
+const css = 'wn-home-phone-20261216.css';
+test('phone rules stay on the homepage and are limited to small screens', () => {
+  assert.ok(home.includes(css));
+  const rules = readFileSync('assets/' + css, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0;
+  for (const line of rules.split('\n').map(s => s.trim()).filter(Boolean)) {
+    if (!depth) {
+      const query = line.match(/^@media screen and \(max-width: (\d+)px\) \{$/);
+      assert.ok(query && Number(query[1]) <= 700, line);
+    }
+    depth += line.split('{').length - line.split('}').length;
+  }
+  assert.equal(depth, 0);
+});
+
+// Render the checked-in hero and the actual plan table without loading app
+// scripts, analytics or account data. The Ubuntu CI image includes Chrome.
+const browser = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(p => existsSync(p));
+test('mobile homepage fits narrow phones and leaves desktop navigation intact', { skip: !browser }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'wn-layout-'));
+  try {
+    const links = Array.from(home.matchAll(/<link rel="stylesheet"[^>]*href="\/wellnest-website\/(assets\/[^"?]+\.css)/g),
+      ([,path]) => '<link rel="stylesheet" href="' + pathToFileURL(path).href + '">').join('');
+    const hero = home.slice(home.indexOf('<div class="hb-dark-surface">'), home.indexOf('</main></div>') + 13);
+    const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
+    const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1];
+    const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
+      '<div id="root"><div id="homebeta" class="hb-site">' + hero +
+      '<section id="wn-pricing"><div class="hb-container">' + table + '</div></section></div></div>';
+    const file = join(dir, 'test.html');
+    writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
+      const results = [];
+      for (const width of [320, 375, 390, 430, 441, 560, 700, 1280]) {
+        const frame = document.createElement('iframe');
+        frame.width = width;
+        frame.height = 3500;
+        frame.srcdoc = ${JSON.stringify(fixture).replaceAll('<', '\\u003c')};
+        document.body.append(frame);
+      }
+      window.onload = async () => {
+        for (const frame of document.querySelectorAll('iframe')) {
+          const doc = frame.contentDocument, width = Number(frame.width);
+          await doc.fonts.ready;
+          const get = sel => doc.querySelector(sel);
+          const check = (ok, name) => { if (!ok) results.push(width + ' ' + name); };
+          const menu = get('.hb-menu-toggle');
+          if (width > 700) {
+            check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
+            check(get('.hb-hero-copy').getBoundingClientRect().right <= get('.hb-fc-stage').getBoundingClientRect().left, 'desktop hero');
+            continue;
+          }
+          check(get('.hb-hero-demo-link').offsetHeight >= 44, 'preview link');
+          check(menu.offsetWidth >= 44 && !get('.hb-nav-links').offsetWidth, 'collapsed menu');
+          get('.hb-nav-links').classList.add('hb-nav-open');
+          check(get('.hb-nav-links').offsetHeight > 0, 'expanded menu');
+          check(get('.hb-nav-signin').offsetHeight >= 44, 'sign in');
+          for (const sel of ['.hb-nav', '.hb-hero-copy', '.hb-fc-tabs', '.hb-fc-panels', '.wn-plan-comparison-scroll', '.hb-hero-primary-actions']) {
+            const node = get(sel);
+            check(node.scrollWidth <= node.clientWidth + 1, sel + ' overflow ' + node.scrollWidth + '/' + node.clientWidth);
+          }
+          for (const el of doc.querySelectorAll('.hb-hero-primary-actions a,.hb-fc-tab')) {
+            check(el.offsetHeight >= 44 && el.scrollWidth <= el.clientWidth + 1, el.textContent.trim() + ' target');
+          }
+          check(get('.hb-fc-stage').getBoundingClientRect().top >= get('.hb-hero-copy').getBoundingClientRect().bottom, 'stacked preview');
+        }
+        document.body.textContent = results.length ? results.join(' | ') : 'layout passed';
+      };
+    </script>`);
+    const result = execFileSync(browser, ['--headless', '--disable-gpu', '--no-first-run',
+      '--user-data-dir=' + join(dir, 'profile'), '--virtual-time-budget=5000', '--dump-dom',
+      pathToFileURL(file).href], { encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'pipe'] });
+    assert.equal(result.match(/<body>([\s\S]*?)<\/body>/)?.[1]?.slice(0, 1000), 'layout passed');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

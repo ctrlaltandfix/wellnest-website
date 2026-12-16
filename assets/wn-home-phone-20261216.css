@@ -1,0 +1,243 @@
+/* Homepage only. Keep the shared header, dashboard and desktop styles intact. */
+@media screen and (max-width: 700px) {
+  #root #homebeta {
+    --wn-row-space: clamp(16px, 4.5vw, 24px);
+    --phone-inset: clamp(16px, 4.6vw, 24px);
+  }
+
+  /* Use the existing React menu, including Escape and outside-tap dismissal. */
+  #root #homebeta .hb-header .hb-nav {
+    width: calc(100% - 28px);
+    min-height: 68px;
+    gap: 8px;
+    position: relative;
+  }
+  #root #homebeta .hb-header .hb-brand { font-size: clamp(21px, 5.8vw, 26px) !important; }
+  #root #homebeta .hb-header .hb-nav-actions { gap: 12px; }
+  #root #homebeta .hb-header .hb-nav-signin { align-items: center; min-height: 44px; }
+  #root #homebeta .hb-header .hb-nav-signin::after { content: none; }
+  #root #homebeta .hb-header .hb-menu-toggle {
+    display: grid !important;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #16463533;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--wn-ink);
+  }
+  #root #homebeta .hb-menu-toggle[aria-expanded="true"] { background: var(--wn-lime); }
+  #root #homebeta .hb-header .hb-nav-links.hb-nav-open {
+    display: flex !important;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 16px;
+    background: #f9fff6;
+    border: 1px solid #16463526;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px #092c2433;
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+  #root #homebeta .hb-header .hb-nav-links a {
+    min-height: 48px;
+    padding: 10px 4px;
+    border: 0;
+  }
+  #root #homebeta .hb-header .hb-nav-links a + a { border-top: 1px solid #1646351a; }
+  #root #homebeta .hb-header .hb-nav-links .hb-mobile-signin { display: none; }
+  #root #homebeta :is(#hb-features, #hb-how, #hb-conditions, #wn-pricing, #wn-ribbon) {
+    scroll-margin-top: 80px;
+  }
+
+  /* Give the report and the introduction the same inset inside the landscape. */
+  #root #homebeta .hb-dark-surface { padding-top: 78px !important; }
+  #root #homebeta #hb-main .hb-hero.hb-container {
+    --hero-pad: clamp(22px, 6vw, 32px);
+    width: min(580px, 100% - 24px - 2 * var(--phone-inset)) !important;
+    row-gap: 16px;
+  }
+  #root #homebeta #hb-main .hb-hero-eyebrow {
+    font-size: clamp(10px, 2.7vw, 12px);
+    letter-spacing: .065em;
+    gap: 8px;
+    text-wrap: balance;
+  }
+  #root #homebeta #hb-main .hb-pulse { flex: none; width: 24px; }
+  #root #homebeta #hb-main .hb-hero-copy h1 {
+    margin: 14px 0 21px;
+    font-size: clamp(32px, 10vw, 56px) !important;
+  }
+  html body #root #homebeta #hb-main .hb-hero-lead {
+    line-height: 1.45 !important;
+    margin-bottom: 18px;
+  }
+  #root #homebeta #hb-main .hb-hero-ctas { gap: 10px; align-items: stretch; }
+  #root #homebeta #hb-main .hb-hero-primary-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 9px;
+  }
+  #root #homebeta #hb-main .hb-hero-primary-actions .hb-button {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 8px;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 15px;
+  }
+  #root #homebeta #hb-main .hb-hero-risk { gap: 6px 12px; justify-content: center; }
+  #root #homebeta #hb-main .hb-hero-risk span { white-space: normal; }
+  #root #homebeta #hb-main .hb-hero-price { margin: -4px 0 0; text-align: center; }
+  #root #homebeta #hb-main .hb-hero-demo-link {
+    width: 100%;
+    margin: 4px 0 0;
+    border-radius: 16px;
+    font-size: 14px;
+    background: #ffffff10;
+    border-color: #eeffe74d;
+  }
+  /* The whole preview is already a tap target. Remove the legacy hit area
+     that extended over the price and disclosure links. */
+  #root #homebeta #hb-main .hb-hero-demo-link::after { content: none; }
+  #root #homebeta #hb-main .hb-hero-demo-link span { min-width: 0; text-wrap: pretty; }
+  #root #homebeta #wn-start-clarity { margin-top: 2px; }
+  #root #homebeta #wn-start-clarity summary {
+    margin-inline: auto;
+    padding-block: 12px;
+    min-height: 44px;
+    text-align: center;
+  }
+  #root #homebeta #wn-start-clarity .wn-start-clarity-links { gap: 0 16px; }
+  #root #homebeta #wn-start-clarity .wn-start-clarity-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Keep all five choices visible without a horizontal swipe. */
+  #root #homebeta #hb-main .hb-fc { padding: clamp(12px, 3.6vw, 20px); }
+  #root #homebeta #hb-main .hb-fc .hb-fc-tabs {
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  #root #homebeta #hb-main .hb-fc .hb-fc-tab {
+    min-height: 44px;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #root #homebeta #hb-main .hb-fc-panel::before { right: 0; width: 23%; }
+  #root #homebeta #hb-main .hb-fc-playback {
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 10px;
+  }
+  #root #homebeta #hb-main .hb-fc-note { margin-top: 8px; }
+  #root #homebeta #hb-main .hb-fc-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  #root #homebeta #hb-main .hb-hero-trust {
+    margin-top: var(--hero-pad);
+    gap: 12px;
+    padding: 20px 0;
+  }
+  #root #homebeta #hb-main .hb-hero-trust li { line-height: 1.3; gap: 10px; }
+  #root #homebeta #hb-main .hb-hero-trust li svg { width: 20px; height: 20px; }
+
+  /* Keep related cards close together, with more space between sections. */
+  #root #homebeta #hb-how .hb-how-banner { margin-bottom: var(--wn-row-space); }
+  html body #root #homebeta #hb-how.hb-section { padding-bottom: 0; }
+  #root #homebeta :is(.hb-condition-grid,.hb-how-grid,.hb-privacy-grid) > * { min-width: 0; }
+  #root #homebeta #wn-kit .wn-kit-row input { font-size: 16px; min-width: 0; }
+  #root #homebeta #wn-pricing .wn-price-toggle button { min-height: 44px; white-space: normal; }
+  #root #homebeta .hb-footer .hb-footer-links { gap: 18px 14px !important; }
+  #root #homebeta .hb-footer-links > div { gap: 2px !important; }
+  #root #homebeta .hb-footer-links :is(a,summary) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+  #root #homebeta .hb-footer { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
+  body:has(#homebeta) .wn-mobile-trial { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  body:has(#homebeta) .wn-mobile-trial a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body:has(#homebeta) .wn-chat { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  body:has(#homebeta .hb-sticky-cta.is-on):has(.wn-mobile-trial) .wn-chat { transform: translateY(-84px); }
+}
+
+@media screen and (max-width: 560px) {
+  /* Keep each row heading over the two plans. Retain the original column
+     headers for assistive technology and label each visible pair. */
+  #root #homebeta #wn-pricing .wn-plan-comparison { padding: 16px; }
+  #root #homebeta #wn-pricing .wn-plan-comparison thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #root #homebeta #wn-pricing .wn-plan-comparison :is(table,tbody) { display: block; width: 100%; }
+  #root #homebeta #wn-pricing .wn-plan-comparison tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    padding-top: 12px;
+  }
+  #root #homebeta #wn-pricing .wn-plan-comparison :is(th,td) {
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  #root #homebeta #wn-pricing .wn-plan-comparison tbody th {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
+    background: #e3f2df;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+  #root #homebeta #wn-pricing .wn-plan-comparison td::before {
+    display: block;
+    font-weight: 750;
+    color: #135740;
+    margin-bottom: 3px;
+  }
+  #root #homebeta #wn-pricing .wn-plan-comparison td:first-of-type::before { content: "Free"; content: "Free" / ""; }
+  #root #homebeta #wn-pricing .wn-plan-comparison td:last-of-type::before { content: "Premium"; content: "Premium" / ""; }
+}
+
+@media screen and (max-width: 440px) {
+  #root #homebeta #hb-main .hb-fc .hb-fc-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-radius: 18px;
+  }
+  #root #homebeta #hb-main .hb-fc .hb-fc-tab { grid-column: span 2; border-radius: 14px; }
+  #root #homebeta #hb-main .hb-fc .hb-fc-tab:nth-last-child(-n+2) { grid-column: span 3; }
+  /* The same sign-up link is already prominent in the first screen. */
+  #root #homebeta .hb-header .hb-nav-cta { display: none !important; }
+}
+@media screen and (max-width: 389px) {
+  #root #homebeta #hb-main .hb-hero-primary-actions { grid-template-columns: minmax(0, 1fr); }
+  #root #homebeta #hb-main .hb-hero-risk { font-size: 12.5px; gap: 5px 8px; }
+  #root #homebeta #hb-main .hb-fc .hb-fc-tab { font-size: 13px; }
+}

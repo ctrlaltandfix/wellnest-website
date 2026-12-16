@@ -30,7 +30,8 @@
     'wn-conditions.css?v=20261216',
     'wn-privacy-ember-kit.css?v=20261216',
     'wn-audience.css?v=20261216',
-    'wn-card-spacing.css?v=20261216'
+    'wn-card-spacing.css?v=20261216',
+    'wn-home-phone-20261216.css'
   ];
   let stylesReady = false;
   if (!document.querySelector('script[src*="wn-footer-20261212a.js"]')) {
