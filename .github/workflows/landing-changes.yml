@@ -18,6 +18,7 @@ on:
           - '7 - "Try WellNest free" button wording'
           - '8 - "Try it without signing up" button'
           - '9 - Free kit email box'
+          - '10 - Landing title brand prefix'
           - 'all - every change above'
       action:
         description: Undo (switch off) or redo (switch back on)
