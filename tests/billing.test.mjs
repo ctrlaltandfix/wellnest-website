@@ -131,6 +131,28 @@ test('checkout: a Stripe session for the right price, charged when the free mont
   assert.equal((await call('createCheckout', { productKey: 'yearly' }, null)).status, 401);
 });
 
+test('checkout defers billing only when more than 2 days and 60 seconds remain', async () => {
+  const now = Date.now();
+  const originalNow = Date.now;
+  const cutoff = now + 2 * DAY + 60_000;
+  Date.now = () => now;
+  try {
+    for (const [id, trialEnd] of [['at-cutoff', cutoff], ['over-cutoff', cutoff + 1]]) {
+      await makeUser(id, `${id}@example.test`, 3);
+      await env.DB.prepare('UPDATE users SET created_date = ? WHERE id = ?')
+        .bind(new Date(trialEnd - 30 * DAY).toISOString(), id).run();
+    }
+
+    await call('createCheckout', { productKey: 'fullaccess' }, 'at-cutoff');
+    assert.equal(S.sessions.at(-1).params['subscription_data[trial_end]'], undefined);
+
+    await call('createCheckout', { productKey: 'fullaccess' }, 'over-cutoff');
+    assert.equal(+S.sessions.at(-1).params['subscription_data[trial_end]'] * 1000, Math.floor((cutoff + 1) / 1000) * 1000);
+  } finally {
+    Date.now = originalNow;
+  }
+});
+
 test('an existing matching price from the old site is reused', async () => {
   S.prices.push({ id: 'price_old_month', active: true, currency: 'aud', unit_amount: 499, recurring: { interval: 'month', interval_count: 1 } });
   await call('createCheckout', { productKey: 'fullaccess' });

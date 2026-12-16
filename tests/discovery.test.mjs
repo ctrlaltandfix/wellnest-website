@@ -33,13 +33,14 @@ test('signup and price links keep their own destinations on search landing pages
     assert.doesNotMatch(html, /<a [^>]*href="\/signup"[^>]*>Pricing/, path);
   }
   assert.ok(built('crps-tracker.html').includes('href="/signup" class="cp-hero-trial"'));
-  // Header Sign up opens the plans (owner's choice); the pricing page sends it on to sign-up.
-  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/pricing">Sign up'));
+  // The header free-start CTA goes directly to account creation; pricing stays separate.
+  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1">Start free'));
   assert.ok(built('index.html').includes('<title>WellNest | Chronic Health Tracker app for Chronic Illness</title>'));
-  // Landing page: every sign-up style button opens the pricing page.
+  // Landing free-start CTAs go to account creation, while the pricing link remains available.
   const home = built('index.html');
   assert.doesNotMatch(home, /<a [^>]*href="\/signup"[^>]*>\s*(?:<span>)?(?:Start free|Sign up|Try WellNest free)/);
-  assert.ok(home.includes('<a href="/pricing">Start free</a>'));
+  assert.ok(home.includes('<a href="/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1">Start free</a>'));
+  assert.ok(home.includes('<a href="/pricing">Pricing</a>'));
 });
 
 test('weekly printable, report preview and signup survive hydration', () => {

@@ -29,7 +29,7 @@
     box.innerHTML = `<div class="wn-free-plan-copy">
 <p class="wn-free-plan-kicker">Free plan · A$0</p>
 <h2 id="wn-free-plan-title">Not ready to choose? Start free.</h2>
-<p>Every account gets 30 days of Premium. No card needed, and you can upgrade any time.</p>
+    <p>Every new account gets 30 days of Premium with no card at sign-up. After day 30, your account stays Free unless you subscribe.</p>
 </div>
 <a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Start free <span aria-hidden="true">→</span></a>`;
     box.querySelector('a').addEventListener('click', () => {
@@ -37,6 +37,35 @@
       if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });
     });
     grid.before(box);
+
+    const comparison = document.createElement('section');
+    comparison.className = 'wn-plan-comparison';
+    comparison.setAttribute('aria-labelledby', 'wn-plan-comparison-title');
+    comparison.innerHTML = `<h2 id="wn-plan-comparison-title">Free vs Premium after your first 30 days</h2>
+<div class="wn-plan-comparison-scroll" role="region" aria-label="Free and Premium plan comparison" tabindex="0">
+<table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+<tbody>
+<tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
+<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features listed below.</td></tr>
+<tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
+</tbody></table></div>`;
+    box.after(comparison);
+  };
+
+  const paidTerms = () => {
+    const page = document.querySelector('.wp-pricing');
+    if (!page) return;
+    for (const card of page.querySelectorAll('.plan-card')) {
+      const note = card.querySelector('.plan-fine-print');
+      if (!note) continue;
+      const yearly = card.querySelector('.plan-name')?.textContent.trim().toLowerCase() === 'yearly';
+      const period = yearly ? 'yearly' : 'monthly';
+      const terms = `Card details are required at Stripe checkout. The first charge is deferred to the end of your first 30 days only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews ${period} until cancelled; check Stripe checkout for the price and cancel in the Stripe billing portal.`;
+      if (note.textContent !== terms) note.textContent = terms;
+    }
+    const note = page.querySelector('.pricing-note');
+    const terms = 'Both Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your first 30 days only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew monthly or yearly until cancelled; check Stripe checkout for the price and cancel in the Stripe billing portal.';
+    if (note && note.textContent !== terms) note.textContent = terms;
   };
 
   // 9. Free kit email box on the landing page, for visitors who aren't ready.
@@ -99,6 +128,7 @@
   const place = () => {
     const p = path();
     if (ON[2] && p === '/pricing') freePlan();
+    if (ON[2] && p === '/pricing') paidTerms();
     if (ON[9] && p === '/') kitBox();
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
