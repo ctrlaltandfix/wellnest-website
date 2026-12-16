@@ -265,6 +265,6 @@
     }
    ]
   },
-  {"id":10,"title":"Rename landing page title","edits":[{"file":"index.html","count":1,"before":"<title>Chronic Health Tracker &amp; Symptom Diary App | WellNest</title>","after":"<title>Chronic Health Tracker app for Chronic Illness</title>"},{"file":"404.html","count":1,"before":"<title>Chronic Health Tracker &amp; Symptom Diary App | WellNest</title>","after":"<title>Chronic Health Tracker app for Chronic Illness</title>"},{"file":"assets/index-calendar-20261117-wn3.js","count":1,"before":"Landing:{title:'Chronic Health Tracker & Symptom Diary App | WellNest'","after":"Landing:{title:'Chronic Health Tracker app for Chronic Illness'"}]}
+  {"id":10,"title":"Rename landing page title","edits":[{"file":"index.html","count":1,"before":"<title>Chronic Health Tracker &amp; Symptom Diary App | WellNest</title>","after":"<title>Chronic Health Tracker app for Chronic Illness</title>"},{"file":"404.html","count":1,"before":"<title>Chronic Health Tracker &amp; Symptom Diary App | WellNest</title>","after":"<title>Chronic Health Tracker app for Chronic Illness</title>"},{"file":"assets/index-calendar-20261117-wn3.js","count":1,"before":"Chronic Health Tracker & Symptom Diary App | WellNest","after":"Chronic Health Tracker app for Chronic Illness"}]}
  ]
 }
