@@ -1,7 +1,7 @@
 // This site ships prerendered HTML plus a compiled React client. Keep the
 // indexed content and the interactive version identical on Cloudflare.
 const copy = [
-  ['Chronic Health Tracker & Symptom Diary App | WellNest', 'WellNest | Symptom Tracker App for Chronic Illness'],
+  ['Chronic Health Tracker & Symptom Diary App | WellNest', 'Chronic Health Tracker app for Chronic Illness'],
   ['Pain Scale Chart 1–10 (0–10): Free Printable PDF | WellNest', 'Free Printable Pain Scale Chart 0–10 & 7-Day Diary | WellNest'],
   ['Free printable 1–10 pain scale chart (0 = no pain) with a plain-English description for every level, so your pain scores mean the same to you and your doctor.',
    'Print a free 0–10 pain scale with plain English descriptions for scores 1–10. Download a 7-day pain diary or try a digital entry. No account needed.'],
