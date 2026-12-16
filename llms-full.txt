@@ -17,7 +17,7 @@ WellNest records information entered by the individual. It does not diagnose, re
 
 New web accounts receive 30 days of Premium with no payment card needed. Afterwards, users can continue logging on the free plan or choose optional Premium.
 
-Web Premium prices are A$4.99 per month or A$44.99 per year, billed yearly. If a user subscribes during the free period, billing starts when that period ends. Paid plans renew until cancelled. The current pricing page governs terms: https://wellnest.services/pricing
+Premium is optional after the free period. Current plan options and terms are listed at https://wellnest.services/pricing. Subscribing during the free period does not guarantee billing will wait until the period ends; checkout may start billing immediately when too little time remains to apply the trial. Check the terms shown at checkout. Paid plans renew until cancelled.
 
 Referral eligibility can extend the free Premium period; it is not a different standard price. Check App Store terms for purchases made through Apple.
 
