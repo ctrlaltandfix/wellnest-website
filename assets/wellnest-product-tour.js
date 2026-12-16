@@ -72,7 +72,8 @@ export function createProductTour({ jsx, jsxs }, { useEffect, useRef, useState }
 
     return jsx('section', {
       className: 'hb-product-tour',
-      'aria-label': 'Explore WellNest',
+      id: 'hb-product-tour',
+      'aria-label': 'Explore WellNest without an account',
       children: jsx('div', {
         className: 'hb-container',
         children: jsxs('div', {

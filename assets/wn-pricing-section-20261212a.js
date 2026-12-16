@@ -255,6 +255,38 @@
 #wn-pricing .wn-price-fine a:hover { color: #dcfa97; }
 #wn-pricing :is(button,a):focus-visible { outline: 3px solid white; outline-offset: 3px; }
 #wn-pricing .wn-price-preview:focus-visible { outline-color: #186846; }
+#wn-pricing .wn-plan-comparison {
+  margin-top: clamp(18px, 3vw, 32px);
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #18573830;
+  border-radius: 20px;
+  background: #f9fff4;
+  color: #103b30;
+}
+#wn-pricing .wn-plan-comparison h3 { margin: 0 0 14px; font-size: clamp(20px, 3vw, 28px); line-height: 1.2; }
+#wn-pricing .wn-plan-comparison-scroll { overflow-x: auto; }
+#wn-pricing .wn-plan-comparison-scroll:focus-visible { outline: 3px solid #186846; outline-offset: 3px; }
+#wn-pricing .wn-plan-comparison table { width: 100%; border-collapse: collapse; text-align: left; }
+#wn-pricing .wn-plan-comparison :is(th,td) { min-width: 10rem; padding: 12px; border-bottom: 1px solid #235f4533; vertical-align: top; font-size: clamp(14px, 2.4vw, 17px); line-height: 1.5; }
+#wn-pricing .wn-plan-comparison thead th { color: #155c43; font-weight: 800; }
+#wn-pricing .wn-plan-comparison tbody th { width: 22%; color: #103b30; font-weight: 750; }
+#wn-pricing .wn-plan-comparison tbody td { color: #34584a; }
+#wn-pricing .wn-start-clarity {
+  max-width: 620px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #d8fa8d55;
+  border-radius: 16px;
+  background: #0a2420e8;
+  color: #e3f5e6;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#wn-pricing .wn-start-clarity p { margin: 0; }
+#wn-pricing .wn-start-clarity p + p { margin-top: 8px; }
+#wn-pricing .wn-start-clarity a { color: #e3ffa5; font-weight: 700; text-underline-offset: 3px; }
+#wn-pricing .wn-start-clarity-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px !important; }
+#wn-pricing .wn-sample-explainer { max-width: 42rem; margin-top: 10px !important; color: #34584a; font-size: 14px; line-height: 1.5; }
 @media (max-width: 1024px) {
   #homebeta #wn-pricing > .hb-container { width: calc(100% - 24px) !important; }
 }
@@ -285,15 +317,16 @@
 <div class="wn-price-copy">
 <div class="wn-price-welcome">
 <p class="wn-price-kicker">${SPROUT}Free plan · A$0</p>
-<h2 id="wn-pricing-title">Start free. <em>Upgrade when you’re ready.</em></h2>
+<h2 id="wn-pricing-title">Free after your trial. <em>Upgrade when you’re ready.</em></h2>
 </div>
-<p class="wn-price-lead">Try Premium for 30 days without a card. If you don’t subscribe, your account switches to the free plan automatically.</p>
+<p class="wn-price-lead">Every new account starts with 30 days of Premium. No card is needed to create an account. After day 30, your account stays on Free unless you subscribe.</p>
 <ul class="wn-price-checks">
 <li>${CHECK}Keep logging symptoms for free</li>
-<li>${CHECK}Keep your existing records</li>
+<li>${CHECK}Use the Free plan after your first 30 days</li>
 <li>${CHECK}Pay only if you choose to subscribe</li>
 </ul>
 <a class="wn-price-preview" href="${base}/wellnest-sample-pain-report.pdf" target="_blank" rel="noopener"><span>See a sample pain report (PDF)</span>${ARROW}</a>
+<p class="wn-sample-explainer">Fictional example: a dated pain entry records intensity, location and its effect on a daily activity.</p>
 </div>
 <div class="wn-price-card">
 <div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3><span class="wn-price-badge">Your first 30 days are free</span></div>
@@ -304,15 +337,23 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/pricing"><span>Start free</span>${ARROW}</a>
+<a class="wn-price-cta" href="${base}/login?mode=signup&from_url=%2Fdashboard&free=1"><span>Start free</span>${ARROW}</a>
 <p class="wn-price-fine">No card needed. <a href="${base}/pricing">View subscription options</a></p>
 </div>
+</div>
+<section class="wn-plan-comparison" aria-labelledby="wn-plan-comparison-title">
+<h3 id="wn-plan-comparison-title">Free vs Premium after your first 30 days</h3>
+<div class="wn-plan-comparison-scroll" role="region" aria-label="Free and Premium plan comparison" tabindex="0">
+<table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+<tbody>
+<tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
+<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features shown in the plan details.</td></tr>
+<tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
+</tbody></table></div></section>
 </div></div>`;
 
-    let current = 'monthly';
     const show = (name) => {
       const plan = PLANS[name];
-      current = name;
       section.querySelectorAll('.wn-price-toggle button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === name)));
       section.querySelector('.wn-price-amount strong').textContent = 'A$' + plan.amount;
       section.querySelector('.wn-price-amount span').textContent = '/ ' + plan.period;
@@ -321,12 +362,7 @@
     };
     section.querySelectorAll('.wn-price-toggle button').forEach((b) => b.addEventListener('click', () => show(b.dataset.plan)));
     // The toggle compares prices only. A free account never preselects a paid plan.
-    section.querySelector('.wn-price-cta').addEventListener('click', () => {
-      const plan = PLANS[current];
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'wellnest_trial_plan_selected', { plan: plan.key, next_step: 'pricing', source: 'landing_pricing' });
-      }
-    });
+    section.querySelector('.wn-price-cta').href = `${base}/login?mode=signup&from_url=%2Fdashboard&free=1`;
     show('monthly');
     return section;
   };
@@ -386,6 +422,15 @@
   const place = () => {
     fixNav();
     if (!onLanding()) return;
+    const heroActions = document.querySelector('#homebeta .hb-hero-ctas');
+    if (heroActions && !document.getElementById('wn-start-clarity')) {
+      const notice = document.createElement('aside');
+      notice.id = 'wn-start-clarity';
+      notice.className = 'wn-start-clarity';
+      notice.setAttribute('aria-label', 'Free start, privacy and examples');
+      notice.innerHTML = `<p><strong>30 days of Premium are included. No card at sign-up.</strong> After day 30, your account stays Free unless you subscribe.</p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p>`;
+      heroActions.after(notice);
+    }
     if (!document.getElementById('wn-pricing-style')) {
       const style = document.createElement('style');
       style.id = 'wn-pricing-style';
