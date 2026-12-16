@@ -101,6 +101,9 @@
     background: #ffffff10;
     border-color: #eeffe74d;
   }
+  /* The whole preview is already a tap target. Remove the legacy hit area
+     that extended over the price and disclosure links. */
+  #root #homebeta #hb-main .hb-hero-demo-link::after { content: none; }
   #root #homebeta #hb-main .hb-hero-demo-link span { min-width: 0; text-wrap: pretty; }
   #root #homebeta #wn-start-clarity { margin-top: 2px; }
   #root #homebeta #wn-start-clarity summary {

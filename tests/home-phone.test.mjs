@@ -14,7 +14,10 @@ test('phone rules stay on the homepage and are limited to small screens', () => 
   const rules = readFileSync('assets/' + css, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   let depth = 0;
   for (const line of rules.split('\n').map(s => s.trim()).filter(Boolean)) {
-    if (!depth) assert.match(line, /^@media screen and \(max-width: [1-7]\d\dpx\) \{$/);
+    if (!depth) {
+      const query = line.match(/^@media screen and \(max-width: (\d+)px\) \{$/);
+      assert.ok(query && Number(query[1]) <= 700, line);
+    }
     depth += line.split('{').length - line.split('}').length;
   }
   assert.equal(depth, 0);
@@ -30,7 +33,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
       ([,path]) => '<link rel="stylesheet" href="' + pathToFileURL(path).href + '">').join('');
     const hero = home.slice(home.indexOf('<div class="hb-dark-surface">'), home.indexOf('</main></div>') + 13);
     const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
-    const pricingCSS = pricing.split('const CSS = ' + String.fromCharCode(96))[1].split(String.fromCharCode(96) + ';')[0];
+    const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1];
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
       '<div id="root"><div id="homebeta" class="hb-site">' + hero +
       '<section id="wn-pricing"><div class="hb-container">' + table + '</div></section></div></div>';
@@ -56,11 +59,12 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(get('.hb-hero-copy').getBoundingClientRect().right <= get('.hb-fc-stage').getBoundingClientRect().left, 'desktop hero');
             continue;
           }
+          check(get('.hb-hero-demo-link').offsetHeight >= 44, 'preview link');
           check(menu.offsetWidth >= 44 && !get('.hb-nav-links').offsetWidth, 'collapsed menu');
           get('.hb-nav-links').classList.add('hb-nav-open');
           check(get('.hb-nav-links').offsetHeight > 0, 'expanded menu');
           check(get('.hb-nav-signin').offsetHeight >= 44, 'sign in');
-          for (const sel of ['.hb-nav', '.hb-hero-copy', '.hb-fc-tabs', '.wn-plan-comparison-scroll', '.hb-hero-primary-actions']) {
+          for (const sel of ['.hb-nav', '.hb-hero-copy', '.hb-fc-tabs', '.hb-fc-panels', '.wn-plan-comparison-scroll', '.hb-hero-primary-actions']) {
             const node = get(sel);
             check(node.scrollWidth <= node.clientWidth + 1, sel + ' overflow ' + node.scrollWidth + '/' + node.clientWidth);
           }
