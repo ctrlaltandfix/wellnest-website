@@ -129,25 +129,25 @@
   },
   {
    "id": 3,
-   "title": "Headline: \"Your health story, ready for every appointment.\"",
+   "title": "Headline: \"A chronic health tracker, ready for every appointment.\"",
    "edits": [
     {
      "file": "index.html",
      "count": 1,
      "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
-     "after": "<span class=\"hb-hero-headline-line\">Your health story, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+     "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
     },
     {
      "file": "404.html",
      "count": 1,
      "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
-     "after": "<span class=\"hb-hero-headline-line\">Your health story, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+     "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
     },
     {
      "file": "assets/index-calendar-20261117-wn3.js",
      "count": 1,
      "before": "children:`Your `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`Chronic Health `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`Tracker`}",
-     "after": "children:`Your health story, `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`ready for every `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`appointment.`}"
+     "after": "children:`A chronic health tracker, `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`ready for every `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`appointment.`}"
     },
     {
      "file": "index.html",
