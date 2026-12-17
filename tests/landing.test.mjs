@@ -279,3 +279,42 @@ test('pricing comparison follows the FAQ and precedes the bottom CTA without dup
   notify();
   assert.deepEqual(children.map(item => item.className), expected);
 });
+
+test('login header Start free opens pricing and shared header resets on navigation', () => {
+  const signup = '/login?mode=signup&from_url=%2Fdashboard&free=1';
+  const location = { pathname: '/login', search: '?mode=signup' };
+  const link = { href: '' };
+  const control = { addEventListener() {} };
+  const root = { before(node) { node.nextElementSibling = this; }, after(node) { node.previousElementSibling = this; } };
+  const document = {
+    readyState: 'complete',
+    documentElement: { setAttribute() {}, removeAttribute() {}, style: { setProperty() {} } },
+    getElementById(id) { return id === 'root' ? root : null; },
+    addEventListener() {},
+    createElement() {
+      return {
+        offsetHeight: 60,
+        toggleAttribute() {},
+        remove() {},
+        querySelector(selector) { return selector === '.hb-nav-cta' ? link : control; },
+      };
+    },
+  };
+  const history = {
+    pushState(_state, _title, url) { location.pathname = url.split('?')[0]; },
+    replaceState(_state, _title, url) { location.pathname = url.split('?')[0]; },
+  };
+  runInNewContext(read('../assets/wn-site-chrome-20261202e.js'), {
+    document, location, history, window: { scrollY: 0, addEventListener() {} },
+    setTimeout(fn) { fn(); },
+  });
+  assert.equal(link.href, '/pricing');
+  history.pushState(null, '', '/pricing');
+  assert.equal(link.href, signup);
+  history.pushState(null, '', '/login?mode=login');
+  assert.equal(link.href, '/pricing');
+  history.replaceState(null, '', '/wellnest-website/login/');
+  assert.equal(link.href, '/pricing');
+  history.pushState(null, '', '/about');
+  assert.equal(link.href, signup);
+});
