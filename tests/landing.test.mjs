@@ -113,7 +113,14 @@ test('changing the landing price toggle keeps the CTA on pricing without plan an
       if (id === 'wn-pricing') return this.pricing;
       return null;
     },
-    createElement(tag) { return tag === 'section' ? section : element(); },
+    createElement(tag) {
+      if (tag === 'details') {
+        const children = new Map(['summary', '.wn-start-body'].map(key =>
+          [key, { addEventListener() {} }]));
+        return { querySelector: key => children.get(key) };
+      }
+      return tag === 'section' ? section : element();
+    },
     querySelector(selector) {
       if (selector === '#homebeta .hb-hero-ctas') return heroActions;
       if (selector === '#homebeta #hb-ember') return anchor;
