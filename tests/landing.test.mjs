@@ -6,11 +6,11 @@ import { runInNewContext } from 'node:vm';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const signup = '/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1';
 
-test('free-labeled landing CTAs start signup while pricing and paid checkout remain available', () => {
+test('homepage header opens pricing while other free CTAs start signup and paid checkout remains available', () => {
   const bundle = read('../assets/index-calendar-20261117-wn3.js');
   for (const file of ['../index.html', '../404.html']) {
     const html = read(file);
-    assert.ok(html.includes(`class="hb-nav-cta" href="${signup}"`), `${file}: nav signup route`);
+    assert.ok(html.includes(`class="hb-nav-cta" href="/wellnest-website/pricing"`), `${file}: nav pricing route`);
     assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-lime"`), `${file}: primary free CTA`);
     assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-white"`), `${file}: white free CTA`);
     assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-dark"`), `${file}: dark free CTA`);
@@ -18,7 +18,8 @@ test('free-labeled landing CTAs start signup while pricing and paid checkout rem
     assert.ok(html.includes('/wellnest-website/pricing'), `${file}: pricing remains separately accessible`);
   }
 
-  assert.ok((bundle.match(/className:`hb-nav-cta`,href:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/g) || []).length >= 3);
+  assert.ok((bundle.match(/className:`hb-nav-cta`,href:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/g) || []).length === 2);
+  assert.match(bundle, /className:`hb-nav-cta`,href:e\?`\/pricing`:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/);
   assert.doesNotMatch(bundle, /className:`hb-nav-cta`,href:`\/pricing`/);
   assert.match(bundle, /className:`hb-button hb-button-white`,children:\[`Try WellNest free /);
   assert.match(bundle, /className:`hb-button hb-button-dark`,children:\[`Start free /);
