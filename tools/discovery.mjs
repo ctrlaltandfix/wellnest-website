@@ -39,16 +39,15 @@ export function discovery(text, file) {
     return text
       .replace('<script defer src="/assets/wn-cpd-20261206a.js"></script>', '')
       .replace('Your story,<br/><em>a little clearer.</em>', 'Chronic pain tracker<br/><em>and free diary</em>')
-      .replace('href="/pricing">Explore plans ', 'href="/signup">Start a free account ')
+      .replace('href="/pricing">Explore plans ', 'href="/pricing">Start a free account ')
       .replace('<div id="wn-ps-source"', '<div class="wn-ps-path"><strong>' + bridge + '</strong><a href="' + diary + '" download>' + printLabel + '</a><a href="/chronic-pain-diary">' + demoLabel + '</a></div><div id="wn-ps-source"');
   }
   return text
     // The shared trial-button helper already points to pricing.
     .replaceAll('children:`Sign up trial`', 'children:`Start free trial`')
     .replaceAll('`Sign up for 30 days', '`Start free for 30 days')
-    .replace('href:`/pricing`,onClick:()=>qv(`wellnest_summary_to_pricing`)', 'href:`/signup`,onClick:()=>qv(`wellnest_summary_to_signup`)')
     .replace('`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})', '`Chronic pain tracker`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`and free diary`})')
-    .replace('href:`/pricing`,children:[`Explore plans ', 'href:`/signup`,children:[`Start a free account ')
+    .replace('href:`/pricing`,children:[`Explore plans ', 'href:`/pricing`,children:[`Start a free account ')
     .replace('That was a single entry. With a WellNest account you can build a dated history across appointments and export updated reports whenever you need them.',
       'Keep your PDF. This preview stays in this tab. Start a new diary with a free account and get 30 days of Premium without a card.')
     .replace('Keep a running diary · See plans →', 'Start my free diary →')

@@ -103,7 +103,7 @@ test('weekly printable, report preview and signup survive hydration', () => {
     for (const text of ['Free printable pain scale chart (0–10)', '/pain-scale-chart-0-10.pdf', '/seven-day-pain-diary.pdf', 'Try a digital entry free']) {
       assert.ok(chart.includes(text) && app.includes(text), text);
     }
-    assert.ok(demo.includes('href="/signup">Start a free account'));
+    assert.ok(demo.includes('href="/pricing">Start a free account'));
     assert.ok(demo.includes('Chronic pain tracker<br/>') && app.includes('`Chronic pain tracker`'));
     assert.ok(!demo.includes('wn-cpd-20261206a.js'));
   }
