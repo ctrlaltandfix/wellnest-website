@@ -350,7 +350,7 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/login?mode=signup&from_url=%2Fdashboard&free=1"><span>Start free</span>${ARROW}</a>
+<a class="wn-price-cta" href="${base}/pricing"><span>Start free</span>${ARROW}</a>
 <p class="wn-price-fine">No card needed. <a href="${base}/pricing">View subscription options</a></p>
 </div>
 </div>
@@ -374,8 +374,8 @@
       section.querySelector('.wn-price-note').textContent = plan.note;
     };
     section.querySelectorAll('.wn-price-toggle button').forEach((b) => b.addEventListener('click', () => show(b.dataset.plan)));
-    // The toggle compares prices only. A free account never preselects a paid plan.
-    section.querySelector('.wn-price-cta').href = `${base}/login?mode=signup&from_url=%2Fdashboard&free=1`;
+    // The toggle compares prices only. Visitors choose a plan on the pricing page.
+    section.querySelector('.wn-price-cta').href = `${base}/pricing`;
     show('monthly');
     return section;
   };

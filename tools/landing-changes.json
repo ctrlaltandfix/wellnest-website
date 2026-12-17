@@ -267,32 +267,8 @@
     },
     {
       "id": 10,
-      "title": "Landing free-start routes, plan clarity, and privacy wording",
+      "title": "Landing labels, plan clarity, and privacy wording",
       "edits": [
-        {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "href:`/pricing`,className:`hb-button hb-button-lime`",
-          "after": "href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-lime`"
-        },
-        {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>r(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/pricing`",
-          "after": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>r(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/signup?from_url=%2Fdashboard&free=1`"
-        },
-        {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>i(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/pricing`",
-          "after": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>i(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
-        },
-        {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "ref:t,className:`hb-nav-cta`,href:e?`/pricing`:`/pricing`",
-          "after": "ref:t,className:`hb-nav-cta`,href:e?`/pricing`:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
-        },
         {
           "file": "assets/index-calendar-20261117-wn3.js",
           "count": 2,
@@ -306,36 +282,6 @@
           "after": "children:[e?(0,R.jsx)(`span`,{className:`hb-nav-desktop-label`,children:`Start free `}):`Start free `,e?(0,R.jsx)(`span`,{className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`}):null,(0,R.jsx)(j,{size:16})]"
         },
         {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "{href:`/pricing`,className:`hb-button hb-button-white`",
-          "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-white`"
-        },
-        {
-          "file": "404.html",
-          "count": 1,
-          "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
-          "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
-        },
-        {
-          "file": "index.html",
-          "count": 1,
-          "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
-          "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
-        },
-        {
-          "file": "404.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
-        },
-        {
-          "file": "index.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
-        },
-        {
           "file": "404.html",
           "count": 1,
           "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"><span class=\"hb-nav-desktop-label\">Sign up </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>",
@@ -346,18 +292,12 @@
           "count": 1,
           "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"><span class=\"hb-nav-desktop-label\">Sign up </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>",
           "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"><span class=\"hb-nav-desktop-label\">Start free </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>"
-        },
-        {
-          "file": "index.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\">Start free</a></div>",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free</a></div>"
         },
         {
           "file": "pricing.html",
           "count": 1,
           "before": "<a class=\"hb-nav-cta\" href=\"#wp-plans\">Get started",
-          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/signup?from_url=%2Fdashboard&amp;free=1\">Start free"
+          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\">Start free"
         },
         {
           "file": "pricing.html",
@@ -454,42 +394,6 @@
           "count": 1,
           "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
           "after": "Download a JSON backup to keep a separate copy of your data."
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "title": "Route free-labeled landing CTAs directly to free signup",
-      "edits": [
-        {
-          "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 1,
-          "before": "{href:`/pricing`,className:`hb-button hb-button-dark`,children:[`Start free `",
-          "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-dark`,children:[`Start free `"
-        },
-        {
-          "file": "404.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
-        },
-        {
-          "file": "index.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
-        },
-        {
-          "file": "404.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
-        },
-        {
-          "file": "index.html",
-          "count": 1,
-          "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
-          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
         }
       ]
     }

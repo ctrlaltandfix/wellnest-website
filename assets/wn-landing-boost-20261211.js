@@ -6,7 +6,7 @@
 // node tools/landing-changes.mjs undo <number>). The full list of changes is in
 // tools/landing-changes.json.
 //
-//   2  Pricing page: a "Start free" free-plan card above the paid plans.
+//   2  Pricing page: a free account card above the paid plans.
 //   9  Landing page: "Get the free appointment-prep kit" email box.
 (() => {
   const ON = {
@@ -32,7 +32,7 @@
 <h2 id="wn-free-plan-title">Not ready to choose? Start free.</h2>
     <p>Every new account gets 30 days of Premium with no card at sign-up.</p>
 </div>
-<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Start free <span aria-hidden="true">→</span></a>`;
+<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Create free account <span aria-hidden="true">→</span></a>`;
     box.querySelector('a').addEventListener('click', () => {
       try { localStorage.removeItem('wn_pending_plan'); localStorage.removeItem('wn_pending_plan_at'); } catch {}
       if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });

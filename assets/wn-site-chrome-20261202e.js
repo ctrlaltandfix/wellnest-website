@@ -57,7 +57,7 @@
   const HEADER = `<header class="hb-header"><div class="hb-container hb-nav">
 <a href="/" class="hb-brand hb-brand-light" aria-label="WellNest homepage">${logo}</a>
 <nav id="wn-chrome-navigation" class="hb-nav-links" aria-label="Main navigation"><a href="/#hb-features">Why WellNest</a><a href="/#hb-how">How it works</a><a href="/#hb-conditions">Made for you</a><a href="/free-tools">Free tools</a><a href="/pricing">Pricing</a><a href="/dashboard" class="hb-mobile-signin">Sign in</a></nav>
-<div class="hb-nav-actions"><a class="hb-nav-signin" href="/dashboard">Sign in</a><a class="hb-nav-cta" href="/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1">Start free</a><button type="button" class="hb-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="wn-chrome-navigation">${menuIcon}</button></div>
+<div class="hb-nav-actions"><a class="hb-nav-signin" href="/dashboard">Sign in</a><a class="hb-nav-cta" href="/pricing">Start free</a><button type="button" class="hb-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="wn-chrome-navigation">${menuIcon}</button></div>
 </div></header>`;
 
   const fb = (href, label, path, color) => `<a href="${href}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="${color}" fill-rule="evenodd" d="${path}"></path></svg>${label}</a>`;
@@ -126,14 +126,7 @@
       });
       head.querySelector('.hb-nav-links').addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
     }
-    const signUp = head.querySelector('.hb-nav-cta');
-    // Send visitors from either account screen to pricing.
-    const path = norm(location.pathname);
-    signUp.href = {
-      '/login': '/pricing',
-      '/signup': '/pricing',
-      '/pricing': '/signup?from_url=%2Fdashboard&free=1',
-    }[path] || '/login?mode=signup&from_url=%2Fdashboard&free=1';
+    head.querySelector('.hb-nav-cta').href = '/pricing';
     if (head.nextElementSibling !== root) root.before(head);
     if (withFooter) {
       if (!foot) foot = make('wn-chrome-foot', FOOTER);

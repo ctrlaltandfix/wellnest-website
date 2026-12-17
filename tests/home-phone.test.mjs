@@ -34,7 +34,7 @@ test('home signup and first menu sign-in are present in HTML and React', () => {
   const nav = bundle.slice(bundle.indexOf('id:`hb-primary-navigation`'), bundle.indexOf('return e?u:', bundle.indexOf('id:`hb-primary-navigation`')));
   assert.ok(nav.indexOf('className:`hb-mobile-signin`') < nav.indexOf('children:`Why WellNest`'));
   assert.ok(nav.includes('className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`'));
-  assert.ok(nav.includes('className:`hb-nav-cta`,href:e?`/pricing`:`/login?mode=signup&from_url=%2Fdashboard&free=1`'));
+  assert.ok(nav.includes('className:`hb-nav-cta`,href:`/pricing`'));
 });
 
 // Render the checked-in hero and the actual plan table without loading app
