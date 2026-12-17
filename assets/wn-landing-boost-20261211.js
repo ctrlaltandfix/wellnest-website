@@ -22,7 +22,8 @@
   const freePlan = () => {
     const page = document.querySelector('.wp-pricing');
     const grid = page?.querySelector('.pricing-grid');
-    if (!grid || page.querySelector('.wn-free-plan')) return;
+    const faq = page?.querySelector('section.faq-section[aria-labelledby="wp-faq-title"]');
+    if (!grid || !faq || page.querySelector('.wn-free-plan')) return;
     const box = document.createElement('section');
     box.className = 'wn-free-plan';
     box.setAttribute('aria-labelledby', 'wn-free-plan-title');
@@ -46,10 +47,10 @@
 <table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
 <tbody>
 <tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
-<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features listed below.</td></tr>
+<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features listed above.</td></tr>
 <tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
 </tbody></table></div>`;
-    box.after(comparison);
+    faq.after(comparison);
   };
 
   const paidTerms = () => {

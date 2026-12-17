@@ -19,7 +19,7 @@ html[data-wn-pricing] .wn-plan-includes-list { display: grid; grid-template-colu
 html[data-wn-pricing] .wn-plan-includes-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; line-height: 1.45; color: #35564a; }
 html[data-wn-pricing] .wn-plan-includes-list .check { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2f7a5c; color: #fff; font-size: 11px; font-weight: 700; }
 html[data-wn-pricing] .wp-pricing .pricing-note { max-width: 860px; margin: 20px auto 0; text-align: center; }
-html[data-wn-pricing] .wn-plan-comparison { max-width: 860px; margin: 24px auto; padding: 24px 28px; border: 1px solid rgba(21, 61, 50, .14); border-radius: 22px; background: #f4f9ee; color: #153d32; }
+html[data-wn-pricing] .wn-plan-comparison { box-sizing: border-box; width: calc(100% - 32px); max-width: 860px; margin: 24px auto; padding: 24px 28px; border: 1px solid rgba(21, 61, 50, .14); border-radius: 22px; background: #f4f9ee; color: #153d32; }
 html[data-wn-pricing] .wn-plan-comparison h2 { margin: 0 0 16px; font-size: 1.25rem; line-height: 1.3; }
 html[data-wn-pricing] .wn-plan-comparison-scroll { overflow-x: auto; }
 html[data-wn-pricing] .wn-plan-comparison-scroll:focus-visible { outline: 3px solid #2f7a5c; outline-offset: 3px; }
