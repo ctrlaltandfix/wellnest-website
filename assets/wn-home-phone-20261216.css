@@ -14,8 +14,10 @@
   }
   #root #homebeta .hb-header .hb-brand { font-size: clamp(21px, 5.8vw, 26px) !important; }
   #root #homebeta .hb-header .hb-nav-actions { gap: 12px; }
-  #root #homebeta .hb-header .hb-nav-signin { align-items: center; min-height: 44px; }
-  #root #homebeta .hb-header .hb-nav-signin::after { content: none; }
+  #root #homebeta .hb-header .hb-nav-signin { display: none !important; }
+  #root #homebeta .hb-header .hb-nav-cta { display: inline-flex !important; min-height: 44px; white-space: nowrap; }
+  #root #homebeta .hb-header .hb-nav-desktop-label { display: none; }
+  #root #homebeta .hb-header .hb-nav-phone-label { display: inline !important; }
   #root #homebeta .hb-header .hb-menu-toggle {
     display: grid !important;
     place-items: center;
@@ -48,7 +50,7 @@
     border: 0;
   }
   #root #homebeta .hb-header .hb-nav-links a + a { border-top: 1px solid #1646351a; }
-  #root #homebeta .hb-header .hb-nav-links .hb-mobile-signin { display: none; }
+  #root #homebeta .hb-header .hb-nav-links .hb-mobile-signin { display: flex !important; align-items: center; border-top: 0; }
   #root #homebeta :is(#hb-features, #hb-how, #hb-conditions, #wn-pricing, #wn-ribbon) {
     scroll-margin-top: 80px;
   }
@@ -233,8 +235,6 @@
   }
   #root #homebeta #hb-main .hb-fc .hb-fc-tab { grid-column: span 2; border-radius: 14px; }
   #root #homebeta #hb-main .hb-fc .hb-fc-tab:nth-last-child(-n+2) { grid-column: span 3; }
-  /* The same sign-up link is already prominent in the first screen. */
-  #root #homebeta .hb-header .hb-nav-cta { display: none !important; }
 }
 @media screen and (max-width: 389px) {
   #root #homebeta #hb-main .hb-hero-primary-actions { grid-template-columns: minmax(0, 1fr); }
