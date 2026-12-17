@@ -1,479 +1,485 @@
 {
- "note": "Landing page sign-up changes, Dec 2026. Switch with: node tools/landing-changes.mjs undo|redo <id>. Change 4 (reviews) was not made: no real reviews exist yet.",
- "changes": [
-  {
-   "id": 1,
-   "title": "Say \"Start free\" instead of \"30-day free trial\"",
-   "edits": [
+  "note": "Landing page sign-up changes, Dec 2026. Switch with: node tools/landing-changes.mjs undo|redo <id>. Change 4 (reviews) was not made: no real reviews exist yet.",
+  "changes": [
     {
-     "file": "index.html",
-     "count": 1,
-     "before": "Start your 30-day free trial<!-- -->",
-     "after": "Start free<!-- -->"
+      "id": 1,
+      "title": "Say \"Start free\" instead of \"30-day free trial\"",
+      "edits": [
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "Start your 30-day free trial<!-- -->",
+          "after": "Start free<!-- -->"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "Start your 30-day free trial<!-- -->",
+          "after": "Start free<!-- -->"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<strong>Start your 30-day free trial</strong>",
+          "after": "<strong>Start free</strong>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<strong>Start your 30-day free trial</strong>",
+          "after": "<strong>Start free</strong>"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "Start your 30-day free trial <span>",
+          "after": "Start free <span>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "Start your 30-day free trial <span>",
+          "after": "Start free <span>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "free`:`Start your 30-day free trial`",
+          "after": "free`:`Start free`"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "placement:`hero`}),children:[`Start your 30-day free trial`",
+          "after": "placement:`hero`}),children:[`Start free`"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "hb-button-dark`,children:[`Start your 30-day free trial `",
+          "after": "hb-button-dark`,children:[`Start free `"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": " Keep your data after trial</span>",
+          "after": " 30 days of Premium</span>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": " Keep your data after trial</span>",
+          "after": " 30 days of Premium</span>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": " Keep your data after trial`]",
+          "after": " 30 days of Premium`]"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+          "after": "Upgrade for "
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+          "after": "Upgrade for "
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "After 30 days of Premium, keep logging free or choose Premium at ",
+          "after": "Upgrade for "
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "Try WellNest free for 30 days</strong>No card needed · cancel anytime",
+          "after": "Start WellNest free</strong>Free plan · no card needed"
+        },
+        {
+          "file": "assets/wn-offers-cards-20261211a.js",
+          "count": 1,
+          "before": "'Start a 30-day free trial'",
+          "after": "'Start free'"
+        },
+        {
+          "file": "assets/wn-offers-copy-20261202j.js",
+          "count": 1,
+          "before": "'Start a 30-day free trial'",
+          "after": "'Start free'"
+        }
+      ]
     },
     {
-     "file": "404.html",
-     "count": 1,
-     "before": "Start your 30-day free trial<!-- -->",
-     "after": "Start free<!-- -->"
+      "id": 2,
+      "title": "Pricing page: free plan card above the paid plans",
+      "edits": [
+        {
+          "file": "assets/wn-landing-boost-20261211.js",
+          "count": 1,
+          "before": "    2: false,",
+          "after": "    2: true,"
+        }
+      ]
     },
     {
-     "file": "index.html",
-     "count": 1,
-     "before": "<strong>Start your 30-day free trial</strong>",
-     "after": "<strong>Start free</strong>"
+      "id": 3,
+      "title": "Headline: \"A chronic health tracker, ready for every appointment.\"",
+      "edits": [
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
+          "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
+          "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "children:`Your `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`Chronic Health `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`Tracker`}",
+          "after": "children:`A chronic health tracker, `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`ready for every `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`appointment.`}"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+          "after": " Chronic Health Tracker · Web & iPhone"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+          "after": " Chronic Health Tracker · Web & iPhone"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
+          "after": " Chronic Health Tracker · Web & iPhone"
+        }
+      ]
     },
     {
-     "file": "404.html",
-     "count": 1,
-     "before": "<strong>Start your 30-day free trial</strong>",
-     "after": "<strong>Start free</strong>"
+      "id": 5,
+      "title": "Founder story (\"My story\") moved higher up the page",
+      "edits": [
+        {
+          "file": "assets/wn-ribbon-20261208g.js",
+          "count": 1,
+          "before": "document.getElementById('wn-ribbon')?.before(buildFounder());",
+          "after": "(document.getElementById('hb-how') || document.getElementById('wn-ribbon'))?.before(buildFounder());"
+        },
+        {
+          "file": "assets/wn-landing-boost-20261211.css",
+          "count": 1,
+          "before": "/* [5] Story moved up: off */",
+          "after": "/* [5] Story moved up: on */\n#wn-founder.wn-founder-section { padding: 72px 0; }\n@media (max-width: 760px) { #wn-founder.wn-founder-section { padding: 44px 0; } }\n/* [5] end */"
+        }
+      ]
     },
     {
-     "file": "index.html",
-     "count": 1,
-     "before": "Start your 30-day free trial <span>",
-     "after": "Start free <span>"
+      "id": 6,
+      "title": "Fewer distractions: hide the kids apps banner, shorter ribbon and Ember sections",
+      "edits": [
+        {
+          "file": "assets/wn-landing-boost-20261211.css",
+          "count": 1,
+          "before": "/* [6] Fewer distractions: off */",
+          "after": "/* [6] Fewer distractions: on */\n#hb-colour-quest { display: none !important; }\n#wn-ribbon .wn-ribbon-copy > p:nth-of-type(2), #wn-ribbon .wn-ribbon-note { display: none !important; }\n#hb-ember .hb-ember-feature-grid { display: none !important; }\n/* [6] end */"
+        }
+      ]
     },
     {
-     "file": "404.html",
-     "count": 1,
-     "before": "Start your 30-day free trial <span>",
-     "after": "Start free <span>"
+      "id": 7,
+      "title": "Dark section button says \"Try WellNest free\" instead of \"Discover WellNest\"",
+      "edits": [
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "class=\"hb-button hb-button-white\">Discover WellNest",
+          "after": "class=\"hb-button hb-button-white\">Try WellNest free"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "class=\"hb-button hb-button-white\">Discover WellNest",
+          "after": "class=\"hb-button hb-button-white\">Try WellNest free"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "children:[`Discover WellNest `",
+          "after": "children:[`Try WellNest free `"
+        }
+      ]
     },
     {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "free`:`Start your 30-day free trial`",
-     "after": "free`:`Start free`"
+      "id": 8,
+      "title": "Offer a no-signup pain diary preview in the hero",
+      "edits": [
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": " Try interactive preview without signup ",
+          "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": " Try interactive preview without signup ",
+          "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "` Try interactive preview without signup `",
+          "after": "(0,R.jsxs)(\"span\",{style:{whiteSpace:\"normal\",textAlign:\"left\"},children:[\"Take a look \",(0,R.jsx)(\"em\",{style:{fontStyle:\"italic\"},children:\"inside.\"}),\" Explore WellNest at your own pace.\"]})"
+        },
+        {
+          "file": "assets/wn-landing-boost-20261211.css",
+          "count": 1,
+          "before": "/* [8] Preview button: off */",
+          "after": "/* [8] Preview button: on */\n.hb-site .hb-hero-demo-link { margin-top: 6px; padding: 12px 20px; border: 1px solid rgba(227, 245, 230, .38); border-radius: 999px; background: rgba(255, 255, 255, .04); text-decoration: none !important; transition: background .2s, border-color .2s; }\n.hb-site .hb-hero-demo-link:hover { background: rgba(255, 255, 255, .1); border-color: #d8fb96; }\n/* [8] end */"
+        }
+      ]
     },
     {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "placement:`hero`}),children:[`Start your 30-day free trial`",
-     "after": "placement:`hero`}),children:[`Start free`"
+      "id": 9,
+      "title": "Landing page: \"Get the free appointment-prep kit\" email box",
+      "edits": [
+        {
+          "file": "assets/wn-landing-boost-20261211.js",
+          "count": 1,
+          "before": "    9: false,",
+          "after": "    9: true,"
+        }
+      ]
     },
     {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "hb-button-dark`,children:[`Start your 30-day free trial `",
-     "after": "hb-button-dark`,children:[`Start free `"
+      "id": 10,
+      "title": "Landing free-start routes, plan clarity, and privacy wording",
+      "edits": [
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "href:`/pricing`,className:`hb-button hb-button-lime`",
+          "after": "href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-lime`"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 3,
+          "before": "className:`hb-nav-cta`,href:`/pricing`",
+          "after": "className:`hb-nav-cta`,href:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 2,
+          "before": "children:[`Sign up `,(0,R.jsx)(j,{size:16})]",
+          "after": "children:[`Start free `,(0,R.jsx)(j,{size:16})]"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "children:[e?(0,R.jsx)(`span`,{className:`hb-nav-desktop-label`,children:`Sign up `}):`Sign up `,e?(0,R.jsx)(`span`,{className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`}):null,(0,R.jsx)(j,{size:16})]",
+          "after": "children:[e?(0,R.jsx)(`span`,{className:`hb-nav-desktop-label`,children:`Start free `}):`Start free `,e?(0,R.jsx)(`span`,{className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`}):null,(0,R.jsx)(j,{size:16})]"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "{href:`/pricing`,className:`hb-button hb-button-white`",
+          "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-white`"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
+          "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
+          "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"><span class=\"hb-nav-desktop-label\">Sign up </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>",
+          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\"><span class=\"hb-nav-desktop-label\">Start free </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\"><span class=\"hb-nav-desktop-label\">Sign up </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>",
+          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\"><span class=\"hb-nav-desktop-label\">Start free </span><span class=\"hb-nav-phone-label\" hidden>Sign up</span>"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\">Start free</a></div>",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free</a></div>"
+        },
+        {
+          "file": "pricing.html",
+          "count": 1,
+          "before": "<a class=\"hb-nav-cta\" href=\"#wp-plans\">Get started",
+          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free"
+        },
+        {
+          "file": "pricing.html",
+          "count": 2,
+          "before": "Create or sign in to your account, then secure Stripe checkout. Billing starts after your free 30 days.",
+          "after": "Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "Create or sign in to your account, then secure Stripe checkout. Billing starts after your free 30 days.",
+          "after": "Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
+        },
+        {
+          "file": "pricing.html",
+          "count": 1,
+          "before": "All prices in AUD · Both Premium plans include the same features · Card required only when you choose a plan · If you subscribe during your free 30 days, billing starts when they end · Plans renew at the displayed rate until cancelled. Cancel anytime.",
+          "after": "Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "All prices in AUD · Both Premium plans include the same features · Card required only when you choose a plan · If you subscribe during your free 30 days, billing starts when they end · Plans renew at the displayed rate until cancelled. Cancel anytime.",
+          "after": "Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
+          "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
+          "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
+          "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<span class=\"hb-privacy-card-label\">Your cloud account</span>",
+          "after": "<span class=\"hb-privacy-card-label\">Optional cloud backup</span>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<span class=\"hb-privacy-card-label\">Your cloud account</span>",
+          "after": "<span class=\"hb-privacy-card-label\">Optional cloud backup</span>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "children:`Your cloud account`",
+          "after": "children:`Optional cloud backup`"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<p>Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.</p>",
+          "after": "<p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href=\"/wellnest-website/privacypolicy\">Privacy Policy</a> for more about your information and choices.</p>"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<p>Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.</p>",
+          "after": "<p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href=\"/wellnest-website/privacypolicy\">Privacy Policy</a> for more about your information and choices.</p>"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "children:`Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.`",
+          "after": "children:`Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the Privacy Policy for more about your information and choices.`"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
+          "after": "Download a JSON backup to keep a separate copy of your data."
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
+          "after": "Download a JSON backup to keep a separate copy of your data."
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
+          "after": "Download a JSON backup to keep a separate copy of your data."
+        }
+      ]
     },
     {
-     "file": "index.html",
-     "count": 1,
-     "before": " Keep your data after trial</span>",
-     "after": " 30 days of Premium</span>"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": " Keep your data after trial</span>",
-     "after": " 30 days of Premium</span>"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": " Keep your data after trial`]",
-     "after": " 30 days of Premium`]"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Upgrade for "
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Upgrade for "
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "After 30 days of Premium, keep logging free or choose Premium at ",
-     "after": "Upgrade for "
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "Try WellNest free for 30 days</strong>No card needed · cancel anytime",
-     "after": "Start WellNest free</strong>Free plan · no card needed"
-    },
-    {
-     "file": "assets/wn-offers-cards-20261211a.js",
-     "count": 1,
-     "before": "'Start a 30-day free trial'",
-     "after": "'Start free'"
-    },
-    {
-     "file": "assets/wn-offers-copy-20261202j.js",
-     "count": 1,
-     "before": "'Start a 30-day free trial'",
-     "after": "'Start free'"
+      "id": 11,
+      "title": "Route free-labeled landing CTAs directly to free signup",
+      "edits": [
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "{href:`/pricing`,className:`hb-button hb-button-dark`,children:[`Start free `",
+          "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-dark`,children:[`Start free `"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
+        },
+        {
+          "file": "404.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
+        },
+        {
+          "file": "index.html",
+          "count": 1,
+          "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
+          "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": 2,
-   "title": "Pricing page: free plan card above the paid plans",
-   "edits": [
-    {
-     "file": "assets/wn-landing-boost-20261211.js",
-     "count": 1,
-     "before": "    2: false,",
-     "after": "    2: true,"
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "title": "Headline: \"A chronic health tracker, ready for every appointment.\"",
-   "edits": [
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
-     "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<span class=\"hb-hero-headline-line\">Your </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">Chronic Health </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">Tracker</span>",
-     "after": "<span class=\"hb-hero-headline-line\">A chronic health tracker, </span><span class=\"hb-hero-headline-line hb-hero-headline-understand hb-h1-shine\">ready for every </span><span class=\"hb-hero-headline-line hb-hero-headline-live\">appointment.</span>"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "children:`Your `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`Chronic Health `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`Tracker`}",
-     "after": "children:`A chronic health tracker, `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-understand hb-h1-shine`,children:`ready for every `}),(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`,children:`appointment.`}"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
-     "after": " Chronic Health Tracker · Web & iPhone"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
-     "after": " Chronic Health Tracker · Web & iPhone"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": " For Chronic Pain, CRPS, Asthma and Epilepsy",
-     "after": " Chronic Health Tracker · Web & iPhone"
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "title": "Founder story (\"My story\") moved higher up the page",
-   "edits": [
-    {
-     "file": "assets/wn-ribbon-20261208g.js",
-     "count": 1,
-     "before": "document.getElementById('wn-ribbon')?.before(buildFounder());",
-     "after": "(document.getElementById('hb-how') || document.getElementById('wn-ribbon'))?.before(buildFounder());"
-    },
-    {
-     "file": "assets/wn-landing-boost-20261211.css",
-     "count": 1,
-     "before": "/* [5] Story moved up: off */",
-     "after": "/* [5] Story moved up: on */\n#wn-founder.wn-founder-section { padding: 72px 0; }\n@media (max-width: 760px) { #wn-founder.wn-founder-section { padding: 44px 0; } }\n/* [5] end */"
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "title": "Fewer distractions: hide the kids apps banner, shorter ribbon and Ember sections",
-   "edits": [
-    {
-     "file": "assets/wn-landing-boost-20261211.css",
-     "count": 1,
-     "before": "/* [6] Fewer distractions: off */",
-     "after": "/* [6] Fewer distractions: on */\n#hb-colour-quest { display: none !important; }\n#wn-ribbon .wn-ribbon-copy > p:nth-of-type(2), #wn-ribbon .wn-ribbon-note { display: none !important; }\n#hb-ember .hb-ember-feature-grid { display: none !important; }\n/* [6] end */"
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "title": "Dark section button says \"Try WellNest free\" instead of \"Discover WellNest\"",
-   "edits": [
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "class=\"hb-button hb-button-white\">Try WellNest free"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "class=\"hb-button hb-button-white\">Discover WellNest",
-     "after": "class=\"hb-button hb-button-white\">Try WellNest free"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "children:[`Discover WellNest `",
-     "after": "children:[`Try WellNest free `"
-    }
-   ]
-  },
-  {
-   "id": 8,
-   "title": "Offer a no-signup pain diary preview in the hero",
-   "edits": [
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": " Try interactive preview without signup ",
-     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": " Try interactive preview without signup ",
-     "after": "<span style=\"white-space:normal;text-align:left\">Take a look <em style=\"font-style:italic\">inside.</em> Explore WellNest at your own pace.</span>"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "` Try interactive preview without signup `",
-     "after": "(0,R.jsxs)(\"span\",{style:{whiteSpace:\"normal\",textAlign:\"left\"},children:[\"Take a look \",(0,R.jsx)(\"em\",{style:{fontStyle:\"italic\"},children:\"inside.\"}),\" Explore WellNest at your own pace.\"]})"
-    },
-    {
-     "file": "assets/wn-landing-boost-20261211.css",
-     "count": 1,
-     "before": "/* [8] Preview button: off */",
-     "after": "/* [8] Preview button: on */\n.hb-site .hb-hero-demo-link { margin-top: 6px; padding: 12px 20px; border: 1px solid rgba(227, 245, 230, .38); border-radius: 999px; background: rgba(255, 255, 255, .04); text-decoration: none !important; transition: background .2s, border-color .2s; }\n.hb-site .hb-hero-demo-link:hover { background: rgba(255, 255, 255, .1); border-color: #d8fb96; }\n/* [8] end */"
-    }
-   ]
-  },
-  {
-   "id": 9,
-   "title": "Landing page: \"Get the free appointment-prep kit\" email box",
-   "edits": [
-    {
-     "file": "assets/wn-landing-boost-20261211.js",
-     "count": 1,
-     "before": "    9: false,",
-     "after": "    9: true,"
-    }
-   ]
-  },
-  {
-   "id": 10,
-   "title": "Landing free-start routes, plan clarity, and privacy wording",
-   "edits": [
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "href:`/pricing`,className:`hb-button hb-button-lime`",
-     "after": "href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-lime`"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 3,
-     "before": "className:`hb-nav-cta`,href:`/pricing`",
-     "after": "className:`hb-nav-cta`,href:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 3,
-     "before": "children:[`Sign up `,(0,R.jsx)(j,{size:16})]",
-     "after": "children:[`Start free `,(0,R.jsx)(j,{size:16})]"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "{href:`/pricing`,className:`hb-button hb-button-white`",
-     "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-white`"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
-     "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-lime\"",
-     "after": "href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-lime\""
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-white\">",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-white\">"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\">Sign up",
-     "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/pricing\">Sign up",
-     "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\">Start free</a></div>",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free</a></div>"
-    },
-    {
-     "file": "pricing.html",
-     "count": 1,
-     "before": "<a class=\"hb-nav-cta\" href=\"#wp-plans\">Get started",
-     "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free"
-    },
-    {
-     "file": "pricing.html",
-     "count": 2,
-     "before": "Create or sign in to your account, then secure Stripe checkout. Billing starts after your free 30 days.",
-     "after": "Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "Create or sign in to your account, then secure Stripe checkout. Billing starts after your free 30 days.",
-     "after": "Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
-    },
-    {
-     "file": "pricing.html",
-     "count": 1,
-     "before": "All prices in AUD · Both Premium plans include the same features · Card required only when you choose a plan · If you subscribe during your free 30 days, billing starts when they end · Plans renew at the displayed rate until cancelled. Cancel anytime.",
-     "after": "Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "All prices in AUD · Both Premium plans include the same features · Card required only when you choose a plan · If you subscribe during your free 30 days, billing starts when they end · Plans renew at the displayed rate until cancelled. Cancel anytime.",
-     "after": "Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your initial 30-day Premium period only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew each billing period until cancelled; check Stripe checkout for the price and cancel in Stripe's billing portal."
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
-     "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
-     "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "Turn on cloud backup in Settings to save supported records to your private WellNest account, so you can access them when you sign in on another supported device.",
-     "after": "Enable cloud backup in Settings to sync supported records to your WellNest account for use on another supported device. Turning backup off stops syncing but does not delete a previously synced account backup."
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<span class=\"hb-privacy-card-label\">Your cloud account</span>",
-     "after": "<span class=\"hb-privacy-card-label\">Optional cloud backup</span>"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<span class=\"hb-privacy-card-label\">Your cloud account</span>",
-     "after": "<span class=\"hb-privacy-card-label\">Optional cloud backup</span>"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "children:`Your cloud account`",
-     "after": "children:`Optional cloud backup`"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<p>Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.</p>",
-     "after": "<p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href=\"/wellnest-website/privacypolicy\">Privacy Policy</a> for more about your information and choices.</p>"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<p>Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.</p>",
-     "after": "<p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href=\"/wellnest-website/privacypolicy\">Privacy Policy</a> for more about your information and choices.</p>"
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "children:`Your health story belongs to you. WellNest keeps your records connected to your own account, not visible to other users, and never sells your personal or health information to advertisers or data brokers.`",
-     "after": "children:`Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the Privacy Policy for more about your information and choices.`"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
-     "after": "Download a JSON backup to keep a separate copy of your data."
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
-     "after": "Download a JSON backup to keep a separate copy of your data."
-    },
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "Prefer to keep your records on the device you use? Leave optional cloud backup switched off in Settings. Local records stay on that device rather than being included in that backup.",
-     "after": "Download a JSON backup to keep a separate copy of your data."
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "title": "Route free-labeled landing CTAs directly to free signup",
-   "edits": [
-    {
-     "file": "assets/index-calendar-20261117-wn3.js",
-     "count": 1,
-     "before": "{href:`/pricing`,className:`hb-button hb-button-dark`,children:[`Start free `",
-     "after": "{href:`/login?mode=signup&from_url=%2Fdashboard&free=1`,className:`hb-button hb-button-dark`,children:[`Start free `"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" class=\"hb-button hb-button-dark\">Start free",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" class=\"hb-button hb-button-dark\">Start free"
-    },
-    {
-     "file": "404.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
-    },
-    {
-     "file": "index.html",
-     "count": 1,
-     "before": "<a href=\"/wellnest-website/pricing\" tabindex=\"-1\">Sign up</a>",
-     "after": "<a href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\" tabindex=\"-1\">Sign up</a>"
-    }
-   ]
-  }
- ]
+  ]
 }
