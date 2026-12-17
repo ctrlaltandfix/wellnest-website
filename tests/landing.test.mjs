@@ -18,7 +18,7 @@ test('homepage header opens pricing while other free CTAs start signup and paid 
     assert.ok(html.includes('/wellnest-website/pricing'), `${file}: pricing remains separately accessible`);
   }
 
-  assert.ok((bundle.match(/className:`hb-nav-cta`,href:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/g) || []).length === 2);
+  assert.ok((bundle.match(/className:`hb-nav-cta`,href:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/g) || []).length === 1);
   assert.match(bundle, /className:`hb-nav-cta`,href:e\?`\/pricing`:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/);
   assert.doesNotMatch(bundle, /className:`hb-nav-cta`,href:`\/pricing`/);
   assert.match(bundle, /className:`hb-button hb-button-white`,children:\[`Try WellNest free /);
@@ -310,7 +310,9 @@ test('login header Start free opens pricing and shared header resets on navigati
   });
   assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/pricing');
-  assert.equal(link.href, signup);
+  assert.equal(link.href, '/signup?from_url=%2Fdashboard&free=1');
+  history.pushState(null, '', '/signup');
+  assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/login?mode=login');
   assert.equal(link.href, '/pricing');
   history.replaceState(null, '', '/wellnest-website/login/');

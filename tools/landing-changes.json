@@ -277,9 +277,15 @@
         },
         {
           "file": "assets/index-calendar-20261117-wn3.js",
-          "count": 2,
-          "before": "className:`hb-nav-cta`,href:`/pricing`",
-          "after": "className:`hb-nav-cta`,href:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
+          "count": 1,
+          "before": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>r(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/pricing`",
+          "after": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>r(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/signup?from_url=%2Fdashboard&free=1`"
+        },
+        {
+          "file": "assets/index-calendar-20261117-wn3.js",
+          "count": 1,
+          "before": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>i(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/pricing`",
+          "after": "`hb-mobile-signin`,href:`/dashboard`,onClick:()=>i(!1),children:`Sign in`})]}),(0,R.jsxs)(`div`,{className:`hb-nav-actions`,children:[(0,R.jsx)(`a`,{className:`hb-nav-signin`,href:`/dashboard`,children:`Sign in`}),(0,R.jsxs)(`a`,{className:`hb-nav-cta`,href:`/login?mode=signup&from_url=%2Fdashboard&free=1`"
         },
         {
           "file": "assets/index-calendar-20261117-wn3.js",
@@ -351,7 +357,7 @@
           "file": "pricing.html",
           "count": 1,
           "before": "<a class=\"hb-nav-cta\" href=\"#wp-plans\">Get started",
-          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1\">Start free"
+          "after": "<a class=\"hb-nav-cta\" href=\"/wellnest-website/signup?from_url=%2Fdashboard&amp;free=1\">Start free"
         },
         {
           "file": "pricing.html",

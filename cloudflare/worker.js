@@ -2943,6 +2943,7 @@ var APP_ROUTES = /* @__PURE__ */ new Set([
   "meeting-note-shared",
   "reflection",
   "settings",
+  "signup",
   "start"
 ]);
 var LEGACY = {
