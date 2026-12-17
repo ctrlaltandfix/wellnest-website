@@ -4,7 +4,7 @@
    - tilt: the card leans a few degrees toward the pointer and settles back.
    The tilt uses the separate `rotate` property, so it adds to the transforms the
    cards already use for their reveal and hover lift instead of replacing them. */
-:where(.hb-hero article.hb-fc, .hb-product-tour-card, .hb-feature-card, #wn-visit-offers article,
+:where(.hb-product-tour-card, .hb-feature-card, #wn-visit-offers article,
   .hb-condition, .hb-ember-card, .cqx-card, .hb-privacy-card, .hb-final-card) {
   position: relative;
   isolation: isolate;
@@ -27,7 +27,7 @@
 
 /* Depth for the tilt: the cards' containers get a perspective. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(:has(> article.hb-fc), :has(> .hb-product-tour-card), :has(> .hb-feature-card), #wn-visit-offers,
+  :where(:has(> .hb-product-tour-card), :has(> .hb-feature-card), #wn-visit-offers,
     :has(> .hb-condition), :has(> .hb-ember-card), :has(> .cqx-card), :has(> .hb-privacy-card), :has(> .hb-final-card)) {
     perspective: 1400px;
   }
