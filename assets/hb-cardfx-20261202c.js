@@ -4,7 +4,8 @@
 // card only gets a glow layer, data attributes, CSS variables and `rotate`.
 (() => {
   const CARDS = [
-    '.hb-hero article.hb-fc', '.hb-product-tour-card', '.hb-feature-card', '#wn-visit-offers article',
+    // Keep the rotating hero preview flat so its SVG artwork stays painted on hover.
+    '.hb-product-tour-card', '.hb-feature-card', '#wn-visit-offers article',
     '.hb-condition', '.hb-ember-card', '.cqx-card', '#hb-colour-quest .cqx-banner', '.hb-privacy-card', '.hb-final-card',
     // Condition and product pages (.cp-page template).
     '.cp-page .cp-content:not(.cp-kit) > .cp-content-inner', '.cp-page .fk-box', '.cp-page .cp-cta',
