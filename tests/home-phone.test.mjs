@@ -23,6 +23,20 @@ test('phone rules stay on the homepage and are limited to small screens', () => 
   assert.equal(depth, 0);
 });
 
+test('home signup and first menu sign-in are present in HTML and React', () => {
+  for (const path of ['index.html', '404.html']) {
+    const html = readFileSync(path, 'utf8');
+    const nav = html.match(/id="hb-primary-navigation"[^>]*>(.*?)<\/nav>/s)?.[1];
+    assert.match(nav, /^<a[^>]*href="[^"]*\/dashboard"[^>]*class="hb-mobile-signin">Sign in<\/a>/);
+    assert.match(html, /class="hb-nav-cta" href="[^"]*mode=signup[^"]*"><span class="hb-nav-desktop-label">Start free <\/span><span class="hb-nav-phone-label" hidden>Sign up<\/span>/);
+  }
+  const bundle = readFileSync('assets/index-calendar-20261117-wn3.js', 'utf8');
+  const nav = bundle.slice(bundle.indexOf('id:`hb-primary-navigation`'), bundle.indexOf('return e?u:', bundle.indexOf('id:`hb-primary-navigation`')));
+  assert.ok(nav.indexOf('className:`hb-mobile-signin`') < nav.indexOf('children:`Why WellNest`'));
+  assert.ok(nav.includes('className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`'));
+  assert.ok(nav.includes('href:`/login?mode=signup&from_url=%2Fdashboard&free=1`'));
+});
+
 // Render the checked-in hero and the actual plan table without loading app
 // scripts, analytics or account data. The Ubuntu CI image includes Chrome.
 const browser = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(p => existsSync(p));
@@ -56,6 +70,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const menu = get('.hb-menu-toggle');
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
+            check(get('.hb-nav-signin').offsetWidth && get('.hb-nav-desktop-label').offsetWidth && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');
             check(get('.hb-hero-copy').getBoundingClientRect().right <= get('.hb-fc-stage').getBoundingClientRect().left, 'desktop hero');
             continue;
           }
@@ -63,7 +78,10 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(menu.offsetWidth >= 44 && !get('.hb-nav-links').offsetWidth, 'collapsed menu');
           get('.hb-nav-links').classList.add('hb-nav-open');
           check(get('.hb-nav-links').offsetHeight > 0, 'expanded menu');
-          check(get('.hb-nav-signin').offsetHeight >= 44, 'sign in');
+          check(!get('.hb-nav-signin').offsetWidth && get('.hb-nav-cta').offsetHeight >= 44, 'mobile sign up target');
+          check(get('.hb-nav-phone-label').innerText === 'Sign up' && !get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-cta').href.includes('mode=signup'), 'mobile sign up label and destination');
+          const signin = get('.hb-mobile-signin');
+          check(signin === get('.hb-nav-links').firstElementChild && signin.offsetHeight >= 44 && signin.href.endsWith('/dashboard'), 'sign in first in mobile menu');
           for (const sel of ['.hb-nav', '.hb-hero-copy', '.hb-fc-tabs', '.hb-fc-panels', '.wn-plan-comparison-scroll', '.hb-hero-primary-actions']) {
             const node = get(sel);
             check(node.scrollWidth <= node.clientWidth + 1, sel + ' overflow ' + node.scrollWidth + '/' + node.clientWidth);
