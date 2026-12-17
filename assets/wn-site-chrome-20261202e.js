@@ -127,10 +127,10 @@
       head.querySelector('.hb-nav-links').addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
     }
     const signUp = head.querySelector('.hb-nav-cta');
-    // On the authentication screen, avoid sending visitors back to the same form.
+    // Keep the signup page’s CTA pointed at pricing so it never reloads the form.
     const path = norm(location.pathname);
     signUp.href = {
-      '/login': '/pricing',
+      '/login': '/signup?from_url=%2Fdashboard&free=1',
       '/signup': '/pricing',
       '/pricing': '/signup?from_url=%2Fdashboard&free=1',
     }[path] || '/login?mode=signup&from_url=%2Fdashboard&free=1';
