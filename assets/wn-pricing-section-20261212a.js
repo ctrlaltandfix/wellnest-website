@@ -289,7 +289,16 @@
 #wn-start-clarity summary:focus-visible,
 #wn-start-clarity a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #wn-start-clarity .wn-start-body {
-  margin-block-start: .35rem;
+  position: fixed;
+  inset: auto;
+  z-index: 9999;
+  margin: 0;
+  box-sizing: border-box;
+  color: #edf8ed;
+  width: min(38rem, calc(100vw - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 40px #001b1866;
   padding: .85rem 1rem;
   border: 1px solid #d8fa8d55;
   border-radius: 14px;
@@ -443,6 +452,72 @@
       notice.innerHTML = `<summary>Free trial, privacy &amp; examples</summary>
         <div class="wn-start-body"><p><strong>30 days of Premium are included. No card at sign-up.</strong> After day 30, your account stays Free unless you subscribe.</p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p></div>`;
       heroActions.after(notice);
+      const trigger = notice.querySelector('summary');
+      const panel = notice.querySelector('.wn-start-body');
+      if (panel.showPopover) panel.setAttribute('popover', 'manual');
+      let timer, pinned = false;
+      const position = () => {
+        const rect = trigger.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= innerHeight) return close();
+        const above = rect.top - 12;
+        const below = innerHeight - rect.bottom - 12;
+        panel.style.maxHeight = Math.max(0, above, below) + 'px';
+        panel.style.left = Math.max(12, Math.min(rect.left, innerWidth - panel.offsetWidth - 12)) + 'px';
+        panel.style.top = (below >= panel.offsetHeight || below >= above
+          ? rect.bottom : rect.top - panel.offsetHeight) + 'px';
+      };
+      const outside = event => {
+        if (!notice.contains(event.target)) close();
+      };
+      const escape = event => {
+        if (event.key !== 'Escape') return;
+        if (panel.contains(document.activeElement)) trigger.focus({preventScroll:true});
+        close();
+      };
+      function close() {
+        clearTimeout(timer);
+        pinned = false;
+        if (panel.hidePopover && panel.isConnected) panel.hidePopover();
+        notice.open = false;
+        document.removeEventListener('pointerdown', outside, true);
+        document.removeEventListener('focusin', outside);
+        document.removeEventListener('keydown', escape);
+        window.removeEventListener('scroll', position);
+        window.removeEventListener('resize', position);
+      }
+      function show() {
+        clearTimeout(timer);
+        if (notice.open) return;
+        notice.open = true;
+        if (panel.showPopover) panel.showPopover();
+        position();
+        document.addEventListener('pointerdown', outside, true);
+        document.addEventListener('focusin', outside);
+        document.addEventListener('keydown', escape);
+        window.addEventListener('scroll', position, {passive:true});
+        window.addEventListener('resize', position);
+      }
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        if (pinned) return close();
+        pinned = true;
+        show();
+      });
+      trigger.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') show();
+      });
+      panel.addEventListener('pointerenter', () => clearTimeout(timer));
+      for (const part of [trigger, panel]) {
+        part.addEventListener('pointerleave', () => {
+          clearTimeout(timer);
+          if (!pinned) timer = setTimeout(() => {
+            if (!panel.contains(document.activeElement)) close();
+          }, 180);
+        });
+      }
+      panel.addEventListener('click', event => {
+        if (event.target.closest('a')) close();
+      });
     }
     if (!document.getElementById('wn-pricing-style')) {
       const style = document.createElement('style');
