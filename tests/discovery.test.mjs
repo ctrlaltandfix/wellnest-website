@@ -25,22 +25,24 @@ test('HTTP public pages permanently consolidate on HTTPS while retaining attribu
   }
 });
 
-test('signup and price links keep their own destinations on search landing pages', () => {
-  for (const [, path] of read('sitemap.xml').matchAll(/<loc>https:\/\/wellnest\.services\/([^<]*)<\/loc>/g)) {
-    const html = built((path || 'index') + '.html');
-    // The landing page's Start free buttons open pricing (owner's choice).
-    if (path) assert.doesNotMatch(html, /<a [^>]*href="\/pricing"[^>]*>(?:<span>)?Start (?:a )?free/, path);
+test('all Start free links on public pages open pricing', () => {
+  const pages = [...read('sitemap.xml').matchAll(/<loc>https:\/\/wellnest\.services\/([^<]*)<\/loc>/g)].map(match => match[1] || 'index');
+  pages.push('founding-members', '404');
+  for (const path of new Set(pages)) {
+    const html = built(path + '.html');
+    for (const [, attributes, body] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const label = body.replace(/<[^>]*>/g, '').trim();
+      if (/^start (?:a )?free\b/i.test(label)) {
+        const href = attributes.match(/href="([^"]+)"/)?.[1];
+        assert.equal(new URL(href, 'https://wellnest.services').pathname, '/pricing', `${path}: ${label}`);
+      }
+    }
     assert.doesNotMatch(html, /<a [^>]*href="\/signup"[^>]*>Pricing/, path);
   }
-  assert.ok(built('crps-tracker.html').includes('href="/signup" class="cp-hero-trial"'));
-  // The header free-start CTA goes directly to account creation; pricing stays separate.
-  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1">Start free'));
+  assert.ok(built('crps-tracker.html').includes('href="/pricing" class="cp-hero-trial"'));
+  assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/pricing">Start free'));
   assert.ok(built('index.html').includes('<title>WellNest | Chronic Health Tracker app for Chronic Illness</title>'));
-  // Landing free-start CTAs go to account creation, while the pricing link remains available.
-  const home = built('index.html');
-  assert.doesNotMatch(home, /<a [^>]*href="\/signup"[^>]*>\s*(?:<span>)?(?:Start free|Sign up|Try WellNest free)/);
-  assert.ok(home.includes('<a href="/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1">Start free</a>'));
-  assert.ok(home.includes('<a href="/pricing">Pricing</a>'));
+  assert.ok(built('index.html').includes('<a href="/pricing">Start free</a>'));
 });
 
 test('comparison summaries, source note and AI facts stay aligned in generated output', () => {
@@ -90,10 +92,10 @@ test('comparison summaries, source note and AI facts stay aligned in generated o
 
 test('weekly printable, report preview and signup survive hydration', () => {
   const app = built('assets/index-calendar-20261117-wn3.js');
-  assert.ok(app.includes('function xv(e,t){return`/signup`}'));
+  assert.ok(app.includes('function xv(e,t){return`/pricing`}'));
   assert.ok(app.includes('Start my free diary →'));
   assert.ok(app.includes('href:`/pricing`,children:`View plans and renewal terms`'));
-  assert.ok(app.includes('destination:`signup`,placement:`pain_scale_chart`'));
+  assert.ok(app.includes('destination:`pricing`,placement:`pain_scale_chart`'));
   assert.ok(read('seven-day-pain-diary.pdf').startsWith('%PDF-'));
   for (const suffix of ['.html', '/index.html']) {
     const chart = built('pain-scale-chart' + suffix);
@@ -101,7 +103,7 @@ test('weekly printable, report preview and signup survive hydration', () => {
     for (const text of ['Free printable pain scale chart (0–10)', '/pain-scale-chart-0-10.pdf', '/seven-day-pain-diary.pdf', 'Try a digital entry free']) {
       assert.ok(chart.includes(text) && app.includes(text), text);
     }
-    assert.ok(demo.includes('href="/signup">Start a free account'));
+    assert.ok(demo.includes('href="/pricing">Start a free account'));
     assert.ok(demo.includes('Chronic pain tracker<br/>') && app.includes('`Chronic pain tracker`'));
     assert.ok(!demo.includes('wn-cpd-20261206a.js'));
   }

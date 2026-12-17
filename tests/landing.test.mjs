@@ -4,29 +4,24 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
-const signup = '/wellnest-website/login?mode=signup&amp;from_url=%2Fdashboard&amp;free=1';
+const pricing = '/wellnest-website/pricing';
 
-test('homepage header opens pricing while other free CTAs start signup and paid checkout remains available', () => {
+test('homepage free CTAs open pricing and paid checkout remains available', () => {
   const bundle = read('../assets/index-calendar-20261117-wn3.js');
   for (const file of ['../index.html', '../404.html']) {
     const html = read(file);
-    assert.ok(html.includes(`class="hb-nav-cta" href="/wellnest-website/pricing"`), `${file}: nav pricing route`);
-    assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-lime"`), `${file}: primary free CTA`);
-    assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-white"`), `${file}: white free CTA`);
-    assert.ok(html.includes(`href="${signup}" class="hb-button hb-button-dark"`), `${file}: dark free CTA`);
-    assert.ok(html.includes(`href="${signup}" tabindex="-1">Sign up</a>`), `${file}: hidden sticky CTA uses signup route`);
-    assert.ok(html.includes('/wellnest-website/pricing'), `${file}: pricing remains separately accessible`);
+    assert.ok(html.includes(`class="hb-nav-cta" href="${pricing}"`), `${file}: nav pricing route`);
+    for (const style of ['lime', 'white', 'dark']) {
+      assert.ok(html.includes(`href="${pricing}" class="hb-button hb-button-${style}"`), `${file}: ${style} free CTA`);
+    }
+    assert.ok(html.includes(`href="${pricing}" tabindex="-1">Sign up</a>`));
   }
-
-  assert.ok((bundle.match(/className:`hb-nav-cta`,href:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/g) || []).length === 1);
-  assert.match(bundle, /className:`hb-nav-cta`,href:e\?`\/pricing`:`\/login\?mode=signup&from_url=%2Fdashboard&free=1`/);
-  assert.doesNotMatch(bundle, /className:`hb-nav-cta`,href:`\/pricing`/);
-  assert.match(bundle, /className:`hb-button hb-button-white`,children:\[`Try WellNest free /);
-  assert.match(bundle, /className:`hb-button hb-button-dark`,children:\[`Start free /);
+  assert.equal((bundle.match(/className:`hb-nav-cta`,href:`\/pricing`/g) || []).length, 3);
+  assert.match(bundle, /href:`\/pricing`,className:`hb-button hb-button-lime`/);
+  assert.match(bundle, /href:`\/pricing`,className:`hb-button hb-button-dark`/);
   assert.ok(bundle.includes('/login?mode=signup&from_url=%2Fpricing'), 'paid checkout keeps its pricing return route');
-
-  assert.match(read('../assets/wn-pricing-section-20261212a.js'), /class="wn-price-cta" href="\$\{base\}\/login\?mode=signup&from_url=%2Fdashboard&free=1"/);
-  assert.match(read('../assets/wn-offers-cards-20261211a.js'), /\['Start free', '\/login\?mode=signup&from_url=%2Fdashboard&free=1'\]/);
+  assert.ok(read('../assets/wn-pricing-section-20261212a.js').includes('class="wn-price-cta" href="${base}/pricing"'));
+  assert.ok(read('../assets/wn-offers-cards-20261211a.js').includes("['Start free', '/pricing']"));
 });
 
 test('paid-term period detection matches the rendered pricing plan names', () => {
@@ -70,7 +65,7 @@ test('landing backup copy links to the privacy policy without promising disable 
   assert.doesNotMatch(copies, /Turning it off stops syncing|previously synced account backups are not deleted/);
 });
 
-test('changing the landing price toggle keeps the CTA on free signup without plan analytics', () => {
+test('changing the landing price toggle keeps the CTA on pricing without plan analytics', () => {
   const events = [];
   const handlers = new Map();
   const element = () => ({
@@ -127,10 +122,10 @@ test('changing the landing price toggle keeps the CTA on free signup without pla
   });
 
   const cta = controls.get('.wn-price-cta');
-  assert.equal(cta.href, '/login?mode=signup&from_url=%2Fdashboard&free=1');
+  assert.equal(cta.href, '/pricing');
   buttons.find(button => button.dataset.plan === 'yearly').onClick();
-  assert.equal(cta.href, '/login?mode=signup&from_url=%2Fdashboard&free=1');
-  assert.doesNotMatch(cta.href, /plan=|pricing/);
+  assert.equal(cta.href, '/pricing');
+  assert.doesNotMatch(cta.href, /plan=/);
   handlers.get('click')?.();
   assert.deepEqual(events, []);
 });
@@ -280,9 +275,7 @@ test('pricing comparison precedes the FAQ without duplicate cards', () => {
   assert.deepEqual(children.map(item => item.className), expected);
 });
 
-test('account headers Start free opens pricing and the pricing header opens signup', () => {
-  const signup = '/login?mode=signup&from_url=%2Fdashboard&free=1';
-  const freeSignup = '/signup?from_url=%2Fdashboard&free=1';
+test('shared header Start free opens pricing from every route', () => {
   const location = { pathname: '/login', search: '?from_url=%2Fdashboard' };
   const link = { href: '' };
   const control = { addEventListener() {} };
@@ -311,7 +304,7 @@ test('account headers Start free opens pricing and the pricing header opens sign
   });
   assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/pricing');
-  assert.equal(link.href, freeSignup);
+  assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/signup');
   assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/login?mode=login');
@@ -319,5 +312,5 @@ test('account headers Start free opens pricing and the pricing header opens sign
   history.replaceState(null, '', '/wellnest-website/login/');
   assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/about');
-  assert.equal(link.href, signup);
+  assert.equal(link.href, '/pricing');
 });

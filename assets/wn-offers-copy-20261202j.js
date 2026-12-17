@@ -24,7 +24,10 @@
     });
     document.querySelectorAll('#wn-visit-offers a').forEach((a) => {
       const next = LABELS[a.textContent.trim()];
-      if (next) a.textContent = next;
+      if (next) {
+        a.textContent = next;
+        a.href = '/pricing';
+      }
     });
   };
   new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
