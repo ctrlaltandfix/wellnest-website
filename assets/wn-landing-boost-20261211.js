@@ -14,7 +14,7 @@
     9: true,
   };
 
-  const SIGNUP = '/wellnest-website/login?mode=signup&from_url=%2Fdashboard&free=1';
+  const SIGNUP = '/wellnest-website/signup?from_url=%2Fdashboard&free=1';
   const clean = (p) => (p.replace(/^\/wellnest-website(?=\/|$)/, '').replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/');
   const path = () => clean(location.pathname);
 

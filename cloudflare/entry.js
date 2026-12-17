@@ -58,7 +58,7 @@ export default {
 async function route(request, env, ctx, url) {
     const redirect = publicHttpsRedirect(request.method, url);
     if (redirect) return redirect;
-    if (['GET', 'HEAD'].includes(request.method) && /^\/(?:auth\/)?signup\/?$/.test(url.pathname)) {
+    if (['GET', 'HEAD'].includes(request.method) && /^\/auth\/signup\/?$/.test(url.pathname)) {
       url.pathname = '/login';
       url.searchParams.set('mode', 'signup');
       return Response.redirect(url, 302);

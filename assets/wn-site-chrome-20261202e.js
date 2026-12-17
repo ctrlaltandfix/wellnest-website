@@ -16,6 +16,7 @@
     '/pricing': 'light',
     // Sign in / sign up page.
     '/login': 'dark',
+    '/signup': 'dark',
     // Condition and product pages (.cp-page template).
     '/chronic-illness-tracker': 'dark',
     '/crps-tracker': 'dark',
@@ -127,9 +128,12 @@
     }
     const signUp = head.querySelector('.hb-nav-cta');
     // On the authentication screen, avoid sending visitors back to the same form.
-    signUp.href = norm(location.pathname) === '/login'
-      ? '/pricing'
-      : '/login?mode=signup&from_url=%2Fdashboard&free=1';
+    const path = norm(location.pathname);
+    signUp.href = {
+      '/login': '/pricing',
+      '/signup': '/pricing',
+      '/pricing': '/signup?from_url=%2Fdashboard&free=1',
+    }[path] || '/login?mode=signup&from_url=%2Fdashboard&free=1';
     if (head.nextElementSibling !== root) root.before(head);
     if (withFooter) {
       if (!foot) foot = make('wn-chrome-foot', FOOTER);
