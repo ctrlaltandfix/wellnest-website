@@ -24,6 +24,18 @@ test('homepage free CTAs open pricing and paid checkout remains available', () =
   assert.ok(read('../assets/wn-offers-cards-20261211a.js').includes("['Start free', '/pricing']"));
 });
 
+test('homepage and pricing use the requested free trial label', () => {
+  const bundle = read('../assets/index-calendar-20261117-wn3.js');
+  for (const page of ['../index.html', '../404.html']) {
+    assert.ok(read(page).includes(' 30 day free trial</span>'));
+  }
+  for (const page of ['../pricing.html', '../pricing/index.html']) {
+    assert.ok(read(page).includes('<strong>30 day free trial</strong>'));
+  }
+  assert.ok(bundle.includes('children:`30 day free trial`'));
+  assert.ok(bundle.includes('` 30 day free trial`'));
+});
+
 test('paid-term period detection matches the rendered pricing plan names', () => {
   const names = [...read('../pricing.html').matchAll(/<[^>]*class="[^"]*\bplan-name\b[^"]*"[^>]*>([^<]+)/g)].map(match => match[1]);
   assert.deepEqual(names, ['Yearly', 'Monthly']);
