@@ -280,10 +280,10 @@ test('pricing comparison precedes the FAQ without duplicate cards', () => {
   assert.deepEqual(children.map(item => item.className), expected);
 });
 
-test('login and pricing headers open free signup and the shared header resets on navigation', () => {
+test('account headers Start free opens pricing and the pricing header opens signup', () => {
   const signup = '/login?mode=signup&from_url=%2Fdashboard&free=1';
   const freeSignup = '/signup?from_url=%2Fdashboard&free=1';
-  const location = { pathname: '/login', search: '' };
+  const location = { pathname: '/login', search: '?from_url=%2Fdashboard' };
   const link = { href: '' };
   const control = { addEventListener() {} };
   const root = { before(node) { node.nextElementSibling = this; }, after(node) { node.previousElementSibling = this; } };
@@ -309,15 +309,15 @@ test('login and pricing headers open free signup and the shared header resets on
     document, location, history, window: { scrollY: 0, addEventListener() {} },
     setTimeout(fn) { fn(); },
   });
-  assert.equal(link.href, freeSignup);
+  assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/pricing');
   assert.equal(link.href, freeSignup);
   history.pushState(null, '', '/signup');
   assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/login?mode=login');
-  assert.equal(link.href, freeSignup);
+  assert.equal(link.href, '/pricing');
   history.replaceState(null, '', '/wellnest-website/login/');
-  assert.equal(link.href, freeSignup);
+  assert.equal(link.href, '/pricing');
   history.pushState(null, '', '/about');
   assert.equal(link.href, signup);
 });
