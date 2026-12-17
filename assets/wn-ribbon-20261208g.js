@@ -257,7 +257,7 @@
     <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
       <path d="M0 21C0 10 6 3 17 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Zm24 0C24 10 30 3 41 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Z"/>
     </svg>
-    <span>I created <strong>WellNest to be a calm, private place to keep track of my multiple chronic health conditions more easily, so you could spend <span>less time remembering and more time being understood by my medical care team.</span></strong></span>
+    <span><strong>I created WellNest to be a calm, private place to keep track of my multiple chronic health conditions more easily, so I could spend <span>less time remembering what happened in between my medical appointments, and more time being understood by my medical care team.</span></strong></span>
   </blockquote>
 </article>`;
     return section;
