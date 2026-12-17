@@ -1,6 +1,7 @@
+import { taskGuide } from './tracker-tasks.mjs';
 // Keep the prerendered comparison and its React table in sync at build time.
 const additions = [
-  { name: 'Visible', suited: 'Wearable-assisted activity pacing', notes: 'The Visible band and app use biometric signals to show a daily energy budget for people with energy-limiting conditions.' },
+  { name: 'Visible', suited: 'Wearable-assisted activity pacing', notes: 'Visible offers an app in Australia. The band and membership provide an energy budget based on biometric signals. Membership is currently limited to the US and UK.' },
   { name: 'Human Health', suited: 'Free symptom tracking for chronic illness', notes: "Human Health's official product page describes a free chronic-illness symptom tracker. Check the linked page for current details." },
   { name: 'Chronic Insights', suited: 'Mapping where pain occurs', notes: 'Record symptoms and export a PDF. The optional paid 3D body map lets you mark where pain occurs and see how its location changes over time.' },
   { name: 'Flaredown', suited: 'Comparing symptoms with daily routines', notes: 'Use a daily check-in to record symptoms, foods, treatments and activities. Review them together in a visual history you can share.' },
@@ -21,7 +22,7 @@ const currentPriceCopy = 'Premium is optional; check the pricing page for curren
 const oldPreviewAside = 'No account or payment card for the preview. The full app is free for 30 days with no card needed; after that, logging stays free and Premium is AU$4.99/month or AU$44.99/year.';
 const currentPreviewAside = 'No account or payment card for the preview. The full app is free for 30 days with no card needed; after that, logging stays free and Premium is optional; see the pricing page for current terms.';
 const oldMetaDescription = 'Compare chronic health trackers for symptoms, medications and doctor visits. See what stays free in WellNest, Bearable and Human Health and how their exports differ.';
-const currentMetaDescription = "Compare chronic health tracker apps using provider-published descriptions. Review symptom and mood tracking, condition-specific records, reports, and each app's own current availability and plan details.";
+const currentMetaDescription = 'Compare 10 chronic health tracker apps, including WellNest, Bearable, Human Health and Visible. Check PDF reports, CSV exports and Australian availability.';
 const sourceNote = 'Provider-page summaries for Bearable and Human Health reflect their official public descriptions reviewed 16 December 2026; this is not independent product testing. Other competitor feature, plan, export and platform details retain earlier review dates and were not reverified for this update. Check the linked official pages before relying on those details.';
 function htmlLink(url, label) {
   return '<a href="' + url + '">' + label + '</a>';
@@ -29,7 +30,7 @@ function htmlLink(url, label) {
 function reactLink(url, label) {
   return '(0,R.jsx)(`a`,{href:' + JSON.stringify(url) + ',children:' + JSON.stringify(label) + '})';
 }
-const summary = "Choose a chronic health tracker by the records you want to keep. WellNest's published pages describe condition-specific diaries and PDF reports; Bearable describes symptom and mood tracking, reports and patterns; Human Health describes a free symptom tracker for chronic illness. Compare each provider's own descriptions, then check linked sources for current availability and plans.";
+const summary = 'Compare 10 apps by the kind of record you need. The order is not a ranking.';
 function insert(text, anchor, replacement) {
   if (text.split(anchor).length !== 2) throw Error('Comparison template changed: ' + anchor);
   return text.replace(anchor, replacement);
@@ -39,8 +40,8 @@ export function trackerComparison(text, path) {
   const app = path === 'assets/index-calendar-20261117-wn3.js';
   const productPages = ['chronic-illness-tracker.html', 'chronic-illness-tracker/index.html'];
   const heading = 'Which chronic health tracker fits your routine?';
-  const detail = "WellNest's published pages describe condition-specific records and PDF reports. Bearable describes symptom and mood tracking with reports and patterns; Human Health describes a free symptom tracker. Check each provider's linked page for current details.";
-  const comparison = '/best-chronic-illness-tracker-apps';
+  const detail = 'A single pain entry can show how a flare interrupted an activity. For a longer view, consider whether you need a three-month PDF, a spreadsheet of individual entries or a daily pacing tool.';
+  const comparison = '/best-chronic-illness-tracker-apps#compare-by-task';
   const label = 'Compare WellNest, Visible, Human Health and Bearable';
   if (['chronic-health-tracker-guide.html', 'chronic-health-tracker-guide/index.html'].includes(path)) {
     const anchor = 'your clinician can actually read.';
@@ -53,6 +54,7 @@ export function trackerComparison(text, path) {
   }
   if (app || pages.includes(path)) {
     text = text
+      .replaceAll('Best Chronic Illness Tracker Apps Compared (2026) | WellNest', '10 Chronic Health Tracker Apps Compared | WellNest')
       .replaceAll(oldMetaDescription, currentMetaDescription)
       .replaceAll(oldBearableNotes, bearableNotes)
       .replaceAll(oldPriceCopy, currentPriceCopy)
@@ -71,6 +73,9 @@ export function trackerComparison(text, path) {
   if (!app && !pages.includes(path)) return text;
   text = insert(text, 'Descriptions of other apps are based on their own published information as of September 2026.', 'This comparison is published by WellNest, which is included. Summaries are based on provider descriptions rather than independent product testing; source dates and verification limits appear below.');
   if (pages.includes(path)) {
+    const aside = '<aside class="gp-guide-choice"';
+    text = insert(text, aside, taskGuide(false) + aside);
+    text = insert(text, '"dateModified":"2026-12-09"', '"dateModified":"2026-12-17"');
     const row = '<tr><td>Bearable</td>';
     const card = '<div class="gp-card"><b>Bearable</b>';
     text = insert(text, row, additions.map(a => '<tr><td>'+a.name+'</td><td>'+a.suited+'</td><td>'+a.notes+'</td></tr>').join('')+row);
@@ -84,6 +89,8 @@ export function trackerComparison(text, path) {
   if (path === 'assets/index-calendar-20261117-wn3.js') {
     const anchor = '},{name:`Bearable`,suited:`Broad, customisable tracking across many symptoms and factors`';
     text = insert(text, anchor, '},'+additions.map(item => JSON.stringify(item)).join(',')+anchor.slice(1));
+    const aside = 'm&&(0,R.jsxs)(`aside`,{className:`gp-guide-choice`';
+    text = insert(text, aside, 'e==="BestChronicIllnessTrackerApps"&&' + taskGuide(true) + ',' + aside);
     const table = 'function by(){let e=(0,R.jsxs)(`div`,{children:[';
     const links = sources.map(([name, url]) => reactLink(url, name)).join(',` · `,');
     const preview = '(0,R.jsx)(`a`,{href:"/chronic-pain-diary",children:"Try the WellNest report preview"})';
