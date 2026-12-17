@@ -230,7 +230,7 @@ test('paid terms observer settles and updates pricing after SPA route remounts',
   assert.match(document.page.pricingNote.textContent, /check Stripe checkout for the price/);
 });
 
-test('pricing comparison follows the FAQ and precedes the bottom CTA without duplicate cards', () => {
+test('pricing comparison precedes the FAQ without duplicate cards', () => {
   const selector = 'section.faq-section[aria-labelledby="wp-faq-title"]';
   const html = read('../pricing.html');
   const bundle = read('../assets/index-calendar-20261117-wn3.js');
@@ -268,7 +268,7 @@ test('pricing comparison follows the FAQ and precedes the bottom CTA without dup
   runInNewContext(read('../assets/wn-landing-boost-20261211.js'), {
     document, location: { pathname: '/pricing' }, MutationObserver: FakeMutationObserver, window: {},
   });
-  const expected = ['wn-free-plan', 'pricing-grid', 'faq-section', 'wn-plan-comparison', 'wp-bottom-cta'];
+  const expected = ['wn-free-plan', 'pricing-grid', 'wn-plan-comparison', 'faq-section', 'wp-bottom-cta'];
   assert.deepEqual(children.map(item => item.className), expected);
   notify();
   assert.deepEqual(children.map(item => item.className), expected);

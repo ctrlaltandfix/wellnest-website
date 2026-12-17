@@ -50,7 +50,7 @@
 <tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features listed above.</td></tr>
 <tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
 </tbody></table></div>`;
-    faq.after(comparison);
+    faq.before(comparison);
   };
 
   const paidTerms = () => {
