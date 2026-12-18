@@ -18,6 +18,7 @@ test('homepage and app show one matching diary example and retain the guide and 
     for (const token of ['Your health diary ', page === app ? 'hb-hero-headline-live`,children:`between appointments`' : 'hb-hero-headline-live">between appointments</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
+    assert.ok(!page.includes('wn-try'));
     assert.ok(!page.includes('hb-night-section hb-section'));
     assert.ok(page.includes('hb-hero-ctas'));
     assert.ok(page.includes('Take a look inside') && !page.includes('Explore WellNest at your own pace.'));

@@ -550,21 +550,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list li:nth-child(2) svg { color: #6b469e; background: #eee7fb; }
 #homebeta .wn-feature-list li:nth-child(3) svg { color: #2c618e; background: #dfedfa; }
 #homebeta .wn-feature-list li:nth-child(4) svg { color: #965123; background: #ffead3; }
-#root #homebeta #hb-how .wn-explanation .wn-try {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 46px;
-  margin-top: 8px;
-  padding: 8px 19px;
-  border-radius: 32px;
-  background: #103d32;
-  color: #fff;
-  text-decoration: none;
-  font-size: 16px;
-}
-#root #homebeta #hb-how .wn-explanation .wn-try:hover { background: #17664e; }
-#homebeta .wn-try span { color: #dcfa97; font-size: 1.25em; }
 #root #homebeta .wn-brief :is(a,summary,button):focus-visible,
 #root #homebeta .wn-tour-fold > summary:focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
 #root #homebeta .wn-entry .wn-sample { margin-right: 14px; }

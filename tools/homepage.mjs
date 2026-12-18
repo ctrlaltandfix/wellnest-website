@@ -51,7 +51,6 @@ const example = `
           <div><strong>Medical expenses</strong>Track healthcare costs, receipts and claims.</div>
         </a></li>
       </ul>
-      <a class="wn-try" href="/chronic-pain-diary">Try a diary entry <span aria-hidden="true">→</span></a>
     </div>
     <div class="wn-entry" role="group" aria-label="Wrist pain example">
       <div class="wn-steps">
