@@ -72,7 +72,7 @@
   // 9. Free kit email box on the landing page, for visitors who aren't ready.
   const kitBox = () => {
     if (document.getElementById('wn-kit')) return;
-    const anchor = document.querySelector('#root .hb-privacy');
+    const anchor = document.querySelector('#wn-kit-mount') || document.querySelector('#root .hb-privacy');
     if (!anchor) return;
     const section = document.createElement('section');
     section.id = 'wn-kit';

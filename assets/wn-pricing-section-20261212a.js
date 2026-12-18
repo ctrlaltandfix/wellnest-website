@@ -339,16 +339,11 @@
 <div class="wn-price-copy">
 <div class="wn-price-welcome">
 <p class="wn-price-kicker">${SPROUT}Free plan · A$0</p>
-<h2 id="wn-pricing-title">Free after your trial. <em>Upgrade when you’re ready.</em></h2>
+<h2 id="wn-pricing-title">Free symptom diary</h2>
 </div>
-<p class="wn-price-lead">Every new account starts with 30 days of Premium. No card is needed to create an account. After day 30, your account stays on Free unless you subscribe.</p>
-<ul class="wn-price-checks">
-<li>${CHECK}Keep logging symptoms for free</li>
-<li>${CHECK}Use the Free plan after your first 30 days</li>
-<li>${CHECK}Pay only if you choose to subscribe</li>
-</ul>
-<a class="wn-price-preview" href="${base}/wellnest-sample-pain-report.pdf" target="_blank" rel="noopener"><span>See a sample pain report (PDF)</span>${ARROW}</a>
-<p class="wn-sample-explainer">Fictional example: a dated pain entry records intensity, location and its effect on a daily activity.</p>
+<p class="wn-price-lead">Try Premium without a credit card. Use the Free plan after your first 30 days to keep logging symptoms at no cost.</p>
+
+<a class="wn-price-preview" href="${base}/pricing">Start free ${ARROW}</a>
 </div>
 <div class="wn-price-card">
 <div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3><span class="wn-price-badge">Your first 30 days are free</span></div>
@@ -359,19 +354,19 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/pricing"><span>Start free</span>${ARROW}</a>
-<p class="wn-price-fine">No card needed. <a href="${base}/pricing">View subscription options</a></p>
+<a class="wn-price-cta" href="${base}/pricing">View subscription options ${ARROW}</a>
+
 </div>
 </div>
 <section class="wn-plan-comparison" aria-labelledby="wn-plan-comparison-title">
-<h3 id="wn-plan-comparison-title">Free vs Premium after your first 30 days</h3>
+<details><summary id="wn-plan-comparison-title">Compare Free and Premium</summary>
 <div class="wn-plan-comparison-scroll" role="region" aria-label="Free and Premium plan comparison" tabindex="0">
 <table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
 <tbody>
 <tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
 <tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features shown in the plan details.</td></tr>
 <tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
-</tbody></table></div></section>
+</tbody></table></div></details></section>
 </div></div>`;
 
     const show = (name) => {
@@ -516,6 +511,10 @@
         });
       }
       panel.addEventListener('click', event => {
+        if (event.target.closest('a[href="#hb-product-tour"]')) {
+          const tour = document.querySelector('#homebeta .wn-tour-fold');
+          if (tour) tour.open = true;
+        }
         if (event.target.closest('a')) close();
       });
     }
@@ -526,7 +525,7 @@
       document.head.append(style);
     }
     if (!document.getElementById('wn-pricing')) {
-      const anchor = document.querySelector('#homebeta #hb-ember') || document.querySelector('#homebeta .hb-final-section') || document.querySelector('#homebeta footer');
+      const anchor = document.querySelector('#homebeta .hb-questions') || document.querySelector('#homebeta #hb-ember') || document.querySelector('#homebeta .hb-final-section') || document.querySelector('#homebeta footer');
       if (!anchor) return;
       anchor.before(build());
     }
