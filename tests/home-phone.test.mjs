@@ -49,7 +49,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
       ([,path]) => '<link rel="stylesheet" href="' + pathToFileURL(path).href + '">').join('');
     const built = homepage(home, 'index.html');
     const hero = built.slice(built.indexOf('<div class="hb-dark-surface">'), built.indexOf('</main></div>') + 13);
-    const example = built.slice(built.indexOf('<section id="hb-features"'), built.indexOf('<section class="hb-questions'));
+    const example = built.slice(built.indexOf('<section id="hb-features"'), built.indexOf('<section id="wn-story"'));
     const story = built.slice(built.indexOf('<section id="wn-story"'), built.indexOf('<footer class="hb-footer"'));
     const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
     const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1].replaceAll('${base}/assets/', pathToFileURL('assets/').href);

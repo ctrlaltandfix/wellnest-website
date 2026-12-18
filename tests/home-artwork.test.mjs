@@ -119,6 +119,9 @@ async function run() {
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
+      check(get('#wn-pricing').nextElementSibling === get('#wn-story') &&
+        get('#wn-story').nextElementSibling === get('.hb-questions') &&
+        get('.hb-questions').nextElementSibling === get('#wn-resources'), 'pricing, story, FAQ, resources order');
       const faq = get('.hb-questions-layout').getBoundingClientRect();
       const story = get('.wn-founder-card').getBoundingClientRect();
       check(story.width > 0 && Math.abs(story.left - faq.left) < 1 && Math.abs(story.right - faq.right) < 1,
