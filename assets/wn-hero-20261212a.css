@@ -711,3 +711,17 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   #root #homebeta .wn-audience-links a { flex-direction: column; text-align: center; }
   #root #homebeta .wn-phones img { max-width: 390px; }
 }
+
+/* Let the entire app screen fit inside the open tour, even when the
+   navigation column is taller or shorter than the screenshot. */
+#homebeta .wn-tour-fold .hb-product-tour { padding: 0; }
+#homebeta .wn-tour-fold .hb-product-tour > .hb-container { width: 100%; }
+#homebeta .wn-tour-fold .wn-tour-stage { align-self: center; }
+#homebeta .wn-tour-fold .wn-tour-window { flex: none; }
+#homebeta .wn-tour-fold .wn-tour-shots {
+  flex: none;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1440 / 1335;
+}
+#homebeta .wn-tour-fold .wn-tour-shots img { object-fit: contain; }

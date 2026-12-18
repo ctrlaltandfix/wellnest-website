@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { once } from 'node:events';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { promisify } from 'node:util';
+import { stripBase } from '../cloudflare/sitepaths.js';
+import { discovery } from '../tools/discovery.mjs';
+import { homepage } from '../tools/homepage.mjs';
+import { trackerComparison } from '../tools/tracker-comparison.mjs';
+
+const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(existsSync);
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+
+// Run the same transformations as the deployment without rebuilding dist
+// during concurrent tests. Serve only the public page and its local assets.
+function serve(req, res) {
+  const path = new URL(req.url, 'http://127.0.0.1').pathname;
+  const policy = "default-src 'none'; frame-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'";
+  res.setHeader('Content-Security-Policy', policy);
+  if (path === '/test') {
+    res.setHeader('Content-Type', 'text/html');
+    return res.end('<!doctype html><body><script>(' + run.toString() + ')()</script>');
+  }
+  const file = path === '/' ? 'index.html' : path.slice(1);
+  const ext = extname(file);
+  if (!mime[ext] || (file !== 'index.html' && !/^(assets|landing)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)) || !existsSync(file)) {
+    return res.writeHead(404).end();
+  }
+  res.setHeader('Content-Type', mime[ext] + (['.html','.js','.css'].includes(ext) ? '; charset=utf-8' : ''));
+  const data = readFileSync(file);
+  if (!['.html', '.js', '.css'].includes(ext)) return res.end(data);
+  const root = trackerComparison(stripBase(data.toString()), file);
+  res.end(homepage(discovery(root, file), file));
+}
+
+// Use actual React output and decoded images. An empty box with the correct
+// dimensions must not pass when an image is missing from the build.
+async function run() {
+  const failures = [];
+  await Promise.all([320, 390, 900, 1024, 1366].map(async width => {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 900;
+    frame.src = '/';
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    document.body.append(frame);
+    await loaded;
+    const doc = frame.contentDocument;
+    const get = selector => doc.querySelector(selector);
+    const check = (ok, label) => { if (!ok) failures.push(width + ' ' + label); };
+    const tick = () => new Promise(resolve => setTimeout(resolve, 50));
+    try {
+      for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
+      for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
+      await doc.fonts.ready;
+      await tick();
+      const shots = [...doc.querySelectorAll('.wn-tour-shots img')];
+      check(shots.length === 11, 'all tour screens');
+      const banner = get('.wn-phones img');
+      await Promise.all([...shots, banner, get('.wn-founder-portrait img'), get('.wn-ember-art img')].map(async img => {
+        img.loading = 'eager';
+        try { await img.decode(); } catch { check(false, 'missing ' + img.src.split('/').pop()); }
+      }));
+      check(banner.currentSrc.includes('banner-mobile') === (width <= 700), 'responsive banner');
+      for (const img of shots) {
+        const rect = img.getBoundingClientRect();
+        check(rect.width > 0 && Math.abs(rect.height - rect.width * img.naturalHeight / img.naturalWidth) < 1 &&
+          frame.contentWindow.getComputedStyle(img).objectFit === 'contain', 'uncropped ' + img.src.split('/').pop());
+      }
+      for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art', '.wn-phones img',
+        '#wn-records-card', '#wn-care-card', '#wn-condition-card', '#wn-appointment-card', '.wn-tour-window', '.wn-kit-card']) {
+        const rect = get(sel)?.getBoundingClientRect();
+        check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
+      }
+      const last = get('.wn-tour-item:last-child');
+      last.click();
+      await tick();
+      check(last.getAttribute('aria-pressed') === 'true' && shots.at(-1)?.classList.contains('is-active'), 'tour switches screens');
+    } catch (error) {
+      check(false, error.message);
+    }
+  }));
+  document.body.textContent = failures.join(' | ') || 'artwork passed';
+}
+
+test('homepage graphics render after startup and the tour shows full screens', { skip: !chrome }, async () => {
+  const server = createServer(serve);
+  const profile = mkdtempSync(join(tmpdir(), 'wn-art-'));
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const { stdout } = await promisify(execFile)(chrome, ['--headless', '--disable-gpu', '--no-first-run',
+      '--disable-background-networking', '--hide-scrollbars', '--user-data-dir=' + profile,
+      '--virtual-time-budget=12000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + '/test'],
+      { timeout: 45000 });
+    assert.equal(stdout.match(/<body>([\s\S]*?)<\/body>/)?.[1].slice(0, 1200), 'artwork passed');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    rmSync(profile, { recursive: true, force: true });
+  }
+});
