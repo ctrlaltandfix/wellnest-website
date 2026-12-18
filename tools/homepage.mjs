@@ -7,13 +7,14 @@ const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, 
   return `<li style="--score:${score}"><span>${day}</span><b>${score}<small>/10</small></b></li>`;
 }).join('');
 
-// Keep both native disclosures readable before the interactive previews load.
+// Keep the native disclosures readable before the interactive previews load.
 function previewLabel(art, heading, description) {
   return `<img src="/assets/${art}.svg" alt="" width="88" height="60">
     <span><strong>${heading}</strong> ${description}</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 }
 const sampleLabel = previewLabel('wn-how-compass', 'Explore sample records and reports', 'See how daily notes become a pain report.');
+const prepLabel = previewLabel('wn-visit-diary', 'Appointment prep', 'Review a pain summary and a checklist for your visit.');
 const tourLabel = previewLabel('wn-tour-preview', 'Take a look inside the app', 'Browse 11 screens without signing up.');
 
 const example = `
@@ -114,6 +115,9 @@ const example = `
       <div class="hb-card-peach"><a href="/free-medication-list">Medication list</a></div>
       <div class="hb-card-mint"><a href="/chronic-pain-diary">Pain diary</a></div>
     </div>
+  </details>
+  <details class="wn-prep-fold">
+    <summary class="wn-preview">${prepLabel}</summary>
     <div class="hb-night-section wn-report">
       <a class="hb-night-layout" href="/wellnest-sample-pain-report.pdf">
         <img src="/landing/pain-report-preview.webp" alt="Sample pain report with dated entries" width="1440" height="1361" loading="lazy">
@@ -204,7 +208,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=preview-cards');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=appointment-prep');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -302,7 +306,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=compare-rates")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=preview-cards")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=appointment-prep")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');

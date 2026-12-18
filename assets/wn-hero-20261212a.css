@@ -927,8 +927,9 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
 #homebeta .wn-brief #hb-conditions a:last-child::before { content: none; }
 
-/* The summary is the whole control. Keep the gallery and tour full width. */
-#root #homebeta .wn-tour-fold { margin-block: 12px clamp(24px,3vw,40px); }
+/* The whole summary is clickable. Keep the previews aligned and evenly spaced. */
+#root #homebeta :is(.wn-prep-fold, .wn-tour-fold) { margin-top: 12px; }
+#root #homebeta .wn-tour-fold { margin-bottom: clamp(24px,3vw,40px); }
 #root #homebeta summary.wn-preview {
   display: grid;
   grid-template-columns: clamp(50px,8vw,88px) minmax(0,1fr) auto;
@@ -980,7 +981,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .wn-report { background: transparent; padding: 0 !important; }
 #root #homebeta .wn-report #wn-appointment-card { width: 100%; }
 #root #homebeta .wn-report a.hb-night-layout:not([data-wn-replaced]) { display: block; width: min(100%,480px); margin: auto; }
-#root #homebeta .wn-brief :is(.wn-examples,.wn-storage) a { color: #155942; text-decoration: underline; font-weight: 700; }
+#root #homebeta .wn-brief :is(.wn-examples,.wn-prep-fold,.wn-storage) a { color: #155942; text-decoration: underline; font-weight: 700; }
 #homebeta .wn-audience-links a {
   --graphic: url("./wn-audience-art.svg"); --frames: 400%; --shape: 224/160;
   justify-content: center; padding: 10px; border-radius: 16px; background: #e5f5e0;
