@@ -42,7 +42,8 @@ function serve(req, res) {
 // dimensions must not pass when an image is missing from the build.
 async function run() {
   const failures = [];
-  await Promise.all([320, 390, 900, 1024, 1366].map(async width => {
+  // Only one iframe can own focus while the dialog opens and closes.
+  for (const width of [320, 390, 900, 1024, 1366]) {
     const frame = document.createElement('iframe');
     frame.width = width;
     frame.height = 900;
@@ -67,7 +68,8 @@ async function run() {
       check(!get('.wn-tour-fold').open, 'inline tour remains collapsed');
       dialog.querySelector('.tour-dismiss').click();
       await tick();
-      check(!dialog.isConnected && doc.activeElement === link && doc.body.style.overflow === overflow, 'tour restores focus and scrolling');
+      check(!dialog.isConnected && doc.body.style.overflow === overflow, "tour closes and restores scrolling");
+      check(doc.activeElement === link, "tour returns focus");
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
@@ -103,7 +105,8 @@ async function run() {
     } catch (error) {
       check(false, error.message);
     }
-  }));
+    frame.remove();
+  }
   document.body.textContent = failures.join(' | ') || 'artwork passed';
 }
 
