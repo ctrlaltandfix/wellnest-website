@@ -439,7 +439,7 @@
     const privacy = document.querySelector('#homebeta #hb-privacy');
     if (ember && privacy && privacy.nextElementSibling !== ember) ember.before(privacy);
     const kit = document.getElementById('wn-kit');
-    if (ember && kit && (ember.compareDocumentPosition(kit) & Node.DOCUMENT_POSITION_PRECEDING)) {
+    if (ember && kit && !kit.closest('.wn-kit-slot') && (ember.compareDocumentPosition(kit) & Node.DOCUMENT_POSITION_PRECEDING)) {
       const quest = document.getElementById('hb-colour-quest');
       (quest && quest.previousElementSibling === ember ? quest : ember).after(kit);
     }    if (arrivedForPricing) {

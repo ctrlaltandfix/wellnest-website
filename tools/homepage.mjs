@@ -192,12 +192,6 @@ const privacy = `
       <span>Optional cloud backup is in Settings.</span>
     </div>`;
 
-const ember = `
-    <figure>
-      <span class="wn-ember-art"><img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy"></span>
-      <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
-    </figure>`;
-
 export function homepage(text, file) {
   // Share the hero player, dialog and their own React runtime with the inline tour.
   if (file === 'assets/wn-landing-cards-20261212b.js') {
@@ -210,7 +204,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=green-tour');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=ember-card');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -286,19 +280,28 @@ export function homepage(text, file) {
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
     : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
-  // Both render paths share the same six disclosures. Only the inline tour needs a React child.
+  // Both render paths share the same six disclosures. Keep the tour and Ember as React children.
   const tour = app
     ? '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
       '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' +
       '(0,R.jsx)(WellNestProductTour,{inline:true}),' +
       '(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]})'
     : preview('wn-tour-fold', tourLabel, '<div id="hb-product-tour">' + phones + '</div>');
+  // Reuse the original card in each build. A collapsed panel cannot rely on scroll reveal.
+  const ember = app
+    ? fragment('(0,R.jsx)(`section`,{className:`hb-ember-section`', '`})]})})})', 8000)
+        .replace('"data-hb-reveal":!0,', '')
+    : fragment('<section class="hb-ember-section"', '</section>', 8000)
+        .replace(' data-hb-reveal="true"', '');
   const previews = [
     preview('wn-examples', sampleLabel, samples),
     preview('wn-prep-fold', prepLabel, prep),
     tour,
     preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
-    preview('wn-extras', emberLabel, ember),
+    app
+      ? '(0,R.jsxs)(`details`,{className:`wn-extras`,children:[' +
+        '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(emberLabel) + '}}),' + ember + ']})'
+      : preview('wn-extras', emberLabel, ember),
     preview('wn-storage', privacyLabel, privacy),
   ];
   const features = app
@@ -332,8 +335,8 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
-    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=trial-data")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=green-tour")');
+    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=ember-card")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=ember-card")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');

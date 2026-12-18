@@ -1012,17 +1012,45 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-storage div { --graphic: url("./wn-privacy-ember-kit.svg"); --frames: 500%; --shape: 216/156; }
 #homebeta .wn-storage div > :nth-child(2) { --frame: 25%; }
 #homebeta .wn-storage div > :last-child { --frame: 50%; }
-#root #homebeta .wn-phones img, #root #homebeta .wn-extras figure img, #root #homebeta .wn-report img {
+#root #homebeta .wn-phones img, #root #homebeta .wn-report img {
   display: block; width: 100%; height: auto; border-radius: 18px;
 }
 #root #homebeta .wn-phones img { margin: 20px auto; }
 
-#homebeta .wn-extras figure { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
-#root #homebeta .wn-extras .wn-ember-art img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
-#root #homebeta .wn-ember-art {
-  /* Match one frame of the sprite sheet without stretching the mascot. */
-  width: min(30%,160px); flex: none; aspect-ratio: 216/156; position: relative;
-  background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
+/* The original Ember panel now sits inside the full-width disclosure. */
+#root #homebeta .wn-extras #hb-ember {
+  padding: 0 !important;
+  background: transparent;
+}
+#root #homebeta .wn-extras #hb-ember > .hb-container { width: 100% !important; }
+#root #homebeta #hb-ember .hb-ember-feature-grid {
+  display: grid !important;
+  grid-area: features;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+#root #homebeta #hb-ember .hb-ember-card {
+  grid-template-areas: "intro mascot" "features features" "notice notice";
+}
+#root #homebeta #hb-ember .hb-ember-feature {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff10;
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+}
+#root #homebeta #hb-ember .hb-ember-feature-icon { color: #dcfa97; flex: none; }
+#root #homebeta #hb-ember .hb-ember-feature h3 { color: white; font-size: 18px; margin: 0 0 5px; }
+#root #homebeta #hb-ember .hb-ember-feature p { color: #e1f4ea; font-size: 16px; line-height: 1.45; margin: 0; }
+@media (max-width: 700px) {
+  #root #homebeta #hb-ember .hb-ember-card {
+    grid-template-areas: "label label" "title mascot" "detail detail" "features features" "notice notice";
+  }
+  #root #homebeta #hb-ember .hb-ember-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  #root #homebeta #hb-ember .hb-ember-feature { padding: 12px; gap: 8px; overflow-wrap: anywhere; }
+  #root #homebeta #hb-ember .hb-ember-eyebrow { flex-wrap: wrap; }
 }
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }

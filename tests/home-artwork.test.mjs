@@ -121,7 +121,11 @@ async function run() {
           if (details.matches('.wn-storage')) {
             check(details.querySelector('a[href="/privacypolicy"]')?.offsetWidth > 0, 'privacy policy link');
           } else if (details.matches('.wn-extras')) {
-            check(details.querySelector('figcaption')?.offsetHeight > 0, 'Ember description');
+            const panel = details.querySelector('.hb-ember-card');
+            const features = panel.querySelectorAll('.hb-ember-feature');
+            check(panel.offsetHeight > 0 && features.length === 4 &&
+              [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
+              panel.querySelector('.hb-ember-disclaimer').offsetHeight > 0, 'full Ember panel fits');
           } else if (details.matches('.wn-kit-slot')) {
             const form = details.querySelector('.wn-kit-form');
             check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
@@ -237,7 +241,7 @@ async function run() {
       }
       check(shots.length === 11, 'all tour screens');
       const banner = get('.wn-phones img');
-      await Promise.all([...shots, banner, get('.wn-founder-portrait img'), get('.wn-ember-art img')].map(async img => {
+      await Promise.all([...shots, banner, get('.wn-founder-portrait img'), get('.hb-ember-mascot img')].map(async img => {
         img.loading = 'eager';
         try { await img.decode(); } catch { check(false, 'missing ' + img.src.split('/').pop()); }
       }));
