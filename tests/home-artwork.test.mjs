@@ -78,16 +78,27 @@ async function run() {
         check(get('.wn-hero-tools .wn-iphone').hostname === 'apps.apple.com', 'app store');
         check(get('.wn-hero-tools #wn-start-clarity summary')?.offsetHeight > 0, 'privacy disclosure');
         const fold = get('.wn-tour-fold');
+        check(fold.querySelector('summary').textContent === 'Take a look inside the app', 'inline title');
+        const tour = get('#hb-product-tour').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
           const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
           check(feature.pathname === '/landing/product-tour/' + id + '.webp', id + ' screenshot fallback');
           feature.click();
           await tick();
-          const active = get('.wn-tour-shots img.is-active');
-          check(fold.open && active.src === feature.href && get('.wn-tour.is-paused'), id + ' preview');
-          check(doc.activeElement === get('.wn-tour-item.is-active'), id + ' tour focus');
+          const active = tour.querySelector('[data-active=true] img');
+          check(fold.open && active.src === feature.href && tour.querySelector('.tour-play').textContent === 'Play tour', id + ' preview');
+          check(tour.activeElement === tour.querySelector('[aria-selected=true]'), id + ' tour focus');
           fold.open = false;
         }
+        // Expanded dialogs also claim focus. Keep them in the same iframe queue.
+        fold.open = true;
+        tour.querySelector('.tour-expand').click();
+        await tick();
+        check(tour.querySelector('dialog[open]'), 'expanded player');
+        tour.querySelector('dialog [aria-label="Close product tour"]').click();
+        await tick();
+        check(!tour.querySelector('dialog[open]'), 'inline player restored');
+        fold.open = false;
         // Activating a label also moves focus, so keep these in the same queue.
         const toggle = get('.wn-rotation');
         const initial = toggle.getAttribute('aria-label');
@@ -115,7 +126,16 @@ async function run() {
       check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
       check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
         'between appointments fits after startup');
-      const shots = [...doc.querySelectorAll('.wn-tour-shots img')];
+      const tour = get('#hb-product-tour').shadowRoot;
+      const tabs = [...tour.querySelectorAll('[role=tab]')];
+      const shots = [];
+      for (const tab of tabs) {
+        tab.click();
+        await tick();
+        const img = tour.querySelector('[data-active=true] img');
+        check(tab.getAttribute('aria-selected') === 'true' && img.alt.includes(tab.textContent), 'matching slide');
+        shots.push(img);
+      }
       check(shots.length === 11, 'all tour screens');
       const banner = get('.wn-phones img');
       await Promise.all([...shots, banner, get('.wn-founder-portrait img'), get('.wn-ember-art img')].map(async img => {
@@ -129,14 +149,15 @@ async function run() {
           frame.contentWindow.getComputedStyle(img).objectFit === 'contain', 'uncropped ' + img.src.split('/').pop());
       }
       for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art', '.wn-phones img',
-        '#wn-records-card', '#wn-care-card', '#wn-condition-card', '#wn-appointment-card', '.wn-tour-window', '.wn-kit-card']) {
+        '#wn-records-card', '#wn-care-card', '#wn-condition-card', '#wn-appointment-card', '.wn-kit-card']) {
         const rect = get(sel)?.getBoundingClientRect();
         check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
       }
-      const last = get('.wn-tour-item:last-child');
-      last.click();
+      const player = tour.querySelector('.tour').getBoundingClientRect();
+      check(player.width > 0 && player.left >= -1 && player.right <= width + 1, 'inline player in bounds');
+      tour.querySelector('[aria-label="Next screenshot"]').click();
       await tick();
-      check(last.getAttribute('aria-pressed') === 'true' && shots.at(-1)?.classList.contains('is-active'), 'tour switches screens');
+      check(tabs[0].getAttribute('aria-selected') === 'true', 'tour wraps');
     } catch (error) {
       check(false, error.message);
     }

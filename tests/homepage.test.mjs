@@ -14,6 +14,7 @@ test('homepage and app show one matching diary example and retain the guide and 
   const app = build(bundle);
   const home = build('index.html');
   for (const page of [home, build('404.html'), app]) {
+    assert.equal(page.split("Take a look inside the app").length - 1, 1);
     for (const token of ['Your health diary ', page === app ? 'hb-hero-headline-live`,children:`between appointments`' : 'hb-hero-headline-live">between appointments</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
@@ -87,7 +88,7 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
 });
 
 test('the inline tour cannot match the legacy modal replacement selector', async () => {
-  const { createProductTour } = await import('../assets/wellnest-product-tour.js');
+  const { createProductTour } = await import('../assets/inline-product-tour.js');
   const jsx = (type, props) => ({type, ...props});
   const Tour = createProductTour({jsx, jsxs: jsx}, {
     useRef: () => ({ current: null }), useEffect() {}, useState: value => [value, () => {}]
