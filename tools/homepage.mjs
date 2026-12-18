@@ -134,7 +134,6 @@ export function homepage(text, file) {
       ? '(0,R.jsx)(`section`,{id:`' + id + '`,className:`wn-brief`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}}),'
       : '<section id="' + id + '" class="wn-brief">' + html + '</section>';
   }
-  if (!app) swap('wn-hero-20261212a.css?v=20261216-nav2', 'wn-hero-20261212a.css?v=20261218-art');
   const title = 'Your health diary ';
   const accent = 'between visits.';
   const lead = ', record medications and keep appointments in one place. With WellNest Premium, share a PDF summary with your doctor.';
