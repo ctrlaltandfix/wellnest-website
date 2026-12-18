@@ -19,6 +19,10 @@ test('homepage and app show one matching diary example and retain the guide and 
     }
     assert.ok(!page.includes('hb-night-section hb-section'));
     assert.ok(page.includes('hb-hero-ctas'));
+    assert.ok(page.includes('Take a look ') && page.includes('inside.') && page.includes('Explore WellNest at your own pace.'));
+    assert.ok(page.includes(page === app
+      ? 'href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"'
+      : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
     assert.ok(page.includes('hb-fc'));
   }
   for (const id of ['hb-features', 'wn-story']) {

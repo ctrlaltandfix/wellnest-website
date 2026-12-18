@@ -56,6 +56,18 @@ async function run() {
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
       for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
+      const link = get('.hb-hero-demo-link');
+      check(link.textContent.includes('Take a look inside.'), 'hero tour label');
+      const overflow = doc.body.style.overflow;
+      for (let i = 0; i < 60 && !get('#wn-tour-card')?.dataset.tourReady; i++) await tick();
+      link.click();
+      await tick();
+      const dialog = get('#wn-tour-card')?.shadowRoot?.querySelector('dialog[open]');
+      check(dialog?.getAttribute('aria-label') === 'WellNest product tour' && dialog.offsetWidth > 0, 'hero opens product tour');
+      check(!get('.wn-tour-fold').open, 'inline tour remains collapsed');
+      dialog.querySelector('.tour-dismiss').click();
+      await tick();
+      check(!dialog.isConnected && doc.activeElement === link && doc.body.style.overflow === overflow, 'tour restores focus and scrolling');
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();

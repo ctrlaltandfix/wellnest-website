@@ -138,9 +138,18 @@ export function homepage(text, file) {
   const accent = 'between appointments';
   const lead = ', record medications and keep appointments in one place. With WellNest Premium, share a PDF summary with your doctor.';
   swap(', log medications and bring a clear PDF summary to your next doctor’s visit.', lead);
-  swap(app ? '"Take a look "' : '>Take a look <', app ? '"Try the "' : '>Try the <');
-  swap(app ? 'children:"inside."' : '>inside.</em>', app ? 'children:"pain diary."' : '>pain diary.</em>');
-  swap(' Explore WellNest at your own pace.', ' No account needed.');
+  // The card loader mounts the dialog beside this slot and hides the slot.
+  // Keep it separate from the independently usable inline tour.
+  const modalSlot = app
+    ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
+    : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
+  if (app) {
+    swap('href:`/chronic-pain-diary`,className:`hb-hero-demo-link`', 'href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"');
+  } else {
+    const demo = '/chronic-pain-diary" class="hb-hero-demo-link"';
+    const base = text.includes('href="/wellnest-website' + demo) ? '/wellnest-website' : '';
+    swap('href="' + base + demo, 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"');
+  }
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
@@ -155,7 +164,7 @@ export function homepage(text, file) {
     once('(0,R.jsx)(WellNestProductTour,{})');
     const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
-      section('hb-features', example) + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Tour the app without an account`}),' + tour +
+      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Tour the app without an account`}),' + tour +
       ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),');
     region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-story', story));
   } else {
@@ -164,8 +173,8 @@ export function homepage(text, file) {
     swap('Questions?<br/><em>We&#x27;ve got you.</em>', 'Common questions');
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">How it works</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
-    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) +
-      '<details class="wn-tour-fold"><summary>Tour the app without an account</summary>' + phones + '</details>');
+    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
+      '<details class="wn-tour-fold"><summary>Tour the app without an account</summary><div id="hb-product-tour">' + phones + '</div></details>');
     region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-story', story));
   }
   return text;
