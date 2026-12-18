@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
+import { homepage } from '../tools/homepage.mjs';
+
 const home = readFileSync('index.html', 'utf8');
 const pricing = readFileSync('assets/wn-pricing-section-20261212a.js', 'utf8');
 const css = 'wn-home-phone-20261216.css';
@@ -45,11 +47,13 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
   try {
     const links = Array.from(home.matchAll(/<link rel="stylesheet"[^>]*href="\/wellnest-website\/(assets\/[^"?]+\.css)/g),
       ([,path]) => '<link rel="stylesheet" href="' + pathToFileURL(path).href + '">').join('');
-    const hero = home.slice(home.indexOf('<div class="hb-dark-surface">'), home.indexOf('</main></div>') + 13);
+    const built = homepage(home, 'index.html');
+    const hero = built.slice(built.indexOf('<div class="hb-dark-surface">'), built.indexOf('</main></div>') + 13);
+    const example = built.slice(built.indexOf('<section id="hb-features"'), built.indexOf('<section class="hb-questions'));
     const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
     const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1];
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
-      '<div id="root"><div id="homebeta" class="hb-site">' + hero +
+      '<div id="root"><div id="homebeta" class="hb-site">' + hero + example +
       '<section id="wn-pricing"><div class="hb-container">' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
@@ -68,6 +72,12 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const get = sel => doc.querySelector(sel);
           const check = (ok, name) => { if (!ok) results.push(width + ' ' + name); };
           const menu = get('.hb-menu-toggle');
+          const entry = get('.wn-entry'), explanation = get('.wn-explanation');
+          check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
+          check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
+          check(width > 700 ? explanation.getBoundingClientRect().right <= entry.getBoundingClientRect().left
+            : explanation.getBoundingClientRect().bottom <= entry.getBoundingClientRect().top, 'example position');
+          get('.wn-plan-comparison details').open = true;
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
             check(get('.hb-nav-signin').offsetWidth && get('.hb-nav-desktop-label').offsetWidth && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');

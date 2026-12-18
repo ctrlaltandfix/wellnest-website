@@ -411,3 +411,100 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 @media (max-width: 1024px) {
   #homebeta #wn-appointment-card { width: calc(100% - 24px); }
 }
+
+/* Short homepage. Keep the diary example readable at the same scale as the hero. */
+#root #homebeta .wn-brief,
+#root #homebeta .wn-tour-fold {
+  width: min(90%, 1200px);
+  margin-inline: auto;
+  color: var(--wn-ink);
+  font: 500 clamp(17px, 1.4vw, 20px)/1.55 var(--wn-body);
+}
+#root #homebeta .wn-brief :is(.wn-spread, #wn-founder, #hb-conditions) a, #root #homebeta .wn-brief summary, #root #homebeta .wn-tour-fold > summary {
+  color: #155942;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+#root #homebeta .wn-brief a:hover { text-decoration-thickness: 2px; }
+#root #homebeta .wn-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+  padding-block: clamp(32px, 5vw, 74px);
+}
+#root #homebeta .wn-spread > * { min-width: 0; }
+#root #homebeta .wn-explanation h2, #root #homebeta #wn-founder h2 {
+  margin: 0;
+  font: 750 clamp(32px, 3.65vw, 56px)/1.06 var(--wn-body) !important;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#root #homebeta .wn-explanation h2 em { color: #197051; font: inherit !important; }
+#root #homebeta .wn-brief :is(.wn-explanation, #wn-founder) p { color: #355749; margin: 1em 0; font: inherit; text-wrap: pretty; }
+#root #homebeta .wn-entry {
+  margin: 0;
+  padding: clamp(22px, 3vw, 44px);
+  background: #fefff9;
+  border: 1px solid #c2d7c6;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px -22px #173f32;
+}
+#root #homebeta .wn-entry figcaption, #root #homebeta .wn-reading {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap;
+}
+#root #homebeta .wn-entry figcaption {
+  color: #416351; font-size: .83em; border-bottom: 1px solid #d5e4d8; padding-bottom: 1em;
+}
+#root #homebeta .wn-reading { margin-top: .85em; font-size: 1.25em; font-weight: 700; }
+#root #homebeta .wn-scale {
+  height: 9px; margin-top: 10px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#fefff9 calc(10% - 3px) 10%),
+              linear-gradient(90deg,#258460 60%,#deebdf 60%);
+}
+#root #homebeta .wn-entry blockquote {
+  margin: 1em 0;
+  font: 550 clamp(22px, 2vw, 30px)/1.3 var(--wn-body);
+  letter-spacing: -.02em;
+}
+#root #homebeta .wn-entry a { font-size: .9em; }
+#root #homebeta .wn-brief #hb-conditions {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px clamp(16px,3vw,48px);
+  padding: 14px 0; border-block: 1px solid #bfd2c4; background: transparent;
+}
+#root #homebeta .wn-brief #hb-conditions a { line-height: 44px; }
+#root #homebeta .wn-brief #hb-conditions strong { margin-right: auto; }
+#root #homebeta .wn-tour-fold > summary, #root #homebeta .wn-kit-slot summary { padding-block: 16px; }
+#root #homebeta .wn-tour-fold { margin-bottom: 24px; }
+#root #homebeta #wn-founder {
+  display: flex; align-items: center; gap: 28px; max-width: 850px; margin: 0 auto;
+  padding-block: 30px; font-size: .95em;
+}
+#root #homebeta #wn-founder img { flex: none; border-radius: 50%; object-fit: cover; }
+#root #homebeta #wn-founder h2 { font-size: clamp(24px, 2vw, 34px) !important; }
+#root #homebeta #wn-founder p { margin: .55em 0 0; }
+#root #homebeta #wn-ribbon { text-align: center; font-size: 15px; margin: 0 0 25px; color: #355749; }
+#root #homebeta .wn-kit-slot { border-top: 1px solid #bfd2c4; margin-bottom: 20px; }
+#root #homebeta .hb-questions.hb-section { padding-block: clamp(32px,4vw,56px) !important; }
+#root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
+#root #homebeta #hb-main .hb-hero-lead a:last-child { margin-top: .55em; }
+#root #homebeta #wn-pricing > .hb-container { width: min(90%,1200px) !important; }
+#root #homebeta #wn-pricing { padding-bottom: 10px; }
+#root #homebeta #wn-pricing .wn-price-welcome::after, #root #homebeta #wn-pricing .wn-price-amount::after { content: none; }
+#root #homebeta #wn-pricing .wn-price-welcome { padding: 0; }
+#root #homebeta #wn-pricing .wn-price-copy { background: #f9fff4; }
+#root #homebeta #wn-pricing .wn-price-card { background: #103c32; }
+#root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
+#root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
+#root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
+@media (max-width: 760px) {
+  #root #homebeta .wn-spread { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #root #homebeta .wn-brief #hb-conditions strong { flex-basis: 100%; }
+  #root #homebeta #wn-founder { display: block; }
+  #root #homebeta #wn-founder img { width: 64px; height: 64px; margin-bottom: 12px; }
+  #root #homebeta #wn-ribbon { text-align: left; }
+  #root #homebeta #wn-pricing .wn-price-grid { row-gap: 14px; }
+}
