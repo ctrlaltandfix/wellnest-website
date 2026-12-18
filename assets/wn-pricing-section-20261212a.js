@@ -450,7 +450,7 @@
       notice.id = 'wn-start-clarity';
       notice.className = 'wn-start-clarity';
       notice.innerHTML = `<summary>Free trial, privacy &amp; examples</summary>
-        <div class="wn-start-body"><p><strong>30 days of Premium are included. No card at sign-up.</strong></p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p></div>`;
+        <div class="wn-start-body"><p><strong>30 days of Premium are included. No credit card required at sign-up.</strong></p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p></div>`;
       heroActions.after(notice);
       const trigger = notice.querySelector('summary');
       const panel = notice.querySelector('.wn-start-body');
