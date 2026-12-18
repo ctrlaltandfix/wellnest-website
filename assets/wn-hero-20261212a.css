@@ -937,7 +937,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
 
 /* The whole summary is clickable. Keep the previews aligned and evenly spaced. */
-#root #homebeta :is(.wn-prep-fold, .wn-tour-fold) { margin-top: 12px; }
+#root #homebeta :is(.wn-prep-fold, .wn-tour-fold),
+#root #homebeta #wn-resources > details + details { margin-top: 12px; }
 #root #homebeta .wn-tour-fold { margin-bottom: clamp(24px,3vw,40px); }
 #root #homebeta summary.wn-preview {
   display: grid;
@@ -954,11 +955,23 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   cursor: pointer;
 }
 #homebeta .wn-preview::-webkit-details-marker { display: none; }
-#root #homebeta .wn-tour-fold > .wn-preview {
+#root #homebeta :is(.wn-tour-fold, .wn-kit-slot) > .wn-preview {
   background: linear-gradient(110deg,#e0f4ef,#fcfefc 70%);
   border-color: #c4dbd5;
 }
 #homebeta .wn-preview img { width: 100%; height: auto; }
+/* The shield and envelope are the first and last frames of the five-frame sheet. */
+#homebeta #wn-resources .wn-preview img {
+  aspect-ratio: 216 / 156;
+  object-fit: cover;
+  object-position: center top;
+}
+#homebeta #wn-resources .wn-kit-slot .wn-preview img { object-position: center bottom; }
+#homebeta #wn-resources .wn-extras .wn-preview img {
+  object-fit: contain;
+  object-position: center;
+  background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
+}
 #homebeta .wn-preview strong {
   display: block;
   margin-bottom: 3px;
@@ -999,7 +1012,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-storage div { --graphic: url("./wn-privacy-ember-kit.svg"); --frames: 500%; --shape: 216/156; }
 #homebeta .wn-storage div > :nth-child(2) { --frame: 25%; }
 #homebeta .wn-storage div > :last-child { --frame: 50%; }
-#root #homebeta .wn-phones img, #root #homebeta .wn-extras img, #root #homebeta .wn-report img {
+#root #homebeta .wn-phones img, #root #homebeta .wn-extras figure img, #root #homebeta .wn-report img {
   display: block; width: 100%; height: auto; border-radius: 18px;
 }
 #root #homebeta .wn-phones img { margin: 20px auto; }

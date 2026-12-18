@@ -85,11 +85,15 @@ async function run() {
         const prep = get('.wn-prep-fold');
         const card = get('#wn-appointment-card');
         check(samples.nextElementSibling === prep && prep.contains(card), 'separate appointment prep row');
-        for (const [details, heading] of [
+        const previews = [
           [samples, 'Explore sample records and reports'],
           [prep, 'Appointment prep'],
           [fold, 'Take a look inside the app'],
-        ]) {
+          [get('.wn-storage'), 'Privacy and backup'],
+          [get('.wn-extras'), 'Meet Ember · Coming soon'],
+          [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
+        ];
+        for (const [details, heading] of previews) {
           const summary = details.querySelector('summary.wn-preview');
           check(!details.open && summary.querySelector('strong').textContent === heading, heading + ' collapsed');
           const icon = summary.querySelector('img');
@@ -102,7 +106,19 @@ async function run() {
             copy.scrollWidth <= copy.clientWidth + 1 && summary.scrollWidth <= summary.clientWidth + 1,
             heading + ' artwork, text and arrow fit');
           summary.click();
-          check([samples, prep, fold].every(row => row.open === (row === details)), heading + ' opens independently');
+          check(previews.every(([row]) => row.open === (row === details)), heading + ' opens independently');
+          if (details.matches('.wn-storage')) {
+            check(details.querySelector('a[href="/privacypolicy"]')?.offsetWidth > 0, 'privacy policy link');
+          } else if (details.matches('.wn-extras')) {
+            check(details.querySelector('figcaption')?.offsetHeight > 0, 'Ember description');
+          } else if (details.matches('.wn-kit-slot')) {
+            const form = details.querySelector('.wn-kit-form');
+            check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
+              form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
+            // Exercise validation without entering an address or requesting an email.
+            form.querySelector('button[type=submit]').click();
+            check(form.querySelector('[role=status]').textContent.includes('valid email'), 'kit email validation');
+          }
           if (details === prep) {
             check(card.offsetHeight > 0 && prep.offsetHeight >= summary.offsetHeight + card.offsetHeight,
               'appointment prep expands to fit the report');
