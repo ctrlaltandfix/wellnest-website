@@ -39,6 +39,14 @@ test('homepage and app show one matching diary example and retain the guide and 
   assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
 });
 
+test('Track by condition only links to the four condition trackers', () => {
+  for (const page of [build('index.html'), build('404.html')]) {
+    const row = page.split('<nav id="hb-conditions"')[1].split('</nav>')[0];
+    assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+      ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary']);
+  }
+});
+
 test('homepage previews have matching illustrations and copy before and after startup', () => {
   const home = build('index.html');
   const fallback = build('404.html');
