@@ -80,75 +80,35 @@ test('landing backup copy links to the privacy policy without promising disable 
   assert.doesNotMatch(copies, /Turning it off stops syncing|previously synced account backups are not deleted/);
 });
 
-test('changing the landing price toggle keeps the CTA on pricing without plan analytics', () => {
+test('homepage shows trial, both rates and savings without selecting a subscription', () => {
   const events = [];
-  const handlers = new Map();
-  const element = () => ({
-    textContent: '',
-    setAttribute() {},
-    addEventListener(type, callback) { handlers.set(type, callback); },
-  });
-  const buttons = ['monthly', 'yearly'].map(plan => ({
-    dataset: { plan },
-    setAttribute() {},
-    addEventListener(type, callback) { this.onClick = callback; },
-  }));
-  const controls = new Map([
-    ['.wn-price-amount strong', element()],
-    ['.wn-price-amount span', element()],
-    ['.wn-price-amount', element()],
-    ['.wn-price-note', element()],
-    ['.wn-price-cta', { href: '', addEventListener(type, callback) { handlers.set(type, callback); } }],
-  ]);
-  const section = {
-    setAttribute() {},
-    querySelector(selector) { return controls.get(selector) || null; },
-    querySelectorAll(selector) { return selector === '.wn-price-toggle button' ? buttons : []; },
-  };
   const anchor = { before(node) { document.pricing = node; } };
-  const heroActions = { after() {} };
   const document = {
     documentElement: {},
     head: { append() {} },
-    pricing: null,
     getElementById(id) {
       if (id === 'homebeta') return {};
       if (id === 'wn-pricing') return this.pricing;
       return null;
     },
-    createElement(tag) {
-      if (tag === 'details') {
-        const children = new Map(['summary', '.wn-start-body'].map(key =>
-          [key, { addEventListener() {} }]));
-        return { querySelector: key => children.get(key) };
-      }
-      return tag === 'section' ? section : element();
-    },
-    querySelector(selector) {
-      if (selector === '#homebeta .hb-hero-ctas') return heroActions;
-      if (selector === '#homebeta #hb-ember') return anchor;
-      return null;
-    },
+    createElement() { return { setAttribute() {} }; },
+    querySelector(selector) { return selector === '#homebeta #wn-story' ? anchor : null; },
     querySelectorAll() { return []; },
   };
-  class FakeMutationObserver {
-    constructor(callback) { this.callback = callback; }
-    observe() {}
-  }
-  const window = { gtag: (...args) => events.push(args) };
   runInNewContext(read('../assets/wn-pricing-section-20261212a.js'), {
     document,
     location: { pathname: '/', hash: '' },
-    window,
-    MutationObserver: FakeMutationObserver,
+    window: { gtag: (...args) => events.push(args) },
+    MutationObserver: class { observe() {} },
   });
 
-  const cta = controls.get('.wn-price-cta');
-  assert.equal(cta.href, '/pricing');
-  buttons.find(button => button.dataset.plan === 'yearly').onClick();
-  assert.equal(cta.href, '/pricing');
-  assert.doesNotMatch(cta.href, /plan=/);
-  handlers.get('click')?.();
+  const card = document.pricing.innerHTML.split('<section class="wn-plan-comparison"')[0];
+  for (const copy of ['Free for 30 days', 'No credit card needed at sign-up', 'log symptoms for free',
+    '<dt>Monthly</dt><dd>A$4.99</dd>', '<dt>Yearly</dt><dd>A$44.99</dd>',
+    'Save A$14.89 a year', 'Subscriptions renew until cancelled.', 'class="wn-price-cta" href="/pricing"']) {
+    assert.ok(card.includes(copy), copy);
+  }
+  assert.doesNotMatch(card, /plan=|data-plan=/);
   assert.deepEqual(events, []);
 });
 

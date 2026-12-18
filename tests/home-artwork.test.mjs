@@ -122,6 +122,22 @@ async function run() {
       check(get('#wn-pricing').nextElementSibling === get('#wn-story') &&
         get('#wn-story').nextElementSibling === get('.hb-questions') &&
         get('.hb-questions').nextElementSibling === get('#wn-resources'), 'pricing, story, FAQ, resources order');
+      const pricing = get('.wn-price-card');
+      const priceBounds = pricing.getBoundingClientRect();
+      const tourBounds = get('.wn-tour-fold').getBoundingClientRect();
+      check(Math.abs(priceBounds.left - tourBounds.left) < 1 && Math.abs(priceBounds.right - tourBounds.right) < 1,
+        'pricing aligns with app tour');
+      const prices = [...pricing.querySelectorAll('.wn-rates dd')];
+      check(prices.map(el => el.textContent).join(' ') === 'A$4.99 A$44.99', 'both rates visible');
+      for (const el of [pricing, ...prices, ...pricing.querySelectorAll('.wn-price-trial, .wn-price-cta, .wn-price-saving')]) {
+        const rect = el.getBoundingClientRect();
+        check(rect.width > 0 && rect.height > 0 && rect.left >= priceBounds.left - 1 &&
+          rect.right <= priceBounds.right + 1 && el.scrollWidth <= el.clientWidth + 1, 'pricing fits ' + el.className);
+      }
+      const benefits = get('.wn-price-benefits').getBoundingClientRect();
+      const billing = get('.wn-price-billing').getBoundingClientRect();
+      check(priceBounds.width > 740 ? benefits.right < billing.left : benefits.bottom < billing.top, 'responsive pricing columns');
+      check(get('.wn-price-cta').getAttribute('href') === '/pricing', 'subscription options link');
       const faq = get('.hb-questions-layout').getBoundingClientRect();
       const story = get('.wn-founder-card').getBoundingClientRect();
       check(story.width > 0 && Math.abs(story.left - faq.left) < 1 && Math.abs(story.right - faq.right) < 1,
