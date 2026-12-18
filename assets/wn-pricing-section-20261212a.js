@@ -335,7 +335,7 @@
 </div>
 <div class="wn-price-checks">
 <p><strong>Your first 30 days</strong>Try all Premium features. No credit card needed at sign-up.</p>
-<p><strong>Ongoing symptom tracking</strong>Use the Free plan after your first 30 days to keep logging symptoms without a subscription.</p>
+<p><strong>Keep logging symptoms</strong>Use the Free plan after your first 30 days. Upgrade only if you want Premium features.</p>
 </div>
 <a class="wn-price-preview" href="${base}/pricing">Start free ${ARROW}</a>
 </div>
@@ -348,7 +348,7 @@
 <p class="wn-price-amount" aria-live="polite"><strong></strong><span></span></p>
 <p class="wn-price-note"></p>
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
-<a class="wn-price-cta" href="${base}/pricing">See Premium plans ${ARROW}</a>
+<a class="wn-price-cta" href="${base}/pricing">View subscription options ${ARROW}</a>
 
 </div>
 </div>
