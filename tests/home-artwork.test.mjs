@@ -23,7 +23,7 @@ function serve(req, res) {
   const policy = "default-src 'none'; frame-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'";
   res.setHeader('Content-Security-Policy', policy);
   if (path === '/test') {
-    res.setHeader('Content-Type', 'text/html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.end('<!doctype html><body><script>(' + run.toString() + ')()</script>');
   }
   const file = path === '/' ? 'index.html' : path.slice(1);
