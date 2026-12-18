@@ -105,7 +105,7 @@ test('homepage shows trial, both rates and savings without selecting a subscript
   const card = document.pricing.innerHTML.split('<section class="wn-plan-comparison"')[0];
   for (const copy of ['Free for 30 days', 'No credit card needed at sign-up', 'log symptoms for free',
     '<dt>Monthly</dt><dd>A$4.99</dd>', '<dt>Yearly</dt><dd>A$44.99</dd>',
-    'Save A$14.89 a year', 'Subscriptions renew until cancelled.', 'class="wn-price-cta" href="/pricing"']) {
+    'save A$14.89', 'Subscriptions renew until cancelled.', 'class="wn-price-cta" href="/pricing"']) {
     assert.ok(card.includes(copy), copy);
   }
   assert.doesNotMatch(card, /plan=|data-plan=/);

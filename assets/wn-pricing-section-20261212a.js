@@ -10,10 +10,10 @@
   const onLanding = () => LANDING.includes(location.pathname) && !!document.getElementById('homebeta');
   const base = location.pathname.startsWith('/wellnest-website/') ? '/wellnest-website' : '';
 
-  // Prices in Australian cents. Compare one annual payment with 12 monthly payments.
-  const monthly = 499;
-  const yearly = 4499;
-  const aud = cents => 'A$' + (cents / 100).toFixed(2);
+  const PLANS = [
+    { label: 'Monthly', amount: '4.99' },
+    { label: 'Yearly', amount: '44.99' },
+  ];
   const FEATURES = [
     'Export PDF reports for your doctor',
     'Share updates with your Care Circle',
@@ -265,10 +265,9 @@
   </div>
   <div class="wn-price-billing">
     <dl class="wn-rates" aria-label="Premium subscription prices">
-      <div><dt>Monthly</dt><dd>${aud(monthly)}</dd></div>
-      <div><dt>Yearly</dt><dd>${aud(yearly)}</dd></div>
+      ${PLANS.map(plan => `<div><dt>${plan.label}</dt><dd>A$${plan.amount}</dd></div>`).join('')}
     </dl>
-    <p class="wn-price-saving"><strong>Save ${aud(12 * monthly - yearly)} a year</strong> compared with paying monthly.</p>
+    <p class="wn-price-saving">Pay yearly and <strong>save A$14.89</strong> over 12 months.</p>
     <a class="wn-price-cta" href="${base}/pricing">View subscription options ${ARROW}</a>
     <p class="wn-price-fine">Subscriptions renew until cancelled.</p>
   </div>
