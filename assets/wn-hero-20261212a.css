@@ -687,8 +687,10 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .wn-phones img { margin: 20px auto; }
 
 #homebeta .wn-extras figure { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
-#root #homebeta .wn-extras figure img {
-  width: min(30%,160px); flex: none;
+#root #homebeta .wn-extras .wn-ember-art img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+#root #homebeta .wn-ember-art {
+  /* Match one frame of the sprite sheet without stretching the mascot. */
+  width: min(30%,160px); flex: none; aspect-ratio: 216/156; position: relative;
   background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
 }
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }

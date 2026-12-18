@@ -106,7 +106,7 @@ const story = `
   <details class="wn-extras">
     <summary>Meet Ember · Coming soon</summary>
     <figure>
-      <img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy">
+      <span class="wn-ember-art"><img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy"></span>
       <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
     </figure>
   </details>
