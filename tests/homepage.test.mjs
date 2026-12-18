@@ -39,12 +39,13 @@ test('homepage and app show one matching diary example and retain the guide and 
   assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
 });
 
-test('sample and app previews have matching illustrations and copy before and after startup', () => {
+test('homepage previews have matching illustrations and copy before and after startup', () => {
   const home = build('index.html');
   const fallback = build('404.html');
   const app = build(bundle);
   for (const [fold, art, heading, description] of [
     ['wn-examples', 'wn-how-compass', 'Explore sample records and reports', 'See how daily notes become a pain report.'],
+    ['wn-prep-fold', 'wn-visit-diary', 'Appointment prep', 'Review a pain summary and a checklist for your visit.'],
     ['wn-tour-fold', 'wn-tour-preview', 'Take a look inside the app', 'Browse 11 screens without signing up.'],
   ]) {
     const start = new RegExp('<details class="' + fold + '">\\s*<summary class="wn-preview">([\\s\\S]*?)</summary>');
@@ -53,6 +54,16 @@ test('sample and app previews have matching illustrations and copy before and af
     assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
     assert.ok(label.includes('/assets/' + art + '.svg'));
     assert.ok(label.includes('<strong>' + heading + '</strong> ' + description));
+  }
+});
+
+test('appointment prep has its own disclosure with a PDF fallback and checklist', () => {
+  for (const page of [build('index.html'), build('404.html')]) {
+    const samples = page.match(/<details class="wn-examples">([\s\S]*?)<\/details>/)[1];
+    const prep = page.match(/<details class="wn-prep-fold">([\s\S]*?)<\/details>/)[1];
+    assert.ok(samples.includes('wn-gallery') && !samples.includes('hb-night-section'));
+    assert.ok(prep.includes('class="hb-night-layout" href="/wellnest-sample-pain-report.pdf"'));
+    assert.ok(prep.includes('href="/appointment-prep-checklist"'));
   }
 });
 

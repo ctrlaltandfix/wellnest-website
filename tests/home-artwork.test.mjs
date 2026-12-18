@@ -78,7 +78,15 @@ async function run() {
         check(get('.wn-hero-tools .wn-iphone').hostname === 'apps.apple.com', 'app store');
         check(get('.wn-hero-tools #wn-start-clarity summary')?.offsetHeight > 0, 'privacy disclosure');
         const fold = get('.wn-tour-fold');
-        for (const [details, heading] of [[get('.wn-examples'), 'Explore sample records and reports'], [fold, 'Take a look inside the app']]) {
+        const samples = get('.wn-examples');
+        const prep = get('.wn-prep-fold');
+        const card = get('#wn-appointment-card');
+        check(samples.nextElementSibling === prep && prep.contains(card), 'separate appointment prep row');
+        for (const [details, heading] of [
+          [samples, 'Explore sample records and reports'],
+          [prep, 'Appointment prep'],
+          [fold, 'Take a look inside the app'],
+        ]) {
           const summary = details.querySelector('summary.wn-preview');
           check(!details.open && summary.querySelector('strong').textContent === heading, heading + ' collapsed');
           const icon = summary.querySelector('img');
@@ -91,9 +99,17 @@ async function run() {
             copy.scrollWidth <= copy.clientWidth + 1 && summary.scrollWidth <= summary.clientWidth + 1,
             heading + ' artwork, text and arrow fit');
           summary.click();
-          check(details.open, heading + ' opens');
+          check([samples, prep, fold].every(row => row.open === (row === details)), heading + ' opens independently');
+          if (details === prep) {
+            check(card.offsetHeight > 0 && prep.offsetHeight >= summary.offsetHeight + card.offsetHeight,
+              'appointment prep expands to fit the report');
+            card.shadowRoot.querySelector('.expand').click();
+            check(card.shadowRoot.querySelector('dialog[open]'), 'full appointment report opens');
+            card.shadowRoot.querySelector('[aria-label="Close report"]').click();
+          }
           summary.click();
-          check(!details.open, heading + ' closes');
+          // A closed details can still lay out its descendants. Measure the row itself.
+          check(!details.open && Math.abs(details.offsetHeight - summary.offsetHeight) <= 1, heading + ' closes to its summary');
         }
         const tour = get('#hb-product-tour').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
@@ -132,7 +148,7 @@ async function run() {
         check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       });
       await focusChecks;
-      for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
+      for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-prep-fold', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
       check(get('#wn-pricing').nextElementSibling === get('#wn-story') &&
