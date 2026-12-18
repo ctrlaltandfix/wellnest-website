@@ -38,8 +38,7 @@
 // paragraph whenever the page changes, so the original is hidden and the new
 // wording sits in its own paragraph straight after it.
 (() => {
-  const NEW_INTRO = 'When did the flare start? Did it happen again?';
-  const NEW_INTRO_DETAIL = 'Explore the examples below to see how daily notes about pain, asthma, seizures and medication can help you answer those questions.';
+  const NEW_INTRO = 'When did the flare start? Did it happen again? Explore the examples below to see how daily notes about pain, asthma, seizures and medication can help you answer those questions.';
   const place = () => {
     const intro = document.querySelector('#hb-features .hb-section-intro');
     if (!intro) return;
@@ -52,14 +51,7 @@
       if (orig) orig.after(p); else intro.append(p);
     }
     p.textContent = NEW_INTRO;
-    let detail = intro.querySelector('.wn-intro-detail');
-    if (!detail) {
-      detail = document.createElement('p');
-      detail.className = (orig ? orig.className + ' ' : '') + 'wn-intro-detail';
-      detail.style.cssText = 'margin-top: 10px;';
-      p.after(detail);
-    }
-    detail.textContent = NEW_INTRO_DETAIL;
+    intro.querySelector('.wn-intro-detail')?.remove();
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
