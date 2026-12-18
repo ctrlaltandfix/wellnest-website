@@ -103,7 +103,7 @@ test('homepage shows trial, both rates and savings without selecting a subscript
   });
 
   const card = document.pricing.innerHTML.split('<section class="wn-plan-comparison"')[0];
-  for (const copy of ['Free for 30 days', 'No credit card needed at sign-up', 'log symptoms for free',
+  for (const copy of ['Free for 30 days', 'No credit card needed at sign-up. If you don’t subscribe after the trial you can still access your data if you decide to resubscribe.',
     '<dt>Monthly</dt><dd>A$4.99</dd>', '<dt>Yearly</dt><dd>A$44.99</dd>',
     'save A$14.89', 'Subscriptions renew until cancelled.', 'class="wn-price-cta" href="/pricing"']) {
     assert.ok(card.includes(copy), copy);
