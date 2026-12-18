@@ -319,8 +319,10 @@ export function homepage(text, file) {
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
     swap('children:[`Questions?`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`We\'ve got you.`})]', 'children:[`Common questions`]');
     const nav = (id, label) => '(0,R.jsx)(`a`,{href:l+`#' + id + '`,onClick:s,children:`' + label + '`})';
+    const pricing = '(0,R.jsx)(`a`,{href:`/pricing`,onClick:s,children:`Pricing`})';
     swap([nav('hb-features', 'Why WellNest'), nav('hb-how', 'How it works'), nav('hb-conditions', 'Made for you')].join(','),
-      [nav('hb-how', 'Features'), nav('hb-conditions', 'Conditions'), nav('wn-founder', 'Our story')].join(','));
+      [nav('hb-how', 'Features'), nav('hb-conditions', 'Conditions')].join(','));
+    swap(pricing, pricing + ',' + nav('wn-founder', 'My Story'));
     once('(0,R.jsx)(WellNestProductTour,{})');
     const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
@@ -333,7 +335,10 @@ export function homepage(text, file) {
     swap('hb-hero-headline-live">appointment.', 'hb-hero-headline-live">' + accent);
     swap('Questions?<br/><em>We&#x27;ve got you.</em>', 'Common questions');
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
-      '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
+      '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a>');
+    const pricing = text.includes('<a href="/wellnest-website/pricing">Pricing</a></nav>')
+      ? '<a href="/wellnest-website/pricing">Pricing</a>' : '<a href="/pricing">Pricing</a>';
+    swap(pricing + '</nav>', pricing + '<a href="#wn-founder">My Story</a></nav>');
     region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
       '<details class="wn-tour-fold"><summary class="wn-preview">' + tourLabel + '</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story));
     region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-resources', resources));

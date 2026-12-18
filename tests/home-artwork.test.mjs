@@ -58,6 +58,9 @@ async function run() {
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
       for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
+      const storyLink = get('.hb-nav-links a[href$="#wn-founder"]');
+      check(storyLink?.textContent === 'My Story' && storyLink.previousElementSibling?.textContent === 'Pricing',
+        'Pricing immediately before My Story');
       const link = get('.hb-hero-demo-link');
       check(link.textContent.trim() === 'Take a look inside', 'hero tour label');
       const overflow = doc.body.style.overflow;
