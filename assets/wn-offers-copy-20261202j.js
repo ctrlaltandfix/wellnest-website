@@ -44,14 +44,12 @@
     if (!intro) return;
     const orig = intro.querySelector('p:not(.wn-intro-copy)');
     if (orig && !orig.hidden) orig.hidden = true;
-    let p = intro.querySelector('.wn-intro-copy');
-    if (!p) {
-      p = document.createElement('p');
+    if (!intro.querySelector('.wn-intro-copy')) {
+      const p = document.createElement('p');
       p.className = orig ? orig.className + ' wn-intro-copy' : 'wn-intro-copy';
+      p.textContent = NEW_INTRO;
       if (orig) orig.after(p); else intro.append(p);
     }
-    p.textContent = NEW_INTRO;
-    intro.querySelector('.wn-intro-detail')?.remove();
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
