@@ -11,8 +11,8 @@
   const base = location.pathname.startsWith('/wellnest-website/') ? '/wellnest-website' : '';
 
   const PLANS = {
-    monthly: { key: 'fullaccess', amount: '4.99', period: 'month', note: 'If you subscribe, billing starts after your trial.' },
-    yearly: { key: 'yearly', amount: '44.99', period: 'year', note: 'Save A$14.89 over 12 monthly payments. Billed yearly.' },
+    monthly: { key: 'fullaccess', amount: '4.99', period: 'month', note: 'Billed monthly if you subscribe.' },
+    yearly: { key: 'yearly', amount: '44.99', period: 'year', note: 'Billed yearly if you subscribe.' },
   };
   const FEATURES = [
     'Bring dated PDF reports to appointments',
@@ -76,30 +76,29 @@
   background: url("${base}/assets/wn-plan-art.svg") center top / 100% 200% no-repeat;
   pointer-events: none;
 }
-#wn-pricing .wn-price-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  color: #155c43;
-  font-size: clamp(16px, 3cqw, 22px);
-  font-weight: 750;
-}
-#wn-pricing .wn-price-kicker svg { color: #24764e; }
-#wn-pricing h2 {
+#wn-pricing #wn-pricing-title {
+  margin: 0 0 clamp(20px,2vw,28px);
   color: #103b30;
-  font-size: clamp(30px, 7.8cqw, 60px);
-  line-height: 1.02;
-  text-wrap: balance;
+  font-size: clamp(32px,3.65vw,56px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
 }
-#homebeta #wn-pricing h2 em { color: #18704e !important; display: block; }
-#wn-pricing .wn-price-lead {
+#wn-pricing .wn-price-welcome .wn-price-name { color: #103b30; }
+#wn-pricing .wn-price-welcome .wn-price-name svg { color: #226147; }
+#wn-pricing .wn-price-zero {
+  margin-top: clamp(16px, 4cqw, 30px);
+  font-size: clamp(42px,12cqw,84px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+#wn-pricing .wn-price-checks p {
+  font-size: clamp(16px, 3.1cqw, 20px);
+  line-height: 1.4;
   color: #34584a;
-  line-height: 1.5;
-  font-size: clamp(16px, 3.1cqw, 21px);
   text-wrap: pretty;
-  margin-bottom: clamp(18px, 4cqw, 28px);
 }
+#wn-pricing .wn-price-checks strong { display: block; color: #103b30; margin-bottom: 3px; }
 #wn-pricing :is(.wn-price-checks,.wn-price-features) {
   display: grid;
   gap: clamp(10px, 2cqw, 15px);
@@ -147,15 +146,6 @@
   line-height: 1.12;
 }
 #wn-pricing .wn-price-name svg { color: #dcfa97; width: 1em; height: 1em; }
-#wn-pricing .wn-price-badge {
-  border-radius: 999px;
-  background: #dcfa971a;
-  border: 1px solid #dcfa9755;
-  color: #e3ffa5;
-  padding: 7px 13px;
-  font-size: clamp(13px, 2.55cqw, 16px);
-  font-weight: 700;
-}
 #wn-pricing .wn-price-toggle {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -230,7 +220,7 @@
 }
 #wn-pricing :is(.wn-price-preview,.wn-price-cta) svg { flex: none; width: 1.25em; height: 1.25em; }
 #wn-pricing .wn-price-preview {
-  align-self: flex-start;
+  align-self: stretch;
   gap: 20px;
   background: #fff9;
   color: #104936;
@@ -319,7 +309,7 @@
 @container (max-width: 380px) {
   #wn-pricing .wn-price-welcome { padding-right: 29%; }
   #wn-pricing .wn-price-welcome::after { width: 31%; }
-  #wn-pricing h2 { font-size: clamp(24px, 8cqw, 30px); }
+
   #wn-pricing .wn-price-toggle { grid-template-columns: 1fr 1.85fr; }
   #wn-pricing .wn-price-toggle button { padding-inline: 4px; }
   #wn-pricing .wn-price-preview { align-self: stretch; gap: 6px; padding-inline: 14px; font-size: 15px; }
@@ -335,18 +325,22 @@
     const section = document.createElement('section');
     section.id = 'wn-pricing';
     section.setAttribute('aria-labelledby', 'wn-pricing-title');
-    section.innerHTML = `<div class="hb-container"><div class="wn-price-grid">
+    section.innerHTML = `<div class="hb-container">
+<h2 id="wn-pricing-title">Plans &amp; pricing</h2>
+<div class="wn-price-grid">
 <div class="wn-price-copy">
 <div class="wn-price-welcome">
-<p class="wn-price-kicker">${SPROUT}Free plan · A$0</p>
-<h2 id="wn-pricing-title">Free symptom diary</h2>
+<h3 class="wn-price-name">${SPROUT}WellNest Free</h3>
+<p class="wn-price-zero">A$0</p>
 </div>
-<p class="wn-price-lead">Try Premium without a credit card. Use the Free plan after your first 30 days to keep logging symptoms at no cost.</p>
-
+<div class="wn-price-checks">
+<p><strong>Your first 30 days</strong>Try all Premium features. No credit card needed at sign-up.</p>
+<p><strong>Keep logging symptoms</strong>Use the Free plan after your first 30 days. Upgrade only if you want Premium features.</p>
+</div>
 <a class="wn-price-preview" href="${base}/pricing">Start free ${ARROW}</a>
 </div>
 <div class="wn-price-card">
-<div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3><span class="wn-price-badge">Your first 30 days are free</span></div>
+<div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3></div>
 <div class="wn-price-toggle" role="group" aria-label="Billing period">
 <button type="button" data-plan="monthly" aria-pressed="true">Monthly</button>
 <button type="button" data-plan="yearly" aria-pressed="false">Yearly · save A$14.89</button>
@@ -446,7 +440,9 @@
       notice.className = 'wn-start-clarity';
       notice.innerHTML = `<summary>Free trial, privacy &amp; examples</summary>
         <div class="wn-start-body"><p><strong>30 days of Premium are included. No credit card required at sign-up.</strong></p><p>Optional cloud backup in Settings can sync supported records to your WellNest account when enabled. Read the <a href="${base}/privacypolicy">Privacy Policy</a> for more about your information and choices.</p><p class="wn-start-clarity-links"><a href="#hb-product-tour">Explore the no-account tour</a><a href="${base}/wellnest-sample-pain-report.pdf">Read a sample report (PDF)</a><a href="${base}/pricing">Compare paid plans</a></p></div>`;
-      heroActions.after(notice);
+      const tools = document.querySelector('#homebeta .wn-hero-tools');
+      if (tools) tools.append(notice);
+      else heroActions.after(notice);
       const trigger = notice.querySelector('summary');
       const panel = notice.querySelector('.wn-start-body');
       if (panel.showPopover) panel.setAttribute('popover', 'manual');

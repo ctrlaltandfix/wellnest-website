@@ -59,7 +59,7 @@ async function run() {
     try {
       for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
       const link = get('.hb-hero-demo-link');
-      check(link.textContent.includes('Take a look inside.'), 'hero tour label');
+      check(link.textContent.trim() === 'Take a look inside', 'hero tour label');
       const overflow = doc.body.style.overflow;
       for (let i = 0; i < 60 && !get('#wn-tour-card')?.dataset.tourReady; i++) await tick();
       focusChecks = focusChecks.then(async () => {
@@ -72,6 +72,22 @@ async function run() {
         await tick();
         check(!dialog.isConnected && doc.body.style.overflow === overflow, 'tour closes and restores scrolling');
         check(doc.activeElement === link, 'tour returns focus');
+        const guide = get('.hb-hero-trust a');
+        check(guide?.offsetWidth > 0 && guide.href === 'https://wellnest.services/chronic-health-tracker-guide', 'visible hero guide');
+        check(get('.hb-hero-primary-actions a').pathname === '/pricing', 'start free goes to pricing');
+        check(get('.wn-hero-tools .wn-iphone').hostname === 'apps.apple.com', 'app store');
+        check(get('.wn-hero-tools #wn-start-clarity summary')?.offsetHeight > 0, 'privacy disclosure');
+        const fold = get('.wn-tour-fold');
+        for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
+          const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
+          check(feature.pathname === '/landing/product-tour/' + id + '.webp', id + ' screenshot fallback');
+          feature.click();
+          await tick();
+          const active = get('.wn-tour-shots img.is-active');
+          check(fold.open && active.src === feature.href && get('.wn-tour.is-paused'), id + ' preview');
+          check(doc.activeElement === get('.wn-tour-item.is-active'), id + ' tour focus');
+          fold.open = false;
+        }
         // Activating a label also moves focus, so keep these in the same queue.
         const toggle = get('.wn-rotation');
         const initial = toggle.getAttribute('aria-label');
