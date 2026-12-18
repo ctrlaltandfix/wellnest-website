@@ -89,13 +89,17 @@ async function run() {
           [samples, 'Explore sample records and reports'],
           [prep, 'Appointment prep'],
           [fold, 'Take a look inside the app'],
-          [get('.wn-storage'), 'Privacy and backup'],
-          [get('.wn-extras'), 'Meet Ember · Coming soon'],
           [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
+          [get('.wn-extras'), 'Meet Ember · Coming soon'],
+          [get('.wn-storage'), 'Privacy and backup'],
         ];
         const group = get('#wn-resources');
         check(group.children.length === previews.length &&
           previews.every(([row], i) => group.children[i] === row), 'six previews in order');
+        const backgrounds = previews.map(([row]) =>
+          frame.contentWindow.getComputedStyle(row.querySelector('summary')).backgroundImage);
+        check(backgrounds[2] !== backgrounds[0] && backgrounds[3] === backgrounds[0] &&
+          backgrounds[4] === backgrounds[0] && backgrounds[5] === backgrounds[2], 'preview colours stay in position');
         const boxes = previews.map(([row]) => row.getBoundingClientRect());
         check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
           Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),

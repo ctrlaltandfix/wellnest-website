@@ -48,7 +48,7 @@ test('Track by condition only links to the four condition trackers', () => {
 });
 
 test('the six previews form one group between condition links and My Story', () => {
-  const order = ['wn-examples', 'wn-prep-fold', 'wn-tour-fold', 'wn-storage', 'wn-extras', 'wn-kit-slot'];
+  const order = ['wn-examples', 'wn-prep-fold', 'wn-tour-fold', 'wn-kit-slot', 'wn-extras', 'wn-storage'];
   for (const page of [build('index.html'), build('404.html')]) {
     const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/div><\/section>/)[1];
     assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
@@ -67,9 +67,9 @@ test('homepage previews have matching illustrations and copy before and after st
     ['wn-examples', '/assets/wn-how-compass.svg', 'Explore sample records and reports', 'See how daily notes become a pain report.'],
     ['wn-prep-fold', '/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.'],
     ['wn-tour-fold', '/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.'],
-    ['wn-storage', '/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.'],
-    ['wn-extras', '/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.'],
     ['wn-kit-slot', '/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.'],
+    ['wn-extras', '/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.'],
+    ['wn-storage', '/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.'],
   ]) {
     const start = new RegExp('<details class="' + fold + '">\\s*<summary class="wn-preview">([\\s\\S]*?)</summary>');
     const label = home.match(start)[1];
