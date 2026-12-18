@@ -51,7 +51,7 @@ const styles = `
     line-height: 1.15;
   }
   & .tour-tabs svg { width: 17px; height: 17px; }
-  & .tour-tabs button:hover { background: #dcefe0; }
+  & .tour-tabs button:not([aria-selected=true]):hover { background: #dcefe0; }
   & .tour-tabs [aria-selected=true] { color: #fff; background: #124937; box-shadow: 0 3px 8px #123c3021; }
   & .tour-tabs [aria-selected=true]::after { display: none; }
   & .tour-view {
