@@ -39,6 +39,23 @@ test('homepage and app show one matching diary example and retain the guide and 
   assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
 });
 
+test('sample and app previews have matching illustrations and copy before and after startup', () => {
+  const home = build('index.html');
+  const fallback = build('404.html');
+  const app = build(bundle);
+  for (const [fold, art, heading, description] of [
+    ['wn-examples', 'wn-how-compass', 'Explore sample records and reports', 'See how daily notes become a pain report.'],
+    ['wn-tour-fold', 'wn-tour-preview', 'Take a look inside the app', 'Browse 11 screens without signing up.'],
+  ]) {
+    const start = new RegExp('<details class="' + fold + '">\\s*<summary class="wn-preview">([\\s\\S]*?)</summary>');
+    const label = home.match(start)[1];
+    assert.equal(fallback.match(start)[1], label);
+    assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
+    assert.ok(label.includes('/assets/' + art + '.svg'));
+    assert.ok(label.includes('<strong>' + heading + '</strong> ' + description));
+  }
+});
+
 test('the hero prioritises signup and tour, with one crawlable guide in the hero strip', () => {
   for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
     const primary = page.indexOf('hb-hero-primary-actions');
@@ -83,11 +100,11 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
     }
   }
   const css = read('assets/wn-hero-20261212a.css');
-  for (const name of ['visit-diary', 'how-compass', 'how-steps', 'health-folder', 'condition-art', 'audience-art', 'privacy-ember-kit']) {
+  for (const name of ['visit-diary', 'how-steps', 'health-folder', 'condition-art', 'audience-art', 'privacy-ember-kit']) {
     assert.ok(css.includes('wn-' + name + '.svg'), name);
   }
   const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
-  assert.ok(read('assets/wn-landing-boost-loader-20261212a.js').includes(version));
+  assert.ok(build('assets/wn-landing-boost-loader-20261212a.js').includes(version));
 });
 
 test('the inline tour cannot match the legacy modal replacement selector', async () => {

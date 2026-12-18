@@ -7,6 +7,15 @@ const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, 
   return `<li style="--score:${score}"><span>${day}</span><b>${score}<small>/10</small></b></li>`;
 }).join('');
 
+// Keep both native disclosures readable before the interactive previews load.
+function previewLabel(art, heading, description) {
+  return `<img src="/assets/${art}.svg" alt="" width="88" height="60">
+    <span><strong>${heading}</strong> ${description}</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+}
+const sampleLabel = previewLabel('wn-how-compass', 'Explore sample records and reports', 'See how daily notes become a pain report.');
+const tourLabel = previewLabel('wn-tour-preview', 'Take a look inside the app', 'Browse 11 screens without signing up.');
+
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
@@ -98,7 +107,7 @@ const example = `
     <a href="/best-chronic-illness-tracker-apps">Compare apps</a>
   </nav>
   <details class="wn-examples">
-    <summary>Explore sample records and reports</summary>
+    <summary class="wn-preview">${sampleLabel}</summary>
     <!-- The original interactive cards replace these fallbacks when their module loads. -->
     <div class="wn-gallery">
       <div class="hb-card-lilac"><a href="/wellnest-sample-pain-report.pdf">Sample report (PDF)</a></div>
@@ -194,7 +203,8 @@ export function homepage(text, file) {
     return text + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder');
+    text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=preview-cards');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -292,7 +302,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=compare-rates")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=inline")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=preview-cards")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
@@ -304,7 +314,8 @@ export function homepage(text, file) {
     once('(0,R.jsx)(WellNestProductTour,{})');
     const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
-      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Take a look inside the app`}),' + tour +
+      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
+      '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' + tour +
       ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),' + section('wn-story', story));
     region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-resources', resources));
   } else {
@@ -314,7 +325,7 @@ export function homepage(text, file) {
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
     region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
-      '<details class="wn-tour-fold"><summary>Take a look inside the app</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story));
+      '<details class="wn-tour-fold"><summary class="wn-preview">' + tourLabel + '</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story));
     region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-resources', resources));
   }
   return text;
