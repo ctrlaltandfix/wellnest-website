@@ -157,8 +157,9 @@ const story = `
         <span><strong>I created WellNest to be a calm, private place to keep track of my multiple chronic health conditions more easily, so I could spend <span>less time remembering what happened in between my medical appointments, and more time being understood by my medical care team.</span></strong></span>
       </blockquote>
     </article>
-  </div>
-  <div class="wn-brief">
+  </div>`;
+
+const resources = `
   <aside id="wn-ribbon" aria-label="The light blue ribbon">
     <div class="wn-ribbon-card">
       <div class="wn-ribbon-art" aria-hidden="true"></div>
@@ -180,8 +181,7 @@ const story = `
       <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
     </figure>
   </details>
-  <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>
-  </div>`;
+  <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>`;
 
 export function homepage(text, file) {
   // Share the hero player, dialog and their own React runtime with the inline tour.
@@ -291,7 +291,7 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
-    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=premium")');
+    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=story-order")');
     swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=inline")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
@@ -305,8 +305,8 @@ export function homepage(text, file) {
     const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
       section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Take a look inside the app`}),' + tour +
-      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),');
-    region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-story', story));
+      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),' + section('wn-story', story));
+    region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-resources', resources));
   } else {
     region('>A chronic health tracker, </span>', '<span class="hb-hero-headline-line hb-hero-headline-live">', '>' + title + '</span>');
     swap('hb-hero-headline-live">appointment.', 'hb-hero-headline-live">' + accent);
@@ -314,8 +314,8 @@ export function homepage(text, file) {
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
     region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
-      '<details class="wn-tour-fold"><summary>Take a look inside the app</summary><div id="hb-product-tour">' + phones + '</div></details>');
-    region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-story', story));
+      '<details class="wn-tour-fold"><summary>Take a look inside the app</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story));
+    region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-resources', resources));
   }
   return text;
 }

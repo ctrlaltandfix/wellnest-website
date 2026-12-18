@@ -26,11 +26,13 @@ test('homepage and app show one matching diary example and retain the guide and 
       : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
     assert.ok(page.includes('hb-fc'));
   }
-  for (const id of ['hb-features', 'wn-story']) {
+  for (const id of ['hb-features', 'wn-story', 'wn-resources']) {
     const html = home.split('<section id="' + id + '" class="wn-brief">')[1].split('</section>')[0];
     assert.ok(app.includes('__html:' + JSON.stringify(html)));
   }
   for (const page of [home, app]) {
+    assert.ok(page.indexOf('wn-founder-card') < page.indexOf('hb-questions hb-section'));
+    assert.ok(page.indexOf('hb-questions hb-section') < page.indexOf('wn-ribbon-card'));
     assert.ok(page.includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
   }
