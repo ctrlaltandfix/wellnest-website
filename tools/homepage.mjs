@@ -9,13 +9,16 @@ const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, 
 
 // Keep the native disclosures readable before the interactive previews load.
 function previewLabel(art, heading, description) {
-  return `<img src="/assets/${art}.svg" alt="" width="88" height="60">
+  return `<img src="${art}" alt="" width="88" height="60">
     <span><strong>${heading}</strong> ${description}</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 }
-const sampleLabel = previewLabel('wn-how-compass', 'Explore sample records and reports', 'See how daily notes become a pain report.');
-const prepLabel = previewLabel('wn-visit-diary', 'Appointment prep', 'Review a pain summary and a checklist for your visit.');
-const tourLabel = previewLabel('wn-tour-preview', 'Take a look inside the app', 'Browse 11 screens without signing up.');
+const sampleLabel = previewLabel('/assets/wn-how-compass.svg', 'Explore sample records and reports', 'See how daily notes become a pain report.');
+const prepLabel = previewLabel('/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.');
+const tourLabel = previewLabel('/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.');
+const privacyLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.');
+const emberLabel = previewLabel('/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.');
+const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.');
 
 const example = `
   <div class="wn-spread" id="hb-how">
@@ -186,7 +189,7 @@ const resources = `
     </div>
   </aside>
   <details class="wn-storage">
-    <summary>Privacy and backup</summary>
+    <summary class="wn-preview">${privacyLabel}</summary>
     <div>
       <a href="/privacypolicy">Privacy Policy</a>
       <span>Download a backup for your device.</span>
@@ -194,13 +197,16 @@ const resources = `
     </div>
   </details>
   <details class="wn-extras">
-    <summary>Meet Ember · Coming soon</summary>
+    <summary class="wn-preview">${emberLabel}</summary>
     <figure>
       <span class="wn-ember-art"><img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy"></span>
       <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
     </figure>
   </details>
-  <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>`;
+  <details class="wn-kit-slot">
+    <summary class="wn-preview">${kitLabel}</summary>
+    <div id="wn-kit-mount"></div>
+  </details>`;
 
 export function homepage(text, file) {
   // Share the hero player, dialog and their own React runtime with the inline tour.
@@ -214,7 +220,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=ribbon-spacing');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=resource-previews');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -312,7 +318,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=trial-data")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=ribbon-spacing")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=resource-previews")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
