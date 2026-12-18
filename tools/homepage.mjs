@@ -286,7 +286,7 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
-    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=features")');
+    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=premium")');
     swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=inline")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',

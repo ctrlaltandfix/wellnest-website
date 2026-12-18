@@ -30,42 +30,25 @@
   scroll-margin-top: 92px;
   color: #103b30;
 }
-#homebeta #wn-pricing > .hb-container {
-  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important;
-  max-width: none;
+#root #homebeta #wn-pricing > .hb-container.wn-price-container {
+  width: min(90%, 42rem) !important;
+  max-width: 42rem;
   padding: 0;
-  margin-inline: auto;
+  margin-inline: auto !important;
 }
-#wn-pricing .wn-price-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 1.2vw, 22px);
-}
-#wn-pricing :is(.wn-price-copy, .wn-price-card) {
+#wn-pricing .wn-price-card {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 2.25vw, 42px);
   border-radius: clamp(20px, 2vw, 30px);
   box-shadow: 0 12px 32px -28px #0a442750;
-}
-#wn-pricing .wn-price-copy {
-  background: radial-gradient(ellipse at 92% 0, #dcfa97ab, transparent 58%),
-    linear-gradient(130deg, #ecfae5, #f9fff4 60%, #daf2df);
-  border: 1px solid #18573830;
-}
-#wn-pricing .wn-price-card {
   color: #fff;
   background: radial-gradient(ellipse at 17% 0, #287859, transparent 68%),
     linear-gradient(125deg, #134738, #092b25);
 }
 #wn-pricing :is(h2, h3, p, ul) { margin: 0; }
-#wn-pricing .wn-price-welcome {
-  position: relative;
-  padding-right: 33%;
-  margin-bottom: clamp(14px, 3cqw, 24px);
-}
-#wn-pricing .wn-price-welcome::after, #wn-pricing .wn-price-amount::after {
+#wn-pricing .wn-price-amount::after {
   content: "";
   position: absolute;
   right: -2%;
@@ -83,31 +66,13 @@
   line-height: 1.06;
   letter-spacing: -.04em;
 }
-#wn-pricing .wn-price-welcome .wn-price-name { color: #103b30; }
-#wn-pricing .wn-price-welcome .wn-price-name svg { color: #226147; }
-#wn-pricing .wn-price-zero {
-  margin-top: clamp(16px, 4cqw, 30px);
-  font-size: clamp(42px,12cqw,84px);
-  font-weight: 800;
-  letter-spacing: -.045em;
-  line-height: 1;
-}
-#wn-pricing .wn-price-checks p {
-  font-size: clamp(16px, 3.1cqw, 20px);
-  line-height: 1.4;
-  color: #34584a;
-  text-wrap: pretty;
-}
-#wn-pricing .wn-price-checks strong { display: block; color: #103b30; margin-bottom: 3px; }
-#wn-pricing :is(.wn-price-checks,.wn-price-features) {
+#wn-pricing .wn-price-features {
   display: grid;
   gap: clamp(10px, 2cqw, 15px);
   padding: clamp(18px, 3.4cqw, 26px) 0;
-  border-top: 1px solid #235f4533;
+  border-top: 1px solid #d2f1e139;
   list-style: none;
 }
-#wn-pricing .wn-price-checks { margin-block: auto; }
-#wn-pricing .wn-price-features { border-color: #d2f1e139; }
 #wn-pricing li {
   display: flex;
   align-items: center;
@@ -204,7 +169,7 @@
   text-wrap: pretty;
   margin-bottom: 20px;
 }
-#wn-pricing :is(.wn-price-preview,.wn-price-cta) {
+#wn-pricing .wn-price-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -218,15 +183,7 @@
   text-decoration: none;
   transition: background-color .18s ease;
 }
-#wn-pricing :is(.wn-price-preview,.wn-price-cta) svg { flex: none; width: 1.25em; height: 1.25em; }
-#wn-pricing .wn-price-preview {
-  align-self: stretch;
-  gap: 20px;
-  background: #fff9;
-  color: #104936;
-  border: 1px solid #1a704875;
-}
-#wn-pricing .wn-price-preview:hover { background: #def5d9; }
+#wn-pricing .wn-price-cta svg { flex: none; width: 1.25em; height: 1.25em; }
 #wn-pricing .wn-price-cta { margin-top: auto; background: #dcfa97; color: #103b30; }
 #wn-pricing .wn-price-cta:hover { background: #efffc6; }
 #wn-pricing .wn-price-fine {
@@ -244,7 +201,6 @@
 }
 #wn-pricing .wn-price-fine a:hover { color: #dcfa97; }
 #wn-pricing :is(button,a):focus-visible { outline: 3px solid white; outline-offset: 3px; }
-#wn-pricing .wn-price-preview:focus-visible { outline-color: #186846; }
 #wn-pricing .wn-plan-comparison {
   margin-top: clamp(18px, 3vw, 32px);
   padding: clamp(18px, 3vw, 28px);
@@ -299,20 +255,12 @@
 #wn-start-clarity a { color: #e3ffa5; text-decoration: underline; text-underline-offset: 3px; }
 #wn-start-clarity .wn-start-clarity-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 #wn-pricing .wn-sample-explainer { max-width: 42rem; margin-top: 10px !important; color: #34584a; font-size: 14px; line-height: 1.5; }
-@media (max-width: 1024px) {
-  #homebeta #wn-pricing > .hb-container { width: calc(100% - 24px) !important; }
-}
 @media (max-width: 920px) {
-  #wn-pricing .wn-price-grid { grid-template-columns: minmax(0, 1fr); }
-  #wn-pricing :is(.wn-price-copy,.wn-price-card) { padding: clamp(18px, 4.5vw, 32px); }
+  #wn-pricing .wn-price-card { padding: clamp(18px, 4.5vw, 32px); }
 }
 @container (max-width: 380px) {
-  #wn-pricing .wn-price-welcome { padding-right: 29%; }
-  #wn-pricing .wn-price-welcome::after { width: 31%; }
-
   #wn-pricing .wn-price-toggle { grid-template-columns: 1fr 1.85fr; }
   #wn-pricing .wn-price-toggle button { padding-inline: 4px; }
-  #wn-pricing .wn-price-preview { align-self: stretch; gap: 6px; padding-inline: 14px; font-size: 15px; }
   #wn-pricing .wn-price-amount strong { font-size: 11.8cqw; }
   #wn-pricing .wn-price-amount span { font-size: 14px; }
   #wn-pricing .wn-price-note { max-width: 100%; }
@@ -325,20 +273,8 @@
     const section = document.createElement('section');
     section.id = 'wn-pricing';
     section.setAttribute('aria-labelledby', 'wn-pricing-title');
-    section.innerHTML = `<div class="hb-container">
+    section.innerHTML = `<div class="hb-container wn-price-container">
 <h2 id="wn-pricing-title">Plans &amp; pricing</h2>
-<div class="wn-price-grid">
-<div class="wn-price-copy">
-<div class="wn-price-welcome">
-<h3 class="wn-price-name">${SPROUT}WellNest Free</h3>
-<p class="wn-price-zero">A$0</p>
-</div>
-<div class="wn-price-checks">
-<p><strong>Your first 30 days</strong>Try all Premium features. No credit card needed at sign-up.</p>
-<p><strong>Keep logging symptoms</strong>Use the Free plan after your first 30 days. Upgrade only if you want Premium features.</p>
-</div>
-<a class="wn-price-preview" href="${base}/pricing">Start free ${ARROW}</a>
-</div>
 <div class="wn-price-card">
 <div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3></div>
 <div class="wn-price-toggle" role="group" aria-label="Billing period">
@@ -350,7 +286,6 @@
 <ul class="wn-price-features">${FEATURES.map((f) => `<li>${CHECK}${f}</li>`).join('')}</ul>
 <a class="wn-price-cta" href="${base}/pricing">View subscription options ${ARROW}</a>
 
-</div>
 </div>
 <section class="wn-plan-comparison" aria-labelledby="wn-plan-comparison-title">
 <details><summary id="wn-plan-comparison-title">Compare Free and Premium</summary>

@@ -47,7 +47,10 @@ test('paid-term period detection matches the rendered pricing plan names', () =>
 test('post-trial copy states Free-plan access without a blanket retention promise', () => {
   const pricing = read('../assets/wn-pricing-section-20261212a.js');
   const boost = read('../assets/wn-landing-boost-20261211.js');
-  assert.ok(pricing.includes('Use the Free plan after your first 30 days'));
+  assert.doesNotMatch(pricing, /WellNest Free|class="wn-price-(copy|zero|preview)"/);
+  assert.equal(pricing.split('class="wn-price-card"').length - 1, 1);
+  assert.ok(pricing.includes('WellNest Premium'));
+  assert.ok(pricing.includes('Your account stays Free unless you subscribe.'));
   assert.ok(pricing.includes('Keep logging symptoms with the Free plan.'));
   assert.ok(boost.includes('Keep logging symptoms with the Free plan.'));
   assert.doesNotMatch(`${pricing}\n${boost}`, /records are retained while your account is active|Keep existing records while your account is active/);
