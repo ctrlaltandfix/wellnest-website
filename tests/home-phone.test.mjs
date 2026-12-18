@@ -88,6 +88,14 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
           check(width > 700 ? explanation.getBoundingClientRect().right <= entry.getBoundingClientRect().left
             : explanation.getBoundingClientRect().bottom <= entry.getBoundingClientRect().top, 'example position');
+          const features = [...doc.querySelectorAll('.wn-feature-list a')];
+          check(features.length === 4, 'four feature shortcuts');
+          for (const target of [...features, get('.wn-iphone'), get('.hb-hero-demo-link'), get('.hb-hero-trust a')]) {
+            const rect = target.getBoundingClientRect();
+            check(rect.width > 0 && rect.left >= -1 && rect.right <= width + 1 &&
+              target.scrollWidth <= target.clientWidth + 1, target.textContent.trim() + ' fits');
+          }
+          for (const target of features) check(target.offsetHeight >= 44, 'feature touch target');
           const style = (sel, pseudo) => frame.contentWindow.getComputedStyle(get(sel), pseudo);
           const bounds = sel => get(sel).getBoundingClientRect();
           for (const sel of ['.wn-founder-portrait img', '.wn-founder-orbits', '.wn-founder-heart', '.wn-founder-quote svg', '.wn-ribbon-art']) {

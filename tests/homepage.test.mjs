@@ -19,7 +19,7 @@ test('homepage and app show one matching diary example and retain the guide and 
     }
     assert.ok(!page.includes('hb-night-section hb-section'));
     assert.ok(page.includes('hb-hero-ctas'));
-    assert.ok(page.includes('Take a look ') && page.includes('inside.') && page.includes('Explore WellNest at your own pace.'));
+    assert.ok(page.includes('Take a look inside') && !page.includes('Explore WellNest at your own pace.'));
     assert.ok(page.includes(page === app
       ? 'href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"'
       : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
@@ -34,6 +34,31 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
   }
   assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
+});
+
+test('the hero prioritises signup and tour, with one crawlable guide in the hero strip', () => {
+  for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
+    const primary = page.indexOf('hb-hero-primary-actions');
+    const trust = page.indexOf('hb-hero-trust', primary);
+    const hero = page.slice(primary, trust);
+    assert.ok(primary > 0 && trust > primary);
+    assert.ok(hero.indexOf('Start free') >= 0 && hero.indexOf('Start free') < hero.indexOf('Take a look inside'));
+    assert.ok(hero.indexOf('Take a look inside') < hero.indexOf('Get the iPhone app'));
+    assert.equal(page.split('Read the chronic health tracker guide').length - 1, 1);
+    assert.ok(page.slice(trust, trust + 1800).includes('https://wellnest.services/chronic-health-tracker-guide'));
+    assert.ok(!page.includes('With WellNest Premium, share a PDF summary with your doctor.'));
+    assert.ok(page.includes('Can I track more than one condition?'));
+    assert.ok(page.includes('What can I try without an account?'));
+  }
+});
+
+test('hero reordering rejects changed or ambiguous action boundaries', () => {
+  const home = read('index.html');
+  for (const token of ['hb-button hb-button-appstore', 'hb-hero-demo-link', 'Doctor-ready reports']) {
+    assert.throws(() => homepage(home.replace(token, 'changed'), 'index.html'), /check homepage boundary/);
+  }
+  const cta = home.match(/<a [^>]*class="hb-hero-demo-link"[^>]*>/)[0];
+  assert.throws(() => homepage(home + cta, 'index.html'), /check homepage boundary/);
 });
 
 test('homepage build rejects missing or duplicate start markers and skips unrelated files', () => {

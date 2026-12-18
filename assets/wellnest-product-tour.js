@@ -50,6 +50,33 @@ export function createProductTour({ jsx, jsxs }, { useEffect, useRef, useState }
     const playing = !reducedMotion && !userPaused && !pointerInside && !focusInside;
     const list = useRef(null);
 
+    // Feature links are ordinary screenshot links before the app is ready.
+    // Once mounted, show the requested screen in the existing tour and hold it.
+    useEffect(() => {
+      if (!inline) return;
+      const row = list.current;
+      const fold = row?.closest('.wn-tour-fold');
+      const features = fold?.closest('#homebeta')?.querySelector('.wn-feature-list');
+      if (!features) return;
+      function preview(event) {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const link = event.target.closest('a[data-screen]');
+        if (!link) return;
+        const index = sections.findIndex(([id]) => id === link.dataset.screen);
+        const button = row.children[index];
+        if (!button) return;
+        event.preventDefault();
+        fold.open = true;
+        setUserPaused(true);
+        setSelected(index);
+        button.focus({ preventScroll: true });
+        fold.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      features.addEventListener('click', preview);
+      return () => features.removeEventListener('click', preview);
+    }, [inline]);
+
     useEffect(() => {
       if (!playing) return;
       const timer = window.setTimeout(() => setSelected(index => (index + 1) % sections.length), TOUR_DELAY);

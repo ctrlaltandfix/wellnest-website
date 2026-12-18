@@ -25,7 +25,7 @@
   // Client-side navigation can render the home screen in another page's document.
   // Install the same ordered styles as index.html once the home screen appears.
   const homeStyles = [
-    'wn-hero-20261212a.css?v=20261218-diary',
+    'wn-hero-20261212a.css?v=20261218-features',
     'wn-how.css?v=20261216',
     'wn-conditions.css?v=20261216',
     'wn-privacy-ember-kit.css?v=20261216',
