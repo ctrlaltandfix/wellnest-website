@@ -32,8 +32,8 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(app.includes('__html:' + JSON.stringify(html)));
   }
   for (const page of [home, app]) {
-    assert.ok(page.indexOf('wn-founder-card') < page.indexOf('hb-questions hb-section'));
-    assert.ok(page.indexOf('hb-questions hb-section') < page.indexOf('wn-ribbon-card'));
+    assert.ok(page.indexOf('wn-founder-card') < page.indexOf('wn-ribbon-card'));
+    assert.ok(page.indexOf('wn-kit-mount') < page.indexOf('hb-questions hb-section'));
     assert.ok(page.includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
   }
