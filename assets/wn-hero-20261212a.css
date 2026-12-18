@@ -861,11 +861,15 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-founder-title { font-size: clamp(26px, 3vw, 42px); overflow-wrap: anywhere; }
 #root #homebeta #wn-founder .wn-founder-text a { display: inline-block; margin-top: .55em; font-size: 16px; }
 #root #homebeta #wn-ribbon { scroll-margin-top: 96px; margin-bottom: 18px; }
-#root #homebeta #wn-ribbon .wn-ribbon-card {
-  grid-template-areas: "art copy"; grid-template-columns: clamp(72px,12vw,144px) minmax(0,1fr);
-  gap: clamp(12px,2vw,30px); padding: 16px clamp(16px,3vw,40px);
+/* Let wn-audience.css position the illustration, heading, copy and badges. */
+#homebeta #wn-ribbon .wn-ribbon-points {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
 }
-#root #homebeta #wn-ribbon p { grid-area: copy; margin: 0; line-height: 1.5; color: #2f5060; font-size: clamp(16px,1.35vw,20px); }
+#homebeta #wn-ribbon .wn-ribbon-points li { border-radius: 999px; font-weight: 600; }
+#root #homebeta #wn-ribbon h2 { line-height: 1.06; letter-spacing: -.035em; }
 #root #homebeta .wn-brief details > summary:not(.wn-preview) {
   padding-block: 14px; border-top: 1px solid #bfd2c4;
 }

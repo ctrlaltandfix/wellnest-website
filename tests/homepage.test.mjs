@@ -114,7 +114,8 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
   for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
     for (const token of ['My <em>story</em>', 'WellNest began as CRPSense (created in 2023)',
       'more time being understood by my medical care team.', 'wn-founder-card', 'wn-founder-orbits', 'wn-founder-heart', 'wn-founder-quote',
-      'wn-ribbon-art', 'founder-cg.webp', 'wn-steps', 'hb-card-lilac', 'hb-card-mint', 'hb-card-peach',
+      'wn-ribbon-art', 'A small ribbon for <em>an ongoing story.</em>', 'wn-ribbon-points',
+      'Often invisible', 'You’re not on your own', 'founder-cg.webp', 'wn-steps', 'hb-card-lilac', 'hb-card-mint', 'hb-card-peach',
       'pain-report-preview.webp', 'app-banner-mobile-20261210.webp', 'app-banner-20261210.webp', 'ember-mascot-cutout.webp']) {
       assert.ok(page.includes(token), token);
     }

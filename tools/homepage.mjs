@@ -171,10 +171,18 @@ const story = `
   </div>`;
 
 const resources = `
-  <aside id="wn-ribbon" aria-label="The light blue ribbon">
+  <aside id="wn-ribbon" aria-labelledby="wn-ribbon-title">
     <div class="wn-ribbon-card">
       <div class="wn-ribbon-art" aria-hidden="true"></div>
-      <p>The light blue ribbon on our logo represents chronic illness, including conditions others can’t see.</p>
+      <div class="wn-ribbon-copy">
+        <h2 id="wn-ribbon-title">A small ribbon for <em>an ongoing story.</em></h2>
+        <p>The light blue ribbon on our logo represents chronic illness, including conditions others can’t see.</p>
+        <ul class="wn-ribbon-points">
+          <li>Ongoing, not one-off</li>
+          <li>Often invisible</li>
+          <li>You’re not on your own</li>
+        </ul>
+      </div>
     </div>
   </aside>
   <details class="wn-storage">
@@ -206,7 +214,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-links');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=illustrated-ribbon');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -304,7 +312,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=compare-rates")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=condition-links")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=illustrated-ribbon")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
