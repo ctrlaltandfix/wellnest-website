@@ -862,13 +862,34 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-founder .wn-founder-text a { display: inline-block; margin-top: .55em; font-size: 16px; }
 #root #homebeta #wn-ribbon { scroll-margin-top: 96px; margin-bottom: 18px; }
 /* Let wn-audience.css position the illustration, heading, copy and badges. */
-#homebeta #wn-ribbon .wn-ribbon-points {
+#root #homebeta #wn-ribbon .wn-ribbon-points {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: stretch;
   list-style: none;
   padding: 0;
 }
-#homebeta #wn-ribbon .wn-ribbon-points li { border-radius: 999px; font-weight: 600; }
+#root #homebeta #wn-ribbon .wn-ribbon-points li {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  padding-inline: 8px;
+  font-size: clamp(13px, 1vw, 15px);
+  border-radius: 999px;
+  font-weight: 600;
+}
+/* On phones keep the last two badges together beneath the first. */
+@media (max-width: 540px) {
+  #root #homebeta #wn-ribbon .wn-ribbon-points {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+  #homebeta #wn-ribbon .wn-ribbon-points li:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
 #root #homebeta #wn-ribbon h2 { line-height: 1.06; letter-spacing: -.035em; }
 #root #homebeta .wn-brief details > summary:not(.wn-preview) {
   padding-block: 14px; border-top: 1px solid #bfd2c4;

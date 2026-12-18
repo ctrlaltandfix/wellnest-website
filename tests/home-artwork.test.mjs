@@ -155,6 +155,11 @@ async function run() {
         get('#wn-story').nextElementSibling === get('.hb-questions') &&
         get('.hb-questions').nextElementSibling === get('#wn-resources'), 'pricing, story, FAQ, resources order');
       const pricing = get('.wn-price-card');
+      const ribbon = get('#wn-ribbon');
+      const [first, second, last] = [...ribbon.querySelectorAll('li')].map(el => el.getBoundingClientRect());
+      check(second.right < last.left && second.top === last.top && ribbon.scrollWidth <= ribbon.clientWidth + 1,
+        'last two ribbon badges stay side by side');
+      if (width > 540) check(first.top === last.top, 'all ribbon badges share one row');
       const priceBounds = pricing.getBoundingClientRect();
       for (const summary of doc.querySelectorAll('summary.wn-preview')) {
         const rect = summary.getBoundingClientRect();
