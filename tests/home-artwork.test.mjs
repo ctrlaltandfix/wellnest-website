@@ -99,16 +99,17 @@ async function run() {
             copy.scrollWidth <= copy.clientWidth + 1 && summary.scrollWidth <= summary.clientWidth + 1,
             heading + ' artwork, text and arrow fit');
           summary.click();
-          check(details.open, heading + ' opens');
-          check((card.offsetHeight > 0) === (details === prep), heading + ' toggles only its own content');
+          check([samples, prep, fold].every(row => row.open === (row === details)), heading + ' opens independently');
           if (details === prep) {
-            check(!samples.open && !fold.open, 'appointment prep opens independently');
+            check(card.offsetHeight > 0 && prep.offsetHeight >= summary.offsetHeight + card.offsetHeight,
+              'appointment prep expands to fit the report');
             card.shadowRoot.querySelector('.expand').click();
             check(card.shadowRoot.querySelector('dialog[open]'), 'full appointment report opens');
             card.shadowRoot.querySelector('[aria-label="Close report"]').click();
           }
           summary.click();
-          check(!details.open, heading + ' closes');
+          // A closed details can still lay out its descendants. Measure the row itself.
+          check(!details.open && Math.abs(details.offsetHeight - summary.offsetHeight) <= 1, heading + ' closes to its summary');
         }
         const tour = get('#hb-product-tour').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
