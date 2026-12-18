@@ -107,18 +107,17 @@ const example = `
     <a href="/crps-tracker">CRPS</a>
     <a href="/asthma-tracker">Asthma</a>
     <a href="/seizure-diary">Epilepsy</a>
-  </nav>
-  <details class="wn-examples">
-    <summary class="wn-preview">${sampleLabel}</summary>
+  </nav>`;
+
+const samples = `
     <!-- The original interactive cards replace these fallbacks when their module loads. -->
     <div class="wn-gallery">
       <div class="hb-card-lilac"><a href="/wellnest-sample-pain-report.pdf">Sample report (PDF)</a></div>
       <div class="hb-card-peach"><a href="/free-medication-list">Medication list</a></div>
       <div class="hb-card-mint"><a href="/chronic-pain-diary">Pain diary</a></div>
-    </div>
-  </details>
-  <details class="wn-prep-fold">
-    <summary class="wn-preview">${prepLabel}</summary>
+    </div>`;
+
+const prep = `
     <div class="hb-night-section wn-report">
       <a class="hb-night-layout" href="/wellnest-sample-pain-report.pdf">
         <img src="/landing/pain-report-preview.webp" alt="Sample pain report with dated entries" width="1440" height="1361" loading="lazy">
@@ -127,8 +126,7 @@ const example = `
     <div class="wn-audience-links">
       <a href="/appointment-prep-checklist">Appointment checklist</a>
       <a href="/for-clinicians">For clinicians</a>
-    </div>
-  </details>`;
+    </div>`;
 
 const phones = `
   <picture class="wn-phones">
@@ -171,9 +169,7 @@ const story = `
         <span><strong>I created WellNest to be a calm, private place to keep track of my multiple chronic health conditions more easily, so I could spend <span>less time remembering what happened in between my medical appointments, and more time being understood by my medical care team.</span></strong></span>
       </blockquote>
     </article>
-  </div>`;
-
-const resources = `
+  </div>
   <aside id="wn-ribbon" aria-labelledby="wn-ribbon-title">
     <div class="wn-ribbon-card">
       <div class="wn-ribbon-art" aria-hidden="true"></div>
@@ -187,26 +183,20 @@ const resources = `
         </ul>
       </div>
     </div>
-  </aside>
-  <details class="wn-storage">
-    <summary class="wn-preview">${privacyLabel}</summary>
+  </aside>`;
+
+const privacy = `
     <div>
       <a href="/privacypolicy">Privacy Policy</a>
       <span>Download a backup for your device.</span>
       <span>Optional cloud backup is in Settings.</span>
-    </div>
-  </details>
-  <details class="wn-extras">
-    <summary class="wn-preview">${emberLabel}</summary>
+    </div>`;
+
+const ember = `
     <figure>
       <span class="wn-ember-art"><img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy"></span>
       <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
-    </figure>
-  </details>
-  <details class="wn-kit-slot">
-    <summary class="wn-preview">${kitLabel}</summary>
-    <div id="wn-kit-mount"></div>
-  </details>`;
+    </figure>`;
 
 export function homepage(text, file) {
   // Share the hero player, dialog and their own React runtime with the inline tour.
@@ -220,7 +210,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=resource-previews');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=grouped-previews');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -238,10 +228,11 @@ export function homepage(text, file) {
     if (j <= i || j - i > 35000) throw Error(file + ': unexpected homepage section order');
     text = text.slice(0, i) + content + text.slice(j);
   }
-  function section(id, html) {
+  function preview(name, label, body) {
+    const html = '<summary class="wn-preview">' + label + '</summary>' + body;
     return app
-      ? '(0,R.jsx)(`section`,{id:`' + id + '`,className:`wn-brief`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}}),'
-      : '<section id="' + id + '" class="wn-brief">' + html + '</section>';
+      ? '(0,R.jsx)(`details`,{className:`' + name + '`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}})'
+      : '<details class="' + name + '">' + html + '</details>';
   }
   const title = 'Your health diary ';
   const accent = 'between appointments';
@@ -295,6 +286,30 @@ export function homepage(text, file) {
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
     : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
+  // Both render paths share the same six disclosures. Only the inline tour needs a React child.
+  const tour = app
+    ? '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
+      '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' +
+      '(0,R.jsx)(WellNestProductTour,{inline:true}),' +
+      '(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]})'
+    : preview('wn-tour-fold', tourLabel, '<div id="hb-product-tour">' + phones + '</div>');
+  const previews = [
+    preview('wn-examples', sampleLabel, samples),
+    preview('wn-prep-fold', prepLabel, prep),
+    tour,
+    preview('wn-storage', privacyLabel, privacy),
+    preview('wn-extras', emberLabel, ember),
+    preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
+  ];
+  const features = app
+    ? '(0,R.jsxs)(`section`,{id:`hb-features`,className:`wn-brief`,children:[' +
+      '(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(example) + '}}),' +
+      '(0,R.jsxs)(`div`,{id:`wn-resources`,role:`group`,"aria-label":"WellNest previews and resources",children:[' + previews.join(',') + ']})]}),'
+    : '<section id="hb-features" class="wn-brief"><div>' + example + '</div>' +
+      '<div id="wn-resources" role="group" aria-label="WellNest previews and resources">' + previews.join('') + '</div></section>';
+  const storySection = app
+    ? '(0,R.jsx)(`section`,{id:`wn-story`,className:`wn-brief`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(story) + '}}),'
+    : '<section id="wn-story" class="wn-brief">' + story + '</section>';
   // Keep the prerendered FAQ, its structured data and the React answers in sync.
   const answers = [
     ['What can I track with WellNest?',
@@ -318,7 +333,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=trial-data")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=resource-previews")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=grouped-previews")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
@@ -330,11 +345,8 @@ export function homepage(text, file) {
       [nav('hb-how', 'Features'), nav('hb-conditions', 'Conditions')].join(','));
     swap(pricing, pricing + ',' + nav('wn-founder', 'My Story'));
     once('(0,R.jsx)(WellNestProductTour,{})');
-    const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
-      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
-      '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' + tour +
-      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),' + section('wn-story', story) + section('wn-resources', resources));
+      modalSlot + features + storySection);
     region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', '');
   } else {
     region('>A chronic health tracker, </span>', '<span class="hb-hero-headline-line hb-hero-headline-live">', '>' + title + '</span>');
@@ -345,8 +357,7 @@ export function homepage(text, file) {
     const pricing = text.includes('<a href="/wellnest-website/pricing">Pricing</a></nav>')
       ? '<a href="/wellnest-website/pricing">Pricing</a>' : '<a href="/pricing">Pricing</a>';
     swap(pricing + '</nav>', pricing + '<a href="#wn-founder">My Story</a></nav>');
-    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
-      '<details class="wn-tour-fold"><summary class="wn-preview">' + tourLabel + '</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story) + section('wn-resources', resources));
+    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', modalSlot + features + storySection);
     region('<section class="hb-final-section"', '<footer class="hb-footer"', '');
   }
   return text;

@@ -27,10 +27,9 @@ test('homepage and app show one matching diary example and retain the guide and 
       : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
     assert.ok(page.includes('hb-fc'));
   }
-  for (const id of ['hb-features', 'wn-story', 'wn-resources']) {
-    const html = home.split('<section id="' + id + '" class="wn-brief">')[1].split('</section>')[0];
-    assert.ok(app.includes('__html:' + JSON.stringify(html)));
-  }
+  const intro = home.split('<section id="hb-features" class="wn-brief"><div>')[1].split('</div><div id="wn-resources"')[0];
+  const story = home.split('<section id="wn-story" class="wn-brief">')[1].split('</section>')[0];
+  for (const html of [intro, story]) assert.ok(app.includes('__html:' + JSON.stringify(html)));
   for (const page of [home, app]) {
     assert.ok(page.indexOf('wn-founder-card') < page.indexOf('wn-ribbon-card'));
     assert.ok(page.indexOf('wn-kit-mount') < page.indexOf('hb-questions hb-section'));
@@ -45,6 +44,18 @@ test('Track by condition only links to the four condition trackers', () => {
     const row = page.split('<nav id="hb-conditions"')[1].split('</nav>')[0];
     assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
       ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary']);
+  }
+});
+
+test('the six previews form one group between condition links and My Story', () => {
+  const order = ['wn-examples', 'wn-prep-fold', 'wn-tour-fold', 'wn-storage', 'wn-extras', 'wn-kit-slot'];
+  for (const page of [build('index.html'), build('404.html')]) {
+    const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/div><\/section>/)[1];
+    assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
+    assert.equal(page.match(/<summary class="wn-preview">/g).length, order.length);
+    assert.ok(page.indexOf('id="hb-conditions"') < page.indexOf(group));
+    assert.ok(page.indexOf(group) < page.indexOf('id="wn-story"'));
+    assert.ok(page.indexOf('wn-founder-card') < page.indexOf('wn-ribbon-card'));
   }
 });
 
@@ -64,6 +75,10 @@ test('homepage previews have matching illustrations and copy before and after st
     const label = home.match(start)[1];
     assert.equal(fallback.match(start)[1], label);
     assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
+    if (fold !== 'wn-tour-fold') {
+      const html = home.split('<details class="' + fold + '">')[1].split('</details>')[0];
+      assert.ok(app.includes('__html:' + JSON.stringify(html)), fold);
+    }
     assert.ok(label.includes('src="' + art + '"'));
     assert.ok(label.includes('<strong>' + heading + '</strong> ' + description));
   }
