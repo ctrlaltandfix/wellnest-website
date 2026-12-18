@@ -260,7 +260,7 @@
       <h3 class="wn-price-name">${SPROUT}WellNest Premium</h3>
       <p class="wn-price-trial">Free for 30 days</p>
     </div>
-    <p class="wn-price-explain">No credit card needed at sign-up. If you don’t subscribe, you can still log symptoms for free.</p>
+    <p class="wn-price-explain">No credit card needed at sign-up. If you don’t subscribe after the trial you can still access your data if you decide to resubscribe.</p>
     <ul class="wn-price-features">${FEATURES.map(f => `<li>${CHECK}${f}</li>`).join('')}</ul>
   </div>
   <div class="wn-price-billing">
