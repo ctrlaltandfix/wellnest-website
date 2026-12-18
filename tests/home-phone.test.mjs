@@ -101,8 +101,26 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             const art = style(sel, '::after');
             check(art.content !== 'none' && art.backgroundImage.includes('wn-plan-art.svg') && parseFloat(art.width) > 0, sel + ' artwork');
           }
-          for (const sel of ['.wn-steps li', '#hb-conditions a', '.wn-entry figcaption span']) {
+          for (const sel of ['#hb-conditions a', '.wn-sample']) {
             check(style(sel, '::before').backgroundImage.includes('.svg'), sel + ' illustration');
+          }
+          const panels = [...entry.querySelectorAll('figure')];
+          const sampleTop = bounds('.wn-sample').top;
+          check(get('#wn-show-diary').checked && panels.length === 3, 'diary is the default example');
+          for (const id of ['diary', 'patterns', 'report']) {
+            const label = get('label[for="wn-show-' + id + '"]');
+            check(label.offsetHeight >= 44 && label.scrollWidth <= label.clientWidth + 1, id + ' touch target');
+            label.click();
+            const visible = panels.filter(panel => frame.contentWindow.getComputedStyle(panel).visibility === 'visible');
+            check(visible.length === 1 && visible[0].id === 'wn-' + id, id + ' selected');
+            const art = style('#wn-' + id + ' figcaption', '::after');
+            check(art.backgroundImage.includes('wn-how-steps.svg') && parseFloat(art.width) > 50, id + ' art');
+            check(bounds('.wn-sample').top === sampleTop, id + ' stable card height');
+            for (const node of get('#wn-' + id).querySelectorAll('strong, blockquote, li, dd, svg')) {
+              const rect = node.getBoundingClientRect();
+              check(rect.width > 0 && rect.left >= bounds('.wn-entry').left && rect.right <= bounds('.wn-entry').right,
+                id + ' content in bounds');
+            }
           }
           for (const sel of ['.wn-founder-card', '#wn-ribbon', '.wn-steps', '.wn-price-amount']) {
             check(get(sel).scrollWidth <= get(sel).clientWidth + 1, sel + ' fits');

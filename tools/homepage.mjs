@@ -1,6 +1,12 @@
 // The homepage ships as prerendered HTML and a compiled React view. Replace
 // only the homepage regions during the build, before either reaches a browser.
 // These are fixed public fragments. Never interpolate user or request data.
+// The Tuesday value matches the one entry in the public sample PDF.
+const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => {
+  const score = [7, 6, 4, 5, 3, 3, 2][i];
+  return `<li style="--score:${score}"><span>${day}</span><b>${score}<small>/10</small></b></li>`;
+}).join('');
+
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
@@ -9,17 +15,47 @@ const example = `
       <p>Look back through your diary to see how often symptoms flare up. With Premium, you can share a PDF summary with your doctor.</p>
       <a href="/chronic-pain-diary">Try a diary entry</a>
     </div>
-    <figure class="wn-entry">
-      <figcaption><span>Example diary entry</span> <time datetime="2026-12-08">8 Dec 2026</time></figcaption>
-      <div class="wn-reading"><strong>Left wrist pain</strong><span>6/10</span></div>
-      <div class="wn-scale" aria-hidden="true"></div>
-      <blockquote>“I stopped chopping vegetables after five minutes.”</blockquote>
-      <a href="/wellnest-sample-pain-report.pdf">See this entry in a sample report (PDF)</a>
-    </figure>
+    <div class="wn-entry" role="group" aria-label="Wrist pain example">
+      <div class="wn-steps">
+        <input type="radio" name="wn-example" id="wn-show-diary" aria-controls="wn-diary" checked>
+        <label for="wn-show-diary">Diary</label>
+        <input type="radio" name="wn-example" id="wn-show-patterns" aria-controls="wn-patterns">
+        <label for="wn-show-patterns">Patterns</label>
+        <input type="radio" name="wn-example" id="wn-show-report" aria-controls="wn-report">
+        <label for="wn-show-report">Report</label>
+        <div class="wn-scenes" aria-live="polite" aria-atomic="true">
+          <figure id="wn-diary">
+            <figcaption><span>Example · 8 Dec 2026</span><strong>Left wrist pain</strong></figcaption>
+            <div class="wn-reading">
+              <div class="wn-score">
+                <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="10">
+                  <circle cx="60" cy="60" r="53" stroke="#d7eee0"/>
+                  <circle cx="60" cy="60" r="53" stroke="#16805a" stroke-linecap="round" pathLength="10" stroke-dasharray="6 4" transform="rotate(-90 60 60)"/>
+                </svg>
+                <strong>6<small>/10</small></strong>
+              </div>
+              <blockquote>“I stopped chopping vegetables after five minutes.”</blockquote>
+            </div>
+          </figure>
+          <figure id="wn-patterns">
+            <figcaption><span>Example · 7–13 Dec</span><strong>Wrist pain eased</strong></figcaption>
+            <ol class="wn-week" aria-label="Daily pain scores out of ten">${exampleWeek}</ol>
+          </figure>
+          <figure id="wn-report">
+            <figcaption><span>Example · 8 Dec 2026</span><strong>For your doctor</strong></figcaption>
+            <dl class="wn-summary">
+              <dt>Symptom</dt><dd>Left wrist pain</dd>
+              <dt>Severity</dt><dd>6/10</dd>
+              <dt>Impact</dt><dd>Stopped chopping vegetables after 5 minutes.</dd>
+            </dl>
+          </figure>
+        </div>
+      </div>
+      <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
   </div>
-  <ol class="wn-steps" aria-label="How it works">
-    <li>Log a symptom</li><li>Spot patterns</li><li>Share a report</li>
-  </ol>
   <nav id="hb-conditions" aria-label="Condition trackers">
     <strong>Track by condition</strong>
     <a href="/chronic-pain-diary">Chronic pain</a>
