@@ -77,6 +77,14 @@ async function run() {
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
+      const slides = get('.wn-scenes');
+      for (const id of ['patterns', 'report', 'diary']) {
+        get('label[for="wn-show-' + id + '"]').click();
+        const panel = get('#wn-' + id);
+        check(frame.contentWindow.getComputedStyle(panel).visibility === 'visible' &&
+          slides.scrollWidth <= slides.clientWidth + 1, id + ' after startup');
+      }
+      check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       const heading = get('#hb-main h1');
       const accent = get('.hb-hero-headline-live');
       const range = doc.createRange();
