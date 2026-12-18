@@ -59,6 +59,13 @@ async function run() {
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
+      const heading = get('#hb-main h1');
+      const accent = get('.hb-hero-headline-live');
+      const range = doc.createRange();
+      range.selectNodeContents(accent);
+      check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
+      check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+        'between appointments fits after startup');
       const shots = [...doc.querySelectorAll('.wn-tour-shots img')];
       check(shots.length === 11, 'all tour screens');
       const banner = get('.wn-phones img');

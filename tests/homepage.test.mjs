@@ -14,7 +14,7 @@ test('homepage and app show one matching diary example and retain the guide and 
   const app = build(bundle);
   const home = build('index.html');
   for (const page of [home, build('404.html'), app]) {
-    for (const token of ['Your health diary ', 'between visits.', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
+    for (const token of ['Your health diary ', page === app ? 'hb-hero-headline-live`,children:`between appointments`' : 'hb-hero-headline-live">between appointments</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
     assert.ok(!page.includes('hb-night-section hb-section'));
