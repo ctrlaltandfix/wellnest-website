@@ -36,3 +36,28 @@ test('React renders the same visible anchor without a click handler or device ga
   assert.equal(links[1].style.display, 'block');
   assert.equal(links[1].onClick, undefined);
 });
+
+const bundle = 'assets/index-calendar-20261117-wn3.js';
+const upstream = trackerComparison(stripBase(read(bundle)), bundle);
+
+test('compiled hero guide insertion preserves an already linked lead', () => {
+  const once = discovery(upstream, bundle);
+  const twice = discovery(once, bundle);
+  const hero = text => text.slice(text.indexOf('className:`hb-hero-lead`'), text.indexOf('className:`hb-hero-ctas`'));
+  assert.equal(hero(once).split(label).length - 1, 1);
+  assert.equal(hero(twice), hero(once));
+});
+
+test('compiled hero guide rejects missing or changed upstream markup', () => {
+  for (const token of ['hb-hero-lead', 'hb-hero-ctas', 'Track symptoms across conditions']) {
+    assert.throws(() => discovery(upstream.replace(token, 'changed'), bundle),
+      /index-calendar-.*\.js: expected exactly one compiled hero guide target, found 0/);
+  }
+});
+
+test('compiled hero guide rejects duplicate targets, including mixed states', () => {
+  const linked = discovery(upstream, bundle);
+  for (const pair of [upstream + upstream, upstream + linked, linked + linked]) {
+    assert.throws(() => discovery(pair, bundle), /expected exactly one compiled hero guide target, found 2/);
+  }
+});
