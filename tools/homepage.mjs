@@ -328,8 +328,8 @@ export function homepage(text, file) {
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
       section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
       '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' + tour +
-      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),' + section('wn-story', story));
-    region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-resources', resources));
+      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),' + section('wn-story', story) + section('wn-resources', resources));
+    region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', '');
   } else {
     region('>A chronic health tracker, </span>', '<span class="hb-hero-headline-line hb-hero-headline-live">', '>' + title + '</span>');
     swap('hb-hero-headline-live">appointment.', 'hb-hero-headline-live">' + accent);
@@ -340,8 +340,8 @@ export function homepage(text, file) {
       ? '<a href="/wellnest-website/pricing">Pricing</a>' : '<a href="/pricing">Pricing</a>';
     swap(pricing + '</nav>', pricing + '<a href="#wn-founder">My Story</a></nav>');
     region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
-      '<details class="wn-tour-fold"><summary class="wn-preview">' + tourLabel + '</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story));
-    region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-resources', resources));
+      '<details class="wn-tour-fold"><summary class="wn-preview">' + tourLabel + '</summary><div id="hb-product-tour">' + phones + '</div></details>' + section('wn-story', story) + section('wn-resources', resources));
+    region('<section class="hb-final-section"', '<footer class="hb-footer"', '');
   }
   return text;
 }

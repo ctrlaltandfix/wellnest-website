@@ -155,8 +155,8 @@ async function run() {
       await doc.fonts.ready;
       await tick();
       check(get('#wn-pricing').nextElementSibling === get('#wn-story') &&
-        get('#wn-story').nextElementSibling === get('.hb-questions') &&
-        get('.hb-questions').nextElementSibling === get('#wn-resources'), 'pricing, story, FAQ, resources order');
+        get('#wn-story').nextElementSibling === get('#wn-resources') &&
+        get('#wn-resources').nextElementSibling === get('.hb-questions'), 'pricing, story, resources, FAQ order');
       const pricing = get('.wn-price-card');
       const ribbon = get('#wn-ribbon');
       check(get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top >= 20,
