@@ -29,7 +29,7 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(page.includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
   }
-  assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{})'));
+  assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
 });
 
 test('homepage build rejects missing or duplicate start markers and skips unrelated files', () => {
@@ -39,4 +39,33 @@ test('homepage build rejects missing or duplicate start markers and skips unrela
     assert.throws(() => homepage(home.replace(start, replacement), 'index.html'), /homepage boundary/);
   }
   assert.equal(homepage(home, 'pricing.html'), home);
+});
+
+test('founder, ribbon and illustrations survive the static and app builds', () => {
+  for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
+    for (const token of ['wn-founder-card', 'wn-founder-orbits', 'wn-founder-heart', 'wn-founder-quote',
+      'wn-ribbon-art', 'founder-cg.webp', 'wn-steps', 'hb-card-lilac', 'hb-card-mint', 'hb-card-peach',
+      'pain-report-preview.webp', 'app-banner-mobile-20261210.webp', 'app-banner-20261210.webp', 'ember-mascot-cutout.webp']) {
+      assert.ok(page.includes(token), token);
+    }
+  }
+  const css = read('assets/wn-hero-20261212a.css');
+  for (const name of ['visit-diary', 'how-compass', 'how-steps', 'health-folder', 'condition-art', 'audience-art', 'privacy-ember-kit']) {
+    assert.ok(css.includes('wn-' + name + '.svg'), name);
+  }
+  const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
+  assert.ok(read('assets/wn-landing-boost-loader-20261212a.js').includes(version));
+});
+
+test('the inline tour cannot match the legacy modal replacement selector', async () => {
+  const { createProductTour } = await import('../assets/wellnest-product-tour.js');
+  const jsx = (type, props) => ({type, ...props});
+  const Tour = createProductTour({jsx, jsxs: jsx}, {
+    useRef: () => ({ current: null }), useEffect() {}, useState: value => [value, () => {}]
+  });
+  const inline = Tour({inline:true});
+  assert.equal(inline.id, 'hb-product-tour');
+  assert.equal(inline.type, 'div');
+  assert.equal(inline.role, 'region');
+  assert.equal(Tour().type, 'section');
 });

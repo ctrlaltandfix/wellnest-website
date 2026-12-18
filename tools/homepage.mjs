@@ -10,13 +10,16 @@ const example = `
       <a href="/chronic-pain-diary">Try a diary entry</a>
     </div>
     <figure class="wn-entry">
-      <figcaption>Example diary entry <time datetime="2026-12-08">8 Dec 2026</time></figcaption>
+      <figcaption><span>Example diary entry</span> <time datetime="2026-12-08">8 Dec 2026</time></figcaption>
       <div class="wn-reading"><strong>Left wrist pain</strong><span>6/10</span></div>
       <div class="wn-scale" aria-hidden="true"></div>
       <blockquote>“I stopped chopping vegetables after five minutes.”</blockquote>
       <a href="/wellnest-sample-pain-report.pdf">See this entry in a sample report (PDF)</a>
     </figure>
   </div>
+  <ol class="wn-steps" aria-label="How it works">
+    <li>Log a symptom</li><li>Spot patterns</li><li>Share a report</li>
+  </ol>
   <nav id="hb-conditions" aria-label="Condition trackers">
     <strong>Track by condition</strong>
     <a href="/chronic-pain-diary">Chronic pain</a>
@@ -24,18 +27,89 @@ const example = `
     <a href="/asthma-tracker">Asthma</a>
     <a href="/seizure-diary">Epilepsy</a>
     <a href="/best-chronic-illness-tracker-apps">Compare apps</a>
-  </nav>`;
+  </nav>
+  <details class="wn-examples">
+    <summary>Explore diary, report and care examples</summary>
+    <!-- The original interactive cards replace these fallbacks when their module loads. -->
+    <div class="wn-gallery">
+      <div class="hb-card-lilac"><a href="/wellnest-sample-pain-report.pdf">Sample report (PDF)</a></div>
+      <div class="hb-card-peach"><a href="/free-medication-list">Medication list</a></div>
+      <div class="hb-card-mint"><a href="/chronic-pain-diary">Pain diary</a></div>
+    </div>
+    <div class="hb-night-section wn-report">
+      <a class="hb-night-layout" href="/wellnest-sample-pain-report.pdf">
+        <img src="/landing/pain-report-preview.webp" alt="Sample pain report with dated entries" width="1440" height="1361" loading="lazy">
+      </a>
+    </div>
+    <div class="wn-audience-links">
+      <a href="/appointment-prep-checklist">For patients</a>
+      <a href="/for-clinicians">For clinicians</a>
+    </div>
+  </details>`;
+
+const phones = `
+  <picture class="wn-phones">
+    <source media="(max-width: 700px)" srcset="/landing/app-banner-mobile-20261210.webp" width="390" height="920">
+    <img src="/landing/app-banner-20261210.webp" width="3024" height="1104" loading="lazy"
+      alt="WellNest on iPhone showing chronic pain, medications, asthma and the emergency plan">
+  </picture>`;
 
 const story = `
-  <div id="wn-founder">
-    <img src="/landing/founder-cg.webp" alt="Chris, founder of WellNest" width="96" height="96" loading="lazy">
-    <div>
-      <h2>Why I built WellNest</h2>
-      <p>I live with asthma, chronic pain and epilepsy. By the time I saw my doctor, I’d often forgotten when a flare started or what helped. I built WellNest so I could bring those details with me.</p>
-      <p>Chris, founder of WellNest · <a href="/about">About WellNest</a></p>
-    </div>
+  <div id="wn-founder" aria-labelledby="wn-founder-title">
+    <article class="wn-founder-card">
+      <div class="wn-founder-portrait">
+        <svg class="wn-founder-orbits" viewBox="0 0 380 310" aria-hidden="true" focusable="false">
+          <g transform="rotate(-23 190 155)" stroke="#278358" stroke-opacity=".32" stroke-width="1.5" fill="none">
+            <ellipse cx="190" cy="155" rx="192" ry="112"/>
+            <ellipse cx="190" cy="155" rx="175" ry="99"/>
+          </g>
+          <path fill="#237558" d="M55 55q2 19 20 20-18 2-20 20-2-18-20-20 18-1 20-20ZM324 138q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13Z"/>
+          <path fill="#79bc57" d="M75 239q2 14 15 15-13 1-15 15-1-14-15-15 14-1 15-15ZM305 29q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z"/>
+        </svg>
+        <img src="/landing/founder-cg.webp" alt="Chris, founder of WellNest" width="480" height="480" loading="lazy" decoding="async">
+        <svg class="wn-founder-heart" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+          <circle cx="40" cy="40" r="37" fill="#dcfa97" stroke="white" stroke-width="5"/>
+          <path fill="#15563e" d="M40 61C34 56 17 45 17 33a13 13 0 0 1 23-8 13 13 0 0 1 23 8C63 45 46 56 40 61Z"/>
+          <path d="M22 39h10l4-9 7 17 4-8h11" fill="none" stroke="#dcfa97" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="wn-founder-heading">
+        <h2 id="wn-founder-title">Why I built <em>WellNest</em></h2>
+        <span class="wn-founder-byline">Chris · Founder, WellNest</span>
+      </div>
+      <div class="wn-founder-text">
+        <p>I live with asthma, chronic pain and epilepsy. By the time I saw my doctor, I’d often forgotten when a flare started or what helped.</p>
+        <a href="/about">About WellNest</a>
+      </div>
+      <blockquote class="wn-founder-quote">
+        <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
+          <path d="M0 21C0 10 6 3 17 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Zm24 0C24 10 30 3 41 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Z"/>
+        </svg>
+        <strong>I built WellNest so I could <span>bring those details with me.</span></strong>
+      </blockquote>
+    </article>
   </div>
-  <p id="wn-ribbon">The light blue ribbon on our logo represents chronic illness, including conditions others can’t see.</p>
+  <aside id="wn-ribbon" aria-label="The light blue ribbon">
+    <div class="wn-ribbon-card">
+      <div class="wn-ribbon-art" aria-hidden="true"></div>
+      <p>The light blue ribbon on our logo represents chronic illness, including conditions others can’t see.</p>
+    </div>
+  </aside>
+  <details class="wn-storage">
+    <summary>Privacy and backup</summary>
+    <div>
+      <a href="/privacypolicy">Privacy Policy</a>
+      <span>Download a backup for your device.</span>
+      <span>Optional cloud backup is in Settings.</span>
+    </div>
+  </details>
+  <details class="wn-extras">
+    <summary>Meet Ember · Coming soon</summary>
+    <figure>
+      <img src="/landing/ember-mascot-cutout.webp" alt="Ember, the green WellNest mascot" width="310" height="258" loading="lazy">
+      <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
+    </figure>
+  </details>
   <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>`;
 
 export function homepage(text, file) {
@@ -60,6 +134,7 @@ export function homepage(text, file) {
       ? '(0,R.jsx)(`section`,{id:`' + id + '`,className:`wn-brief`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}}),'
       : '<section id="' + id + '" class="wn-brief">' + html + '</section>';
   }
+  if (!app) swap('wn-hero-20261212a.css?v=20261216-nav2', 'wn-hero-20261212a.css?v=20261218-art');
   const title = 'Your health diary ';
   const accent = 'between visits.';
   const lead = ', record medications and keep appointments in one place. With WellNest Premium, share a PDF summary with your doctor.';
@@ -70,6 +145,7 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
+    swap('from "./wellnest-product-tour.js"', 'from "./wellnest-product-tour.js?v=inline1"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
@@ -77,10 +153,11 @@ export function homepage(text, file) {
     const nav = (id, label) => '(0,R.jsx)(`a`,{href:l+`#' + id + '`,onClick:s,children:`' + label + '`})';
     swap([nav('hb-features', 'Why WellNest'), nav('hb-how', 'How it works'), nav('hb-conditions', 'Made for you')].join(','),
       [nav('hb-how', 'How it works'), nav('hb-conditions', 'Conditions'), nav('wn-founder', 'Our story')].join(','));
-    const tour = '(0,R.jsx)(WellNestProductTour,{})';
-    once(tour);
+    once('(0,R.jsx)(WellNestProductTour,{})');
+    const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
-      section('hb-features', example) + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Tour the app without an account`}),'+tour+']}),');
+      section('hb-features', example) + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Tour the app without an account`}),' + tour +
+      ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),');
     region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-story', story));
   } else {
     region('>A chronic health tracker, </span>', '<span class="hb-hero-headline-line hb-hero-headline-live">', '>' + title + '</span>');
@@ -88,7 +165,8 @@ export function homepage(text, file) {
     swap('Questions?<br/><em>We&#x27;ve got you.</em>', 'Common questions');
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">How it works</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
-    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example));
+    region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) +
+      '<details class="wn-tour-fold"><summary>Tour the app without an account</summary>' + phones + '</details>');
     region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-story', story));
   }
   return text;

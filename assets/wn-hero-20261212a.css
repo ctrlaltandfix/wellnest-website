@@ -437,14 +437,14 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   padding-block: clamp(32px, 5vw, 74px);
 }
 #root #homebeta .wn-spread > * { min-width: 0; }
-#root #homebeta .wn-explanation h2, #root #homebeta #wn-founder h2 {
+#root #homebeta .wn-explanation h2 {
   margin: 0;
   font: 750 clamp(32px, 3.65vw, 56px)/1.06 var(--wn-body) !important;
   letter-spacing: -.04em;
   text-wrap: balance;
 }
 #root #homebeta .wn-explanation h2 em { color: #197051; font: inherit !important; }
-#root #homebeta .wn-brief :is(.wn-explanation, #wn-founder) p { color: #355749; margin: 1em 0; font: inherit; text-wrap: pretty; }
+#root #homebeta .wn-brief .wn-explanation p { color: #355749; margin: 1em 0; font: inherit; text-wrap: pretty; }
 #root #homebeta .wn-entry {
   margin: 0;
   padding: clamp(22px, 3vw, 44px);
@@ -471,40 +471,241 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   letter-spacing: -.02em;
 }
 #root #homebeta .wn-entry a { font-size: .9em; }
-#root #homebeta .wn-brief #hb-conditions {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px clamp(16px,3vw,48px);
-  padding: 14px 0; border-block: 1px solid #bfd2c4; background: transparent;
+/* Keep the portrait, heart and quotation in the first paint as well as the app. */
+#homebeta #wn-founder {
+  background: transparent;
+  padding: clamp(16px, 1.2vw, 22px) 0;
+  scroll-margin-top: 96px;
 }
-#root #homebeta .wn-brief #hb-conditions a { line-height: 44px; }
-#root #homebeta .wn-brief #hb-conditions strong { margin-right: auto; }
-#root #homebeta .wn-tour-fold > summary, #root #homebeta .wn-kit-slot summary { padding-block: 16px; }
-#root #homebeta .wn-tour-fold { margin-bottom: 24px; }
-#root #homebeta #wn-founder {
-  display: flex; align-items: center; gap: 28px; max-width: 850px; margin: 0 auto;
-  padding-block: 30px; font-size: .95em;
+#homebeta #wn-founder .wn-founder-card {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr) 30%;
+  grid-template-areas: "portrait title quote" "portrait story quote";
+  align-items: center;
+  gap: 16px clamp(24px, 2.6vw, 50px);
+  padding: clamp(24px, 2.35vw, 40px);
+  overflow: hidden;
+  border-radius: clamp(20px, 2.4vw, 30px);
+  border: 1px solid #18573830;
+  background: radial-gradient(ellipse at 0 0, #dcfa97ad, transparent 48%),
+    linear-gradient(120deg, #eefbe3, #f7fff4 44%, #d6f0df);
+  color: #103b30;
 }
-#root #homebeta #wn-founder img { flex: none; border-radius: 50%; object-fit: cover; }
-#root #homebeta #wn-founder h2 { font-size: clamp(24px, 2vw, 34px) !important; }
-#root #homebeta #wn-founder p { margin: .55em 0 0; }
-#root #homebeta #wn-ribbon { text-align: center; font-size: 15px; margin: 0 0 25px; color: #355749; }
-#root #homebeta .wn-kit-slot { border-top: 1px solid #bfd2c4; margin-bottom: 20px; }
+#wn-founder .wn-founder-portrait {
+  grid-area: portrait;
+  position: relative;
+  width: 76%;
+  max-width: 264px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.wn-founder-orbits { position: absolute; width: 152%; height: 124%; inset: -12% -26%; }
+.wn-founder-portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: clamp(4px, .48vw, 8px) solid #fff;
+  box-shadow: 0 3px 0 #76c79b, 0 14px 28px #19593930;
+}
+.wn-founder-heart {
+  position: absolute;
+  width: 30%;
+  bottom: 0;
+  right: 0;
+  filter: drop-shadow(0 4px 4px #103b302e);
+}
+.wn-founder-heading {
+  grid-area: title;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+#homebeta #wn-founder-title {
+  margin: 0;
+  font-size: clamp(36px, 3.35vw, 60px);
+  line-height: 1.04;
+  color: #103b30;
+}
+#homebeta #wn-founder-title em { color: #1b7450; }
+.wn-founder-byline { color: #205e46; font-size: clamp(14px, 1vw, 17px); font-weight: 700; }
+.wn-founder-text { grid-area: story; align-self: start; }
+#wn-founder .wn-founder-text p {
+  margin: 0;
+  font-size: clamp(16px, 1.12vw, 20px);
+  line-height: 1.55;
+  color: #34584a;
+  text-wrap: pretty;
+}
+#wn-founder .wn-founder-text p + p { margin-top: .75em; }
+#wn-founder .wn-founder-quote {
+  grid-area: quote;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(22px, 2vw, 38px);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 20% 0, #287859, transparent 72%), linear-gradient(125deg, #114539, #092b25);
+  color: #f7fff3;
+  font-size: clamp(21px, 1.55vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.23;
+  text-wrap: pretty;
+}
+.wn-founder-quote svg { width: 1.6em; flex: none; fill: #dcfa97; }
+.wn-founder-quote strong { font-weight: 800; }
+.wn-founder-quote strong span { color: #dcfa97; }
+@media (max-width: 1100px) {
+  #homebeta #wn-founder .wn-founder-card {
+    grid-template-columns: 24% minmax(0, 1fr);
+    grid-template-areas: "portrait title" "portrait story" "quote quote";
+  }
+  #wn-founder .wn-founder-quote { flex-direction: row; align-items: center; gap: 20px; }
+}
+@media (max-width: 700px) {
+  #homebeta #wn-founder .wn-founder-card {
+    grid-template-columns: clamp(78px, 22vw, 112px) minmax(0, 1fr);
+    grid-template-areas: "portrait title" "story story" "quote quote";
+    padding: clamp(16px, 4.5vw, 24px);
+    gap: 18px;
+  }
+  #wn-founder .wn-founder-portrait { width: 90%; }
+  .wn-founder-heading { align-self: center; flex-direction: column; align-items: start; gap: 5px; }
+  #homebeta #wn-founder-title { font-size: clamp(30px, 8.5vw, 42px); }
+  #wn-founder .wn-founder-quote {
+    align-items: start;
+    font-size: 19px;
+    padding: 18px;
+    gap: 12px;
+    border-radius: 15px;
+  }
+  .wn-founder-quote svg { width: 1.2em; }
+}
+#root #homebeta #wn-founder { padding-block: 0 18px; }
+#root #homebeta #wn-founder-title { font-size: clamp(26px, 3vw, 42px); overflow-wrap: anywhere; }
+#root #homebeta #wn-founder .wn-founder-text a { display: inline-block; margin-top: .55em; font-size: 16px; }
+#root #homebeta #wn-ribbon { scroll-margin-top: 96px; margin-bottom: 18px; }
+#root #homebeta #wn-ribbon .wn-ribbon-card {
+  grid-template-areas: "art copy"; grid-template-columns: clamp(72px,12vw,144px) minmax(0,1fr);
+  gap: clamp(12px,2vw,30px); padding: 16px clamp(16px,3vw,40px);
+}
+#root #homebeta #wn-ribbon p { grid-area: copy; margin: 0; line-height: 1.5; color: #2f5060; font-size: clamp(16px,1.35vw,20px); }
+#root #homebeta .wn-brief details > summary, #root #homebeta .wn-tour-fold > summary {
+  padding-block: 14px; border-top: 1px solid #bfd2c4;
+}
+#root #homebeta .wn-tour-fold, #root #homebeta .wn-kit-slot { margin-bottom: 20px; }
 #root #homebeta .hb-questions.hb-section { padding-block: clamp(32px,4vw,56px) !important; }
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
 #root #homebeta #hb-main .hb-hero-lead a:last-child { margin-top: .55em; }
 #root #homebeta #wn-pricing > .hb-container { width: min(90%,1200px) !important; }
 #root #homebeta #wn-pricing { padding-bottom: 10px; }
-#root #homebeta #wn-pricing .wn-price-welcome::after, #root #homebeta #wn-pricing .wn-price-amount::after { content: none; }
-#root #homebeta #wn-pricing .wn-price-welcome { padding: 0; }
-#root #homebeta #wn-pricing .wn-price-copy { background: #f9fff4; }
-#root #homebeta #wn-pricing .wn-price-card { background: #103c32; }
 #root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
 #root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
 #root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
 @media (max-width: 760px) {
   #root #homebeta .wn-spread { grid-template-columns: minmax(0,1fr); gap: 24px; }
-  #root #homebeta .wn-brief #hb-conditions strong { flex-basis: 100%; }
-  #root #homebeta #wn-founder { display: block; }
-  #root #homebeta #wn-founder img { width: 64px; height: 64px; margin-bottom: 12px; }
-  #root #homebeta #wn-ribbon { text-align: left; }
   #root #homebeta #wn-pricing .wn-price-grid { row-gap: 14px; }
+}
+
+/* Use the same illustration sheets as the full-length homepage. */
+#root #homebeta .wn-entry figcaption span,
+#root #homebeta .wn-brief #hb-conditions strong,
+#root #homebeta .wn-brief #hb-conditions a,
+#root #homebeta .wn-audience-links a,
+#root #homebeta .wn-steps li,
+#root #homebeta .wn-storage div > * {
+  display: flex; align-items: center; gap: 8px;
+}
+#root #homebeta .wn-entry figcaption { align-items: center; }
+#homebeta .wn-entry figcaption span::before,
+#homebeta .wn-brief #hb-conditions > *::before,
+#homebeta .wn-steps li::before,
+#homebeta .wn-examples summary::after,
+#homebeta .wn-audience-links a::before,
+#homebeta .wn-storage div > *::before {
+  content: ""; width: clamp(52px, 5.5vw, 84px); flex: none;
+  background: var(--graphic) center var(--frame,0%) / 100% var(--frames,100%) no-repeat;
+  aspect-ratio: var(--shape, 3/2);
+}
+#homebeta .wn-entry figcaption span { --graphic: url("./wn-visit-diary.svg"); }
+#root #homebeta .wn-spread { padding-bottom: 26px; }
+#root #homebeta .wn-steps, #root #homebeta .wn-storage div, #root #homebeta .wn-audience-links {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 0 0 20px;
+  padding: 0; list-style: none; font-size: clamp(16px,1.35vw,20px);
+}
+#root #homebeta .wn-steps li {
+  --graphic: url("./wn-how-steps.svg"); --frames: 300%;
+  justify-content: center; border-radius: 18px; padding: 14px 8px; background: #e2f5db; font-weight: 700;
+}
+#root #homebeta .wn-steps li:nth-child(2) { --frame: 50%; background: #eee8fb; }
+#root #homebeta .wn-steps li:last-child { --frame: 100%; background: #ffeed9; }
+#root #homebeta .wn-brief #hb-conditions {
+  --graphic: url("./wn-condition-art.svg"); --frames: 400%; --shape: 192/132;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px; padding: 16px 0; border-top: 1px solid #bfd2c4; background: transparent;
+}
+#root #homebeta .wn-brief #hb-conditions strong { --graphic: url("./wn-health-folder.svg"); --frames: 100%; --shape: 24/17; }
+#root #homebeta .wn-brief #hb-conditions a { min-height: 44px; }
+#homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --frame: 33.3333%; }
+#homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; }
+#homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
+#homebeta .wn-brief #hb-conditions a:last-child::before { content: none; }
+#homebeta .wn-examples summary::after {
+  --graphic: url("./wn-how-compass.svg"); --shape: 224/144;
+  display: inline-block; vertical-align: middle; margin-left: .5em;
+}
+#homebeta .wn-gallery, #root #homebeta .wn-audience-links {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-block: 14px;
+}
+#root #homebeta .wn-report { background: transparent; padding: 0 !important; }
+#root #homebeta .wn-report #wn-appointment-card { width: 100%; }
+#root #homebeta .wn-report a.hb-night-layout:not([data-wn-replaced]) { display: block; width: min(100%,480px); margin: auto; }
+#root #homebeta .wn-brief :is(.wn-examples,.wn-storage) a { color: #155942; text-decoration: underline; font-weight: 700; }
+#homebeta .wn-audience-links a {
+  --graphic: url("./wn-audience-art.svg"); --frames: 400%; --shape: 224/160;
+  justify-content: center; padding: 10px; border-radius: 16px; background: #e5f5e0;
+}
+#homebeta .wn-audience-links a:last-child { --frame: 33.3333%; background: #e2f2fc; }
+#homebeta .wn-storage div { --graphic: url("./wn-privacy-ember-kit.svg"); --frames: 500%; --shape: 216/156; }
+#homebeta .wn-storage div > :nth-child(2) { --frame: 25%; }
+#homebeta .wn-storage div > :last-child { --frame: 50%; }
+#root #homebeta .wn-phones img, #root #homebeta .wn-extras img, #root #homebeta .wn-report img {
+  display: block; width: 100%; height: auto; border-radius: 18px;
+}
+#root #homebeta .wn-phones img { margin: 20px auto; }
+
+#homebeta .wn-extras figure { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+#root #homebeta .wn-extras figure img {
+  width: min(30%,160px); flex: none;
+  background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
+}
+#root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
+#root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
+#root #homebeta #wn-pricing .wn-price-welcome::after { right: 0; max-width: 30%; }
+@media (max-width: 1100px) {
+  #root #homebeta .wn-brief #hb-conditions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #root #homebeta .wn-brief #hb-conditions :is(strong,a:last-child) { grid-column: 1/-1; }
+}
+@media (max-width: 760px) {
+  #root #homebeta .wn-steps { gap: 6px; font-size: 15px; line-height: 1.25; }
+  #root #homebeta .wn-steps li { flex-direction: column; justify-content: flex-start; text-align: center; padding: 12px 4px; }
+  #root #homebeta .wn-brief #hb-conditions { gap: 8px; }
+  #root #homebeta .wn-brief #hb-conditions a { gap: 4px; font-size: 16px; }
+  #root #homebeta .wn-brief #hb-conditions a::before { width: clamp(38px,12vw,56px); }
+  #root #homebeta .wn-gallery, #root #homebeta .wn-storage div { grid-template-columns: minmax(0,1fr); }
+  #root #homebeta .wn-audience-links { gap: 8px; }
+  #root #homebeta .wn-audience-links a { flex-direction: column; text-align: center; }
+  #root #homebeta .wn-phones img { max-width: 390px; }
 }
