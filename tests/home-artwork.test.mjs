@@ -44,7 +44,7 @@ async function run() {
   const failures = [];
   // Only one iframe can own focus while the dialog opens and closes.
   let focusChecks = Promise.resolve();
-  await Promise.all([320, 390, 900, 1024, 1366].map(async width => {
+  await Promise.all([320, 390, 900, 1024, 1366, 1920].map(async width => {
     const frame = document.createElement('iframe');
     frame.width = width;
     frame.height = 900;
@@ -119,6 +119,10 @@ async function run() {
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
+      const faq = get('.hb-questions-layout').getBoundingClientRect();
+      const story = get('.wn-founder-card').getBoundingClientRect();
+      check(story.width > 0 && Math.abs(story.left - faq.left) < 1 && Math.abs(story.right - faq.right) < 1,
+        'founder and FAQ edges ' + [story.left, story.right, faq.left, faq.right]);
       const heading = get('#hb-main h1');
       const accent = get('.hb-hero-headline-live');
       const range = doc.createRange();

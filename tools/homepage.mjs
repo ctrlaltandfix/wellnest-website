@@ -158,6 +158,7 @@ const story = `
       </blockquote>
     </article>
   </div>
+  <div class="wn-brief">
   <aside id="wn-ribbon" aria-label="The light blue ribbon">
     <div class="wn-ribbon-card">
       <div class="wn-ribbon-art" aria-hidden="true"></div>
@@ -179,7 +180,8 @@ const story = `
       <figcaption>Ember is a planned assistant for reviewing your diary entries before an appointment.</figcaption>
     </figure>
   </details>
-  <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>`;
+  <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>
+  </div>`;
 
 export function homepage(text, file) {
   // Share the hero player, dialog and their own React runtime with the inline tour.
@@ -190,6 +192,9 @@ export function homepage(text, file) {
       if (!text.includes(token)) throw Error('Check homepage tour bindings in ' + file + ' for ' + token);
     }
     return text + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
+  }
+  if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
+    text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;

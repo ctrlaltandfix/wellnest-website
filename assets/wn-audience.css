@@ -8,6 +8,9 @@
   --aud-dark: radial-gradient(ellipse at 17% 0, #287859, transparent 68%),
     linear-gradient(125deg, #134738, #092b25);
 }
+/* Give the founder the FAQ gutters. The remaining story content keeps its own inset. */
+#root #homebeta #wn-story.wn-brief { width: 100%; }
+#homebeta #wn-founder,
 #homebeta #wn-visit-offers,
 #homebeta #wn-ribbon > .hb-container,
 #homebeta .hb-questions .hb-questions-layout {
@@ -290,7 +293,7 @@
   text-wrap: pretty;
 }
 @media (max-width: 1024px) {
-  #homebeta #wn-visit-offers, #homebeta #wn-ribbon > .hb-container,
+  #homebeta #wn-founder, #homebeta #wn-visit-offers, #homebeta #wn-ribbon > .hb-container,
   #homebeta .hb-questions .hb-questions-layout { width: calc(100% - 24px) !important; }
 }
 @media (max-width: 930px) {
