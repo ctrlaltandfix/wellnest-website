@@ -32,6 +32,13 @@ export function discovery(text, file) {
       tag => tag.replace('href="/pricing"', 'href="/signup"'));
   }
   if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;
+  // React replaces the prerendered homepage lead. Keep its guide link outside
+  // the CTA group, which has separate navigation and mobile layout rules.
+  if (app) {
+    const lead = /className:`hb-hero-lead`,children:\[[^\n]*?(?=\]\}\),\(0,R\.jsxs\)\(`div`,\{className:`hb-hero-ctas`)/;
+    const guide = '(0,R.jsx)(`a`,{href:`https://wellnest.services/chronic-health-tracker-guide`,style:{display:`block`,width:`fit-content`,maxWidth:`100%`,color:`inherit`,fontSize:`.9em`,textDecoration:`underline`,textUnderlineOffset:`3px`},children:`Read the chronic health tracker guide`})';
+    text = text.replace(lead, match => match + ',' + guide);
+  }
   const encode = s => app ? s : s.replaceAll('&', '&amp;');
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
