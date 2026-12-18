@@ -56,7 +56,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
       '<div id="root"><div id="homebeta" class="hb-site">' + hero + example + story +
       '<section id="wn-pricing"><div class="hb-container">' +
-      '<div class="wn-price-card"><p class="wn-price-amount"><strong>A$44.99</strong><span>/ year</span></p></div>' + table + '</div></section></div>';
+      '<div class="wn-price-card"><p class="wn-price-amount"><strong>A$44.99</strong><span>/ year</span></p></div>' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
       const results = [];
