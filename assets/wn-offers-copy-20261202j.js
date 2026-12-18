@@ -38,18 +38,27 @@
 // paragraph whenever the page changes, so the original is hidden and the new
 // wording sits in its own paragraph straight after it.
 (() => {
-  const NEW_INTRO = 'When did the flare start? Did it happen again? Explore the examples below to see how daily notes about pain, asthma, seizures and medication can help you answer those questions.';
+  const NEW_INTRO = 'When did the flare start? Did it happen again?';
+  const NEW_INTRO_DETAIL = 'Explore the examples below to see how daily notes about pain, asthma, seizures and medication can help you answer those questions.';
   const place = () => {
     const intro = document.querySelector('#hb-features .hb-section-intro');
     if (!intro) return;
     const orig = intro.querySelector('p:not(.wn-intro-copy)');
     if (orig && !orig.hidden) orig.hidden = true;
-    if (!intro.querySelector('.wn-intro-copy')) {
-      const p = document.createElement('p');
+    let p = intro.querySelector('.wn-intro-copy');
+    if (!p) {
+      p = document.createElement('p');
       p.className = orig ? orig.className + ' wn-intro-copy' : 'wn-intro-copy';
-      p.textContent = NEW_INTRO;
       if (orig) orig.after(p); else intro.append(p);
     }
+    p.textContent = NEW_INTRO;
+    let detail = intro.querySelector('.wn-intro-detail');
+    if (!detail) {
+      detail = document.createElement('p');
+      detail.className = (orig ? orig.className + ' ' : '') + 'wn-intro-detail';
+      p.after(detail);
+    }
+    detail.textContent = NEW_INTRO_DETAIL;
   };
   new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true });
   place();
