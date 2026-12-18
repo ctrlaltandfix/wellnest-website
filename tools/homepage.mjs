@@ -1,3 +1,5 @@
+import { trackerTour } from './tracker-tour.mjs';
+
 // The homepage ships as prerendered HTML and a compiled React view. Replace
 // only the homepage regions during the build, before either reaches a browser.
 // These are fixed public fragments. Never interpolate user or request data.
@@ -193,6 +195,9 @@ const privacy = `
     </div>`;
 
 export function homepage(text, file) {
+  if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
+    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=tracker-library');
+  }
   // Share the hero player, dialog and their own React runtime with the inline tour.
   if (file === 'assets/wn-landing-cards-20261212b.js') {
     if (text.includes('export { fg as Player')) return text;
@@ -200,7 +205,7 @@ export function homepage(text, file) {
       'xv.createRoot(f)', 'a2.forEach(l2)', 'id: "wn-tour-card", css:', 'R.useLayoutEffect(', 'p.jsx(fg,']) {
       if (!text.includes(token)) throw Error('Check homepage tour bindings in ' + file + ' for ' + token);
     }
-    return text + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
+    return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
