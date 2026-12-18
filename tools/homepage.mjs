@@ -182,6 +182,15 @@ const story = `
   <details class="wn-kit-slot"><summary>Get the free appointment prep kit</summary><div id="wn-kit-mount"></div></details>`;
 
 export function homepage(text, file) {
+  // Share the hero player, dialog and their own React runtime with the inline tour.
+  if (file === 'assets/wn-landing-cards-20261212b.js') {
+    if (text.includes('export { fg as Player')) return text;
+    for (const token of ['function fg({ active:', 'function e2({ onClose:', 'const Lt = gi.length',
+      'xv.createRoot(f)', 'a2.forEach(l2)', 'id: "wn-tour-card", css:', 'R.useLayoutEffect(', 'p.jsx(fg,']) {
+      if (!text.includes(token)) throw Error('Check homepage tour bindings in ' + file + ' for ' + token);
+    }
+    return text + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
+  }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
   function once(token) {
@@ -278,8 +287,8 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=features")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=features")');
-    swap('from "./wellnest-product-tour.js"', 'from "./wellnest-product-tour.js?v=features"');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=inline")');
+    swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
@@ -290,7 +299,7 @@ export function homepage(text, file) {
     once('(0,R.jsx)(WellNestProductTour,{})');
     const tour = '(0,R.jsx)(WellNestProductTour,{inline:true})';
     region('(0,R.jsx)(`section`,{className:`hb-features hb-section`', '(0,R.jsx)(`section`,{className:`hb-questions hb-section`',
-      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Browse 11 screens from the app`}),' + tour +
+      section('hb-features', example) + modalSlot + '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[(0,R.jsx)(`summary`,{children:`Take a look inside the app`}),' + tour +
       ',(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]}),');
     region('(0,R.jsx)(`section`,{className:`hb-final-section`', '(0,R.jsx)(`footer`,{className:`hb-footer`', section('wn-story', story));
   } else {
@@ -300,7 +309,7 @@ export function homepage(text, file) {
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a><a href="#wn-founder">Our story</a>');
     region('<section class="hb-features hb-section"', '<section class="hb-questions hb-section"', section('hb-features', example) + modalSlot +
-      '<details class="wn-tour-fold"><summary>Browse 11 screens from the app</summary><div id="hb-product-tour">' + phones + '</div></details>');
+      '<details class="wn-tour-fold"><summary>Take a look inside the app</summary><div id="hb-product-tour">' + phones + '</div></details>');
     region('<section class="hb-final-section"', '<footer class="hb-footer"', section('wn-story', story));
   }
   return text;

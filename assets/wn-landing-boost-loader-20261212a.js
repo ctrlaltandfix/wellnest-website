@@ -106,7 +106,7 @@
     }
     if (!onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
     card = true;
-    import('./wn-landing-cards-20261212b.js?v=tour3').catch(() => { card = false; });
+    import('./wn-landing-cards-20261212b.js?v=inline').catch(() => { card = false; });
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();
