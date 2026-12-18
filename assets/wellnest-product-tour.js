@@ -41,7 +41,7 @@ export function createProductTour({ jsx, jsxs }, { useEffect, useRef, useState }
     children: ICONS[name].map((d, i) => jsx('path', { d }, i)),
   });
 
-  return function ProductTour() {
+  return function ProductTour({ inline = false } = {}) {
     const [selected, setSelected] = useState(0);
     const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const [pointerInside, setPointerInside] = useState(false);
@@ -70,7 +70,10 @@ export function createProductTour({ jsx, jsxs }, { useEffect, useRef, useState }
     const [slug, label, description] = sections[selected];
     const screenshot = '/wellnest-website/landing/product-tour/' + slug + '.webp';
 
-    return jsx('section', {
+    // The legacy card loader replaces section.hb-product-tour with a modal.
+    // Keep the inline tour available inside the homepage disclosure.
+    return jsx(inline ? 'div' : 'section', {
+      role: inline ? 'region' : undefined,
       className: 'hb-product-tour',
       id: 'hb-product-tour',
       'aria-label': 'Explore WellNest without an account',

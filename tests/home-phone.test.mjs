@@ -50,11 +50,14 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const built = homepage(home, 'index.html');
     const hero = built.slice(built.indexOf('<div class="hb-dark-surface">'), built.indexOf('</main></div>') + 13);
     const example = built.slice(built.indexOf('<section id="hb-features"'), built.indexOf('<section class="hb-questions'));
+    const story = built.slice(built.indexOf('<section id="wn-story"'), built.indexOf('<footer class="hb-footer"'));
     const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
-    const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1];
+    const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1].replaceAll('${base}/assets/', pathToFileURL('assets/').href);
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
-      '<div id="root"><div id="homebeta" class="hb-site">' + hero + example +
-      '<section id="wn-pricing"><div class="hb-container">' + table + '</div></section></div></div>';
+      '<div id="root"><div id="homebeta" class="hb-site">' + hero + example + story +
+      '<section id="wn-pricing"><div class="hb-container">' +
+      '<div class="wn-price-grid"><div class="wn-price-copy"><div class="wn-price-welcome"><h2>Free symptom diary</h2></div></div>' +
+      '<div class="wn-price-card"><p class="wn-price-amount"><strong>A$44.99</strong><span>/ year</span></p></div></div>' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
       const results = [];
@@ -77,6 +80,25 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
           check(width > 700 ? explanation.getBoundingClientRect().right <= entry.getBoundingClientRect().left
             : explanation.getBoundingClientRect().bottom <= entry.getBoundingClientRect().top, 'example position');
+          const style = (sel, pseudo) => frame.contentWindow.getComputedStyle(get(sel), pseudo);
+          const bounds = sel => get(sel).getBoundingClientRect();
+          for (const sel of ['.wn-founder-portrait img', '.wn-founder-orbits', '.wn-founder-heart', '.wn-founder-quote svg', '.wn-ribbon-art']) {
+            const rect = bounds(sel);
+            check(rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= width, sel + ' visible');
+          }
+          check(bounds('.wn-founder-portrait img').right <= bounds('.wn-founder-heading').left, 'portrait beside heading');
+          check(style('.wn-founder-card').backgroundImage.includes('gradient'), 'founder card background');
+          check(style('.wn-ribbon-art').backgroundImage.includes('wn-audience-art.svg'), 'ribbon graphic');
+          for (const sel of ['.wn-price-welcome', '.wn-price-amount']) {
+            const art = style(sel, '::after');
+            check(art.content !== 'none' && art.backgroundImage.includes('wn-plan-art.svg') && parseFloat(art.width) > 0, sel + ' artwork');
+          }
+          for (const sel of ['.wn-steps li', '#hb-conditions a', '.wn-entry figcaption span']) {
+            check(style(sel, '::before').backgroundImage.includes('.svg'), sel + ' illustration');
+          }
+          for (const sel of ['.wn-founder-card', '#wn-ribbon', '.wn-steps', '.wn-price-amount']) {
+            check(get(sel).scrollWidth <= get(sel).clientWidth + 1, sel + ' fits');
+          }
           get('.wn-plan-comparison details').open = true;
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
