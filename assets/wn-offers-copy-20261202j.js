@@ -56,6 +56,7 @@
     if (!detail) {
       detail = document.createElement('p');
       detail.className = (orig ? orig.className + ' ' : '') + 'wn-intro-detail';
+      detail.style.cssText = 'margin-top: 10px;';
       p.after(detail);
     }
     detail.textContent = NEW_INTRO_DETAIL;
