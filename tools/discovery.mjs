@@ -32,6 +32,24 @@ export function discovery(text, file) {
       tag => tag.replace('href="/pricing"', 'href="/signup"'));
   }
   if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;
+  // React replaces the prerendered homepage lead. Keep its guide link outside
+  // the CTA group, which has separate navigation and mobile layout rules.
+  if (app) {
+    // Pin the exact compiled boundary so a changed lead cannot match across components.
+    const lead = '(0,R.jsxs)(`p`,{className:`hb-hero-lead`,children:[(0,R.jsx)(`a`,{href:`/chronic-illness-tracker`,style:{color:`inherit`,textDecoration:`underline`,textUnderlineOffset:`3px`},children:(0,R.jsx)(`strong`,{children:`Track symptoms across conditions`})}),`, log medications and bring a clear PDF summary to your next doctor’s visit.`';
+    const tail = ']}),(0,R.jsxs)(`div`,{className:`hb-hero-ctas`';
+    const guide = '(0,R.jsx)(`a`,{href:`https://wellnest.services/chronic-health-tracker-guide`,style:{display:`block`,width:`fit-content`,maxWidth:`100%`,color:`inherit`,fontSize:`.9em`,textDecoration:`underline`,textUnderlineOffset:`3px`},children:`Read the chronic health tracker guide`})';
+    const original = lead + tail;
+    const linked = lead + ',' + guide + tail;
+    const count = fragment => text.split(fragment).length - 1;
+    const pending = count(original);
+    const applied = count(linked);
+    const leads = count('className:`hb-hero-lead`');
+    if (pending + applied !== 1 || leads !== 1) {
+      throw new Error(`${file}: expected exactly one compiled hero guide target, found ${pending + applied} (${leads} hero leads). Check the hero markup in tools/discovery.mjs.`);
+    }
+    if (pending) text = text.replace(original, () => linked);
+  }
   const encode = s => app ? s : s.replaceAll('&', '&amp;');
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
