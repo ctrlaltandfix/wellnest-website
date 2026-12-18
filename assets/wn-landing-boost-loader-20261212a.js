@@ -41,8 +41,64 @@
   }
   // Landing feature cards (React, in shadow roots), landing page only.
   const onLanding = () => /^\/(index\.html)?$/.test(location.pathname.replace('/wellnest-website/', '/'));
+  // Reconnect when React replaces the static card or returns to the homepage.
+  let currentExample, stopExample;
+  function syncExample() {
+    const card = document.querySelector('#hb-how .wn-entry');
+    if (card === currentExample) return;
+    stopExample?.();
+    currentExample = card;
+    if (!card) return;
+    const choices = [...card.querySelectorAll('input[name="wn-example"]')];
+    const button = card.querySelector('.wn-rotation');
+    const slides = card.querySelector('.wn-scenes');
+    if (!button || !slides || choices.length !== 3) return;
+
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false, timer;
+    function schedule() {
+      clearTimeout(timer);
+      const label = paused ? 'Play example cards' : 'Pause example cards';
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.querySelector('path').setAttribute('d', paused ? 'M5 3L18 10L5 17Z' : 'M4 3h4v14H4zM12 3h4v14h-4z');
+      slides.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (paused || !visible || document.hidden) return;
+      timer = setTimeout(() => {
+        const index = choices.findIndex(choice => choice.checked);
+        choices[(index + 1) % choices.length].checked = true;
+        schedule();
+      }, 10000);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(card);
+    document.addEventListener('visibilitychange', schedule);
+    button.hidden = false;
+    button.onclick = () => { paused = !paused; schedule(); };
+    card.onchange = schedule;
+    const focus = event => {
+      if (event.target.matches('input:focus-visible')) {
+        paused = true;
+        schedule();
+      }
+    };
+    schedule();
+    card.addEventListener("focusin", focus);
+    stopExample = () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', schedule);
+      card.removeEventListener("focusin", focus);
+      card.onchange = button.onclick = null;
+      stopExample = null;
+    };
+  }
   let card = false;
   const loadCard = () => {
+    syncExample();
     if (card) return;
     if (!stylesReady && document.getElementById('homebeta')) {
       homeStyles.forEach(ensureStyle);
