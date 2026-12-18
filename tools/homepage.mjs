@@ -210,7 +210,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=grouped-previews');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=privacy-blue');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -297,9 +297,9 @@ export function homepage(text, file) {
     preview('wn-examples', sampleLabel, samples),
     preview('wn-prep-fold', prepLabel, prep),
     tour,
-    preview('wn-storage', privacyLabel, privacy),
-    preview('wn-extras', emberLabel, ember),
     preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
+    preview('wn-extras', emberLabel, ember),
+    preview('wn-storage', privacyLabel, privacy),
   ];
   const features = app
     ? '(0,R.jsxs)(`section`,{id:`hb-features`,className:`wn-brief`,children:[' +
@@ -333,7 +333,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=trial-data")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=grouped-previews")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=privacy-blue")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
