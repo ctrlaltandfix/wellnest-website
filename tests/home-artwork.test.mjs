@@ -43,7 +43,8 @@ function serve(req, res) {
 async function run() {
   const failures = [];
   // Only one iframe can own focus while the dialog opens and closes.
-  for (const width of [320, 390, 900, 1024, 1366]) {
+  let focusChecks = Promise.resolve();
+  await Promise.all([320, 390, 900, 1024, 1366].map(async width => {
     const frame = document.createElement('iframe');
     frame.width = width;
     frame.height = 900;
@@ -61,15 +62,18 @@ async function run() {
       check(link.textContent.includes('Take a look inside.'), 'hero tour label');
       const overflow = doc.body.style.overflow;
       for (let i = 0; i < 60 && !get('#wn-tour-card')?.dataset.tourReady; i++) await tick();
-      link.click();
-      await tick();
-      const dialog = get('#wn-tour-card')?.shadowRoot?.querySelector('dialog[open]');
-      check(dialog?.getAttribute('aria-label') === 'WellNest product tour' && dialog.offsetWidth > 0, 'hero opens product tour');
-      check(!get('.wn-tour-fold').open, 'inline tour remains collapsed');
-      dialog.querySelector('.tour-dismiss').click();
-      await tick();
-      check(!dialog.isConnected && doc.body.style.overflow === overflow, "tour closes and restores scrolling");
-      check(doc.activeElement === link, "tour returns focus");
+      focusChecks = focusChecks.then(async () => {
+        link.click();
+        await tick();
+        const dialog = get('#wn-tour-card')?.shadowRoot?.querySelector('dialog[open]');
+        check(dialog?.getAttribute('aria-label') === 'WellNest product tour' && dialog.offsetWidth > 0, 'hero opens product tour');
+        check(!get('.wn-tour-fold').open, 'inline tour remains collapsed');
+        dialog.querySelector('.tour-dismiss').click();
+        await tick();
+        check(!dialog.isConnected && doc.body.style.overflow === overflow, 'tour closes and restores scrolling');
+        check(doc.activeElement === link, 'tour returns focus');
+      });
+      await focusChecks;
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
@@ -105,8 +109,7 @@ async function run() {
     } catch (error) {
       check(false, error.message);
     }
-    frame.remove();
-  }
+  }));
   document.body.textContent = failures.join(' | ') || 'artwork passed';
 }
 
