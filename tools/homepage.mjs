@@ -4,9 +4,9 @@
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
-      <h2>What changed since <em>your last visit?</em></h2>
-      <p>Log a flare when it happens. Add the time, how severe it was and what it interrupted.</p>
-      <p>At your next visit, show your doctor how often it happened and which days it affected you most.</p>
+      <h2>Track your symptoms <em>over time</em></h2>
+      <p>Use WellNest to record when symptoms start, how severe they are and how they affect your day.</p>
+      <p>Look back through your diary to see how often symptoms flare up. With Premium, you can share a PDF summary with your doctor.</p>
       <a href="/chronic-pain-diary">Try a diary entry</a>
     </div>
     <figure class="wn-entry">
