@@ -90,6 +90,15 @@ async function run() {
           check(tour.activeElement === tour.querySelector('[aria-selected=true]'), id + ' tour focus');
           fold.open = false;
         }
+        // Expanded dialogs also claim focus. Keep them in the same iframe queue.
+        fold.open = true;
+        tour.querySelector('.tour-expand').click();
+        await tick();
+        check(tour.querySelector('dialog[open]'), 'expanded player');
+        tour.querySelector('dialog [aria-label="Close product tour"]').click();
+        await tick();
+        check(!tour.querySelector('dialog[open]'), 'inline player restored');
+        fold.open = false;
         // Activating a label also moves focus, so keep these in the same queue.
         const toggle = get('.wn-rotation');
         const initial = toggle.getAttribute('aria-label');
@@ -149,12 +158,6 @@ async function run() {
       tour.querySelector('[aria-label="Next screenshot"]').click();
       await tick();
       check(tabs[0].getAttribute('aria-selected') === 'true', 'tour wraps');
-      tour.querySelector('.tour-expand').click();
-      await tick();
-      check(tour.querySelector('dialog[open]'), 'expanded player');
-      tour.querySelector('dialog [aria-label="Close product tour"]').click();
-      await tick();
-      check(!tour.querySelector('dialog[open]'), 'inline player restored');
     } catch (error) {
       check(false, error.message);
     }
