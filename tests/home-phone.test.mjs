@@ -56,7 +56,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
       '<div id="root"><div id="homebeta" class="hb-site">' + hero + example + story +
       '<section id="wn-pricing"><div class="hb-container wn-price-container">' +
-      '<div class="wn-price-card"><p class="wn-price-amount"><strong>A$44.99</strong><span>/ year</span></p></div>' + table + '</div></section></div></div>';
+      '<div class="wn-price-card"><div class="wn-price-head"><h3>WellNest Premium</h3><p>Free for 30 days</p></div></div>' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
       const results = [];
@@ -104,7 +104,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(bounds('.wn-founder-portrait img').right <= bounds('.wn-founder-heading').left, 'portrait beside heading');
           check(style('.wn-founder-card').backgroundImage.includes('gradient'), 'founder card background');
           check(style('.wn-ribbon-art').backgroundImage.includes('wn-audience-art.svg'), 'ribbon graphic');
-          const art = style('.wn-price-amount', '::after');
+          const art = style('.wn-price-head', '::after');
           check(art.content !== 'none' && art.backgroundImage.includes('wn-plan-art.svg') && parseFloat(art.width) > 0, 'Premium artwork');
           const card = get('.wn-price-card').getBoundingClientRect();
           check(Math.abs(card.left + card.right - doc.documentElement.clientWidth) <= 2, 'Premium card centred ' + [card.left, card.right, doc.documentElement.clientWidth]);
@@ -129,7 +129,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
                 id + ' content in bounds');
             }
           }
-          for (const sel of ['.wn-founder-card', '#wn-ribbon', '.wn-steps', '.wn-price-amount']) {
+          for (const sel of ['.wn-founder-card', '#wn-ribbon', '.wn-steps', '.wn-price-head']) {
             check(get(sel).scrollWidth <= get(sel).clientWidth + 1, sel + ' fits');
           }
           get('.wn-extras').open = true;
