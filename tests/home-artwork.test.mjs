@@ -73,6 +73,12 @@ async function run() {
         check(!dialog.isConnected && doc.body.style.overflow === overflow, 'tour closes and restores scrolling');
         check(doc.activeElement === link, 'tour returns focus');
         // Activating a label also moves focus, so keep these in the same queue.
+        const toggle = get('.wn-rotation');
+        const initial = toggle.getAttribute('aria-label');
+        toggle.click();
+        check(toggle.offsetWidth >= 44 && toggle.getAttribute('aria-label') !== initial, 'rotation control');
+        toggle.click();
+        check(toggle.getAttribute('aria-label') === initial, 'rotation restored');
         const slides = get('.wn-scenes');
         for (const id of ['patterns', 'report', 'diary']) {
           get('label[for="wn-show-' + id + '"]').click();

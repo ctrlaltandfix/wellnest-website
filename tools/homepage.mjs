@@ -51,9 +51,14 @@ const example = `
           </figure>
         </div>
       </div>
-      <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
+      <div style="display:flex;align-items:center">
+      <a style="flex:1" class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
+      <button hidden type="button" class="wn-rotation" style="margin-top:10px;width:44px;height:44px;flex:none;border:1px solid #cbded3;border-radius:50%;cursor:pointer;color:#103a2d;background:#eff8ef">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
+      </button>
+      </div>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -189,6 +194,7 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=rotate1")');
     swap('from "./wellnest-product-tour.js"', 'from "./wellnest-product-tour.js?v=inline1"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
