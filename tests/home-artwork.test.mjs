@@ -98,8 +98,8 @@ async function run() {
           previews.every(([row], i) => group.children[i] === row), 'six previews in order');
         const backgrounds = previews.map(([row]) =>
           frame.contentWindow.getComputedStyle(row.querySelector('summary')).backgroundImage);
-        check(backgrounds[2] !== backgrounds[0] && backgrounds[3] === backgrounds[0] &&
-          backgrounds[4] === backgrounds[0] && backgrounds[5] === backgrounds[2], 'preview colours stay in position');
+        check(backgrounds.slice(0, 5).every(background => background === backgrounds[4]) &&
+          backgrounds[5] !== backgrounds[4], 'only Privacy and backup has a different gradient');
         const boxes = previews.map(([row]) => row.getBoundingClientRect());
         check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
           Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),

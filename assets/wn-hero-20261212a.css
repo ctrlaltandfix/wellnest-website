@@ -955,7 +955,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   cursor: pointer;
 }
 #homebeta .wn-preview::-webkit-details-marker { display: none; }
-#root #homebeta :is(.wn-tour-fold, .wn-storage) > .wn-preview {
+#root #homebeta .wn-storage > .wn-preview {
   background: linear-gradient(110deg,#e0f4ef,#fcfefc 70%);
   border-color: #c4dbd5;
 }
