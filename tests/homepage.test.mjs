@@ -50,7 +50,7 @@ test('Track by condition only links to the four condition trackers', () => {
 test('the six previews form one group between condition links and My Story', () => {
   const order = ['wn-examples', 'wn-prep-fold', 'wn-tour-fold', 'wn-kit-slot', 'wn-extras', 'wn-storage'];
   for (const page of [build('index.html'), build('404.html')]) {
-    const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/div><\/section>/)[1];
+    const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/details><\/div><\/section>/)[1];
     assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
     assert.equal(page.match(/<summary class="wn-preview">/g).length, order.length);
     assert.ok(page.indexOf('id="hb-conditions"') < page.indexOf(group));
@@ -75,7 +75,13 @@ test('homepage previews have matching illustrations and copy before and after st
     const label = home.match(start)[1];
     assert.equal(fallback.match(start)[1], label);
     assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
-    if (fold !== 'wn-tour-fold') {
+    if (fold === 'wn-extras') {
+      for (const page of [home, fallback, app]) {
+        const panel = page.slice(page.indexOf('Meet Ember · Coming soon'), page.indexOf('wn-storage'));
+        assert.equal(panel.split('hb-ember-card').length, 2);
+        assert.ok(panel.includes('Gentle check-ins') && panel.includes('hb-ember-disclaimer'));
+      }
+    } else if (fold !== 'wn-tour-fold') {
       const html = home.split('<details class="' + fold + '">')[1].split('</details>')[0];
       assert.ok(app.includes('__html:' + JSON.stringify(html)), fold);
     }
