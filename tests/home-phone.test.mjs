@@ -99,6 +99,10 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           for (const sel of ['.wn-founder-card', '#wn-ribbon', '.wn-steps', '.wn-price-amount']) {
             check(get(sel).scrollWidth <= get(sel).clientWidth + 1, sel + ' fits');
           }
+          get('.wn-extras').open = true;
+          const mascot = bounds('.wn-extras img');
+          check(mascot.width > 0 && Math.abs(mascot.height - mascot.width * 156 / 216) < 1, 'Ember fits one illustration frame');
+          get('.wn-extras').open = false;
           get('.wn-plan-comparison details').open = true;
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');

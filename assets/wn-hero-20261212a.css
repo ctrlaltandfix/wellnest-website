@@ -688,7 +688,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 
 #homebeta .wn-extras figure { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
 #root #homebeta .wn-extras figure img {
-  width: min(30%,160px); flex: none;
+  /* Match one frame of the sprite sheet without stretching the mascot. */
+  width: min(30%,160px); flex: none; aspect-ratio: 216/156; object-fit: contain;
   background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
 }
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
