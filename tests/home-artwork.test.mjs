@@ -78,7 +78,23 @@ async function run() {
         check(get('.wn-hero-tools .wn-iphone').hostname === 'apps.apple.com', 'app store');
         check(get('.wn-hero-tools #wn-start-clarity summary')?.offsetHeight > 0, 'privacy disclosure');
         const fold = get('.wn-tour-fold');
-        check(fold.querySelector('summary').textContent === 'Take a look inside the app', 'inline title');
+        for (const [details, heading] of [[get('.wn-examples'), 'Explore sample records and reports'], [fold, 'Take a look inside the app']]) {
+          const summary = details.querySelector('summary.wn-preview');
+          check(!details.open && summary.querySelector('strong').textContent === heading, heading + ' collapsed');
+          const icon = summary.querySelector('img');
+          await icon.decode();
+          const copy = summary.querySelector('span');
+          const arrow = summary.querySelector('svg');
+          check(icon.offsetWidth > 0 && summary.offsetHeight >= 44 &&
+            icon.getBoundingClientRect().right <= copy.getBoundingClientRect().left &&
+            copy.getBoundingClientRect().right <= arrow.getBoundingClientRect().left &&
+            copy.scrollWidth <= copy.clientWidth + 1 && summary.scrollWidth <= summary.clientWidth + 1,
+            heading + ' artwork, text and arrow fit');
+          summary.click();
+          check(details.open, heading + ' opens');
+          summary.click();
+          check(!details.open, heading + ' closes');
+        }
         const tour = get('#hb-product-tour').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
           const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
@@ -124,6 +140,11 @@ async function run() {
         get('.hb-questions').nextElementSibling === get('#wn-resources'), 'pricing, story, FAQ, resources order');
       const pricing = get('.wn-price-card');
       const priceBounds = pricing.getBoundingClientRect();
+      for (const summary of doc.querySelectorAll('summary.wn-preview')) {
+        const rect = summary.getBoundingClientRect();
+        check(Math.abs(priceBounds.left - rect.left) < 1 && Math.abs(priceBounds.right - rect.right) < 1,
+          'open preview aligns with pricing');
+      }
       const tourBounds = get('.wn-tour-fold').getBoundingClientRect();
       check(Math.abs(priceBounds.left - tourBounds.left) < 1 && Math.abs(priceBounds.right - tourBounds.right) < 1,
         'pricing aligns with app tour');

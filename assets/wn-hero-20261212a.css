@@ -466,7 +466,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   color: var(--wn-ink);
   font: 500 clamp(17px, 1.4vw, 20px)/1.55 var(--wn-body);
 }
-#root #homebeta .wn-brief :is(.wn-spread, #wn-founder, #hb-conditions) a, #root #homebeta .wn-brief summary, #root #homebeta .wn-tour-fold > summary {
+#root #homebeta .wn-brief :is(.wn-spread, #wn-founder, #hb-conditions) a, #root #homebeta .wn-brief summary:not(.wn-preview) {
   color: #155942;
   font-weight: 700;
   text-decoration: underline;
@@ -881,10 +881,10 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   gap: clamp(12px,2vw,30px); padding: 16px clamp(16px,3vw,40px);
 }
 #root #homebeta #wn-ribbon p { grid-area: copy; margin: 0; line-height: 1.5; color: #2f5060; font-size: clamp(16px,1.35vw,20px); }
-#root #homebeta .wn-brief details > summary, #root #homebeta .wn-tour-fold > summary {
+#root #homebeta .wn-brief details > summary:not(.wn-preview) {
   padding-block: 14px; border-top: 1px solid #bfd2c4;
 }
-#root #homebeta .wn-tour-fold, #root #homebeta .wn-kit-slot { margin-bottom: 20px; }
+#root #homebeta .wn-kit-slot { margin-bottom: 20px; }
 #root #homebeta .hb-questions.hb-section { padding-block: clamp(32px,4vw,56px) !important; }
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
 #root #homebeta #wn-pricing > .hb-container { width: min(90%,1200px) !important; }
@@ -905,7 +905,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: flex; align-items: center; gap: 8px;
 }
 #homebeta .wn-brief #hb-conditions > *::before,
-#homebeta .wn-examples summary::after,
 #homebeta .wn-audience-links a::before,
 #homebeta .wn-storage div > *::before {
   content: ""; width: clamp(52px, 5.5vw, 84px); flex: none;
@@ -927,9 +926,53 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; }
 #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
 #homebeta .wn-brief #hb-conditions a:last-child::before { content: none; }
-#homebeta .wn-examples summary::after {
-  --graphic: url("./wn-how-compass.svg"); --shape: 224/144;
-  display: inline-block; vertical-align: middle; margin-left: .5em;
+
+/* The summary is the whole control. Keep the gallery and tour full width. */
+#root #homebeta .wn-tour-fold { margin-block: 12px clamp(24px,3vw,40px); }
+#root #homebeta summary.wn-preview {
+  display: grid;
+  grid-template-columns: clamp(50px,8vw,88px) minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(8px,1.5vw,20px);
+  padding: clamp(14px,1.4vw,20px) clamp(12px,2vw,28px);
+  border: 1px solid #c8dccc;
+  border-radius: clamp(16px,1.65vw,22px);
+  background: linear-gradient(110deg,#f0f9df,#fffef9 70%);
+  color: #39594d;
+  font: 450 clamp(15px,1.25vw,18px)/1.4 var(--wn-body);
+  list-style: none;
+  cursor: pointer;
+}
+#homebeta .wn-preview::-webkit-details-marker { display: none; }
+#root #homebeta .wn-tour-fold > .wn-preview {
+  background: linear-gradient(110deg,#e0f4ef,#fcfefc 70%);
+  border-color: #c4dbd5;
+}
+#homebeta .wn-preview img { width: 100%; height: auto; }
+#homebeta .wn-preview strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #103c30;
+  font: 750 clamp(17px,1.6vw,23px)/1.24 var(--wn-body);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+#homebeta .wn-preview svg {
+  box-sizing: border-box;
+  width: clamp(32px,4vw,44px); height: auto;
+  padding: clamp(6px,1vw,11px);
+  border-radius: 50%;
+  background: #e0f2e4;
+  color: #11523f;
+}
+#root #homebeta details[open] > .wn-preview { margin-bottom: 12px; }
+#homebeta details[open] > .wn-preview svg { transform: rotate(180deg); }
+#root #homebeta details[open] > .wn-preview,
+#root #homebeta summary.wn-preview:is(:hover,:focus-visible) { border-color: #47816c; }
+#homebeta details[open] > .wn-preview svg,
+#homebeta .wn-preview:is(:hover,:focus-visible) svg { background: #103c30; color: #defa94; }
+@media (prefers-reduced-motion: no-preference) {
+  #homebeta .wn-preview svg { transition: transform .18s ease; }
 }
 #homebeta .wn-gallery, #root #homebeta .wn-audience-links {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-block: 14px;
