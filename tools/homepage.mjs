@@ -143,18 +143,18 @@ const story = `
         </svg>
       </div>
       <div class="wn-founder-heading">
-        <h2 id="wn-founder-title">Why I built <em>WellNest</em></h2>
+        <h2 id="wn-founder-title">My <em>story</em></h2>
         <span class="wn-founder-byline">Chris · Founder, WellNest</span>
       </div>
       <div class="wn-founder-text">
-        <p>I live with asthma, chronic pain and epilepsy. By the time I saw my doctor, I’d often forgotten when a flare started or what helped.</p>
-        <a href="/about">About WellNest</a>
+        <p>WellNest began as CRPSense (created in 2023), a small app for keeping track of CRPS (Chronic Pain &amp; Complex Regional Pain Syndrome). CRPSense grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
+        <p>I then created WellNest as I found myself finding it hard to remember what happened with my chronic illnesses (Asthma, Chronic Pain and Epilepsy) in between appointments, when it started and what helped.</p>
       </div>
       <blockquote class="wn-founder-quote">
         <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
           <path d="M0 21C0 10 6 3 17 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Zm24 0C24 10 30 3 41 0l2 6c-6 2-9 5-10 9h2a8 8 0 1 1-2 16c-6 0-9-4-9-10Z"/>
         </svg>
-        <strong>I built WellNest so I could <span>bring those details with me.</span></strong>
+        <span><strong>I created WellNest to be a calm, private place to keep track of my multiple chronic health conditions more easily, so I could spend <span>less time remembering what happened in between my medical appointments, and more time being understood by my medical care team.</span></strong></span>
       </blockquote>
     </article>
   </div>
