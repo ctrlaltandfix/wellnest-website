@@ -55,7 +55,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1].replaceAll('${base}/assets/', pathToFileURL('assets/').href);
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
       '<div id="root"><div id="homebeta" class="hb-site">' + hero + example + story +
-      '<section id="wn-pricing"><div class="hb-container">' +
+      '<section id="wn-pricing"><div class="hb-container wn-price-container">' +
       '<div class="wn-price-card"><p class="wn-price-amount"><strong>A$44.99</strong><span>/ year</span></p></div>' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
@@ -107,7 +107,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const art = style('.wn-price-amount', '::after');
           check(art.content !== 'none' && art.backgroundImage.includes('wn-plan-art.svg') && parseFloat(art.width) > 0, 'Premium artwork');
           const card = get('.wn-price-card').getBoundingClientRect();
-          check(Math.abs(card.left + card.right - width) <= 2, 'Premium card centred');
+          check(Math.abs(card.left + card.right - doc.documentElement.clientWidth) <= 2, 'Premium card centred ' + [card.left, card.right, doc.documentElement.clientWidth]);
           for (const sel of ['#hb-conditions a', '.wn-sample']) {
             check(style(sel, '::before').backgroundImage.includes('.svg'), sel + ' illustration');
           }

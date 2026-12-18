@@ -30,11 +30,11 @@
   scroll-margin-top: 92px;
   color: #103b30;
 }
-#homebeta #wn-pricing > .hb-container {
-  width: min(100% - clamp(3rem, 9vw, 12rem), 120rem) !important;
+#root #homebeta #wn-pricing > .hb-container.wn-price-container {
+  width: min(90%, 42rem) !important;
   max-width: 42rem;
   padding: 0;
-  margin-inline: auto;
+  margin-inline: auto !important;
 }
 #wn-pricing .wn-price-card {
   container-type: inline-size;
@@ -255,9 +255,6 @@
 #wn-start-clarity a { color: #e3ffa5; text-decoration: underline; text-underline-offset: 3px; }
 #wn-start-clarity .wn-start-clarity-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 #wn-pricing .wn-sample-explainer { max-width: 42rem; margin-top: 10px !important; color: #34584a; font-size: 14px; line-height: 1.5; }
-@media (max-width: 1024px) {
-  #homebeta #wn-pricing > .hb-container { width: calc(100% - 24px) !important; }
-}
 @media (max-width: 920px) {
   #wn-pricing .wn-price-card { padding: clamp(18px, 4.5vw, 32px); }
 }
@@ -276,7 +273,7 @@
     const section = document.createElement('section');
     section.id = 'wn-pricing';
     section.setAttribute('aria-labelledby', 'wn-pricing-title');
-    section.innerHTML = `<div class="hb-container">
+    section.innerHTML = `<div class="hb-container wn-price-container">
 <h2 id="wn-pricing-title">Plans &amp; pricing</h2>
 <div class="wn-price-card">
 <div class="wn-price-head"><h3 class="wn-price-name">${SPROUT}WellNest Premium</h3></div>
