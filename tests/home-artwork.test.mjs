@@ -93,6 +93,13 @@ async function run() {
           [get('.wn-extras'), 'Meet Ember · Coming soon'],
           [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
         ];
+        const group = get('#wn-resources');
+        check(group.children.length === previews.length &&
+          previews.every(([row], i) => group.children[i] === row), 'six previews in order');
+        const boxes = previews.map(([row]) => row.getBoundingClientRect());
+        check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
+          Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),
+          'collapsed previews align with equal spacing');
         for (const [details, heading] of previews) {
           const summary = details.querySelector('summary.wn-preview');
           check(!details.open && summary.querySelector('strong').textContent === heading, heading + ' collapsed');
@@ -170,9 +177,11 @@ async function run() {
       for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-prep-fold', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
-      check(get('#wn-pricing').nextElementSibling === get('#wn-story') &&
-        get('#wn-story').nextElementSibling === get('#wn-resources') &&
-        get('#wn-resources').nextElementSibling === get('.hb-questions'), 'pricing, story, resources, FAQ order');
+      check(get('#hb-features').lastElementChild === get('#wn-resources') &&
+        get('#hb-features').nextElementSibling === get('#wn-pricing') &&
+        get('#wn-pricing').nextElementSibling === get('#wn-story') &&
+        get('#wn-founder').nextElementSibling === get('#wn-ribbon') &&
+        get('#wn-story').nextElementSibling === get('.hb-questions'), 'previews, pricing, story, ribbon, FAQ order');
       const pricing = get('.wn-price-card');
       const ribbon = get('#wn-ribbon');
       check(get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top >= 20,

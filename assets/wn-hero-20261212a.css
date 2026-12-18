@@ -308,7 +308,7 @@ html body #root #homebeta #hb-main .hb-hero-lead {
 #homebeta #hb-main .hb-fc-playback:hover { background: #dbe8db; }
 
 /* Feature introduction and tour */
-html body #homebeta #hb-features .hb-container,
+html body #homebeta #hb-features.hb-section .hb-container,
 html body #homebeta section.hb-product-tour > .hb-container {
   width: min(100% - clamp(3rem,9vw,12rem),120rem) !important; max-width: none !important;
 }
@@ -371,7 +371,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 @media (max-width: 1024px) {
   html #homebeta #hb-main .hb-hero.hb-container::before { width: calc(100vw - 24px); border-radius: 24px; }
   html #homebeta #hb-main .hb-hero.hb-container { width: calc(100% - 80px) !important; }
-  html body #homebeta #hb-features .hb-container, html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; }
+  html body #homebeta #hb-features.hb-section .hb-container, html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; }
   #homebeta #hb-main .hb-hero-primary-actions .hb-button { padding-inline: 18px; font-size: 15px; }
   #homebeta #hb-main .hb-button-lime { min-width: 140px; }
   #homebeta #hb-main .hb-hero-trust li { padding-inline: 3%; }
@@ -459,8 +459,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 
 /* Short homepage. Keep the diary example readable at the same scale as the hero. */
-#root #homebeta .wn-brief,
-#root #homebeta .wn-tour-fold {
+#root #homebeta .wn-brief {
   width: min(90%, 1200px);
   margin-inline: auto;
   color: var(--wn-ink);
@@ -550,8 +549,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list li:nth-child(2) svg { color: #6b469e; background: #eee7fb; }
 #homebeta .wn-feature-list li:nth-child(3) svg { color: #2c618e; background: #dfedfa; }
 #homebeta .wn-feature-list li:nth-child(4) svg { color: #965123; background: #ffead3; }
-#root #homebeta .wn-brief :is(a,summary,button):focus-visible,
-#root #homebeta .wn-tour-fold > summary:focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
+#root #homebeta .wn-brief :is(a,summary,button):focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
 #root #homebeta .wn-entry .wn-sample { margin-right: 14px; }
 #root #homebeta .wn-entry .wn-rotation { padding: 0; }
 #root #homebeta .wn-entry .wn-rotation svg { display: block; margin: auto; }
@@ -894,7 +892,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .wn-brief details > summary:not(.wn-preview) {
   padding-block: 14px; border-top: 1px solid #bfd2c4;
 }
-#root #homebeta .wn-kit-slot { margin-bottom: 20px; }
 #root #homebeta .hb-questions.hb-section { padding-block: clamp(32px,4vw,56px) !important; }
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
 #root #homebeta #wn-pricing > .hb-container { width: min(90%,1200px) !important; }
@@ -937,9 +934,12 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
 
 /* The whole summary is clickable. Keep the previews aligned and evenly spaced. */
-#root #homebeta :is(.wn-prep-fold, .wn-tour-fold),
-#root #homebeta #wn-resources > details + details { margin-top: 12px; }
-#root #homebeta .wn-tour-fold { margin-bottom: clamp(24px,3vw,40px); }
+#homebeta #wn-resources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: clamp(24px,3vw,40px);
+}
 #root #homebeta summary.wn-preview {
   display: grid;
   grid-template-columns: clamp(50px,8vw,88px) minmax(0,1fr) auto;
@@ -961,7 +961,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-preview img { width: 100%; height: auto; }
 /* The shield and envelope are the first and last frames of the five-frame sheet. */
-#homebeta #wn-resources .wn-preview img {
+#homebeta #wn-resources :is(.wn-storage,.wn-extras,.wn-kit-slot) .wn-preview img {
   aspect-ratio: 216 / 156;
   object-fit: cover;
   object-position: center top;
