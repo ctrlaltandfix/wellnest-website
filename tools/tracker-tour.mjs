@@ -7,29 +7,29 @@ const styles = `
   border-radius: 24px !important;
   box-shadow: 0 0 0 5px #ffffff24, 0 18px 44px -12px #052c26a8 !important;
 }
-.wn-cc-root { container-type: inline-size; }
+.wn-cc-root { container: tracker / inline-size; }
 .wn-cc-root > .tour:not([data-expanded=true]) {
-  --inset: clamp(12px, 3cqw, 20px);
+  --inset: clamp(10px, 2.6cqw, 16px);
   height: auto;
   padding: var(--inset);
-  gap: 0 14px;
-  grid-template-columns: clamp(142px, 27cqw, 166px) minmax(0,1fr);
+  gap: 0 clamp(8px, 2cqw, 12px);
+  grid-template-columns: clamp(116px, 28cqw, 172px) minmax(0,1fr);
   grid-template-areas: "intro intro" "tabs screen" "tabs player";
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr auto;
   border-radius: 24px;
   border: 1px solid #ffffffb3;
   background: radial-gradient(ellipse 68% 38% at 96% 0%, #def8bb, transparent), linear-gradient(150deg,#fffef8,#edf8ef);
   font-family: var(--cp-display, sans-serif);
   & header { padding: 3px 3px var(--inset); }
-  & .tour-art { display: block; width: 23%; max-width: 130px; top: 43%; }
+  & .tour-art { display: block; width: 21%; max-width: 112px; top: 43%; }
   & .tour-kicker { font-size: 11px; letter-spacing: .13em; }
-  & h2 { font-size: clamp(23px, 6cqw, 34px); margin: 6px 0; }
-  & header p { max-width: 76%; font-size: 14px; line-height: 1.4; }
+  & h2 { font-size: clamp(21px, 5.6cqw, 30px); margin: 4px 0 0; }
+  & header p { display: none; }
   & .tour-tabs {
     display: grid;
     grid-template-columns: minmax(0,1fr);
     grid-auto-rows: 1fr;
-    gap: 3px;
+    gap: 2px;
     overflow: visible;
     margin: 0;
     padding: 0;
@@ -41,10 +41,10 @@ const styles = `
     background: transparent;
     color: #294e42;
     border: 1px solid transparent;
-    gap: 8px;
-    padding: 0 9px;
+    gap: 6px;
+    padding: 0 6px;
     font-size: clamp(13px, 2.25cqw, 14px);
-    min-height: 38px;
+    min-height: 32px;
     letter-spacing: -.015em;
     white-space: normal;
     text-align: left;
@@ -61,19 +61,20 @@ const styles = `
     min-height: 0;
     box-shadow: none;
   }
-  & .tour-stage { border-radius: 12px; }
+  /* Limit the image by its width so the full 1440 × 1335 frame stays visible. */
+  & .tour-stage { max-width: clamp(280px, 46svh, 360px); border-radius: 12px; }
   & .tour-player {
     display: flex;
     flex-direction: column;
-    padding: 15px;
+    padding: 12px;
     background: linear-gradient(#0c332a, #114535);
     border-radius: 0 0 18px 18px;
   }
   & .tour-title { gap: 7px; }
   & .tour-title h3 { font-size: clamp(18px, 3.6cqw, 22px); text-wrap: balance; }
   & .tour-title output { padding: 4px 7px; font-size: 12px; }
-  & .tour-player p { font-size: 14px; min-height: 2.8em; margin: 6px 0 0; line-height: 1.4; }
-  & .tour-clock { margin: auto 0 10px; padding-top: 10px; }
+  & .tour-player p { font-size: 14px; min-height: 2.7em; margin: 4px 0 0; line-height: 1.35; }
+  & .tour-clock { margin: 8px 0; }
   & .tour-clock [role=progressbar] { height: 5px; }
   & .tour-seconds { font-size: 12px; }
   & .tour-controls { display: grid; grid-template-columns: 40px 1fr 40px 40px; gap: 7px; }
@@ -81,27 +82,59 @@ const styles = `
   & .tour-controls .tour-expand { width: 100%; }
   & .tour-expand span { display: none; }
 }
-@container (max-width: 479px) {
+@container tracker (max-width: 510px) {
+  .wn-cc-root > .tour:not([data-expanded=true]) {
+    & .tour-tabs button { padding-inline: 4px; gap: 4px; font-size: 12.5px; }
+    & .tour-tabs svg { width: 15px; height: 15px; }
+    & .tour-player { padding: 10px; }
+    & .tour-title { gap: 4px; }
+    & .tour-title h3 { font-size: 17px; }
+    & .tour-player p { font-size: 13px; }
+    & .tour-controls { grid-template-columns: 36px 1fr 36px 36px; gap: 4px; }
+    & .tour-controls button { font-size: 13px; }
+  }
+}
+@container tracker (max-width: 430px) {
+  .wn-cc-root > .tour:not([data-expanded=true]) {
+    & .tour-title svg, & .tour-play svg { display: none; }
+    & .tour-title h3 { font-size: 16px; }
+    & .tour-title output { font-size: 11px; padding-inline: 5px; }
+  }
+}
+/* Reserve a third line for longer captions when the player is narrow. */
+@container tracker (width < 292px) or (370px <= width <= 430px) {
+  .wn-cc-root > .tour:not([data-expanded=true]) .tour-player p { min-height: 4.05em; }
+}
+/* Keep the player together. On phones the screen list scrolls independently. */
+@container tracker (width < 370px) {
   .wn-cc-root > .tour:not([data-expanded=true]) {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: "intro" "screen" "player" "tabs";
-    grid-template-rows: auto auto auto auto;
-    & .tour-tabs { margin-top: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
-    & .tour-tabs button { background: #ffffffac; border-color: #12493715; min-height: 42px; padding: 5px 7px; gap: 5px; }
-    & .tour-tabs button:last-child { grid-column: 1/-1; justify-content: center; }
+    grid-template-rows: repeat(4, auto);
+    & .tour-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 6px -4px -4px;
+      padding: 4px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: thin;
+    }
+    & .tour-tabs button {
+      flex: none;
+      white-space: nowrap;
+      min-height: 42px;
+      padding: 0 10px;
+      background: #ffffffac;
+      border-color: #12493715;
+    }
     & .tour-tabs [aria-selected=true] { background: #124937; }
-    & .tour-player { padding: 12px; }
-    & .tour-player p { min-height: 4.2em; }
-    & header p { display: none; }
-    & h2 { margin-bottom: 0; }
     & .tour-art { width: 20%; }
   }
 }
-@container (max-width: 320px) {
+@container tracker (max-width: 280px) {
   .wn-cc-root > .tour:not([data-expanded=true]) {
-    & .tour-tabs button { font-size: 12px; justify-content: center; padding-inline: 2px; }
-    & .tour-tabs svg, & .tour-title svg, & .tour-play svg { display: none; }
-    & .tour-controls { grid-template-columns: 36px 1fr 36px 36px; gap: 4px; }
+    & .tour-art { display: none; }
     & .tour-controls button { font-size: 12px; }
   }
 }
@@ -109,11 +142,12 @@ const styles = `
 
 export function trackerTour(bundle) {
   const mount = ', render: () => p.jsx(trackerTourSlot, {})';
-  const navigation = 'se ? 1 : window.matchMedia("(max-width: 1320px)").matches ? 6 : 2';
+  const navigation = 're(f || W.matches)';
   for (const marker of [mount, navigation]) {
     if (bundle.split(marker).length !== 2) throw Error('Check tracker tour binding: ' + marker);
   }
-  // Measure the actual number of columns for the tracker, independent of viewport width.
+  // The tracker always has a single row or column. Use the player's existing
+  // one-step keyboard navigation and active-tab centring at any browser zoom.
   return bundle.replace(mount, () => ' + ' + JSON.stringify(styles) + mount)
-    .replace(navigation, '!f && d.current.getRootNode().host?.id === "wn-tracker-tour" ? getComputedStyle(h.current).gridTemplateColumns.split(" ").length : ' + navigation);
+    .replace(navigation, 're(f || W.matches || d.current?.getRootNode().host?.id === "wn-tracker-tour")');
 }
