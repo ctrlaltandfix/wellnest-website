@@ -270,10 +270,10 @@ async function run() {
       check(false, error.message);
     }
   }));
-  // Exercise the real tracker shadow root at both sides of its container breakpoint.
+  // Even a wide desktop can have a sub-480px tracker card at browser zoom.
   const frame = document.createElement('iframe');
-  frame.width = 900;
-  frame.height = 1400;
+  frame.width = 1440;
+  frame.height = 800;
   frame.src = '/tracker-test';
   const loaded = new Promise(resolve => frame.onload = resolve);
   document.body.append(frame);
@@ -284,10 +284,20 @@ async function run() {
   for (let i = 0; i < 30 && !root.querySelector('.tour'); i++) await tick();
   const tabs = [...root.querySelectorAll('[role=tab]')];
   if (tabs.length !== 11) failures.push('tracker screen count');
-  for (const width of [242, 318, 410, 479, 480, 560, 620]) {
+  const list = root.querySelector('.tour-tabs');
+  const stage = root.querySelector('.tour-stage');
+  const controls = [...root.querySelectorAll('.tour-controls button')];
+  for (const width of [242, 318, 360, 369, 370, 382, 410, 455, 468, 479, 480, 560, 620]) {
     host.style.width = width + 'px';
-    const controls = [...root.querySelectorAll('.tour-controls button')];
-    const stage = root.querySelector('.tour-stage');
+    const strip = width < 370;
+    const maxHeight = strip ? 630 : width <= 480 ? 535 : 615;
+    if (host.offsetHeight > maxHeight || Math.abs(stage.clientHeight - stage.clientWidth * 1335 / 1440) > 2) {
+      failures.push('tracker dimensions ' + width + 'x' + host.offsetHeight + ' stage ' + stage.clientWidth + 'x' + stage.clientHeight);
+    }
+    if (strip ? !tabs.every(tab => tab.offsetTop === tabs[0].offsetTop)
+              : list.getBoundingClientRect().right > stage.getBoundingClientRect().left) {
+      failures.push('tracker screen list at ' + width);
+    }
     if (stage.clientWidth < width * .55 || controls.length !== 4 ||
       !controls.every(el => el.offsetTop === controls[0].offsetTop) ||
       [...tabs, ...controls, root.querySelector('.tour')].some(el => el.scrollWidth > el.clientWidth + 1)) {
@@ -295,7 +305,16 @@ async function run() {
     }
     tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     await tick();
-    if (tabs[width < 480 ? 2 : 1].getAttribute('aria-selected') !== 'true') failures.push('tracker arrow at ' + width);
+    if (tabs[1].getAttribute('aria-selected') !== 'true') failures.push('tracker arrow at ' + width);
+    if (width === 318) {
+      list.style.scrollBehavior = 'auto';
+      tabs[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+      await tick();
+      const last = tabs.at(-1).getBoundingClientRect();
+      if (last.right > list.getBoundingClientRect().right + 1 || tabs.at(-1).getAttribute('aria-selected') !== 'true') {
+        failures.push('tracker scrolls to active screen');
+      }
+    }
   }
   for (const tab of tabs) {
     tab.click();
