@@ -239,8 +239,10 @@ async function run() {
       const paths = ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary'];
       check(links.length === paths.length && conditions.scrollWidth <= conditions.clientWidth + 1, 'condition cards fit');
       links.forEach((link, i) => {
-        const detail = link.querySelector('span:last-child');
-        check(link.pathname === paths[i] && detail?.offsetHeight > 0 && link.scrollWidth <= link.clientWidth + 1,
+        const items = [...link.querySelectorAll('li')];
+        check(link.pathname === paths[i] && items.length === 3 &&
+          items.every(item => item.offsetHeight > 0 && item.scrollWidth <= item.clientWidth + 1) &&
+          link.scrollWidth <= link.clientWidth + 1,
           'condition link and summary ' + paths[i]);
       });
       for (const sel of ['.wn-diary-intro', '.wn-diary-story', '.wn-export-note']) {
