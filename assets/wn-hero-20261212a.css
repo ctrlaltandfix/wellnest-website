@@ -926,7 +926,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 
 /* Use the same illustration sheets as the full-length homepage. */
 #root #homebeta .wn-brief #hb-conditions strong,
-#root #homebeta .wn-brief #hb-conditions a,
 #root #homebeta .wn-audience-links a,
 #root #homebeta .wn-storage div > * {
   display: flex; align-items: center; gap: 8px;
@@ -944,14 +943,62 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta .wn-brief #hb-conditions {
   --graphic: url("./wn-condition-art.svg"); --frames: 400%; --shape: 192/132;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 12px; padding: 16px 0; border-top: 1px solid #bfd2c4; background: transparent;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 20px;
+  padding: 20px 0 28px;
+  border-top: 1px solid #bfd2c4;
+  background: transparent;
 }
-#root #homebeta .wn-brief #hb-conditions strong { --graphic: url("./wn-health-folder.svg"); --frames: 100%; --shape: 24/17; }
-#root #homebeta .wn-brief #hb-conditions a { min-height: 44px; }
-#homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --frame: 33.3333%; }
-#homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; }
-#homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; }
+#root #homebeta .wn-brief #hb-conditions strong {
+  --graphic: url("./wn-health-folder.svg"); --frames: 100%; --shape: 24/17;
+  grid-column: 1/-1;
+  font: 750 clamp(23px,2.2vw,32px)/1.15 var(--wn-body);
+  letter-spacing: -.03em;
+}
+#root #homebeta .wn-brief #hb-conditions a {
+  --wash: #f3edff;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 10px 6px;
+  align-items: center;
+  align-content: start;
+  padding: clamp(14px,1.3vw,20px);
+  border: 1px solid #ceded4;
+  border-radius: 22px;
+  background: linear-gradient(150deg,var(--wash),#fffefa 68%);
+  color: #103c30;
+  text-decoration: none;
+  font: 750 clamp(18px,1.45vw,22px)/1.2 var(--wn-body);
+  letter-spacing: -.02em;
+}
+#root #homebeta .wn-brief #hb-conditions a::before { width: clamp(50px,4.5vw,68px); }
+#root #homebeta .wn-brief #hb-conditions a::after {
+  content: "";
+  grid-area: 1/3;
+  width: 8px;
+  height: 8px;
+  border: solid #26634e;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-right: 4px;
+}
+#root #homebeta .wn-brief #hb-conditions a span:last-child {
+  grid-column: 1/-1;
+  color: #39594d;
+  font: 450 16px/1.45 var(--wn-body);
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+#root #homebeta .wn-brief #hb-conditions a:is(:hover,:focus-visible) { border-color: #307358; }
+#root #homebeta .wn-brief #hb-conditions a:is(:hover,:focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --frame: 33.3333%; --wash: #ffefdf; }
+#root #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; --wash: #e5f4ff; }
+#root #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; --wash: #def6ec; }
 
 /* The whole summary is clickable. Keep the previews aligned and evenly spaced. */
 #homebeta #wn-resources {
@@ -1076,13 +1123,12 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
 #root #homebeta #wn-pricing .wn-price-welcome::after { right: 0; max-width: 30%; }
 @media (max-width: 1100px) {
-  #root #homebeta .wn-brief #hb-conditions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #root #homebeta .wn-brief #hb-conditions strong { grid-column: 1/-1; }
+  #root #homebeta .wn-brief #hb-conditions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  #root #homebeta .wn-brief #hb-conditions { grid-template-columns: minmax(0,1fr); gap: 10px; }
 }
 @media (max-width: 760px) {
-  #root #homebeta .wn-brief #hb-conditions { gap: 8px; }
-  #root #homebeta .wn-brief #hb-conditions a { gap: 4px; font-size: 16px; }
-  #root #homebeta .wn-brief #hb-conditions a::before { width: clamp(38px,12vw,56px); }
   #root #homebeta .wn-gallery, #root #homebeta .wn-storage div { grid-template-columns: minmax(0,1fr); }
   #root #homebeta .wn-audience-links { gap: 8px; }
   #root #homebeta .wn-audience-links a { flex-direction: column; text-align: center; }
