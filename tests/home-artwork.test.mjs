@@ -234,6 +234,15 @@ async function run() {
       check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
       check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
         'between appointments fits after startup');
+      const conditions = get('#hb-conditions');
+      const links = [...conditions.querySelectorAll('a')];
+      const paths = ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary'];
+      check(links.length === paths.length && conditions.scrollWidth <= conditions.clientWidth + 1, 'condition cards fit');
+      links.forEach((link, i) => {
+        const detail = link.querySelector('span:last-child');
+        check(link.pathname === paths[i] && detail?.offsetHeight > 0 && link.scrollWidth <= link.clientWidth + 1,
+          'condition link and summary ' + paths[i]);
+      });
       for (const sel of ['.wn-diary-intro', '.wn-diary-story', '.wn-export-note']) {
         const copy = get('#hb-how ' + sel);
         check(copy?.offsetHeight > 0 && copy.scrollWidth <= copy.clientWidth + 1, sel + ' visible and fits');

@@ -111,10 +111,22 @@ const example = `
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
     <strong>Track by condition</strong>
-    <a href="/chronic-pain-diary">Chronic pain</a>
-    <a href="/crps-tracker">CRPS</a>
-    <a href="/asthma-tracker">Asthma</a>
-    <a href="/seizure-diary">Epilepsy</a>
+    <a href="/chronic-pain-diary">
+      <span>Chronic pain</span>
+      <span>Rate pain from 0 to 10 and mark where it hurts. Note what helped during a flare and which daily tasks you had to stop.</span>
+    </a>
+    <a href="/crps-tracker">
+      <span>CRPS</span>
+      <span>Record which limb is affected. Describe changes in swelling, skin colour, temperature and sensitivity to touch in your own words.</span>
+    </a>
+    <a href="/asthma-tracker">
+      <span>Asthma</span>
+      <span>Log peak flow readings alongside symptoms, possible triggers and inhaler use. Keep your written asthma action plan handy.</span>
+    </a>
+    <a href="/seizure-diary">
+      <span>Epilepsy</span>
+      <span>Record warning signs, seizure type and duration. Add what a witness saw and how long it took you to recover.</span>
+    </a>
   </nav>`;
 
 const samples = `
@@ -215,7 +227,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=diary-story');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-cards');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
