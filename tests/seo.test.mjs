@@ -164,7 +164,8 @@ test('daily IndexNow job sends only new or changed pages, and remembers them', a
 });
 
 test('deployed cron backs off on 429, retries newest first and keeps unsent pages pending', async () => {
-  const entry = (await import('../cloudflare/entry.js')).default;
+  const { runIndexNowCron } = await import('../cloudflare/seo.js');
+  assert.match(readFileSync('cloudflare/entry.js', 'utf8'), /scheduled: runIndexNowCron/);
   const xml = Array.from({length: 7}, (_, i) => '<url><loc>https://wellnest.services/p' + i + '</loc><lastmod>2026-12-0' + (i+1) + '</lastmod></url>').join('');
   let value, job;
   const DB = {prepare: () => ({
@@ -172,7 +173,7 @@ test('deployed cron backs off on 429, retries newest first and keeps unsent page
     bind: v => ({run: async () => {value = v;}})
   })};
   const run = async () => {
-    await entry.scheduled({}, {DB, ASSETS:{fetch: async () => new Response(xml)}}, {waitUntil(p){ job = p; }});
+    await runIndexNowCron({}, {DB, ASSETS:{fetch: async () => new Response(xml)}}, {waitUntil(p){ job = p; }});
     return job;
   };
   const calls = [], original = globalThis.fetch;

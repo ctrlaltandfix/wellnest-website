@@ -103,3 +103,8 @@ export function publicHttpsRedirect(method, url) {
   target.protocol = 'https:';
   return Response.redirect(target, 301);
 }
+
+export async function runIndexNowCron(event, env, ctx) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL)').run();
+  ctx.waitUntil(scheduledIndexNow(env));
+}

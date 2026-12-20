@@ -1,7 +1,7 @@
 // Preserve the existing service entrypoint used by Doodleverse email sign-in.
 export { ScribblesphereMailer } from './doodleverse-mailer.js';
 import worker from './worker.js';
-import { publicHttpsRedirect, scheduledIndexNow } from './seo.js';
+import { publicHttpsRedirect, runIndexNowCron } from './seo.js';
 import { handleOutreach } from './outreach.js';
 import { corsHeaders, fail } from './lib.js';
 import { handleSiteQuestion } from './site-questions.js';
@@ -50,10 +50,7 @@ export function withSecurityHeaders(response, url) {
 export default {
   ...worker,
   // Override the legacy bundled cron so the deployed job uses the tested source.
-  async scheduled(event, env, ctx) {
-    await env.DB.prepare('CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL)').run();
-    ctx.waitUntil(scheduledIndexNow(env));
-  },
+  scheduled: runIndexNowCron,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     return withSecurityHeaders(await route(request, env, ctx, url), url);
