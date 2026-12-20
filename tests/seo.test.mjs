@@ -195,3 +195,16 @@ test('deployed cron backs off on 429, retries newest first and keeps unsent page
     assert.equal(calls.length, 3);
   } finally { globalThis.fetch = original; }
 });
+
+test('OpenSEO verification file and canonical sitemap dates are valid', () => {
+  const key = '5e09e4dd6e174c838e815750a4292e74';
+  assert.equal(readFileSync(key + '.txt', 'utf8').trim(), key);
+  const xml = readFileSync('sitemap.xml', 'utf8');
+  const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.equal(pages.length, xml.split('<url>').length - 1);
+  assert.equal(new Set(pages.map(m => m[1])).size, pages.length);
+  for (const [,url,date] of pages) {
+    assert.equal(new URL(url).origin, 'https://wellnest.services');
+    assert.equal(new Date(date).toISOString().slice(0,10), date);
+  }
+});
