@@ -135,3 +135,15 @@ test('page stats distinguish signup from login without retaining form parameters
   assert.deepEqual(events.map(e => e.p), ['/signup', '/login', '/signup']);
   assert.ok(!JSON.stringify(events).includes('private'));
 });
+
+test('Australian GP examples and chart links survive startup with current article dates', () => {
+  const app = built('assets/index-calendar-20261117-wn3.js');
+  for (const suffix of ['.html', '/index.html']) {
+    for (const [slug, phrase] of [['chronic-health-tracker-guide', 'For an Australian GP appointment'], ['pain-scale-chart', 'Keep a pain diary for your next GP visit']]) {
+      const page = built(slug + suffix);
+      assert.ok(page.includes(phrase) && app.includes(phrase), slug + suffix);
+      const date = read('sitemap.xml').split('/' + slug + '</loc>')[1].match(/<lastmod>([^<]+)/)[1];
+      assert.ok(page.includes('"dateModified":"' + date + '"'), slug + suffix);
+    }
+  }
+});
