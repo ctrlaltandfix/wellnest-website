@@ -234,6 +234,11 @@ async function run() {
       check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
       check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
         'between appointments fits after startup');
+      for (const sel of ['.wn-diary-intro', '.wn-diary-story', '.wn-export-note']) {
+        const copy = get('#hb-how ' + sel);
+        check(copy?.offsetHeight > 0 && copy.scrollWidth <= copy.clientWidth + 1, sel + ' visible and fits');
+      }
+      check(get('.wn-export-note').textContent.includes('Premium'), 'PDF export plan disclosed');
       const tour = get('#hb-product-tour').shadowRoot;
       const tabs = [...tour.querySelectorAll('[role=tab]')];
       const shots = [];
