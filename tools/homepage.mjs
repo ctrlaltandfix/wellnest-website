@@ -28,28 +28,28 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro"><strong>One diary for multiple conditions.</strong> Record pain flares, asthma peak flow readings and seizure recovery times alongside your medications and appointments.</p>
+      <p class="wn-diary-intro"><strong>One account for multiple conditions.</strong> Use the <a href="/chronic-pain-diary">chronic pain tracker</a> alongside your CRPS notes, asthma readings and seizure diary.</p>
       <ul class="wn-feature-list">
         <li><a href="/landing/product-tour/chronic-pain.webp" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
           </svg>
-          <div><strong>Symptoms &amp; flares</strong>Note when a flare started, how it affected your day and what helped.</div>
+          <div><strong>Pain &amp; flare tracking</strong>Log where it hurts, rate pain from 0 to 10 and record how long each flare lasts. Note possible triggers and what helped.</div>
         </a></li>
         <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 6a7.07 7.07 0 0 1 10 10L16 26A7.07 7.07 0 0 1 6 16Z"/>
             <path d="M11 11l10 10M19 9q3-3 5 0"/>
           </svg>
-          <div><strong>Medications</strong>Check off each dose, review what you took and see when you need a refill.</div>
+          <div><strong>Medication &amp; treatment history</strong>Check off doses, track refills and look back at the treatments you tried during a flare.</div>
         </a></li>
         <li><a href="/landing/product-tour/appointments.webp" data-screen="appointments">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
           </svg>
-          <div><strong>Appointments</strong>Keep questions for your doctor with the date and location of your visit.</div>
+          <div><strong>Appointment preparation</strong>Save questions for your specialist as they come up. Review your diary before your visit so you can explain what changed.</div>
         </a></li>
         <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -62,8 +62,8 @@ const example = `
     </div>
     <div class="wn-entry" role="group" aria-label="Wrist pain example">
       <div class="wn-diary-story">
-        <h3>Show your doctor what 6/10 meant</h3>
-        <p>Tuesday’s note explains why you had to stop chopping vegetables after five minutes. See how your pain changed over the week and take a report to your next visit.</p>
+        <h3>Pain trends and daily life</h3>
+        <p>Pain eased from 7/10 on Monday to 2/10 on Sunday. Tuesday’s note shows what 6/10 meant for cooking. Look for patterns in how pain affects sleep, work and daily activities.</p>
       </div>
       <div class="wn-steps">
         <input type="radio" name="wn-example" id="wn-show-diary" aria-controls="wn-diary" checked>
@@ -108,7 +108,7 @@ const example = `
         <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
       </button>
       </div>
-      <p class="wn-export-note">With Premium, you can export your own dated pain report as a PDF.</p>
+      <p class="wn-export-note"><strong>Reports for your specialist.</strong> With Premium, export a dated PDF of your pain scores and notes to share at your appointment.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -275,7 +275,7 @@ export function homepage(text, file) {
   }
   const title = 'Your health diary ';
   const accent = 'between appointments';
-  const lead = ', check which doses you’ve taken and save questions for your doctor.';
+  const lead = ', follow pain and flares over time and prepare for your next appointment.';
   swap(', log medications and bring a clear PDF summary to your next doctor’s visit.', lead);
 
   // Move complete anchors so their existing handlers, destinations and icons

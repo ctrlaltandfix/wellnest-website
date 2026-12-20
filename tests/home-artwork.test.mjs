@@ -234,6 +234,8 @@ async function run() {
       check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
       check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
         'between appointments fits after startup');
+      check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
+      check(get('.wn-feature-list').textContent.includes('Medication & treatment history'), 'visible treatment history');
       const conditions = get('#hb-conditions');
       const links = [...conditions.querySelectorAll('a')];
       const paths = ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary'];

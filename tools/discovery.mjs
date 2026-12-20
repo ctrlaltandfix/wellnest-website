@@ -9,10 +9,12 @@ const copy = [
   ['A plain-English 0–10 pain scale you can print, save as a PDF or keep on your phone, so every pain score you give your doctor – or write in your diary – means the same thing.',
    'Use the chart to describe your pain from 1 to 10, or choose 0 for no pain. Print it or save the PDF on your phone.'],
   ['Chronic Pain Tracker & Diary: Free Report Preview | WellNest', 'Chronic Pain Tracker & Free Pain Diary PDF | WellNest'],
-  ['FREE CHRONIC PAIN DIARY', 'WELLNEST / FREE PREVIEW'],
+  ['Try the WellNest chronic pain tracker free: write one pain diary entry (or asthma or seizure notes) and download a PDF for your doctor. No signup or card.',
+   'Track chronic pain, flares, triggers and treatments over time. See how pain affects daily life and try a free one-day PDF report for your specialist.'],
+  ['FREE CHRONIC PAIN DIARY', 'WELLNEST / PAIN DIARY'],
   ['See how WellNest, a chronic pain tracker and health diary, turns the details you choose to record into a helpful appointment summary. Try one entry, then download your own PDF — free, with no account needed.',
-   'Log one day of pain and download a free PDF for your next appointment. Create an account to keep a diary over time.'],
-  ['No signup. No payment. Your entries stay in this browser tab.', 'No account needed for the preview. Your entry stays in this tab.'],
+   'Track pain and flares over time. Keep your medication and treatment history, CRPS notes, asthma readings and seizure diary together in one WellNest account.'],
+  ['No signup. No payment. Your entries stay in this browser tab.', 'Try one day and download a free PDF without signing up. Your entry stays in this tab.'],
   ['Sign up for 30 days for 30 days', 'Start free for 30 days'],
 ];
 const diary = '/seven-day-pain-diary.pdf';
@@ -20,6 +22,35 @@ const printLabel = 'Print a 7-day pain diary (PDF)';
 const demoLabel = 'Try a digital entry free →';
 const bridge = 'Track your scores over time';
 const style = '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
+
+// Keep the product overview outside the preview so #wd-workspace still
+// takes visitors straight to the form. The HTML is fixed, with no user data.
+const overview = `
+  <h2 id="wn-pain-heading">What changed since your last appointment?</h2>
+  <div class="wn-pain-grid">
+    <article>
+      <h3>Track pain and flares</h3>
+      <p>Record where it hurts, how severe it feels from 0 to 10 and how long a flare lasts. Note possible triggers, medication doses and what brought relief.</p>
+    </article>
+    <article>
+      <h3>See patterns over time</h3>
+      <p>Compare pain scores across weeks. Look back at how long you could walk, whether you slept through the night or when you had to leave work early.</p>
+    </article>
+    <article>
+      <h3>Prepare for your specialist</h3>
+      <p>Review your treatment history and save questions for your visit. With Premium, export a dated PDF pain report to show how flares affect your quality of life.</p>
+      <a href="/wellnest-sample-pain-report.pdf">View a sample pain report (PDF)</a>
+    </article>
+  </div>`;
+
+function addPainOverview(text, app, file) {
+  const marker = app ? '(0,R.jsxs)(`main`,{className:`wd-main`,id:`wd-workspace`' : '<main class="wd-main" id="wd-workspace">';
+  if (text.split(marker).length !== 2) throw Error('Check pain diary workspace in ' + file);
+  const section = app
+    ? '(0,R.jsx)(`section`,{className:`wn-pain-overview hb-container`,"aria-labelledby":`wn-pain-heading`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(overview) + '}}),'
+    : '<section class="wn-pain-overview hb-container" aria-labelledby="wn-pain-heading">' + overview + '</section>';
+  return text.replace(marker, () => section + marker);
+}
 
 export function discovery(text, file) {
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
@@ -52,6 +83,10 @@ export function discovery(text, file) {
   }
   const encode = s => app ? s : s.replaceAll('&', '&amp;');
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
+  if (app || file.startsWith('chronic-pain-diary')) {
+    text = addPainOverview(text, app, file);
+    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=pain-history"');
+  }
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
   if (!app) {
     return text

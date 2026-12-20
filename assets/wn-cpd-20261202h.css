@@ -54,3 +54,37 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-worksp
   html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-hero::after { margin-top: 36px; }
   html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .wd-workspace-intro { padding-top: 36px !important; }
 }
+
+/* The ongoing diary and the single-entry preview are separate. */
+.wd-demo .wn-pain-overview {
+  margin: 0 auto;
+  padding-block: clamp(26px, 3vw, 44px) 0;
+  color: #103c30;
+}
+.wd-demo .wn-pain-overview h2 {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.wn-pain-overview .wn-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.wn-pain-grid article {
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid #ccdfd5;
+  border-radius: 22px;
+  background: linear-gradient(145deg, var(--wash, #ebf9da), #fffefa 75%);
+}
+.wn-pain-grid article:nth-child(2) { --wash: #dcf4ee; }
+.wn-pain-grid article:nth-child(3) { --wash: #ffedd9; }
+.wn-pain-grid h3 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; }
+.wn-pain-grid p { margin: 10px 0 0; font-size: 16px; color: #335448; line-height: 1.55; }
+.wn-pain-grid a { display: inline-block; margin-top: 14px; color: #155942; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  .wn-pain-overview .wn-pain-grid { grid-template-columns: 1fr; }
+}

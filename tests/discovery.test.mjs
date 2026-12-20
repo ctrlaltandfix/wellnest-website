@@ -105,6 +105,11 @@ test('weekly printable, report preview and signup survive hydration', () => {
     }
     assert.ok(demo.includes('href="/pricing">Start a free account'));
     assert.ok(demo.includes('Chronic pain tracker<br/>') && app.includes('`Chronic pain tracker`'));
+    for (const label of ['Track pain and flares', 'See patterns over time', 'Prepare for your specialist', 'one WellNest account', 'With Premium, export a dated PDF pain report']) {
+      assert.ok(demo.includes(label) && app.includes(label), label);
+    }
+    assert.ok(demo.indexOf('wn-pain-heading') < demo.indexOf('id="wd-workspace"'));
+    assert.ok(demo.includes('href="#wd-workspace"') && demo.includes('href="/wellnest-sample-pain-report.pdf"'));
     assert.ok(!demo.includes('wn-cpd-20261206a.js'));
   }
 });
