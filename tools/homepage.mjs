@@ -22,6 +22,8 @@ const privacyLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Privacy a
 const emberLabel = previewLabel('/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.');
 const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.');
 
+const conditionArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
+
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
@@ -110,22 +112,42 @@ const example = `
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
-    <strong>Track by condition</strong>
+    <h2>Track by <em>condition</em></h2>
     <a href="/chronic-pain-diary">
       <span>Chronic pain</span>
-      <span>Rate pain from 0 to 10 and mark where it hurts. Note what helped during a flare and which daily tasks you had to stop.</span>
+      <ul>
+        <li>Pain score and location</li>
+        <li>Flare triggers and relief</li>
+        <li>Impact on daily tasks</li>
+      </ul>
+      ${conditionArrow}
     </a>
     <a href="/crps-tracker">
       <span>CRPS</span>
-      <span>Record which limb is affected. Describe changes in swelling, skin colour, temperature and sensitivity to touch in your own words.</span>
+      <ul>
+        <li>Affected limb and swelling</li>
+        <li>Skin colour and temperature</li>
+        <li>Sensitivity to touch</li>
+      </ul>
+      ${conditionArrow}
     </a>
     <a href="/asthma-tracker">
       <span>Asthma</span>
-      <span>Log peak flow readings alongside symptoms, possible triggers and inhaler use. Keep your written asthma action plan handy.</span>
+      <ul>
+        <li>Peak flow and symptoms</li>
+        <li>Triggers and inhaler use</li>
+        <li>Your asthma action plan</li>
+      </ul>
+      ${conditionArrow}
     </a>
     <a href="/seizure-diary">
       <span>Epilepsy</span>
-      <span>Record warning signs, seizure type and duration. Add what a witness saw and how long it took you to recover.</span>
+      <ul>
+        <li>Warning signs and auras</li>
+        <li>Seizure type and duration</li>
+        <li>Witness notes and recovery</li>
+      </ul>
+      ${conditionArrow}
     </a>
   </nav>`;
 
@@ -227,7 +249,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-cards');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-guide');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
