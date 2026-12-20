@@ -29,8 +29,13 @@ export async function submitIndexNow(urls) {
     body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: list }),
     signal: AbortSignal.timeout(15_000),
   });
+  if (res.status === 429) {
+    const header = res.headers.get('retry-after')?.trim();
+    const retryAt = /^\d+$/.test(header) ? Date.now() + Number(header) * 1000 : Date.parse(header);
+    return { submitted: 0, status: 429, ok: false, retryAt: Number.isFinite(retryAt) ? retryAt : 0 };
+  }
   // 200 = received, 202 = received (key check pending); anything else is a problem.
-  return { submitted: list.length, status: res.status, ok: res.status === 200 || res.status === 202, detail: res.ok ? undefined : (await res.text()).slice(0, 300) };
+  return { submitted: [200, 202].includes(res.status) ? list.length : 0, status: res.status, ok: res.status === 200 || res.status === 202, detail: res.ok ? undefined : (await res.text()).slice(0, 300) };
 }
 
 export async function sitemapUrls(env, origin) {
@@ -65,15 +70,28 @@ export async function scheduledIndexNow(env) {
   const row = await env.DB.prepare("SELECT value FROM config WHERE key = 'indexnow_sent'").first();
   let sent = {};
   try { sent = JSON.parse(row?.value || "{}"); } catch {}
-  const changed = entries.filter(e => sent[e.url] !== e.lastmod);
+  // Keep retry state with the receipts so a single write commits the batch.
+  const now = Date.now();
+  if (sent.retryAt > now) return { submitted: 0, status: null, retryAt: sent.retryAt };
+  const changed = entries.filter(e => e.url.startsWith(SITE + '/') && sent[e.url] !== e.lastmod)
+    .sort((a, b) => b.lastmod.localeCompare(a.lastmod)).slice(0, 5);
   if (!changed.length) return { submitted: 0, status: null };
   const result = await submitIndexNow(changed.map(e => e.url));
   if (result.ok) {
-    const next = {};
-    for (const e of entries) next[e.url] = changed.includes(e) ? e.lastmod : sent[e.url];
-    await env.DB.prepare("INSERT INTO config (key, value) VALUES ('indexnow_sent', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
-      .bind(JSON.stringify(next)).run();
-  } else console.error("IndexNow", result.status, result.detail);
+    delete sent.retryAt;
+    delete sent.failures;
+    for (const e of changed) sent[e.url] = e.lastmod;
+    console.info("IndexNow accepted", result.status, result.submitted);
+  } else if (result.status === 429) {
+    sent.failures = Math.min(3, (sent.failures || 0) + 1);
+    sent.retryAt = Math.max(result.retryAt, now + Math.min(7, 2 ** sent.failures) * 86400000);
+    console.warn("IndexNow throttled until", new Date(sent.retryAt).toISOString());
+  } else {
+    console.error("IndexNow", result.status, result.detail);
+    return result;
+  }
+  await env.DB.prepare("INSERT INTO config (key, value) VALUES ('indexnow_sent', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    .bind(JSON.stringify(sent)).run();
   return result;
 }
 
@@ -84,4 +102,9 @@ export function publicHttpsRedirect(method, url) {
   const target = new URL(url);
   target.protocol = 'https:';
   return Response.redirect(target, 301);
+}
+
+export async function runIndexNowCron(event, env, ctx) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL)').run();
+  ctx.waitUntil(scheduledIndexNow(env));
 }

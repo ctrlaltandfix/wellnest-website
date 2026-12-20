@@ -162,3 +162,50 @@ test('daily IndexNow job sends only new or changed pages, and remembers them', a
     assert.equal(sentBodies.length, 2);
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('deployed cron backs off on 429, retries newest first and keeps unsent pages pending', async () => {
+  const { runIndexNowCron } = await import('../cloudflare/seo.js');
+  assert.match(readFileSync('cloudflare/entry.js', 'utf8'), /scheduled: runIndexNowCron/);
+  const xml = Array.from({length: 7}, (_, i) => '<url><loc>https://wellnest.services/p' + i + '</loc><lastmod>2026-12-0' + (i+1) + '</lastmod></url>').join('');
+  let value, job;
+  const DB = {prepare: () => ({
+    run: async () => {}, first: async () => ({value}),
+    bind: v => ({run: async () => {value = v;}})
+  })};
+  const run = async () => {
+    await runIndexNowCron({}, {DB, ASSETS:{fetch: async () => new Response(xml)}}, {waitUntil(p){ job = p; }});
+    return job;
+  };
+  const calls = [], original = globalThis.fetch;
+  globalThis.fetch = async (_, init) => {
+    calls.push(JSON.parse(init.body).urlList);
+    return new Response('', {status: calls.length === 1 ? 429 : 202, headers:{'Retry-After':'259200'}});
+  };
+  try {
+    const start = Date.now();
+    assert.equal((await run()).submitted, 0);
+    assert.ok(JSON.parse(value).retryAt >= start + 259200000);
+    await run();
+    assert.equal(calls.length, 1);
+    value = JSON.stringify({...JSON.parse(value), retryAt: 0});
+    assert.equal((await run()).submitted, 5);
+    assert.deepEqual(calls[1], calls[0]);
+    assert.equal(calls[1][0], 'https://wellnest.services/p6');
+    assert.equal((await run()).submitted, 2);
+    assert.equal((await run()).submitted, 0);
+    assert.equal(calls.length, 3);
+  } finally { globalThis.fetch = original; }
+});
+
+test('OpenSEO verification file and canonical sitemap dates are valid', () => {
+  const key = '5e09e4dd6e174c838e815750a4292e74';
+  assert.equal(readFileSync(key + '.txt', 'utf8').trim(), key);
+  const xml = readFileSync('sitemap.xml', 'utf8');
+  const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.equal(pages.length, xml.split('<url>').length - 1);
+  assert.equal(new Set(pages.map(m => m[1])).size, pages.length);
+  for (const [,url,date] of pages) {
+    assert.equal(new URL(url).origin, 'https://wellnest.services');
+    assert.equal(new Date(date).toISOString().slice(0,10), date);
+  }
+});
