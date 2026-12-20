@@ -26,38 +26,43 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
+      <p class="wn-diary-intro"><strong>One diary for multiple conditions.</strong> Record pain flares, asthma peak flow readings and seizure recovery times alongside your medications and appointments.</p>
       <ul class="wn-feature-list">
         <li><a href="/landing/product-tour/chronic-pain.webp" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
           </svg>
-          <div><strong>Symptoms &amp; flares</strong>Record when a flare started, how severe it was and what helped.</div>
+          <div><strong>Symptoms &amp; flares</strong>Note when a flare started, how it affected your day and what helped.</div>
         </a></li>
         <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 6a7.07 7.07 0 0 1 10 10L16 26A7.07 7.07 0 0 1 6 16Z"/>
             <path d="M11 11l10 10M19 9q3-3 5 0"/>
           </svg>
-          <div><strong>Medications</strong>Check off doses and see when you need a refill.</div>
+          <div><strong>Medications</strong>Check off each dose, review what you took and see when you need a refill.</div>
         </a></li>
         <li><a href="/landing/product-tour/appointments.webp" data-screen="appointments">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
           </svg>
-          <div><strong>Appointments</strong>Save visit dates, clinic locations and questions for your doctor.</div>
+          <div><strong>Appointments</strong>Keep questions for your doctor with the date and location of your visit.</div>
         </a></li>
         <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M6 29V4l5 2 5-2 5 2 5-2v25l-5-2-5 2-5-2Z"/>
             <path d="M11 12h10m-10 5h10m-10 5h5"/>
           </svg>
-          <div><strong>Medical expenses</strong>Track healthcare costs, receipts and claims.</div>
+          <div><strong>Medical expenses</strong>Track what you spent on care and keep receipts and claims together.</div>
         </a></li>
       </ul>
     </div>
     <div class="wn-entry" role="group" aria-label="Wrist pain example">
+      <div class="wn-diary-story">
+        <h3>Show your doctor what 6/10 meant</h3>
+        <p>Tuesday’s note explains why you had to stop chopping vegetables after five minutes. See how your pain changed over the week and take a report to your next visit.</p>
+      </div>
       <div class="wn-steps">
         <input type="radio" name="wn-example" id="wn-show-diary" aria-controls="wn-diary" checked>
         <label for="wn-show-diary">Diary</label>
@@ -101,6 +106,7 @@ const example = `
         <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
       </button>
       </div>
+      <p class="wn-export-note">With Premium, you can export your own dated pain report as a PDF.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -209,7 +215,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=ember-card');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=diary-story');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
