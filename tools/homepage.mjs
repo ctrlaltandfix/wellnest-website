@@ -116,36 +116,36 @@ const example = `
     <a href="/chronic-pain-diary">
       <span>Chronic pain</span>
       <ul>
-        <li>Pain score and location</li>
-        <li>Flare triggers and relief</li>
-        <li>Impact on daily tasks</li>
+        <li>Mark where it hurts and rate the pain from 0 to 10.</li>
+        <li>Note what came before a flare and what eased it.</li>
+        <li>Record how pain affected sleep, work or cooking.</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/crps-tracker">
       <span>CRPS</span>
       <ul>
-        <li>Affected limb and swelling</li>
-        <li>Skin colour and temperature</li>
-        <li>Sensitivity to touch</li>
+        <li>Note which limb is affected and where it swells.</li>
+        <li>Describe changes in skin colour and temperature.</li>
+        <li>Note when even a sleeve brushing your skin hurts.</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/asthma-tracker">
       <span>Asthma</span>
       <ul>
-        <li>Peak flow and symptoms</li>
-        <li>Triggers and inhaler use</li>
-        <li>Your asthma action plan</li>
+        <li>Log peak flow alongside symptoms like wheezing.</li>
+        <li>Note possible triggers and when you used an inhaler.</li>
+        <li>Keep your written asthma action plan within reach.</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/seizure-diary">
       <span>Epilepsy</span>
       <ul>
-        <li>Warning signs and auras</li>
-        <li>Seizure type and duration</li>
-        <li>Witness notes and recovery</li>
+        <li>Note any warning signs or auras before a seizure.</li>
+        <li>Record the seizure type and how long it lasted.</li>
+        <li>Add what a witness saw and how long recovery took.</li>
       </ul>
       ${conditionArrow}
     </a>
