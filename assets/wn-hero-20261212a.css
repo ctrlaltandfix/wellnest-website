@@ -481,7 +481,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+  gap: clamp(24px, 2.5vw, 48px);
 }
 #root #homebeta .wn-spread > * { min-width: 0; }
 #root #homebeta .wn-explanation h2 {
@@ -497,7 +497,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 /* A single scan down the feature list, with a working example alongside. */
 #root #homebeta #hb-how.wn-spread {
-  padding-block: clamp(34px,4.5vw,64px);
+  padding-block: clamp(28px,2.4vw,40px);
   scroll-margin-top: 80px;
 }
 #root #homebeta .wn-brief #hb-conditions { scroll-margin-top: 90px; }
@@ -602,6 +602,40 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   }
   #homebeta .wn-feature-list li { display: grid; }
 }
+/* Let each preview shortcut use half a column on wide displays. */
+@media (min-width: 1440px) {
+  #homebeta .wn-feature-list {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-auto-rows: 1fr;
+    gap: 14px;
+    margin-top: 20px;
+    border: 0;
+  }
+  #homebeta .wn-feature-list li + li { border: 0; }
+  #homebeta .wn-feature-list li { --tint: #e4f6e9; --ink: #16694e; }
+  #homebeta .wn-feature-list li:nth-child(2) { --tint: #f0eafd; --ink: #6b469e; }
+  #homebeta .wn-feature-list li:nth-child(3) { --tint: #e5f3ff; --ink: #2c618e; }
+  #homebeta .wn-feature-list li:nth-child(4) { --tint: #fff0de; --ink: #965123; }
+  #root #homebeta #hb-how .wn-feature-list a {
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: 14px;
+    padding: clamp(18px,1.25vw,24px);
+    background: linear-gradient(135deg, var(--tint), white 90%);
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, white);
+    border-radius: 22px;
+  }
+  #homebeta .wn-feature-list a div { grid-area: 2/1/3/-1; }
+  #homebeta .wn-feature-list a svg {
+    background: #ffffffda;
+    box-shadow: 0 3px 10px #1538270a;
+  }
+  #homebeta .wn-feature-list a::after {
+    grid-area: 1/2;
+    border-color: var(--ink);
+  }
+  #root #homebeta #hb-how .wn-feature-list a:is(:hover,:focus-visible) { border-color: var(--ink); }
+}
 #root #homebeta .wn-brief :is(a,summary,button):focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
 #root #homebeta .wn-entry .wn-rotation {
   flex: none;
@@ -698,7 +732,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-scenes figcaption {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 26%;
+  grid-template-columns: minmax(0,1fr) min(26%, 132px);
   grid-template-rows: 1fr 1.4fr;
   gap: 4px;
   font-size: clamp(14px, 3.5cqi, 16px);
@@ -721,7 +755,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-reading {
   display: grid;
-  grid-template-columns: 30% 1fr;
+  grid-template-columns: min(30%, 144px) 1fr;
   gap: 5%;
   align-items: center;
   align-self: center;
@@ -759,7 +793,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-week li::after {
   content: "";
-  width: 56%;
+  width: min(56%, 48px);
   height: calc(var(--score) * clamp(10px, 2.45cqi, 13px));
   background: linear-gradient(#956bda, #6743a4);
   border-radius: 6px 6px 2px 2px;
@@ -775,6 +809,24 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-summary dt { color: #715135; font-weight: 500; }
 #homebeta .wn-summary dd { margin: 0; text-wrap: pretty; }
+@container (min-width: 560px) {
+  #homebeta .wn-summary {
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 6px 20px;
+    padding: 18px;
+    background: #ffffffad;
+    border-radius: 14px;
+  }
+  #homebeta .wn-summary dt { grid-row: 1; font-size: 16px; }
+  #homebeta .wn-summary dd { grid-row: 2; }
+  #root #homebeta #wn-report { align-content: space-evenly; }
+  #root #homebeta .wn-entry blockquote {
+    padding: 18px 22px;
+    background: #ffffffad;
+    border-left: 4px solid #56ad86;
+    border-radius: 4px 14px 14px 4px;
+  }
+}
 #root #homebeta #hb-how .wn-entry .wn-sample {
   display: flex;
   gap: 10px;
@@ -999,8 +1051,8 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 16px;
-  margin-top: clamp(36px,4vw,56px);
-  padding: clamp(30px,3.2vw,46px) 0;
+  margin-top: clamp(24px,2vw,34px);
+  padding: clamp(22px,2vw,32px) 0;
   border-top: 1px solid #d7e4da;
   background: transparent;
 }
@@ -1202,6 +1254,23 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
 #root #homebeta #wn-pricing .wn-price-welcome::after { right: 0; max-width: 30%; }
+/* Put the artwork beside the details once both fit without wrapping. */
+@media (min-width: 1740px) {
+  #root #homebeta .wn-brief #hb-conditions a {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  #root #homebeta .wn-brief #hb-conditions a span { grid-area: 1/1; }
+  #root #homebeta .wn-brief #hb-conditions ul { grid-area: 2/1; }
+  #root #homebeta .wn-brief #hb-conditions a::before {
+    grid-area: 2/2;
+    width: clamp(100px,7vw,146px);
+    margin: 0;
+  }
+  #root #homebeta .wn-brief #hb-conditions a svg { justify-self: end; }
+}
 @media (max-width: 1220px) {
   #root #homebeta .wn-brief #hb-conditions { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #root #homebeta .wn-brief #hb-conditions a {

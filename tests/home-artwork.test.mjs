@@ -242,6 +242,12 @@ async function run() {
         'between appointments fits after startup');
       check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
       check(get('.wn-feature-list').textContent.includes('Medication & treatment history'), 'visible treatment history');
+      if (width >= 1440) {
+        const shortcuts = [...doc.querySelectorAll('.wn-feature-list a')].map(a => a.getBoundingClientRect());
+        check(shortcuts[0].top === shortcuts[1].top && shortcuts[0].left === shortcuts[2].left &&
+          shortcuts[0].right < shortcuts[1].left && shortcuts[0].bottom < shortcuts[2].top, 'two by two shortcuts');
+        check(get('.wn-score').offsetWidth <= 145 && get('.wn-entry').offsetHeight < 680, 'compact example');
+      }
       const conditions = get('#hb-conditions');
       const hero = get('.hb-hero.hb-container');
       const frameWidth = parseFloat(frame.contentWindow.getComputedStyle(hero, '::before').width);
