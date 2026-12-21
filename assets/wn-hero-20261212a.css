@@ -4,6 +4,7 @@
   --wn-ink: #113d33;
   --wn-lime: #dcfa97;
   --wn-width: min(88%, 1320px);
+  --wn-frame-width: min(100vw - clamp(3rem, 9vw, 12rem), 120rem);
 }
 /* Use the existing variable font across the landing page only. The feature
    cards and product tour expose their type settings through their hosts. */
@@ -56,7 +57,7 @@ html #homebeta #hb-main .hb-hero.hb-container::before {
   content: ""; display: block !important; position: absolute; pointer-events: none;
   grid-row: 1 / 2; grid-column: 1 / -1;
   inset: calc(-1 * var(--hero-pad)) auto calc(-1 * var(--hero-pad)) 50%;
-  width: min(100vw - clamp(3rem, 9vw, 12rem), 120rem); height: auto;
+  width: var(--wn-frame-width); height: auto;
   transform: translateX(-50%); z-index: -1; border-radius: 32px;
   box-shadow: 0 30px 60px -40px rgba(6,25,20,.55);
   background: radial-gradient(ellipse at 74% 33%, #9ee88c40, transparent 44%),
@@ -369,7 +370,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   #homebeta #hb-main .hb-fc-note { position: static; margin-top: 12px; text-align: center; }
 }
 @media (max-width: 1024px) {
-  html #homebeta #hb-main .hb-hero.hb-container::before { width: calc(100vw - 24px); border-radius: 24px; }
+  #homebeta { --wn-frame-width: calc(100vw - 24px); }
+  html #homebeta #hb-main .hb-hero.hb-container::before { border-radius: 24px; }
   html #homebeta #hb-main .hb-hero.hb-container { width: calc(100% - 80px) !important; }
   html body #homebeta #hb-features.hb-section .hb-container, html body #homebeta section.hb-product-tour > .hb-container { width: calc(100% - 24px) !important; }
   #homebeta #hb-main .hb-hero-primary-actions .hb-button { padding-inline: 18px; font-size: 15px; }
@@ -459,6 +461,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 
 /* Short homepage. Keep the diary example readable at the same scale as the hero. */
+#root #homebeta #hb-features.wn-brief { width: var(--wn-frame-width); }
 #root #homebeta .wn-brief {
   width: min(90%, 1200px);
   margin-inline: auto;
@@ -963,7 +966,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
 @media (max-width: 880px) {
   #root #homebeta .wn-spread { grid-template-columns: minmax(0,1fr); gap: 24px; }
-  #root #homebeta .wn-explanation, #root #homebeta .wn-entry { width: 100%; max-width: 620px; justify-self: center; }
 }
 @media (max-width: 760px) {
   #root #homebeta #wn-pricing .wn-price-grid { row-gap: 14px; }
