@@ -2,7 +2,7 @@
 // inside both plan cards), trims the intro to one sentence and drops the FAQ
 // that repeats the plan difference. Styles live in wn-pricing-*.css.
 (() => {
-  const INTRO = 'Every Premium feature is in both plans. Your first 30 days are free, and no card is needed.';
+  const INTRO = 'Every Premium feature is in both plans. Your first 30 days are free, and no card is needed at sign-up.';
   const DUP_FAQ = /difference between Monthly and Yearly/i;
   document.documentElement.setAttribute('data-wn-pricing', '');
 
