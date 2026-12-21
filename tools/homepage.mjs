@@ -252,7 +252,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-frame');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=resource-spacing');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;

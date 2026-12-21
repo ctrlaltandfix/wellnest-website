@@ -97,6 +97,10 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(sameStyle(get('#hb-conditions h2'), get('.wn-diary-story h3'), type), 'condition heading');
           check(sameStyle(get('#hb-conditions p'), get('.wn-diary-story p'), type), 'condition subtitle');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
+          const resources = get('#wn-resources');
+          const gapAbove = resources.getBoundingClientRect().top - get('#hb-conditions').getBoundingClientRect().bottom;
+          const gapBelow = parseFloat(frame.contentWindow.getComputedStyle(resources).marginBottom);
+          check(gapBelow > 0 && Math.abs(gapAbove - gapBelow) < 1, 'balanced resource spacing');
           check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
           check(width > 700 ? explanation.getBoundingClientRect().right <= entry.getBoundingClientRect().left
             : explanation.getBoundingClientRect().bottom <= entry.getBoundingClientRect().top, 'example position');
