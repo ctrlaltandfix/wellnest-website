@@ -218,17 +218,18 @@ async function run() {
         'last two ribbon badges stay side by side');
       if (width > 540) check(first.top === last.top, 'all ribbon badges share one row');
       const priceBounds = pricing.getBoundingClientRect();
+      const panelBounds = get('.wn-plan-panel').getBoundingClientRect();
       const ribbonBounds = get('.wn-ribbon-card').getBoundingClientRect();
-      check(Math.abs(ribbonBounds.left - priceBounds.left) < 1 &&
-        Math.abs(ribbonBounds.right - priceBounds.right) < 1, 'ribbon matches pricing edges');
+      check(Math.abs(ribbonBounds.left - panelBounds.left) < 1 &&
+        Math.abs(ribbonBounds.right - panelBounds.right) < 1, 'ribbon matches pricing edges');
       if (width >= 1024) check(Math.abs(ribbonBounds.height - priceBounds.height) < 1, 'ribbon matches pricing height');
       for (const summary of doc.querySelectorAll('summary.wn-preview')) {
         const rect = summary.getBoundingClientRect();
-        check(Math.abs(priceBounds.left - rect.left) < 1 && Math.abs(priceBounds.right - rect.right) < 1,
+        check(Math.abs(panelBounds.left - rect.left) < 1 && Math.abs(panelBounds.right - rect.right) < 1,
           'open preview aligns with pricing');
       }
       const tourBounds = get('.wn-tour-fold').getBoundingClientRect();
-      check(Math.abs(priceBounds.left - tourBounds.left) < 1 && Math.abs(priceBounds.right - tourBounds.right) < 1,
+      check(Math.abs(panelBounds.left - tourBounds.left) < 1 && Math.abs(panelBounds.right - tourBounds.right) < 1,
         'pricing aligns with app tour');
       const prices = [...pricing.querySelectorAll('.wn-rates dd')];
       check(prices.map(el => el.textContent).join(' ') === 'A$4.99 A$44.99', 'both rates visible');
