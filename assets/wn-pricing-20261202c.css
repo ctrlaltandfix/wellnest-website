@@ -1,6 +1,6 @@
 /* Pricing page: fewer layers before the plans, compact plan cards, one shared
    feature list. Paired with wn-pricing-*.js. */
-html[data-wn-pricing] .wp-pricing :is(.pricing-intro .hb-kicker, .pricing-signin, .wn-trial-steps, .wp-trial-note, .wp-bottom-cta .hb-kicker) { display: none !important; }
+html[data-wn-pricing] .wp-pricing :is(.pricing-signin, .wn-trial-steps, .wp-trial-note, .wp-bottom-cta .hb-kicker) { display: none !important; }
 html[data-wn-pricing] .wp-pricing .plan-card :is(.plan-details, .plan-kicker) { display: none !important; }
 
 html[data-wn-pricing] .wp-pricing .pricing-intro .wn-pricing-lede { max-width: 34rem; margin: 18px auto 0; font-size: 1.06rem; line-height: 1.6; color: #4b6157; text-align: center; }
@@ -38,10 +38,148 @@ html[data-wn-pricing] .wp-pricing .plan-card :is(a, button):focus-visible { outl
   html[data-wn-pricing] .wn-plan-comparison :is(th, td) { padding: 10px 8px; }
 }
 
-/* Less space between the header and "One caring space." */
-html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 40px; }
-@media (max-width: 760px) { html[data-wn-pricing] .wp-pricing .pricing-section { padding-top: 28px; } }
+/* Keep the site’s free account link and plan controls in their original DOM order. */
+.wp-pricing #wp-main {
+  --plans-width: min(94%, 1240px);
+  --plans-gap: clamp(16px, 2vw, 28px);
+  background: #f8f9f4;
+}
+#wp-main :is(.pricing-section, .wn-plan-comparison, .faq-section, .wp-bottom-cta) {
+  width: var(--plans-width);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+#wp-main .pricing-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plans-gap);
+  padding-block: var(--plans-gap);
+  isolation: isolate;
+}
+#wp-main .pricing-section > * { grid-column: 1 / -1; min-width: 0; }
+#wp-main .pricing-section::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / -1;
+  z-index: -1;
+  border-radius: 32px;
+  background: linear-gradient(105deg, #042b24eb, #0c382e66),
+    url("../landing/eucalypt-ranges.webp") center 62% / cover no-repeat, #0c3028;
+}
+#wp-main .pricing-intro {
+  grid-row: 1;
+  align-self: center;
+  margin: clamp(30px, 4vw, 60px);
+  text-align: left;
+}
+#wp-main .pricing-section:has(.wn-free-plan) .pricing-intro { grid-column: 1; margin-right: 0; }
+#wp-main .pricing-intro .hb-kicker {
+  background: none;
+  border: none;
+  padding: 0;
+  color: white;
+  letter-spacing: .14em;
+}
+#wp-main .hb-kicker-line { width: 8px; height: 8px; border-radius: 50%; background: #e1fc99; }
+#wp-main .pricing-intro h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.95rem);
+  letter-spacing: -.055em;
+  color: white;
+  margin: 16px 0;
+}
+#wp-main :is(.pricing-intro h1, .faq-heading, .wp-bottom-panel h2) em {
+  font: inherit;
+  letter-spacing: inherit;
+  color: #e1fc99;
+}
+#wp-main .pricing-intro .wn-pricing-lede {
+  margin: 0;
+  color: #edf7f1;
+  text-align: inherit;
+  text-wrap: pretty;
+}
+#wp-main .wn-free-plan {
+  grid-area: 1 / 2;
+  align-self: center;
+  justify-self: end;
+  margin: clamp(28px, 3.5vw, 52px);
+  max-width: 455px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(22px, 2.5vw, 34px);
+  gap: 20px;
+  background: linear-gradient(145deg, #f0fbdc, #fffefb 54%, #e2f5ed);
+  box-shadow: 0 0 0 5px #ffffff24, 0 18px 42px #031f1933;
+}
+#wp-main .wn-free-plan h2, #wp-main .wn-plan-includes h2, #wp-main .wn-plan-comparison h2 {
+  font: 800 clamp(1.5rem, 2.1vw, 1.9rem)/1.13 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -.04em;
+  color: #10392f;
+}
+#wp-main .wn-free-plan-cta, #wp-main .plan-cta {
+  justify-content: center;
+  text-align: center;
+  font-size: .96rem;
+  min-height: 50px;
+}
+#wp-main .pricing-grid, #wp-main .wn-plan-includes {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+#wp-main .pricing-grid { gap: var(--plans-gap); }
+#wp-main .plan-card {
+  padding: clamp(22px, 2.5vw, 36px);
+  background: linear-gradient(140deg, #e3f5ee, #fffefa 70%);
+  border-radius: 26px;
+}
+#wp-main .plan-card.featured {
+  background: radial-gradient(ellipse at top left, #29775a, transparent 70%), #0d342b;
+}
+#wp-main .featured-badge { margin-bottom: 14px; }
+#wp-main .plan-card-top { flex-direction: column; gap: 16px; }
+#wp-main .price-trial-note { margin-top: 14px; }
+#wp-main .plan-card .plan-action { padding-top: 20px; }
+#wp-main .plan-fine-print { max-width: none; font-size: .875rem; }
+#wp-main .featured .plan-fine-print { color: #d8e9e1; }
+#wp-main .featured .plan-cta:focus-visible { outline-color: white; }
+#wp-main .wn-plan-includes { background: linear-gradient(120deg, #f0f9dd, #fffefa 70%); }
+#wp-main .pricing-note { margin: 0 auto; }
+#wp-main .wn-plan-comparison { margin-block: 0; background: white; padding: clamp(16px, 3vw, 36px); }
+#wp-main .wn-plan-comparison :is(th, td) { min-width: 0; }
+#wp-main .wn-plan-comparison thead { background: #edf6ef; }
+#wp-main .faq-section { padding-block: clamp(32px, 4vw, 60px); }
+#wp-main .faq-section .hb-kicker { display: none; }
+#wp-main .faq-heading, #wp-main .wp-bottom-panel h2 {
+  margin-top: 0;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  letter-spacing: -.05em;
+}
+#wp-main .faq-heading em { color: #207354; }
+#wp-main .wp-bottom-cta { padding-bottom: 36px; }
+#wp-main .wp-bottom-panel { min-height: 0; padding: clamp(24px, 4vw, 54px); }
 
-/* Questions: no "Good to know" label, and less space above the heading. */
-html[data-wn-pricing] .wp-pricing .faq-section .hb-kicker { display: none !important; }
-html[data-wn-pricing] .wp-pricing .faq-section { padding-top: 24px; }
+@media (min-width: 801px) {
+  #wp-main .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #wp-main .plan-card:not(.featured) .plan-card-top { margin-top: 46px; }
+}
+@media (max-width: 800px) {
+  #wp-main .pricing-section { grid-template-columns: minmax(0, 1fr); }
+  #wp-main .pricing-section::before {
+    background-image: linear-gradient(#062b24db, #0b342a88), url("../landing/eucalypt-ranges-mobile.webp");
+    border-radius: 24px;
+  }
+  #wp-main .pricing-section:has(.wn-free-plan)::before { grid-row: 1 / 3; }
+  #wp-main .pricing-section .pricing-intro,
+  #wp-main .pricing-section:has(.wn-free-plan) .pricing-intro {
+    margin: 26px 18px 6px;
+    text-align: center;
+    justify-self: center;
+  }
+  #wp-main .pricing-intro h1 { font-size: clamp(1.8rem, 8vw, 3rem); margin: 10px 0; }
+  #wp-main .pricing-intro .wn-pricing-lede { font-size: .97rem; }
+  #wp-main .wn-free-plan { grid-area: 2 / 1; margin: 0 16px 18px; justify-self: center; padding: 20px; gap: 14px; }
+  #wp-main .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  #wp-main .wn-plan-comparison table { table-layout: fixed; overflow-wrap: anywhere; }
+  #wp-main .wn-plan-comparison :is(th, td) { font-size: .87rem; padding: 10px 5px; }
+}
