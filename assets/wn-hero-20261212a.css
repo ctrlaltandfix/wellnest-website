@@ -1048,7 +1048,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
   #root #homebeta .wn-brief #hb-conditions p { font-size: 15px; }
   #root #homebeta :is(.wn-explanation, .wn-entry),
-  #root #homebeta #hb-conditions { border-radius: 22px; }
+  #root #homebeta .wn-brief #hb-conditions { border-radius: 22px; }
 }
 
 /* Use the same illustration sheets as the full-length homepage. */
