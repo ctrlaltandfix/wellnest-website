@@ -528,6 +528,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   border-top: 1px solid #e0eae2;
   margin-top: 8px;
   font-size: 15px;
+  text-wrap: balance;
 }
 #homebeta .wn-feature-list {
   list-style: none;
@@ -789,6 +790,10 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   background: url("./wn-visit-diary.svg") center / contain no-repeat;
 }
 #homebeta .wn-sample svg { flex: none; margin-left: auto; }
+@container (max-width: 290px) {
+  #root #homebeta .wn-diary-story h3 { font-size: 20px; }
+  #homebeta .wn-sample svg { display: none; }
+}
 #root #homebeta #hb-how .wn-entry .wn-sample:hover { text-decoration: underline; }
 /* Keep the portrait, heart and quotation in the first paint as well as the app. */
 #homebeta #wn-founder {
