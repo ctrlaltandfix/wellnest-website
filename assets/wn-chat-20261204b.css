@@ -1,9 +1,19 @@
-/* "Ask us a question" chat bubble (wn-chat JS). Lime pill like the For GPs card button. */
+/* "Ask us a question" chat bubble (wn-chat JS). Forest green with a lime accent. */
 .wn-chat { position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: var(--wn-chat-bottom, clamp(14px, 2.4vw, 28px)); z-index: 2147483000; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; transition: bottom .25s ease; }
-.wn-chat-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; background: #d8fa8d; color: #13261c; font: inherit; font-size: 1rem; font-weight: 700; width: 58px; height: 58px; padding: 0; border-radius: 50%; box-shadow: 0 10px 28px -10px #0b2a1fcc, 0 2px 6px #0b2a1f33; transition: transform .18s ease, box-shadow .18s ease; }
-.wn-chat-toggle:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px #0b2a1fcc, 0 3px 8px #0b2a1f33; }
+.wn-chat-toggle {
+  display: inline-grid; place-items: center; vertical-align: middle;
+  width: 58px; height: 58px; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 2px solid #f5ffe6;
+  color: #fffef8;
+  background: radial-gradient(circle at 28% 12%, #298263, #10503f 56%, #082f28);
+  box-shadow: 0 5px 16px #092f282b, 0 2px 4px #092f281a;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wn-chat-toggle:hover { transform: translateY(-2px); box-shadow: 0 7px 20px #092f2840; }
+}
 .wn-chat-toggle:focus-visible, .wn-chat button:focus-visible, .wn-chat input:focus-visible, .wn-chat textarea:focus-visible { outline: 3px solid #1f5c4a; outline-offset: 3px; }
-.wn-chat-toggle svg { flex: none; }
+
 .wn-chat-panel { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(380px, calc(100vw - 28px)); max-height: min(620px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fbfdf8; color: #153d32; border: 1px solid #bacdc1; border-radius: 22px; box-shadow: 0 24px 60px -18px #0b2a1fb3; overflow: hidden; }
 .wn-chat-panel[hidden] { display: none; }
 .wn-chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 14px; background: linear-gradient(125deg, #234c3f, #18392f); color: #f2f6e9; }
@@ -27,4 +37,4 @@
 @media (prefers-reduced-motion: reduce) { .wn-chat, .wn-chat-toggle { transition: none; } }
 @media print { .wn-chat { display: none; } }
 
-.wn-chat-toggle svg { width: 26px; height: 26px; }
+.wn-chat-toggle svg { width: 66%; height: 66%; }

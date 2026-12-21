@@ -4,7 +4,11 @@
 (() => {
   const APP = /^\/(?:[\w-]+\/)?(?:dashboard|login|start|startfree|signin|signup|register|admin|account|settings|onboarding|medications|appointments|care-circle|journal|reports?|chronic-pain|asthma|epilepsy|exercises|practiceportal|scribblesphere|colourquest|cosmocritters|emergency-plan-shared)(?:\/|$)/i;
   if (APP.test(location.pathname) || document.querySelector('.wn-chat')) return;
-  const ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>';
+  const ICON = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <path fill="currentColor" d="M17 6C8.6 6 2.5 11.1 2.5 18.3c0 3.6 1.6 6.6 4.5 8.9l-1.3 4.2c-.3 1 .5 1.6 1.4 1.2l6.2-2.7c1.2.3 2.4.4 3.7.4 8.3 0 14.4-5 14.4-12C31.4 11.1 25.3 6 17 6Z"/>
+    <g fill="#10503f"><circle cx="10.8" cy="18.3" r="1.8"/><circle cx="17" cy="18.3" r="1.8"/><circle cx="23.2" cy="18.3" r="1.8"/></g>
+    <path fill="#dfff92" stroke="#135640" stroke-width="1.5" stroke-linejoin="round" d="M28 1Q29 7 35 8Q29 9 28 15Q27 9 21 8Q27 7 28 1Z"/>
+  </svg>`;
   const root = document.createElement('div');
   root.className = 'wn-chat';
   root.innerHTML = `
