@@ -478,8 +478,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(28px, 6vw, 96px);
-  padding-block: clamp(32px, 5vw, 74px);
+  gap: clamp(28px, 5vw, 72px);
 }
 #root #homebeta .wn-spread > * { min-width: 0; }
 #root #homebeta .wn-explanation h2 {
@@ -488,7 +487,11 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   letter-spacing: -.04em;
   text-wrap: balance;
 }
-#root #homebeta .wn-explanation h2 em { color: #197051; font: inherit !important; }
+#root #homebeta #hb-how .wn-explanation h2 em,
+#root #homebeta .wn-brief #hb-conditions h2 em {
+  color: #197051 !important;
+  font: inherit !important;
+}
 /* A single scan down the feature list, with a working example alongside. */
 #root #homebeta #hb-how.wn-spread {
   padding-block: clamp(34px,4.5vw,64px);
@@ -498,38 +501,50 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p, .wn-export-note) {
   margin: 12px 0 0;
   color: #39594d;
-  font: 450 clamp(16px,1.25vw,18px)/1.5 var(--wn-body);
+  font: 450 clamp(17px,1.35vw,19px)/1.5 var(--wn-body);
   text-wrap: pretty;
 }
-#root #homebeta .wn-diary-intro strong { color: #197051; font-weight: 750; }
-#root #homebeta .wn-diary-story { padding: 4px 4px 20px; }
+#root #homebeta .wn-diary-intro strong { color: var(--wn-ink); font-weight: 700; }
+#root #homebeta .wn-diary-story {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 18px;
+}
 #root #homebeta .wn-diary-story h3 {
   margin: 0;
   color: #103c30;
-  font: 750 clamp(22px,5cqw,28px)/1.15 var(--wn-body);
+  font: 750 clamp(22px,5.6cqi,28px)/1.15 var(--wn-body);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-#root #homebeta #hb-how .wn-entry .wn-export-note {
-  padding: 10px 4px 0;
-  border-top: 1px solid #d7e4da;
+#root #homebeta #hb-how .wn-diary-story p {
+  margin-top: 5px;
+  font-size: 16px;
+}
+#root #homebeta #hb-how .wn-export-note {
+  padding: 12px 2px 0;
+  border-top: 1px solid #e0eae2;
+  margin-top: 8px;
   font-size: 15px;
 }
 #homebeta .wn-feature-list {
   list-style: none;
   padding: 0;
-  margin: clamp(12px,1.3vw,20px) 0 8px;
+  margin: clamp(18px,2vw,28px) 0 0;
+  border-top: 1px solid #d7e4da;
 }
 #homebeta .wn-feature-list li + li { border-top: 1px solid #d7e4da; }
 #root #homebeta #hb-how .wn-feature-list a {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) auto;
-  padding: clamp(12px,1.1vw,16px) 0;
+  padding: clamp(16px,1.4vw,21px) 0;
   text-decoration: none;
-  align-items: start;
-  gap: clamp(12px,1.25vw,18px);
+  align-items: center;
+  gap: clamp(12px,1.3vw,18px);
   color: #39594d;
-  font: 450 clamp(16px,1.25vw,18px)/1.45 var(--wn-body);
+  font: 450 clamp(16px,1.2vw,17px)/1.45 var(--wn-body);
   text-wrap: pretty;
 }
 #homebeta .wn-feature-list a::after {
@@ -551,13 +566,13 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   color: #103c30;
   font: 750 clamp(18px,1.55vw,22px)/1.25 var(--wn-body);
   letter-spacing: -.02em;
-  margin-bottom: 3px;
+  margin-bottom: 5px;
 }
 #homebeta .wn-feature-list svg {
   box-sizing: border-box;
   width: clamp(44px,3.8vw,54px);
   padding: 10px;
-  border-radius: 34%;
+  border-radius: 16px;
   background: #def3e2;
   color: #16694e;
   stroke: currentColor;
@@ -570,22 +585,28 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list li:nth-child(3) svg { color: #2c618e; background: #dfedfa; }
 #homebeta .wn-feature-list li:nth-child(4) svg { color: #965123; background: #ffead3; }
 #root #homebeta .wn-brief :is(a,summary,button):focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
-#root #homebeta .wn-entry .wn-sample { margin-right: 14px; }
-#root #homebeta .wn-entry .wn-rotation { padding: 0; }
-#root #homebeta .wn-entry .wn-rotation svg { display: block; margin: auto; }
-@media (max-width: 420px) {
-  #root #homebeta .wn-entry .wn-sample { gap: 5px; margin-inline: 0 8px; }
-  #root #homebeta .wn-entry .wn-sample svg { display: none; }
+#root #homebeta .wn-entry .wn-rotation {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d7e8dc;
+  border-radius: 50%;
+  background: #f1f8f2;
+  color: #17553e;
+  cursor: pointer;
 }
+#root #homebeta .wn-entry .wn-rotation:hover { background: #def3e2; }
+#root #homebeta .wn-entry .wn-rotation svg { display: block; margin: auto; }
 /* One example, three views. Native radios also work before React starts. */
 #root #homebeta .wn-entry {
   container-type: inline-size;
   margin: 0;
-  padding: clamp(12px, 1.35vw, 20px);
+  padding: clamp(14px, 1.8vw, 26px);
   background: #fff;
-  border: 1px solid #cbded3;
+  border: 1px solid #d7e4da;
   border-radius: 28px;
-  box-shadow: 0 16px 38px -23px #173f3245, 0 2px 5px #173f3208;
+  box-shadow: 0 16px 40px -22px #173f3240, 0 2px 6px #173f3206;
 }
 #homebeta .wn-steps {
   position: relative;
@@ -597,8 +618,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   content: "";
   grid-area: 1 / 1 / 2 / -1;
   margin: -5px;
-  background: #0e382f;
-  border-radius: 40px;
+  background: #edf4ee;
+  border-radius: 16px;
 }
 #homebeta .wn-steps > input {
   position: absolute;
@@ -611,23 +632,24 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: grid;
   place-items: center;
   min-height: 44px;
-  border-radius: 40px;
-  font: 700 clamp(15px, 4.1cqi, 18px)/1.2 var(--wn-body);
-  color: #eef9ef;
+  border-radius: 12px;
+  font: 650 clamp(15px, 3.7cqi, 17px)/1.2 var(--wn-body);
+  color: #385849;
   cursor: pointer;
 }
 #homebeta .wn-steps > label:first-of-type { grid-column: 1; }
 #homebeta .wn-steps > label:nth-of-type(2) { grid-column: 2; }
 #homebeta .wn-steps > label:last-of-type { grid-column: 3; }
-#homebeta .wn-steps > label:hover { background: #ffffff18; }
+#homebeta .wn-steps > label:hover { background: #dcebe0; }
 #homebeta .wn-steps > input:checked + label {
-  color: #103a2d;
-  background: var(--wn-lime);
-  font-weight: 800;
+  color: white;
+  background: #124c3b;
+  box-shadow: 0 2px 5px #0c372926;
+  font-weight: 750;
 }
 #homebeta .wn-steps > input:focus-visible + label {
-  outline: 2px solid white;
-  outline-offset: 1px;
+  outline: 2px solid #197051;
+  outline-offset: 2px;
 }
 /* Size to the tallest card so switching views never moves the link or page. */
 #homebeta .wn-scenes {
@@ -644,7 +666,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: grid;
   align-content: space-between;
   gap: clamp(16px, 4cqi, 22px);
-  padding: clamp(14px, 5cqi, 28px);
+  padding: clamp(14px, 4.5cqi, 24px);
   margin: 0;
   border-radius: 18px;
   background: linear-gradient(120deg, #fafcf8, var(--wash));
@@ -658,14 +680,15 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-scenes figcaption {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 31%;
-  align-content: center;
-  gap: 5px 4px;
+  grid-template-columns: minmax(0,1fr) 26%;
+  grid-template-rows: 1fr 1.4fr;
+  gap: 4px;
   font-size: clamp(14px, 3.5cqi, 16px);
   color: #456157;
 }
+#homebeta .wn-scenes figcaption span { align-self: end; }
 #homebeta .wn-scenes figcaption strong {
-  font: 800 clamp(22px, 6.7cqi, 34px)/1.08 var(--wn-body);
+  font: 750 clamp(20px, 5.8cqi, 30px)/1.12 var(--wn-body);
   color: var(--wn-ink);
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -734,13 +757,13 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-summary dt { color: #715135; font-weight: 500; }
 #homebeta .wn-summary dd { margin: 0; text-wrap: pretty; }
-#root #homebeta .wn-entry .wn-sample {
+#root #homebeta #hb-how .wn-entry .wn-sample {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
-  margin: 10px 6px 0;
-  min-height: 44px;
-  font-size: clamp(15px, 4cqi, 18px);
+  margin: 10px 0 0;
+  min-height: 48px;
+  font-size: clamp(15px, 3.8cqi, 18px);
   line-height: 1.25;
   text-decoration: none;
 }
@@ -752,7 +775,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   background: url("./wn-visit-diary.svg") center / contain no-repeat;
 }
 #homebeta .wn-sample svg { flex: none; margin-left: auto; }
-#root #homebeta .wn-entry .wn-sample:hover { text-decoration: underline; }
+#root #homebeta #hb-how .wn-entry .wn-sample:hover { text-decoration: underline; }
 /* Keep the portrait, heart and quotation in the first paint as well as the app. */
 #homebeta #wn-founder {
   background: transparent;
@@ -919,9 +942,19 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
 #root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
 #root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   #root #homebeta .wn-spread { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #root #homebeta .wn-explanation, #root #homebeta .wn-entry { width: 100%; max-width: 620px; justify-self: center; }
+}
+@media (max-width: 760px) {
   #root #homebeta #wn-pricing .wn-price-grid { row-gap: 14px; }
+}
+@media (max-width: 540px) {
+  #root #homebeta #hb-how .wn-feature-list a { align-items: start; gap: 10px; }
+  #homebeta .wn-feature-list svg { width: 40px; padding: 8px; border-radius: 12px; }
+  #root #homebeta #hb-how .wn-feature-list strong { font-size: 18px; }
+  #root #homebeta #hb-how .wn-diary-story p { font-size: 15px; }
+  #root #homebeta .wn-entry { border-radius: 22px; }
 }
 
 /* Use the same illustration sheets as the full-length homepage. */
@@ -945,8 +978,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 16px;
-  margin-top: 32px;
-  padding: clamp(28px,3vw,44px) 0;
+  margin-top: clamp(36px,4vw,56px);
+  padding: clamp(30px,3.2vw,46px) 0;
   border-top: 1px solid #d7e4da;
   background: transparent;
 }
@@ -957,7 +990,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   font: 750 clamp(30px,3vw,44px)/1.1 var(--wn-body);
   letter-spacing: -.04em;
 }
-#root #homebeta .wn-brief #hb-conditions h2 em { font: inherit; color: #197051; }
 #root #homebeta .wn-brief #hb-conditions a {
   --wash: #eee5ff;
   --accent: #7145a3;
@@ -965,21 +997,21 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   grid-template-columns: minmax(0,1fr) auto;
   grid-template-rows: auto auto 1fr;
   align-items: start;
-  gap: 12px;
-  padding: clamp(18px,1.6vw,24px);
-  border: 1px solid color-mix(in srgb,var(--accent) 16%,white);
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 12% 0%,var(--wash),transparent 78%), #fffefa;
-  box-shadow: 0 8px 20px -16px #143e3040;
+  gap: 14px 8px;
+  padding: clamp(18px,1.5vw,22px);
+  border: 1px solid color-mix(in srgb,var(--accent) 19%,white);
+  border-radius: 22px;
+  background: linear-gradient(155deg,var(--wash) 0%, #fff 68%);
+  box-shadow: 0 6px 16px -12px #143e3033;
   color: #103c30;
   text-decoration: none;
-  font: 750 clamp(23px,1.9vw,28px)/1.15 var(--wn-body);
+  font: 750 clamp(22px,1.85vw,26px)/1.15 var(--wn-body);
   letter-spacing: -.03em;
 }
 #root #homebeta .wn-brief #hb-conditions a::before {
   grid-area: 1/1;
-  width: clamp(90px,7.5vw,112px);
-  margin: -4px 0 0 -8px;
+  width: 88px;
+  margin: -4px 0 0 -6px;
 }
 #root #homebeta .wn-brief #hb-conditions a svg {
   grid-area: 1/2;
@@ -998,24 +1030,23 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   margin: 0;
   padding: 0;
   color: #335448;
-  font: 500 16px/1.4 var(--wn-body);
+  font: 450 16px/1.45 var(--wn-body);
   letter-spacing: normal;
 }
 #root #homebeta .wn-brief #hb-conditions li {
   display: flex;
-  gap: 10px;
+  gap: 9px;
   align-items: flex-start;
 }
-#root #homebeta .wn-brief #hb-conditions li + li { margin-top: 7px; }
+#root #homebeta .wn-brief #hb-conditions li + li { margin-top: 9px; }
 #root #homebeta .wn-brief #hb-conditions li::before {
   content: "";
   flex: none;
-  width: 10px;
+  width: 6px;
   height: 6px;
-  margin: 6px 1px 0;
-  border: solid var(--accent);
-  border-width: 0 0 2px 2px;
-  transform: rotate(-45deg);
+  margin: .55em 1px 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 #root #homebeta .wn-brief #hb-conditions a:is(:hover,:focus-visible) {
   border-color: var(--accent);
@@ -1152,9 +1183,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-pricing .wn-price-welcome::after { right: 0; max-width: 30%; }
 @media (max-width: 1160px) {
   #root #homebeta .wn-brief #hb-conditions { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (max-width: 620px) {
-  #root #homebeta .wn-brief #hb-conditions { grid-template-columns: minmax(0,1fr); gap: 12px; }
   #root #homebeta .wn-brief #hb-conditions a {
     grid-template-columns: auto minmax(0,1fr) auto;
     grid-template-rows: auto auto;
@@ -1165,6 +1193,11 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   #root #homebeta .wn-brief #hb-conditions a span { grid-area: 1/2; font-size: 21px; }
   #root #homebeta .wn-brief #hb-conditions a svg { grid-area: 1/3; }
   #root #homebeta .wn-brief #hb-conditions ul { grid-area: 2/1/3/-1; }
+}
+@media (max-width: 680px) {
+  #root #homebeta .wn-brief #hb-conditions { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #root #homebeta .wn-brief #hb-conditions a { padding: 16px 18px 20px; }
+  #root #homebeta .wn-brief #hb-conditions li + li { margin-top: 5px; }
 }
 @media (max-width: 760px) {
   #root #homebeta .wn-gallery, #root #homebeta .wn-storage div { grid-template-columns: minmax(0,1fr); }

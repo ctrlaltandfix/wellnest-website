@@ -172,17 +172,23 @@ async function run() {
         fold.open = false;
         // Activating a label also moves focus, so keep these in the same queue.
         const toggle = get('.wn-rotation');
+        const intro = get('.wn-diary-story');
+        const title = intro.querySelector('h3').getBoundingClientRect();
+        check(intro.contains(toggle) && toggle.offsetHeight >= 44 &&
+          title.right <= toggle.getBoundingClientRect().left, 'playback control clears the heading');
         const initial = toggle.getAttribute('aria-label');
         toggle.click();
         check(toggle.offsetWidth >= 44 && toggle.getAttribute('aria-label') !== initial, 'rotation control');
         toggle.click();
         check(toggle.getAttribute('aria-label') === initial, 'rotation restored');
         const slides = get('.wn-scenes');
+        const linkTop = get('.wn-sample').offsetTop;
         for (const id of ['patterns', 'report', 'diary']) {
           get('label[for="wn-show-' + id + '"]').click();
           const panel = get('#wn-' + id);
           check(frame.contentWindow.getComputedStyle(panel).visibility === 'visible' &&
             slides.scrollWidth <= slides.clientWidth + 1, id + ' after startup');
+          check(get('.wn-sample').offsetTop === linkTop, id + ' keeps sample link in place');
         }
         check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       });

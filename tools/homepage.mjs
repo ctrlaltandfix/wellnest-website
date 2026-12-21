@@ -28,42 +28,47 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro"><strong>One account for multiple conditions.</strong> Use the <a href="/chronic-pain-diary">chronic pain tracker</a> alongside your CRPS notes, asthma readings and seizure diary.</p>
+      <p class="wn-diary-intro">Keep your <a href="/chronic-pain-diary">chronic pain tracker</a>, CRPS notes, asthma readings and seizure diary together in <strong>one account</strong>.</p>
       <ul class="wn-feature-list">
         <li><a href="/landing/product-tour/chronic-pain.webp" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
           </svg>
-          <div><strong>Pain &amp; flare tracking</strong>Log where it hurts, rate pain from 0 to 10 and record how long each flare lasts. Note possible triggers and what helped.</div>
+          <div><strong>Pain &amp; flares</strong>Log where it hurts, how intense it is and how long each flare lasts.</div>
         </a></li>
         <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 6a7.07 7.07 0 0 1 10 10L16 26A7.07 7.07 0 0 1 6 16Z"/>
             <path d="M11 11l10 10M19 9q3-3 5 0"/>
           </svg>
-          <div><strong>Medication &amp; treatment history</strong>Check off doses, track refills and look back at the treatments you tried during a flare.</div>
+          <div><strong>Medication &amp; treatment history</strong>Check off doses, track refills and review past treatments.</div>
         </a></li>
         <li><a href="/landing/product-tour/appointments.webp" data-screen="appointments">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
           </svg>
-          <div><strong>Appointment preparation</strong>Save questions for your specialist as they come up. Review your diary before your visit so you can explain what changed.</div>
+          <div><strong>Appointment preparation</strong>Save questions for your specialist and review what’s changed since your last visit.</div>
         </a></li>
         <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M6 29V4l5 2 5-2 5 2 5-2v25l-5-2-5 2-5-2Z"/>
             <path d="M11 12h10m-10 5h10m-10 5h5"/>
           </svg>
-          <div><strong>Medical expenses</strong>Track what you spent on care and keep receipts and claims together.</div>
+          <div><strong>Medical expenses</strong>Keep track of costs, receipts and claims for your care.</div>
         </a></li>
       </ul>
     </div>
     <div class="wn-entry" role="group" aria-label="Wrist pain example">
       <div class="wn-diary-story">
-        <h3>Pain trends and daily life</h3>
-        <p>Pain eased from 7/10 on Monday to 2/10 on Sunday. Tuesday’s note shows what 6/10 meant for cooking. Look for patterns in how pain affects sleep, work and daily activities.</p>
+        <div>
+          <h3>From diary to report</h3>
+          <p>See how wrist pain affected daily life over a week.</p>
+        </div>
+        <button hidden type="button" class="wn-rotation">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
+        </button>
       </div>
       <div class="wn-steps">
         <input type="radio" name="wn-example" id="wn-show-diary" aria-controls="wn-diary" checked>
@@ -74,7 +79,7 @@ const example = `
         <label for="wn-show-report">Report</label>
         <div class="wn-scenes" aria-live="polite" aria-atomic="true">
           <figure id="wn-diary">
-            <figcaption><span>Example · 8 Dec 2026</span><strong>Left wrist pain</strong></figcaption>
+            <figcaption><span>Example · Tue 8 Dec</span><strong>Left wrist pain</strong></figcaption>
             <div class="wn-reading">
               <div class="wn-score">
                 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="10">
@@ -87,11 +92,11 @@ const example = `
             </div>
           </figure>
           <figure id="wn-patterns">
-            <figcaption><span>Example · 7–13 Dec</span><strong>Wrist pain eased</strong></figcaption>
+            <figcaption><span>Example · 7–13 Dec</span><strong>Pain eased from 7 to 2</strong></figcaption>
             <ol class="wn-week" aria-label="Daily pain scores out of ten">${exampleWeek}</ol>
           </figure>
           <figure id="wn-report">
-            <figcaption><span>Example · 8 Dec 2026</span><strong>For your doctor</strong></figcaption>
+            <figcaption><span>Example · Tue 8 Dec</span><strong>For your specialist</strong></figcaption>
             <dl class="wn-summary">
               <dt>Symptom</dt><dd>Left wrist pain</dd>
               <dt>Severity</dt><dd>6/10</dd>
@@ -100,15 +105,10 @@ const example = `
           </figure>
         </div>
       </div>
-      <div style="display:flex;align-items:center">
-      <a style="flex:1" class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
+      <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
-      <button hidden type="button" class="wn-rotation" style="margin-top:10px;width:44px;height:44px;flex:none;border:1px solid #cbded3;border-radius:50%;cursor:pointer;color:#103a2d;background:#eff8ef">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
-      </button>
-      </div>
-      <p class="wn-export-note"><strong>Reports for your specialist.</strong> With Premium, export a dated PDF of your pain scores and notes to share at your appointment.</p>
+      <p class="wn-export-note">With <strong>Premium</strong>, export your pain scores and notes as a dated PDF for your specialist.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -116,36 +116,36 @@ const example = `
     <a href="/chronic-pain-diary">
       <span>Chronic pain</span>
       <ul>
-        <li>Mark where it hurts and rate the pain from 0 to 10.</li>
-        <li>Note what came before a flare and what eased it.</li>
-        <li>Record how pain affected sleep, work or cooking.</li>
+        <li>Location and pain score (0–10)</li>
+        <li>Flare triggers and relief</li>
+        <li>Impact on sleep and work</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/crps-tracker">
       <span>CRPS</span>
       <ul>
-        <li>Note which limb is affected and where it swells.</li>
-        <li>Describe changes in skin colour and temperature.</li>
-        <li>Note when even a sleeve brushing your skin hurts.</li>
+        <li>Affected limb and swelling</li>
+        <li>Skin colour and temperature</li>
+        <li>Sensitivity to light touch</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/asthma-tracker">
       <span>Asthma</span>
       <ul>
-        <li>Log peak flow alongside symptoms like wheezing.</li>
-        <li>Note possible triggers and when you used an inhaler.</li>
-        <li>Keep your written asthma action plan within reach.</li>
+        <li>Peak flow and symptoms</li>
+        <li>Triggers and inhaler use</li>
+        <li>Your asthma action plan</li>
       </ul>
       ${conditionArrow}
     </a>
     <a href="/seizure-diary">
       <span>Epilepsy</span>
       <ul>
-        <li>Note any warning signs or auras before a seizure.</li>
-        <li>Record the seizure type and how long it lasted.</li>
-        <li>Add what a witness saw and how long recovery took.</li>
+        <li>Warning signs and auras</li>
+        <li>Seizure type and duration</li>
+        <li>Witness notes and recovery time</li>
       </ul>
       ${conditionArrow}
     </a>
@@ -249,7 +249,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-guide');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=diary-overview');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -381,7 +381,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=ember-card")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=ember-card")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=diary-overview")');
     swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');

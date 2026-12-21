@@ -50,6 +50,16 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const built = homepage(home, 'index.html');
     const hero = built.slice(built.indexOf('<div class="hb-dark-surface">'), built.indexOf('</main></div>') + 13);
     const example = built.slice(built.indexOf('<section id="hb-features"'), built.indexOf('<section id="wn-story"'));
+    // Temporary PR preview using the public static fixture only.
+    for (const w of [390, 1280]) {
+      const html = '<!doctype html><meta charset="utf-8">' + links +
+        '<div id="root"><div id="homebeta" class="hb-site"><main id="hb-main">' +
+        example.split('<div id="wn-resources"')[0] + '</section></main></div></div>' +
+        '<script>document.querySelector(".wn-rotation").hidden=false;document.querySelector(".wn-rotation path").setAttribute("d","M4 3h4v14H4zM12 3h4v14h-4z");document.querySelector("#wn-show-'+ (w===390?'diary':'patterns') +'").checked=true</script>';
+      writeFileSync(join(dir,'view.html'),html);
+      execFileSync(browser,['--headless','--no-first-run','--disable-gpu','--hide-scrollbars','--window-size='+w+','+(w===390?2130:1150),'--virtual-time-budget=2500','--user-data-dir='+dir+'/profile'+w,'--screenshot='+dir+'/view.png',pathToFileURL(join(dir,'view.html')).href],{stdio:'ignore'});
+      for (const data of readFileSync(join(dir,'view.png')).toString('base64').match(/.{1,3600}/g)) console.log('layout'+w+':'+data);
+    }
     const story = built.slice(built.indexOf('<section id="wn-story"'), built.indexOf('<footer class="hb-footer"'));
     const table = pricing.match(/<section class="wn-plan-comparison"[\s\S]*?<\/section>/)[0];
     const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1].replaceAll('${base}/assets/', pathToFileURL('assets/').href);
