@@ -19,6 +19,9 @@ test('homepage and app show one matching diary example and retain the guide and 
       assert.equal(page.split(token).length - 1, 1, token);
     }
     assert.ok(!page.includes('wn-try'));
+    const heroActions = page.slice(page.indexOf('hb-hero-primary-actions'), page.indexOf('hb-hero-primary-actions') + 260);
+    assert.ok(heroActions.replaceAll('&amp;', '&').includes('/signup?from_url=%2Fdashboard&free=1'));
+    assert.ok(page.includes('30 days of Premium, then keep logging symptoms free'));
     assert.ok(!page.includes('hb-night-section hb-section'));
     assert.ok(page.includes('hb-hero-ctas'));
     assert.ok(page.includes('Take a look inside') && !page.includes('Explore WellNest at your own pace.'));

@@ -275,7 +275,7 @@ export function homepage(text, file) {
   }
   const title = 'Your health diary ';
   const accent = 'between appointments';
-  const lead = ', follow pain and flares over time and prepare for your next appointment.';
+  const lead = ', see how pain and flares affect daily life and show your doctor what changed since your last visit.';
   swap(', log medications and bring a clear PDF summary to your next doctor’s visit.', lead);
 
   // Move complete anchors so their existing handlers, destinations and icons
@@ -302,6 +302,26 @@ export function homepage(text, file) {
   }
   swap('Why people trust WellNest', 'About WellNest');
   swap('Made in Australia with lived experience', 'Made in Australia');
+
+  // Use the pricing page's free-account route. The sign-up screen clears
+  // any pending paid checkout when free=1. Preserve the existing click handlers.
+  const signup = '/signup?from_url=%2Fdashboard&free=1';
+  const trial = '30 days of Premium, then keep logging symptoms free';
+  if (app) {
+    const action = 'className:`hb-hero-primary-actions`,children:[(0,R.jsxs)(`a`,{href:`/pricing`';
+    swap(action, action.replace('/pricing', signup));
+    const sticky = 'href:`/pricing`,tabIndex:r?0:-1,onClick:()=>q_(`sticky_cta_click`';
+    swap(sticky, sticky.replace('/pricing', signup));
+    swap('` 30 day free trial`', '` ' + trial + '`');
+  } else {
+    const prefix = text.includes('href="/wellnest-website/pricing"') ? '/wellnest-website' : '';
+    const action = 'class="hb-hero-primary-actions"><a href="' + prefix + '/pricing"';
+    const sticky = '<a href="' + prefix + '/pricing" tabindex="-1">Sign up</a>';
+    for (const link of [action, sticky]) {
+      swap(link, link.replace('/pricing', signup.replace('&', '&amp;')));
+    }
+    swap(' 30 day free trial</span>', ' ' + trial + '</span>');
+  }
 
   // Start free and the no-account tour are the main choices. Keep the
   // App Store destination and privacy disclosure together underneath.
