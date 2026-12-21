@@ -1,9 +1,61 @@
-/* Sign in / sign up page: less empty space, a Sign up | Sign in switch on the
-   card, and a benefits list instead of the label and topic chips. */
-html[data-wn-login] .si-page .si-main { align-items: start !important; padding-top: 56px !important; padding-bottom: 64px !important; min-height: 0 !important; }
-html[data-wn-login] .si-page :is(.si-eyebrow, .si-chips, .si-card-top .si-dots) { display: none !important; }
-html[data-wn-login] .si-page .si-intro { padding-top: 40px; }
-html[data-wn-login] .si-page .wn-login-hidden-toggle { display: none !important; }
+/* Shared account shell. The site header reserves its space in .si-nav. */
+#root .si-page {
+  --si-ink: #10392f;
+  --si-lime: #e1fc99;
+  background: #f8f9f4 !important;
+  color: var(--si-ink);
+  min-height: auto;
+}
+.si-page .si-brand, .si-page .si-nav-link { color: var(--si-ink); }
+.si-page .si-nav-link { background: var(--si-lime); }
+.si-page .si-main {
+  width: min(94%, 1680px);
+  max-width: none;
+  margin: clamp(16px, 2vw, 32px) auto;
+  padding: clamp(32px, 4vw, 72px) clamp(36px, 6vw, 112px);
+  border-radius: clamp(24px, 2vw, 36px);
+  background: linear-gradient(105deg, #042b24eb, #0c382e70),
+    url("../landing/eucalypt-ranges.webp") center 62% / cover no-repeat, #0c3028;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 490px);
+  gap: clamp(32px, 5vw, 104px);
+  align-items: center;
+  color: white;
+}
+.si-page .si-intro { max-width: 640px; }
+.si-page .si-eyebrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+  font-size: .78rem;
+}
+.si-page .si-display {
+  font-size: clamp(3rem, 4.7vw, 5.25rem);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.si-page .si-display em { display: block; font: inherit; letter-spacing: inherit; color: var(--si-lime); }
+.si-page .si-lead { color: #edf7f1; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.6; max-width: 52ch; }
+.si-page .si-card {
+  max-width: 490px;
+  background: linear-gradient(145deg, #f0fbdc, #fffefb 42%, #e2f5ed);
+  box-shadow: 0 0 0 5px #ffffff24, 0 18px 42px #031f1933;
+  padding: clamp(20px, 2.3vw, 36px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.si-page .si-card-top, .si-page .wn-login-hidden-toggle, .si-intro:has(.wn-login-benefits) .si-chips { display: none; }
+.si-page .si-card-body { padding: 0; border: 0; background: none; }
+.si-page .si-title { font-size: clamp(1.8rem, 2.4vw, 2.3rem); letter-spacing: -.045em; }
+.si-page .si-input { font-size: 16px; background: white; min-width: 0; }
+.si-page .si-form, .si-page .si-providers { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.si-page .si-btn-primary { background: var(--si-lime); color: var(--si-ink); box-shadow: inset 0 0 0 1px #14392e24; }
+.si-page .si-btn-primary:hover:not(:disabled) { background: #cff87c; }
+.si-page .si-btn-circle { background: var(--si-ink); color: var(--si-lime); }
+.si-page .si-legal { margin: 18px 0 0; color: #405f54; }
+.si-page .si-link { color: #155b46; }
+.si-page .si-links { margin-top: 10px; }
+.si-page .si-card-body > .si-link { margin-top: 10px; }
 
 html[data-wn-login] .wn-login-benefits { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
 html[data-wn-login] .wn-login-benefits li { display: flex; align-items: center; gap: 12px; font-size: 1.02rem; font-weight: 600; color: #f3faf0; }
@@ -22,6 +74,24 @@ html[data-wn-login] .wn-login-tabs button:focus-visible { outline: 3px solid #2f
 @media (prefers-reduced-motion: reduce) { html[data-wn-login] .wn-login-tabs button { transition: none; } }
 
 @media (max-width: 900px) {
-  html[data-wn-login] .si-page .si-main { padding-top: 28px !important; }
-  html[data-wn-login] .si-page .si-intro { padding-top: 0; }
+  .si-page .si-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 28px 18px;
+    gap: 22px;
+    background-image: linear-gradient(#062b24db, #0b342a88), url("../landing/eucalypt-ranges-mobile.webp");
+  }
+  .si-page .si-display { font-size: clamp(1.85rem, 6vw, 2.7rem); }
+  .si-page .si-eyebrow, .si-page .si-intro .wn-login-benefits { display: none; }
+  .si-page .si-card { justify-self: center; }
+}
+@media (max-width: 520px) {
+  .si-page .si-main { padding: 22px 12px 14px; margin-block: 10px 20px; }
+  .si-page .si-card { padding: 18px 16px; border-radius: 19px; }
+  .si-page .si-title { font-size: 1.65rem; }
+  html[data-wn-login] .wn-login-tabs { margin-bottom: 16px; }
+  html[data-wn-login] .wn-login-tabs button { padding-inline: 6px; }
+}
+@media (forced-colors: active), print {
+  .si-page .si-main { background: none; color: CanvasText; }
 }
