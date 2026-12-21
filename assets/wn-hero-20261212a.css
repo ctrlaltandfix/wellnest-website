@@ -959,7 +959,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta .hb-questions.hb-section { padding-block: clamp(32px,4vw,56px) !important; }
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
-#root #homebeta #wn-pricing > .hb-container { width: min(90%,1200px) !important; }
+#root #homebeta #wn-pricing > .hb-container { width: var(--wn-frame-width) !important; max-width: none !important; }
 #root #homebeta #wn-pricing { padding-block: clamp(28px, 4vw, 52px); }
 #root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
 #root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
