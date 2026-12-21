@@ -2,7 +2,7 @@
 // of the card and a short benefits list on the left. The switch drives the
 // page's own "Create an account" / "Back to sign in" buttons, which it hides.
 (() => {
-  if (!/^\/(?:wellnest-website\/)?(?:login|signup)\/?$/.test(location.pathname)) return;
+  if (!/^\/(?:login|signup)\/?$/.test(location.pathname)) return;
   const BENEFITS = [
     'Every Premium feature free for 30 days',
     'No card needed to start',
