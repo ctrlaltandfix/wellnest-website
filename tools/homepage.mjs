@@ -112,7 +112,10 @@ const example = `
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
-    <h2>Track by <em>condition</em></h2>
+    <div>
+      <h2>Track by condition</h2>
+      <p>Choose a condition to see what you can record in WellNest.</p>
+    </div>
     <a href="/chronic-pain-diary">
       <span>Chronic pain</span>
       <ul>
@@ -249,7 +252,7 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=paired-tracking');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=condition-frame');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
