@@ -86,9 +86,12 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const sameStyle = (a, b, props) => props.every(prop =>
             frame.contentWindow.getComputedStyle(a)[prop] === frame.contentWindow.getComputedStyle(b)[prop]);
           check(sameStyle(entry, explanation, ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'paired cards');
+          check(sameStyle(entry, get('#hb-conditions'), ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'condition frame');
           const type = ['fontSize','fontWeight','lineHeight','letterSpacing','color'];
           check(sameStyle(get('.wn-explanation h2'), get('.wn-diary-story h3'), type), 'paired headings');
           check(sameStyle(get('.wn-diary-intro'), get('.wn-diary-story p'), type), 'paired subtitles');
+          check(sameStyle(get('#hb-conditions h2'), get('.wn-diary-story h3'), type), 'condition heading');
+          check(sameStyle(get('#hb-conditions p'), get('.wn-diary-story p'), type), 'condition subtitle');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
           check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
           check(width > 700 ? explanation.getBoundingClientRect().right <= entry.getBoundingClientRect().left
