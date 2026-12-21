@@ -1328,3 +1328,8 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   width: 100% !important;
   max-width: none;
 }
+
+/* Keep the two follow-up links close to the appointment report. */
+#root #homebeta .wn-prep-fold .wn-report,
+#root #homebeta .wn-prep-fold #wn-appointment-card { margin-bottom: 0 !important; }
+#root #homebeta .wn-prep-fold .wn-audience-links { margin-top: 0; padding-top: 12px; }
