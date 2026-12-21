@@ -35,7 +35,7 @@ const example = `
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
           </svg>
-          <div><strong>Pain &amp; flares</strong>Log where it hurts, how intense it is and how long each flare lasts.</div>
+          <div><strong>Pain &amp; flare tracking</strong>Rate pain from 0 to 10 and log how long each flare lasts.</div>
         </a></li>
         <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -49,14 +49,14 @@ const example = `
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
           </svg>
-          <div><strong>Appointment preparation</strong>Save questions for your specialist and review what’s changed since your last visit.</div>
+          <div><strong>Appointment preparation</strong>Save questions and review changes since your last visit.</div>
         </a></li>
         <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M6 29V4l5 2 5-2 5 2 5-2v25l-5-2-5 2-5-2Z"/>
             <path d="M11 12h10m-10 5h10m-10 5h5"/>
           </svg>
-          <div><strong>Medical expenses</strong>Keep track of costs, receipts and claims for your care.</div>
+          <div><strong>Medical expenses</strong>Track healthcare costs, receipts and claims together.</div>
         </a></li>
       </ul>
     </div>
@@ -64,7 +64,7 @@ const example = `
       <div class="wn-diary-story">
         <div>
           <h3>From diary to report</h3>
-          <p>See how wrist pain affected daily life over a week.</p>
+          <p>See how pain trends relate to daily life.</p>
         </div>
         <button hidden type="button" class="wn-rotation">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
@@ -108,7 +108,7 @@ const example = `
       <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
-      <p class="wn-export-note">With <strong>Premium</strong>, export your pain scores and notes as a dated PDF for your specialist.</p>
+      <p class="wn-export-note">With <strong>Premium</strong>, export a dated PDF of your pain scores and notes for your specialist.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -116,7 +116,7 @@ const example = `
     <a href="/chronic-pain-diary">
       <span>Chronic pain</span>
       <ul>
-        <li>Location and pain score (0–10)</li>
+        <li>Pain location and severity</li>
         <li>Flare triggers and relief</li>
         <li>Impact on sleep and work</li>
       </ul>
@@ -145,7 +145,7 @@ const example = `
       <ul>
         <li>Warning signs and auras</li>
         <li>Seizure type and duration</li>
-        <li>Witness notes and recovery time</li>
+        <li>Witness notes and recovery</li>
       </ul>
       ${conditionArrow}
     </a>

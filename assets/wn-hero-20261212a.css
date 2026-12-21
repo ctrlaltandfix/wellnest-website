@@ -523,7 +523,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   margin-top: 5px;
   font-size: 16px;
 }
-#root #homebeta #hb-how .wn-export-note {
+#root #homebeta #hb-how .wn-entry .wn-export-note {
   padding: 12px 2px 0;
   border-top: 1px solid #e0eae2;
   margin-top: 8px;
@@ -584,6 +584,20 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list li:nth-child(2) svg { color: #6b469e; background: #eee7fb; }
 #homebeta .wn-feature-list li:nth-child(3) svg { color: #2c618e; background: #dfedfa; }
 #homebeta .wn-feature-list li:nth-child(4) svg { color: #965123; background: #ffead3; }
+/* Share spare height across the shortcuts when the preview is taller. */
+@media (min-width: 881px) {
+  #root #homebeta .wn-explanation {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #homebeta .wn-feature-list {
+    flex: 1 0 auto;
+    display: grid;
+  }
+  #homebeta .wn-feature-list li { display: grid; }
+}
 #root #homebeta .wn-brief :is(a,summary,button):focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
 #root #homebeta .wn-entry .wn-rotation {
   flex: none;
@@ -1181,7 +1195,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
 #root #homebeta #wn-pricing .wn-price-welcome::after { right: 0; max-width: 30%; }
-@media (max-width: 1160px) {
+@media (max-width: 1220px) {
   #root #homebeta .wn-brief #hb-conditions { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #root #homebeta .wn-brief #hb-conditions a {
     grid-template-columns: auto minmax(0,1fr) auto;
