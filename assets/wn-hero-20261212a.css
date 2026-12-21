@@ -495,7 +495,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta .wn-brief #hb-conditions { scroll-margin-top: 90px; }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p, .wn-export-note),
-#root #homebeta .wn-brief #hb-conditions p {
+#root #homebeta .wn-brief #hb-conditions p,
+#root #homebeta #wn-pricing .wn-plan-intro p {
   margin: 12px 0 0;
   color: #39594d;
   font: 450 clamp(17px,1.35vw,19px)/1.5 var(--wn-body);
@@ -510,7 +511,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   padding: 2px 2px 18px;
 }
 #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
-#root #homebeta .wn-brief #hb-conditions h2 {
+#root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #wn-pricing #wn-pricing-title {
   margin: 0;
   color: #103c30;
   font: 750 clamp(22px,5.6cqi,28px)/1.15 var(--wn-body);
@@ -518,7 +520,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   text-wrap: balance;
 }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
-#root #homebeta .wn-brief #hb-conditions p {
+#root #homebeta .wn-brief #hb-conditions p,
+#root #homebeta #wn-pricing .wn-plan-intro p {
   margin-top: 5px;
   font-size: 16px;
 }
@@ -660,9 +663,10 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-entry .wn-steps { grid-template-rows: auto 1fr; }
 #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
 #root #homebeta .wn-brief #hb-conditions {
   container-type: inline-size;
-  margin: 0;
+  margin-block: 0;
   padding: clamp(14px, 1.8vw, 26px);
   background: linear-gradient(135deg, #e1f6d4, #e1f5ee 65%, #c9ebdf);
   border: 1px solid #a3d5bf;
@@ -856,7 +860,8 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-sample svg { flex: none; margin-left: auto; }
 @container (max-width: 290px) {
   #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
-  #root #homebeta .wn-brief #hb-conditions h2 { font-size: 20px; }
+  #root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #wn-pricing #wn-pricing-title { font-size: 20px; }
   #homebeta .wn-sample svg { display: none; }
 }
 #root #homebeta #hb-how .wn-entry .wn-sample:hover { text-decoration: underline; }
@@ -1032,6 +1037,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
 html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width: var(--wn-frame-width) !important; max-width: none !important; }
 #root #homebeta #wn-pricing { padding-block: clamp(28px, 4vw, 52px); }
+#root #homebeta #wn-pricing .wn-plan-intro { margin-bottom: 16px; }
 #root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
 #root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
 #root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
@@ -1046,8 +1052,10 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   #homebeta .wn-feature-list svg { width: 40px; padding: 8px; border-radius: 12px; }
   #root #homebeta #hb-how .wn-feature-list strong { font-size: 18px; }
   #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
-  #root #homebeta .wn-brief #hb-conditions p { font-size: 15px; }
+  #root #homebeta .wn-brief #hb-conditions p,
+#root #homebeta #wn-pricing .wn-plan-intro p { font-size: 15px; }
   #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
   #root #homebeta .wn-brief #hb-conditions { border-radius: 22px; }
 }
 
@@ -1074,7 +1082,8 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   gap: 16px;
   margin-top: clamp(24px,2vw,34px);
 }
-#root #homebeta .wn-brief #hb-conditions > div {
+#root #homebeta .wn-brief #hb-conditions > div,
+#root #homebeta #wn-pricing .wn-plan-intro {
   grid-column: 1/-1;
   padding: 2px 2px 0;
 }

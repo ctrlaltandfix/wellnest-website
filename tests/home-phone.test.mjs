@@ -55,7 +55,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
     const pricingCSS = pricing.match(/const CSS = `([\s\S]*?)`;/)[1].replaceAll('${base}/assets/', pathToFileURL('assets/').href);
     const fixture = '<!doctype html><meta charset="utf-8">' + links + '<style>' + pricingCSS + '</style>' +
       '<div id="root"><div id="homebeta" class="hb-site">' + hero + example + story +
-      '<section id="wn-pricing"><div class="hb-container wn-price-container">' +
+      '<section id="wn-pricing"><div class="hb-container wn-price-container wn-plan-panel">' + pricing.match(/<div class="wn-plan-intro">[\s\S]*?<\/div>/)[0] +
       '<div class="wn-price-card"><div class="wn-price-head"><h3>WellNest Premium</h3><p>Free for 30 days</p></div></div>' + table + '</div></section></div></div>';
     const file = join(dir, 'test.html');
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><body><script>
@@ -98,6 +98,9 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(sameStyle(get('#hb-conditions p'), get('.wn-diary-story p'), type), 'condition subtitle');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
           const resources = get('#wn-resources');
+          check(sameStyle(entry, get('.wn-plan-panel'), ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'pricing frame');
+          check(sameStyle(get('#hb-conditions h2'), get('#wn-pricing-title'), type), 'pricing heading');
+          check(sameStyle(get('#hb-conditions p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
           const gapAbove = resources.getBoundingClientRect().top - get('#hb-conditions').getBoundingClientRect().bottom;
           const gapBelow = parseFloat(frame.contentWindow.getComputedStyle(resources).marginBottom);
           check(gapBelow > 0 && Math.abs(gapAbove - gapBelow) < 1, 'balanced resource spacing');

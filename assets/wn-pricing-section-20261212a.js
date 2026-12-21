@@ -252,8 +252,9 @@
     const section = document.createElement('section');
     section.id = 'wn-pricing';
     section.setAttribute('aria-labelledby', 'wn-pricing-title');
-    section.innerHTML = `<div class="hb-container wn-price-container">
-<h2 id="wn-pricing-title">Plans &amp; pricing</h2>
+    section.innerHTML = `<div class="hb-container wn-price-container wn-plan-panel">
+<div class="wn-plan-intro"><h2 id="wn-pricing-title">Plans &amp; pricing</h2>
+  <p>Choose monthly or yearly billing. Both options include all Premium features.</p></div>
 <div class="wn-price-card">
   <div class="wn-price-benefits">
     <div class="wn-price-head">
