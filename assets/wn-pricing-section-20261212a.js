@@ -283,6 +283,16 @@
 </tbody></table></div></details></section>
 </div>`;
 
+    // Match the visible plan, excluding the heading and expandable comparison.
+    if (typeof ResizeObserver !== 'undefined') {
+      const plan = section.querySelector('.wn-price-card');
+      const size = new ResizeObserver(([entry]) => {
+        const home = plan.closest('#homebeta');
+        if (!home) return size.disconnect();
+        home.style.setProperty('--wn-plan-height', (entry.borderBoxSize?.[0]?.blockSize ?? plan.offsetHeight) + 'px');
+      });
+      size.observe(plan, { box: 'border-box' });
+    }
     return section;
   };
 
