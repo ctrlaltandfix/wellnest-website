@@ -147,3 +147,49 @@ test('Australian GP examples and chart links survive startup with current articl
     }
   }
 });
+
+test('pain diary hero and interactive preview fit phone and desktop widths', async t => {
+  const { existsSync, mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const { pathToFileURL } = await import('node:url');
+  const { tmpdir } = await import('node:os');
+  const chrome = '/usr/bin/google-chrome';
+  if (!existsSync(chrome)) return t.skip('Chrome unavailable');
+  const dir = mkdtempSync(tmpdir() + '/wn-diary-');
+  try {
+    const html = built('chronic-pain-diary.html');
+    const styles = [...html.matchAll(/href="\/(assets\/[^"?]+\.css)/g)].map(([,p]) =>
+      '<link rel="stylesheet" href="' + pathToFileURL(p).href + '">').join('');
+    const body = html.slice(html.indexOf('<div id="root">'), html.indexOf('</main>') + 7)
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const fixture = '<!doctype html><meta charset="utf-8">' + styles + body;
+    const check = `<script>
+      const errors = [];
+      for (const w of [320,390,768,1024,1440]) {
+        const frame = document.body.appendChild(document.createElement('iframe'));
+        frame.width = w;
+        frame.height = 5000;
+        const doc = frame.contentDocument;
+        doc.write(${JSON.stringify(fixture)});
+        doc.close();
+      }
+      window.onload = async () => {
+        for (const frame of document.querySelectorAll('iframe')) {
+          const d = frame.contentDocument;
+          await d.fonts.ready;
+          for (const sel of ['.wd-hero','.wn-pain-grid','.demo-tabs','.demo-card']) {
+            const el = d.querySelector(sel);
+            if (!el?.offsetWidth || el.scrollWidth > el.clientWidth+1 || el.getBoundingClientRect().right > +frame.width+1)
+              errors.push(frame.width + sel);
+          }
+        }
+        document.body.textContent = errors.join(' ') || 'diary fits';
+      };
+    </script>`;
+    writeFileSync(dir + '/test.html', '<!doctype html><body>' + check);
+    const out = execFileSync(chrome, ['--headless','--disable-gpu','--no-first-run','--hide-scrollbars',
+      '--user-data-dir=' + dir, '--virtual-time-budget=6000','--dump-dom',pathToFileURL(dir + '/test.html').href],
+      {encoding:'utf8',timeout:30000,maxBuffer:4000000});
+    assert.ok(out.includes('<body>diary fits</body>'), out.slice(-350));
+  } finally { rmSync(dir, {recursive:true,force:true}); }
+});

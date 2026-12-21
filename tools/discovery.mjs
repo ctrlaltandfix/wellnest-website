@@ -105,7 +105,7 @@ export function discovery(text, file) {
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
   if (app || file.startsWith('chronic-pain-diary')) {
     text = addPainOverview(text, app, file);
-    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=pain-history"');
+    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=diary-landscape"');
   }
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
   if (!app) {
