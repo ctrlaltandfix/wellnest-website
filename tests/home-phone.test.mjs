@@ -86,7 +86,11 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const sameStyle = (a, b, props) => props.every(prop =>
             frame.contentWindow.getComputedStyle(a)[prop] === frame.contentWindow.getComputedStyle(b)[prop]);
           check(sameStyle(entry, explanation, ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'paired cards');
-          check(sameStyle(entry, get('#hb-conditions'), ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'condition frame');
+          for (const prop of ['backgroundImage','borderRadius','borderTop','boxShadow','padding']) {
+            check(sameStyle(entry, get('#hb-conditions'), [prop]), 'condition ' + prop + ' ' +
+              frame.contentWindow.getComputedStyle(get('#hb-conditions'))[prop] + ' vs ' +
+              frame.contentWindow.getComputedStyle(entry)[prop]);
+          }
           const type = ['fontSize','fontWeight','lineHeight','letterSpacing','color'];
           check(sameStyle(get('.wn-explanation h2'), get('.wn-diary-story h3'), type), 'paired headings');
           check(sameStyle(get('.wn-diary-intro'), get('.wn-diary-story p'), type), 'paired subtitles');
