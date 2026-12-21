@@ -92,7 +92,7 @@ html[data-wn-pricing] .wp-pricing .plan-card :is(a, button):focus-visible { outl
   letter-spacing: inherit;
   color: #e1fc99;
 }
-#wp-main .pricing-intro .wn-pricing-lede {
+#wp-main .pricing-intro p {
   margin: 0;
   color: #edf7f1;
   text-align: inherit;
