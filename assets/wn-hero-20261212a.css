@@ -1318,3 +1318,13 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   aspect-ratio: 1440 / 1335;
 }
 #homebeta .wn-tour-fold .wn-tour-shots img { object-fit: contain; }
+
+/* Use the disclosure's gutters, just like the expanded Ember card. */
+#root #homebeta #wn-resources .wn-kit-slot #wn-kit {
+  padding: 0 !important;
+  background: transparent;
+}
+#root #homebeta #wn-resources .wn-kit-slot #wn-kit > .hb-container {
+  width: 100% !important;
+  max-width: none;
+}
