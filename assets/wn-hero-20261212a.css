@@ -660,7 +660,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-entry .wn-steps { grid-template-rows: auto 1fr; }
 #root #homebeta :is(.wn-explanation, .wn-entry),
-#root #homebeta #hb-conditions {
+#root #homebeta .wn-brief #hb-conditions {
   container-type: inline-size;
   margin: 0;
   padding: clamp(14px, 1.8vw, 26px);
