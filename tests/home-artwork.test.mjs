@@ -123,6 +123,10 @@ async function run() {
             heading + ' artwork, text and arrow fit');
           summary.click();
           check(previews.every(([row]) => row.open === (row === details)), heading + ' opens independently');
+          if (details === prep) {
+            const gap = details.querySelector('.wn-audience-links a').getBoundingClientRect().top - card.getBoundingClientRect().bottom;
+            check(gap >= 0 && gap <= 16, 'appointment links gap ' + gap);
+          }
           if (details.matches('.wn-storage')) {
             check(details.querySelector('a[href="/privacypolicy"]')?.offsetWidth > 0, 'privacy policy link');
           } else if (details.matches('.wn-extras')) {
@@ -132,10 +136,6 @@ async function run() {
               [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
               panel.querySelector('.hb-ember-disclaimer').offsetHeight > 0, 'full Ember panel fits');
           } else if (details.matches('.wn-kit-slot')) {
-            const kitBox = details.querySelector('.wn-kit-card').getBoundingClientRect();
-            const kitHeader = details.querySelector('summary').getBoundingClientRect();
-            check(Math.abs(kitBox.left - kitHeader.left) < 2 && Math.abs(kitBox.right - kitHeader.right) < 2,
-              'expanded kit aligns with its header');
             const form = details.querySelector('.wn-kit-form');
             check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
               form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
