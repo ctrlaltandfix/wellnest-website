@@ -90,7 +90,7 @@
   /* Product screens and keyboard-accessible enlargement. */
   & .tracker-preview {
     grid-area: 1 / 4 / 2 / -1;
-    width: min(100% - var(--side), 620px);
+    width: min(100% - var(--side), 760px);
     align-self: center;
     justify-self: end;
     margin: clamp(32px, 3vw, 56px) var(--side) clamp(32px, 3vw, 56px) 0;
@@ -299,6 +299,16 @@
   & .cp-cta .cta-note { margin: 0; align-self: start; text-align: right; font-size: 15px; }
 }
 
+/* Share the hero space with the tour without shifting the content grid below. */
+@media (min-width: 1121px) {
+  :is(#root, body) .cp-page[data-tracker] {
+    & .cp-hero { padding-right: 3vw; }
+    & .tracker-preview {
+      width: min(100% - var(--side) + 3vw, 760px);
+      margin-left: -3vw;
+    }
+  }
+}
 @media (max-width: 1120px) {
   :is(#root, body) .cp-page:is([data-tracker], :has(> .tracker-preview)) {
     --side: 36px;
