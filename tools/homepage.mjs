@@ -306,7 +306,7 @@ export function homepage(text, file) {
   // Use the pricing page's free-account route. The sign-up screen clears
   // any pending paid checkout when free=1. Preserve the existing click handlers.
   const signup = '/signup?from_url=%2Fdashboard&free=1';
-  const trial = '30 days of Premium, then keep logging symptoms free';
+  const trial = '30 days of Premium';
   if (app) {
     const action = 'className:`hb-hero-primary-actions`,children:[(0,R.jsxs)(`a`,{href:`/pricing`';
     swap(action, action.replace('/pricing', signup));
