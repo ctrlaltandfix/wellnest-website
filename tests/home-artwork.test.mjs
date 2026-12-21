@@ -243,6 +243,13 @@ async function run() {
       check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
       check(get('.wn-feature-list').textContent.includes('Medication & treatment history'), 'visible treatment history');
       const conditions = get('#hb-conditions');
+      const hero = get('.hb-hero.hb-container');
+      const frameWidth = parseFloat(frame.contentWindow.getComputedStyle(hero, '::before').width);
+      const left = hero.getBoundingClientRect().left + (hero.offsetWidth - frameWidth) / 2;
+      for (const selector of ['#hb-how', '#hb-conditions', '#wn-resources']) {
+        const rect = get(selector).getBoundingClientRect();
+        check(Math.abs(rect.left - left) < 1 && Math.abs(rect.right - left - frameWidth) < 1, selector + ' matches hero edges');
+      }
       const links = [...conditions.querySelectorAll('a')];
       const paths = ['/chronic-pain-diary', '/crps-tracker', '/asthma-tracker', '/seizure-diary'];
       check(links.length === paths.length && conditions.scrollWidth <= conditions.clientWidth + 1, 'condition cards fit');
