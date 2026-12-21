@@ -328,10 +328,10 @@ async function run() {
   const list = root.querySelector('.tour-tabs');
   const stage = root.querySelector('.tour-stage');
   const controls = [...root.querySelectorAll('.tour-controls button')];
-  for (const width of [242, 318, 360, 369, 370, 382, 410, 455, 468, 479, 480, 560, 620]) {
+  for (const width of [242, 318, 360, 369, 370, 382, 410, 455, 468, 479, 480, 511, 560, 620, 650, 760]) {
     host.style.width = width + 'px';
     const strip = width < 370;
-    const maxHeight = strip ? 630 : width <= 480 ? 535 : 615;
+    const maxHeight = strip ? 630 : width <= 480 ? 535 : width > 620 ? 690 : 615;
     if (host.offsetHeight > maxHeight || Math.abs(stage.clientHeight - stage.clientWidth * 1335 / 1440) > 2) {
       failures.push('tracker dimensions ' + width + 'x' + host.offsetHeight + ' stage ' + stage.clientWidth + 'x' + stage.clientHeight);
     }

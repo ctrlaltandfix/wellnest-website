@@ -236,7 +236,7 @@ const privacy = `
 
 export function homepage(text, file) {
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
-    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=compact-tracker-tour');
+    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=roomier-tracker-tour');
   }
   // Share the hero player, dialog and their own React runtime with the inline tour.
   if (file === 'assets/wn-landing-cards-20261212b.js') {
