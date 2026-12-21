@@ -1154,7 +1154,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin-bottom: clamp(24px,3vw,40px);
+  margin-block: clamp(24px,3vw,40px);
 }
 #root #homebeta summary.wn-preview {
   display: grid;
