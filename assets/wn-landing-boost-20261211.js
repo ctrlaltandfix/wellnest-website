@@ -30,7 +30,7 @@
     box.innerHTML = `<div class="wn-free-plan-copy">
 <p class="wn-free-plan-kicker">Free plan · A$0</p>
 <h2 id="wn-free-plan-title">Not ready to choose? Start free.</h2>
-    <p>Every new account gets 30 days of Premium with no card at sign-up.</p>
+    <p>Every new account gets 30 days of Premium with no card required at sign-up.</p>
 </div>
 <a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Create free account <span aria-hidden="true">→</span></a>`;
     box.querySelector('a').addEventListener('click', () => {
