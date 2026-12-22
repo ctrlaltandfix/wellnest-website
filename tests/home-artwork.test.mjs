@@ -82,8 +82,9 @@ async function run() {
         check(doc.activeElement === link, 'tour returns focus');
         const guide = get('.hb-hero-trust a');
         check(guide?.offsetWidth > 0 && guide.href === 'https://wellnest.services/chronic-health-tracker-guide', 'visible hero guide');
-        for (const link of [get('.hb-hero-primary-actions a'), get('.hb-sticky-cta a')]) {
-          const target = new URL(link.href);
+        check(get('.hb-hero-primary-actions a').getAttribute('href') === '/pricing', 'hero opens pricing');
+        {
+          const target = new URL(get('.hb-sticky-cta a').href);
           check(target.pathname === '/signup' && target.searchParams.get('from_url') === '/dashboard' &&
             target.searchParams.get('free') === '1', 'direct free signup');
         }
