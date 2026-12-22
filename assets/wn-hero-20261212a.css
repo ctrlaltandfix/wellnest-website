@@ -122,8 +122,18 @@ html body #root #homebeta #hb-main .hb-hero-lead {
 }
 #homebeta #hb-main .hb-button-lime { min-width: 168px; color: #102f25; background: var(--wn-lime); }
 #homebeta #hb-main .hb-button-lime span { position: static !important; display: inline-grid !important; place-items: center; transform: none !important; }
-#homebeta #hb-main .hb-hero-risk { margin: 0; font: 450 14px/1.45 var(--wn-body); gap: 6px 18px; color: #ecf5ed; }
-#homebeta #hb-main .hb-hero-risk svg { color: var(--wn-lime); }
+#homebeta #hb-main .hb-hero-risk { margin: 0; font: 550 14px/1.45 var(--wn-body); gap: 9px 20px; color: #ecf5ed; }
+#homebeta #hb-main .hb-hero-risk span { gap: 8px; }
+#homebeta #hb-main .hb-hero-risk svg {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  color: #0c392f;
+  background: var(--wn-lime);
+  border-radius: 50%;
+  stroke-width: 3;
+}
 #homebeta #hb-main .hb-hero-price { margin: -8px 0 0; font: 400 14px/1.5 var(--wn-body); color: #e1eddf; }
 /* The tour sits beside Start free. Device and privacy links are quieter. */
 #root #homebeta #hb-main .hb-hero-primary-actions .hb-hero-demo-link {
@@ -147,29 +157,85 @@ html body #root #homebeta #hb-main .hb-hero-lead {
 #homebeta #hb-main .hb-hero-demo-link svg { color: var(--wn-lime); flex: none; }
 #root #homebeta #hb-main .hb-hero-primary-actions .hb-hero-demo-link:hover { background: #ffffff20; }
 #homebeta #hb-main .hb-hero-demo-link::after { content: none; }
+/* Secondary hero actions share a row when both labels fit. */
 #homebeta #hb-main .wn-hero-tools {
-  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(100%, 540px);
+  margin-top: 4px;
+}
+#homebeta #hb-main .wn-hero-tools .wn-iphone { flex: 1 1 223px; }
+#root #homebeta #hb-main .wn-hero-tools #wn-start-clarity {
+  flex: 1.2 1 275px;
+  min-width: 0;
+  margin: 0;
+}
+#root #homebeta #hb-main .wn-hero-tools :is(.wn-iphone, summary) {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 clamp(16px,2vw,32px);
-  border-top: 1px solid #e0f1dc42;
-  margin-top: 8px;
-  padding-top: 10px;
-}
-#homebeta #hb-main .wn-iphone {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #f7ffef;
+  gap: 10px;
+  padding: 9px 14px 9px 10px;
+  min-height: 52px;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid #d4fce33b;
+  background: linear-gradient(115deg, #d4ffef1a, #ecfff509), #072f2866;
+  box-shadow: inset 0 1px #ffffff0a, 0 4px 12px #001c151a;
+  color: #f5fff8;
+  font: 600 14px/1.35 var(--wn-body);
+  text-align: left;
   text-decoration: none;
 }
-#homebeta #hb-main .wn-iphone:hover { text-decoration: underline; text-underline-offset: .23em; }
-#root #homebeta #hb-main .wn-hero-tools #wn-start-clarity { margin: 0; }
-#homebeta #hb-main .wn-hero-tools summary { padding-block: 12px; }
+#root #homebeta #hb-main .wn-hero-tools summary {
+  width: 100%;
+  height: 100%;
+  list-style: none;
+}
+#homebeta .wn-hero-tools summary::-webkit-details-marker { display: none; }
+#homebeta #hb-main .wn-iphone svg,
+#homebeta #hb-main .wn-hero-tools summary::before {
+  box-sizing: border-box;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #e0f9ed;
+  color: #0b392d;
+}
+#homebeta #hb-main .wn-hero-tools summary::before {
+  content: "";
+  background: var(--wn-lime) center / 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b392d' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 3.5 5.5V11c0 5.3 3.6 8.7 8.5 11 4.9-2.3 8.5-5.7 8.5-11V5.5Z'/%3E%3Cpath d='m8.5 11.5 2.5 2.6 4.8-5'/%3E%3C/svg%3E");
+}
+#homebeta #hb-main .wn-hero-tools :is(.wn-iphone, summary)::after {
+  content: "";
+  margin-left: auto;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23dcfa97' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13 13 3 M4 3h9v9'/%3E%3C/svg%3E");
+}
+#homebeta #hb-main .wn-hero-tools #wn-start-clarity summary::after {
+  background-image: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: solid var(--wn-lime);
+  border-width: 0 2px 2px 0;
+  margin-right: 3px;
+  transform: translateY(-2px) rotate(45deg);
+}
+#homebeta #hb-main .wn-hero-tools #wn-start-clarity[open] summary::after { transform: translateY(2px) rotate(225deg); }
+#root #homebeta #hb-main .wn-hero-tools :is(.wn-iphone:hover, summary:hover, details[open] summary) {
+  border-color: #dcfa9799;
+  background: #28594a;
+}
+#root #homebeta #hb-main .wn-hero-tools :is(.wn-iphone, summary):focus-visible {
+  outline: 3px solid var(--wn-lime);
+  outline-offset: 3px;
+}
 #homebeta #hb-main .hb-hero-trust a {
   display: flex !important;
   align-items: center;
@@ -187,8 +253,7 @@ html body #root #homebeta #hb-main .hb-hero-lead {
     gap: 6px;
     font-size: 14px;
   }
-  #homebeta #hb-main .wn-hero-tools { margin-top: 4px; justify-content: center; padding-top: 4px; gap: 0 12px; }
-  #root #homebeta #hb-main .wn-hero-tools :is(.wn-iphone,summary) { font-size: 14px; }
+  #homebeta #hb-main .wn-hero-tools { margin: 4px auto 0; gap: 8px; }
   #homebeta #hb-main .hb-hero-trust a { min-height: 44px; }
 }
 #homebeta #hb-main :is(a,button):focus-visible { outline: 3px solid var(--wn-lime); outline-offset: 3px; }

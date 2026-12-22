@@ -90,6 +90,20 @@ async function run() {
         }
         check(get('.wn-hero-tools .wn-iphone').hostname === 'apps.apple.com', 'app store');
         check(get('.wn-hero-tools #wn-start-clarity summary')?.offsetHeight > 0, 'privacy disclosure');
+        const heroTools = get('.wn-hero-tools');
+        for (const control of heroTools.querySelectorAll('.wn-iphone, summary')) {
+          check(control.offsetHeight >= 44 && control.scrollWidth <= control.clientWidth + 1,
+            'secondary hero action fits');
+        }
+        check(heroTools.scrollWidth <= heroTools.clientWidth + 1, 'hero tools fit');
+        const info = heroTools.querySelector('details');
+        const toggle = info.querySelector('summary');
+        toggle.scrollIntoView({ block: 'center' });
+        toggle.click();
+        const popover = info.querySelector('.wn-start-body').getBoundingClientRect();
+        check(info.open && popover.width > 0 && popover.left >= 0 && popover.right <= width + 1, 'trial details open within viewport');
+        toggle.click();
+        check(!info.open, 'trial details close');
         const fold = get('.wn-tour-fold');
         const samples = get('.wn-examples');
         const prep = get('.wn-prep-fold');
