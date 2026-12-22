@@ -24,7 +24,8 @@ export const SECTIONS = {
     "appointment-prep-checklist", "asthma-action-plan-guide", "seizure-first-aid-and-diary", "crps-symptoms-guide",
     "how-to-describe-pain-to-your-doctor", "pain-scale-chart"],
   compare: ["wellnest-vs-bearable", "wellnest-vs-manage-my-pain", "wellnest-vs-careclinic"],
-  tool: ["free-tools", "free-medication-list", "free-symptom-summary-maker", "chronic-pain-diary"],
+  tool: ["free-tools", "free-medication-list", "free-symptom-summary-maker", "chronic-pain-diary",
+    "seizure-log-template", "peak-flow-chart", "pain-diary-template"],
 };
 const KICKER = { guide: "Guide", compare: "Compare", tool: "Free tool", tracker: "Chronic health tracker", page: "WellNest" };
 const TRACKERS = ["chronic-illness-tracker", "symptom-tracker-app", "crps-tracker", "asthma-tracker", "seizure-diary", "fibromyalgia-tracker",
