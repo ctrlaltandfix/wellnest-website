@@ -97,12 +97,12 @@ async function run() {
         }
         check(heroTools.scrollWidth <= heroTools.clientWidth + 1, 'hero tools fit');
         const info = heroTools.querySelector('details');
-        const toggle = info.querySelector('summary');
-        toggle.scrollIntoView({ block: 'center' });
-        toggle.click();
+        const trialToggle = info.querySelector('summary');
+        trialToggle.scrollIntoView({ block: 'center' });
+        trialToggle.click();
         const popover = info.querySelector('.wn-start-body').getBoundingClientRect();
         check(info.open && popover.width > 0 && popover.left >= 0 && popover.right <= width + 1, 'trial details open within viewport');
-        toggle.click();
+        trialToggle.click();
         check(!info.open, 'trial details close');
         const fold = get('.wn-tour-fold');
         const samples = get('.wn-examples');
