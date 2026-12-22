@@ -53,6 +53,9 @@ The HTML links below provide the complete public page content without running Ja
 - How to describe pain to your doctor (pain words list, 0–10 scale): https://wellnest.services/how-to-describe-pain-to-your-doctor
 - Printable 0–10 pain scale chart: https://wellnest.services/pain-scale-chart
 - Pain scale chart as a free A4 PDF (no sign-up): https://wellnest.services/pain-scale-chart-0-10.pdf
+- Seizure log template (printable page, what to write in each column, filled-in example): https://wellnest.services/seizure-log-template
+- Peak flow chart (printable 14-day page, how to fill it in): https://wellnest.services/peak-flow-chart
+- Pain diary template (printable 7-day page, what to write, filled-in example): https://wellnest.services/pain-diary-template
 - Symptom diary template, free A4 PDF: https://wellnest.services/symptom-diary-template.pdf
 - Seizure log template, free A4 PDF: https://wellnest.services/seizure-log-template.pdf
 - Peak flow chart, free A4 PDF: https://wellnest.services/peak-flow-chart.pdf

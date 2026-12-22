@@ -39,6 +39,9 @@
     '/wellnest-vs-careclinic': 'light',
     '/how-to-describe-pain-to-your-doctor': 'light',
     '/pain-scale-chart': 'light',
+    '/seizure-log-template': 'light',
+    '/peak-flow-chart': 'light',
+    '/pain-diary-template': 'light',
     '/about': 'light',
     '/for-clinicians': 'light',
     '/contact': 'light',
@@ -67,7 +70,7 @@
     fb('https://www.youtube.com/@WellNestServices', 'YouTube', 'M23 7a3 3 0 0 0-2.2-2.2C18.8 4.3 12 4.3 12 4.3s-6.8 0-8.8.5A3 3 0 0 0 1 7a30 30 0 0 0 0 10 3 3 0 0 0 2.2 2.2c2 .5 8.8.5 8.8.5s6.8 0 8.8-.5A3 3 0 0 0 23 17a30 30 0 0 0 0-10M10 15.5v-7l6 3.5z', '#c90000'),
   ].join('');
   const links = (items) => items.map(([h, t, ext]) => ext ? `<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>` : `<a href="${h}">${t}</a>`).join('');
-  const GUIDES = [['/symptom-tracker-app', 'Symptom tracker app'], ['/pain-scale-chart', 'Pain scale chart 1–10'], ['/medication-tracker', 'Medication tracker'], ['/fibromyalgia-tracker', 'Fibromyalgia tracker'], ['/medical-expense-tracker', 'Medical expense tracker'], ['/emergency-action-plan', 'Emergency action plan'], ['/how-to-describe-pain-to-your-doctor', 'Describing pain to your doctor'], ['/flare-up-diary-guide', 'Flare-up diary guide'], ['/symptom-diary-guide', 'Symptom diary guide'], ['/crps-symptoms-guide', 'CRPS symptoms guide'], ['/asthma-action-plan-guide', 'Asthma action plan guide'], ['/seizure-first-aid-and-diary', 'Seizure first aid &amp; diary'], ['/chronic-health-tracker-guide', 'Chronic health tracker guide'], ['/best-chronic-illness-tracker-apps', 'Best chronic illness tracker apps'], ['/wellnest-vs-bearable', 'WellNest vs Bearable'], ['/wellnest-vs-careclinic', 'WellNest vs CareClinic'], ['/wellnest-vs-manage-my-pain', 'WellNest vs Manage My Pain'], ['/press', 'Press']];
+  const GUIDES = [['/symptom-tracker-app', 'Symptom tracker app'], ['/pain-scale-chart', 'Pain scale chart 1–10'], ['/seizure-log-template', 'Printable seizure log'], ['/peak-flow-chart', 'Printable peak flow chart'], ['/pain-diary-template', 'Printable pain diary'], ['/medication-tracker', 'Medication tracker'], ['/fibromyalgia-tracker', 'Fibromyalgia tracker'], ['/medical-expense-tracker', 'Medical expense tracker'], ['/emergency-action-plan', 'Emergency action plan'], ['/how-to-describe-pain-to-your-doctor', 'Describing pain to your doctor'], ['/flare-up-diary-guide', 'Flare-up diary guide'], ['/symptom-diary-guide', 'Symptom diary guide'], ['/crps-symptoms-guide', 'CRPS symptoms guide'], ['/asthma-action-plan-guide', 'Asthma action plan guide'], ['/seizure-first-aid-and-diary', 'Seizure first aid &amp; diary'], ['/chronic-health-tracker-guide', 'Chronic health tracker guide'], ['/best-chronic-illness-tracker-apps', 'Best chronic illness tracker apps'], ['/wellnest-vs-bearable', 'WellNest vs Bearable'], ['/wellnest-vs-careclinic', 'WellNest vs CareClinic'], ['/wellnest-vs-manage-my-pain', 'WellNest vs Manage My Pain'], ['/press', 'Press']];
   // Footer logo: the landing page footer's mark (light on the dark card).
   const footLogo = '<span class="hb-brand-icon" aria-hidden="true"><img class="hb-brand-mark" src="/landing/homebeta-header-mark.webp" alt="" width="35" height="35" decoding="async"></span><span>well<span class="hb-brand-emphasis">nest</span></span>';
   const FOOTER = `<footer class="hb-footer wn-has-guides"><div class="hb-container">
