@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 264" fill="none">
+  <defs>
+    <linearGradient id="rose" x2=".35" y2="1">
+      <stop stop-color="#ff9db1"/><stop offset=".48" stop-color="#ed426b"/><stop offset="1" stop-color="#ab174c"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".35" y2="1">
+      <stop stop-color="#ffb883"/><stop offset=".55" stop-color="#ff7959"/><stop offset="1" stop-color="#ce362d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8b5"/><stop offset=".44" stop-color="#ff9c36"/><stop offset="1" stop-color="#ff3232" stop-opacity="0"/>
+    </radialGradient>
+    <g id="orbit">
+      <g transform="rotate(-19 96 66)" stroke="currentColor" opacity=".26">
+        <ellipse cx="96" cy="66" rx="87" ry="37"/>
+        <ellipse cx="96" cy="66" rx="98" ry="49"/>
+      </g>
+      <path fill="currentColor" d="M26 28q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M163 81q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M163 13q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7M32 94q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/>
+    </g>
+    <path id="back" d="M88 32C75 15 85 6 96 6S117 15 104 32V36C108 43 132 39 136 54L142 93Q143 101 132 102L120 96L124 114Q96 121 68 114L72 96L60 102Q49 101 50 93L56 54C60 39 84 43 88 36Z"/>
+    <path id="palm" d="M81 111Q72 107 64 92L45 67C39 57 51 51 58 59L69 70L61 34C59 23 73 20 76 30L83 55L80 18C79 7 94 6 95 17L98 52L100 13C101 2 116 4 115 15L113 55L121 28C125 17 138 22 136 32L130 78Q128 96 115 110L115 117H81Z"/>
+  </defs>
+  <!-- Lower back -->
+  <use href="#orbit" color="#be2850"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#back" y="3" fill="#93163a"/>
+    <use href="#back" fill="url(#rose)"/>
+    <path d="M61 55Q63 49 76 48M86 18Q87 12 94 11" stroke="#ffdae2" stroke-width="4"/>
+    <path d="M68 61L72 94 59 98M124 61L120 94 133 98" stroke="#ac1749" stroke-width="4"/>
+    <path d="M96 42V78" stroke="#ffd9df" stroke-width="5" stroke-dasharray="1 7"/>
+    <circle cx="96" cy="91" r="29" fill="url(#glow)"/>
+    <path d="M102 73L84 94H94L90 109 109 87H99Z" fill="#fffcef" stroke="#fffcef" stroke-width="2"/>
+    <path d="M82 83L75 78M79 91H70M110 82L117 77M113 91H122" stroke="#fff7cb" stroke-width="3"/>
+  </g>
+  <!-- Burning sensation in a limb -->
+  <g transform="translate(0 132)">
+    <use href="#orbit" color="#ba3726"/>
+    <g transform="rotate(9 96 66)" stroke-linecap="round">
+      <use href="#palm" y="3" fill="#b3342b"/>
+      <use href="#palm" fill="url(#coral)" stroke="#dc4e38"/>
+      <path d="M69 34L74 54M87 19L90 45M107 14L106 43M128 31L122 52M52 64L64 78" stroke="#ffe0b4" stroke-width="4"/>
+      <circle cx="98" cy="82" r="34" fill="url(#glow)"/>
+      <path d="M98 105C76 105 70 84 82 67Q83 77 89 78C85 65 101 59 97 46Q114 57 109 77Q115 75 116 66C129 86 117 105 98 105Z" fill="#e33c20" stroke="#fff4cb" stroke-width="3"/>
+      <path d="M98 102C80 99 96 84 99 73C102 82 117 98 98 102Z" fill="#ffeb81"/>
+    </g>
+  </g>
+</svg>

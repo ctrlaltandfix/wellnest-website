@@ -1217,9 +1217,10 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   color: white;
   background: var(--accent);
 }
-#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --frame: 33.3333%; --wash: #ffae9e; --accent: #a22b20; }
-#root #homebeta .wn-brief #hb-conditions a[href="/chronic-pain-diary"]::before { filter: hue-rotate(75deg) saturate(1.25); }
-#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"]::before { filter: hue-rotate(-19deg); }
+#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --frame: 100%; --wash: #ffae9e; --accent: #a22b20; }
+#root #homebeta .wn-brief #hb-conditions a:is([href="/chronic-pain-diary"],[href="/crps-tracker"])::before {
+  --graphic: url("./wn-pain-icons.svg"); --frames: 200%;
+}
 #root #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; --wash: #a4daff; --accent: #166993; }
 #root #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; --wash: #9eeac9; --accent: #137454; }
 
