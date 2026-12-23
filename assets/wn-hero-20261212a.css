@@ -1305,40 +1305,31 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 #root #homebeta .wn-phones img { margin: 20px auto; }
 
-/* Match the surrounding resource width. */
-#root #homebeta .wn-extras #hb-ember {
-  padding: 0 !important;
-  background: transparent;
+/* Compact Ember preview */
+#homebeta .wn-extras { container-type: inline-size; }
+#homebeta .wn-ember {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(110px,12cqw,164px);
+  align-items:center; gap:16px 24px; padding:clamp(18px,2cqw,32px);
+  border-radius:24px; color:#fff;
+  background:radial-gradient(ellipse at 12% 0%,#237257,transparent 75%),linear-gradient(115deg,#104537,#092e27);
 }
-#root #homebeta .wn-extras #hb-ember > .hb-container { width: 100% !important; }
-#root #homebeta #hb-ember .hb-ember-feature-grid {
-  display: grid !important;
-  grid-area: features;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
+#homebeta .wn-ember-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+#homebeta .wn-ember h2 { margin:0; color:white; font-size:clamp(26px,3cqw,38px); line-height:1.1; letter-spacing:-.04em; }
+#homebeta .wn-ember em { font-style:normal; color:#defa94; }
+#homebeta .wn-ember-heading span { color:#103c30; background:#defa94; border-radius:30px; padding:5px 12px; font-size:14px; font-weight:750; }
+#homebeta .wn-ember img { grid-column:2; grid-row:1/4; width:100%; height:auto; aspect-ratio:1; object-fit:contain; background:radial-gradient(closest-side,#c5ff9030,transparent); }
+#homebeta .wn-ember ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#homebeta .wn-ember li { display:flex; gap:10px; align-items:center; padding:12px 14px; background:#ffffff12; border-radius:14px; font-size:17px; font-weight:650; line-height:1.35; }
+#homebeta .wn-ember svg { width:22px; flex:none; stroke:#defa94; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; fill:none; }
+#homebeta .wn-ember p { margin:0; font-size:14px; line-height:1.45; color:#d5ece3; }
+@container (max-width: 850px) {
+  #homebeta .wn-ember { grid-template-columns:minmax(0,1fr) 76px; gap:12px; }
+  #homebeta .wn-ember img { grid-row:1; }
+  #homebeta .wn-ember ul, #homebeta .wn-ember p { grid-column:1/-1; }
+  #homebeta .wn-ember li { padding:8px; font-size:16px; }
 }
-#root #homebeta #hb-ember .hb-ember-card {
-  grid-template-areas: "intro mascot" "features features" "notice notice";
-}
-#root #homebeta #hb-ember .hb-ember-feature {
-  display: flex;
-  gap: 12px;
-  padding: 16px;
-  background: #ffffff10;
-  border: 1px solid #ffffff24;
-  border-radius: 16px;
-}
-#root #homebeta #hb-ember .hb-ember-feature-icon { color: #dcfa97; flex: none; }
-#root #homebeta #hb-ember .hb-ember-feature h3 { color: white; font-size: 18px; margin: 0 0 5px; }
-#root #homebeta #hb-ember .hb-ember-feature p { color: #e1f4ea; font-size: 16px; line-height: 1.45; margin: 0; }
-@media (max-width: 700px) {
-  #root #homebeta #hb-ember .hb-ember-card {
-    grid-template-areas: "label label" "title mascot" "detail detail" "features features" "notice notice";
-  }
-  #root #homebeta #hb-ember .hb-ember-feature-grid { grid-template-columns: minmax(0, 1fr); }
-  #root #homebeta #hb-ember .hb-ember-feature { padding: 12px; gap: 8px; overflow-wrap: anywhere; }
-  #root #homebeta #hb-ember .hb-ember-eyebrow { flex-wrap: wrap; }
+@container (max-width: 680px) {
+  #homebeta .wn-ember ul { grid-template-columns:1fr; gap:6px; }
 }
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
