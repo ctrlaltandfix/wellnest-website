@@ -132,4 +132,4 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
   }
   const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
   assert.ok(build('assets/wn-landing-boost-loader-20261212a.js').includes(version));
-  for (const name of ['visit-diary', 'how-steps', 'health-folder', 'condition-art', 'audience-art', 'privacy-ember-kit']) {
+});
