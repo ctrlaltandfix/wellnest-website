@@ -129,7 +129,14 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(rect.width > 0 && rect.left >= -1 && rect.right <= width + 1 &&
               target.scrollWidth <= target.clientWidth + 1, target.textContent.trim() + ' fits');
           }
-          for (const target of features) check(target.offsetHeight >= 44, 'feature touch target');
+          for (const target of features) {
+            check(target.offsetHeight >= 44, 'feature touch target');
+            const title = target.querySelector('strong').getBoundingClientRect();
+            const cue = target.querySelector('.wn-feature-preview').getBoundingClientRect();
+            const detail = target.querySelector('.wn-feature-detail').getBoundingClientRect();
+            check(cue.height > 0 && title.bottom <= detail.top &&
+              (cue.top >= detail.bottom || (cue.left >= title.right && cue.bottom <= detail.top)), 'clear preview layout');
+          }
           const style = (sel, pseudo) => frame.contentWindow.getComputedStyle(get(sel), pseudo);
           const bounds = sel => get(sel).getBoundingClientRect();
           for (const sel of ['.wn-founder-portrait img', '.wn-founder-orbits', '.wn-founder-heart', '.wn-founder-quote svg', '.wn-ribbon-art']) {

@@ -283,11 +283,16 @@ async function run() {
       }
       check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
       check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
-      check(get('.wn-feature-list').textContent.includes('Medication & treatment history'), 'visible treatment history');
+      const shortcuts = [...doc.querySelectorAll('.wn-feature-list a')];
+      check(shortcuts.map(el => el.querySelector('strong').textContent).join('|') ===
+        'Pain & flares|Medications|Appointments|Medical expenses', 'tracking categories');
+      check(shortcuts.every(el => el.querySelector('.wn-feature-preview')?.innerText.trim() === 'Preview'),
+        'visible preview cues');
+      check(get('[data-screen="medications"] .wn-feature-detail').textContent.includes('past treatments'), 'visible treatment history');
       if (width >= 1440) {
-        const shortcuts = [...doc.querySelectorAll('.wn-feature-list a')].map(a => a.getBoundingClientRect());
-        check(shortcuts[0].top === shortcuts[1].top && shortcuts[0].left === shortcuts[2].left &&
-          shortcuts[0].right < shortcuts[1].left && shortcuts[0].bottom < shortcuts[2].top, 'two by two shortcuts');
+        const rects = shortcuts.map(a => a.getBoundingClientRect());
+        check(rects[0].top === rects[1].top && rects[0].left === rects[2].left &&
+          rects[0].right < rects[1].left && rects[0].bottom < rects[2].top, 'two by two shortcuts');
         check(get('.wn-score').offsetWidth <= 145 && get('.wn-entry').offsetHeight < 680, 'compact example');
       }
       const conditions = get('#hb-conditions');

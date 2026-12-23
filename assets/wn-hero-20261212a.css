@@ -680,109 +680,87 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list li:nth-child(2) { --tint: #d7c3fc; --ink: #6b469e; }
 #homebeta .wn-feature-list li:nth-child(3) { --tint: #addcff; --ink: #2c618e; }
 #homebeta .wn-feature-list li:nth-child(4) { --tint: #ffce9e; --ink: #965123; }
+/* Keep each heading next to its icon, with a visible preview action. */
+#root #homebeta .wn-explanation { align-self: stretch; display: flex; flex-direction: column; }
+#root #homebeta .wn-tour-fold { scroll-margin-top: 94px; }
 #homebeta .wn-feature-list {
+  flex: 1 0 auto;
+  display: grid;
+  gap: 10px;
   list-style: none;
   padding: 0;
-  margin: clamp(18px,2vw,28px) 0 0;
-  border: 0;
+  margin: 18px 0 0;
 }
-@media (width < 1440px) {
-  #homebeta .wn-feature-list li + li { margin-top: 10px; }
-}
+#homebeta .wn-feature-list li { display: grid; min-width: 0; }
 #root #homebeta #hb-how .wn-feature-list a {
   display: grid;
-  grid-template-columns: auto minmax(0,1fr) auto;
-  padding: clamp(16px,1.4vw,21px) clamp(10px,1.3vw,18px);
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon title" "detail detail" "preview preview";
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: clamp(14px, 3cqi, 24px);
   background: linear-gradient(135deg, var(--tint), color-mix(in srgb, var(--tint) 42%, white));
   border: 1px solid color-mix(in srgb, var(--ink) 26%, var(--tint));
   border-radius: 18px;
   text-decoration: none;
-  align-items: center;
-  gap: clamp(12px,1.3vw,18px);
-  color: #39594d;
-  font: 450 clamp(16px,1.2vw,17px)/1.45 var(--wn-body);
+  color: #284b40;
+  font: 450 clamp(16px, 2.25cqi, 17px)/1.42 var(--wn-body);
   text-wrap: pretty;
 }
-#homebeta .wn-feature-list a::after {
-  content: "";
-  border: solid #457461;
-  border-width: 2px 2px 0 0;
-  width: 9px; height: 9px;
-  transform: rotate(45deg);
-  align-self: center;
-  margin-right: 5px;
-}
-#homebeta .wn-feature-list a:is(:hover,:focus-visible) strong {
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-#root #homebeta .wn-tour-fold { scroll-margin-top: 94px; }
-#homebeta .wn-feature-list strong {
-  display: block;
-  color: #103c30;
-  font: 750 clamp(18px,1.55vw,22px)/1.25 var(--wn-body);
-  letter-spacing: -.02em;
-  margin-bottom: 5px;
-}
-#homebeta .wn-feature-list svg {
+#homebeta .wn-feature-list a > svg {
+  grid-area: icon;
   box-sizing: border-box;
-  width: clamp(44px,3.8vw,54px);
-  padding: 10px;
-  border-radius: 16px;
-  background: #def3e2;
-  color: #16694e;
+  width: clamp(40px, 7cqi, 50px);
+  padding: 9px;
+  border-radius: 14px;
+  background: #ffffffcf;
+  color: var(--ink);
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2.2;
   fill: none;
 }
-#homebeta .wn-feature-list li:nth-child(2) svg { color: #6b469e; background: #eee7fb; }
-#homebeta .wn-feature-list li:nth-child(3) svg { color: #2c618e; background: #dfedfa; }
-#homebeta .wn-feature-list li:nth-child(4) svg { color: #965123; background: #ffead3; }
-/* Share spare height across the shortcuts when the preview is taller. */
-@media (min-width: 881px) {
-  #root #homebeta .wn-explanation {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  #homebeta .wn-feature-list {
-    flex: 1 0 auto;
-    display: grid;
-  }
-  #homebeta .wn-feature-list li { display: grid; }
+#homebeta .wn-feature-list strong {
+  grid-area: title;
+  color: #103c30;
+  font: 750 clamp(18px, 3.1cqi, 22px)/1.18 var(--wn-body);
+  letter-spacing: -.02em;
 }
-#root #homebeta .wn-feature-list a svg { background: #ffffffc9; }
-#root #homebeta .wn-feature-list a::after { border-color: var(--ink); }
-/* Let each preview shortcut use half a column on wide displays. */
-@media (min-width: 1440px) {
+#homebeta .wn-feature-detail { grid-area: detail; align-self: start; }
+#homebeta .wn-feature-preview {
+  grid-area: preview;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font: 700 14px/1.4 var(--wn-body);
+}
+#homebeta .wn-feature-preview svg { width: 18px; height: 18px; }
+#root #homebeta #hb-how .wn-feature-list a:is(:hover,:focus-visible) { border-color: var(--ink); }
+#homebeta .wn-feature-list a:is(:hover,:focus-visible) .wn-feature-preview {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+/* Use a compact list between the narrow phone and two-column layouts. */
+@container (min-width: 350px) and (width < 520px) {
+  #root #homebeta #hb-how .wn-feature-list a {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-areas: "icon title preview" "icon detail detail";
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: 4px;
+  }
+  #homebeta .wn-feature-list a > svg { align-self: start; }
+}
+@container (min-width: 520px) {
   #homebeta .wn-feature-list {
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     gap: 14px;
-    margin-top: 20px;
-    border: 0;
   }
-  #homebeta .wn-feature-list li + li { border: 0; }
-  #root #homebeta #hb-how .wn-feature-list a {
-    grid-template-columns: 1fr auto;
-    align-content: center;
-    gap: 14px;
-    padding: clamp(18px,1.25vw,24px);
-    border-radius: 22px;
-  }
-  #homebeta .wn-feature-list a div { grid-area: 2/1/3/-1; }
-  #homebeta .wn-feature-list a svg {
-    background: #ffffffda;
-    box-shadow: 0 3px 10px #1538270a;
-  }
-  #homebeta .wn-feature-list a::after {
-    grid-area: 1/2;
-    border-color: var(--ink);
-  }
-  #root #homebeta #hb-how .wn-feature-list a:is(:hover,:focus-visible) { border-color: var(--ink); }
+  #root #homebeta #hb-how .wn-feature-list a { border-radius: 21px; row-gap: 14px; }
 }
 #root #homebeta .wn-brief :is(a,summary,button):focus-visible { outline: 3px solid #238059; outline-offset: 4px; }
 #root #homebeta .wn-entry .wn-rotation {
@@ -1192,9 +1170,6 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   #root #homebeta #wn-pricing .wn-price-grid { row-gap: 14px; }
 }
 @media (max-width: 540px) {
-  #root #homebeta #hb-how .wn-feature-list a { align-items: start; gap: 10px; }
-  #homebeta .wn-feature-list svg { width: 40px; padding: 8px; border-radius: 12px; }
-  #root #homebeta #hb-how .wn-feature-list strong { font-size: 18px; }
   #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
   #root #homebeta .wn-brief #hb-conditions p,
 #root #homebeta #wn-pricing .wn-plan-intro p { font-size: 15px; }
