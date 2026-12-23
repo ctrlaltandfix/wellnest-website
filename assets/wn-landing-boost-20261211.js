@@ -93,6 +93,11 @@
 <p class="wn-kit-msg" role="status" aria-live="polite"></p>
 </form>
 </div></div>`;
+    if (anchor.id === 'wn-kit-mount') {
+      section.querySelector('.wn-kit-copy').innerHTML = `
+        <h2 id="wn-kit-title">Free appointment prep kit</h2>
+        <p>Get a pain scale, a guide to describing pain, a specialist checklist and a symptom summary tool by email. No account needed.</p>`;
+    }
     const form = section.querySelector('form');
     const email = form.querySelector('input[type=email]');
     const consent = form.querySelector('input[type=checkbox]');

@@ -640,7 +640,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .wn-brief #hb-conditions { scroll-margin-top: 90px; }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p, .wn-export-note),
 #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p {
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro, #wn-kit .wn-kit-copy) p {
   margin: 12px 0 0;
   color: #39594d;
   font: 450 clamp(17px,1.35vw,19px)/1.5 var(--wn-body);
@@ -656,6 +656,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
 #root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #wn-kit #wn-kit-title,
 #root #homebeta #hb-ember #wn-ember-title,
 #root #homebeta #wn-pricing #wn-pricing-title {
   margin: 0;
@@ -666,7 +667,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
 #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p {
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro, #wn-kit .wn-kit-copy) p {
   margin-top: 5px;
   font-size: 16px;
 }
@@ -786,6 +787,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-entry .wn-steps { grid-template-rows: auto 1fr; }
 #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-resources #wn-kit .wn-kit-card,
 #root #homebeta #wn-resources #hb-ember.wn-ember,
 #root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
 #root #homebeta .wn-brief #hb-conditions {
@@ -985,6 +987,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 @container (max-width: 290px) {
   #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
   #root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #wn-kit #wn-kit-title,
 #root #homebeta #hb-ember #wn-ember-title,
 #root #homebeta #wn-pricing #wn-pricing-title { font-size: 20px; }
   #homebeta .wn-sample svg { display: none; }
@@ -1175,8 +1178,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 @media (max-width: 540px) {
   #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
   #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p { font-size: 15px; }
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro, #wn-kit .wn-kit-copy) p { font-size: 15px; }
   #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-resources #wn-kit .wn-kit-card,
 #root #homebeta #wn-resources #hb-ember.wn-ember,
 #root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
   #root #homebeta .wn-brief #hb-conditions { border-radius: 22px; }
@@ -1403,3 +1407,33 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #root #homebeta .wn-prep-fold .wn-report,
 #root #homebeta .wn-prep-fold #wn-appointment-card { margin-bottom: 0 !important; }
 #root #homebeta .wn-prep-fold .wn-audience-links { margin-top: 0; padding-top: 12px; }
+
+/* Compact homepage kit */
+#root #homebeta .wn-kit-slot { container-type:inline-size; }
+#root #homebeta #wn-resources #wn-kit .wn-kit-card {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(14px,2vw,30px);
+}
+#root #homebeta #wn-kit .wn-kit-copy {
+  grid-template-columns:minmax(0,1fr) clamp(76px,9cqw,128px);
+  grid-template-areas:"title art" "text art";
+  column-gap:12px;
+  padding-inline:2px;
+}
+#root #homebeta #wn-kit #wn-kit-title { text-wrap:pretty; }
+#root #homebeta #wn-kit .wn-kit-form {
+  background:radial-gradient(ellipse at 10% 0,#287859,transparent 65%),linear-gradient(125deg,#134738,#092b25);
+  padding:16px 20px; gap:9px; border-radius:clamp(20px,2vw,30px);
+}
+#root #homebeta #wn-kit .wn-kit-label { font-size:16px; }
+#root #homebeta #wn-kit .wn-kit-msg:empty { display:none; }
+#root #homebeta #wn-kit .wn-kit-row :is(input,button) { min-height:44px; }
+#root #homebeta #wn-kit .wn-kit-row { flex-direction:row; }
+@container (max-width: 920px) {
+  #root #homebeta #wn-resources #wn-kit .wn-kit-card { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width: 500px) {
+  #root #homebeta #wn-kit .wn-kit-copy { grid-template-areas:"title art" "text text"; grid-template-columns:minmax(0,1fr) 58px; }
+  #root #homebeta #wn-kit .wn-kit-row { flex-direction:column; }
+  #root #homebeta #wn-kit .wn-kit-form { padding:14px; }
+}
