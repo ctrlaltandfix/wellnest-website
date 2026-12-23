@@ -1278,69 +1278,12 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #root #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --frame: 66.6667%; --wash: #a4daff; --accent: #166993; }
 #root #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --frame: 100%; --wash: #9eeac9; --accent: #137454; }
 
-/* The whole summary is clickable. Keep the previews aligned and evenly spaced. */
+/* Keep the two full-width resource cards aligned. */
 #homebeta #wn-resources {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-block: clamp(24px,3vw,40px);
-}
-#root #homebeta summary.wn-preview {
-  display: grid;
-  grid-template-columns: clamp(50px,8vw,88px) minmax(0,1fr) auto;
-  align-items: center;
-  gap: clamp(8px,1.5vw,20px);
-  padding: clamp(14px,1.4vw,20px) clamp(12px,2vw,28px);
-  border: 1px solid #c8dccc;
-  border-radius: clamp(16px,1.65vw,22px);
-  background: linear-gradient(110deg,#f0f9df,#fffef9 70%);
-  color: #39594d;
-  font: 450 clamp(15px,1.25vw,18px)/1.4 var(--wn-body);
-  list-style: none;
-  cursor: pointer;
-}
-#homebeta .wn-preview::-webkit-details-marker { display: none; }
-#root #homebeta .wn-storage > .wn-preview {
-  background: linear-gradient(110deg,#e0f4ef,#fcfefc 70%);
-  border-color: #c4dbd5;
-}
-#homebeta .wn-preview img { width: 100%; height: auto; }
-/* The shield and envelope are the first and last frames of the five-frame sheet. */
-#homebeta #wn-resources :is(.wn-storage,.wn-extras,.wn-kit-slot) .wn-preview img {
-  aspect-ratio: 216 / 156;
-  object-fit: cover;
-  object-position: center top;
-}
-#homebeta #wn-resources .wn-kit-slot .wn-preview img { object-position: center bottom; }
-#homebeta #wn-resources .wn-extras .wn-preview img {
-  object-fit: contain;
-  object-position: center;
-  background: url("./wn-privacy-ember-kit.svg") center 75% / 100% 500% no-repeat;
-}
-#homebeta .wn-preview strong {
-  display: block;
-  margin-bottom: 3px;
-  color: #103c30;
-  font: 750 clamp(17px,1.6vw,23px)/1.24 var(--wn-body);
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-#homebeta .wn-preview svg {
-  box-sizing: border-box;
-  width: clamp(32px,4vw,44px); height: auto;
-  padding: clamp(6px,1vw,11px);
-  border-radius: 50%;
-  background: #e0f2e4;
-  color: #11523f;
-}
-#root #homebeta details[open] > .wn-preview { margin-bottom: 12px; }
-#homebeta details[open] > .wn-preview svg { transform: rotate(180deg); }
-#root #homebeta details[open] > .wn-preview,
-#root #homebeta summary.wn-preview:is(:hover,:focus-visible) { border-color: #47816c; }
-#homebeta details[open] > .wn-preview svg,
-#homebeta .wn-preview:is(:hover,:focus-visible) svg { background: #103c30; color: #defa94; }
-@media (prefers-reduced-motion: no-preference) {
-  #homebeta .wn-preview svg { transition: transform .18s ease; }
 }
 #root #homebeta .wn-audience-links {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-block: 14px;
@@ -1362,7 +1305,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 #root #homebeta .wn-phones img { margin: 20px auto; }
 
-/* The original Ember panel now sits inside the full-width disclosure. */
+/* Match the surrounding resource width. */
 #root #homebeta .wn-extras #hb-ember {
   padding: 0 !important;
   background: transparent;
@@ -1456,7 +1399,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 #homebeta .wn-tour-fold .wn-tour-shots img { object-fit: contain; }
 
-/* Use the disclosure's gutters, just like the expanded Ember card. */
+/* Use the same gutters as Ember. */
 #root #homebeta #wn-resources .wn-kit-slot #wn-kit {
   padding: 0 !important;
   background: transparent;

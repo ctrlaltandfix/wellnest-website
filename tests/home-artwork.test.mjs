@@ -117,53 +117,29 @@ async function run() {
         trialToggle.click();
         check(!info.open, 'trial details close');
         check(!frame.contentDocument.querySelector('.wn-examples, .wn-gallery, #wn-records-card, #wn-care-card, #wn-condition-card'), 'sample disclosure removed');
-        const previews = [
-          [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
-          [get('.wn-extras'), 'Meet Ember · Coming soon'],
-        ];
         const group = get('#wn-resources');
-        check(group.children.length === previews.length &&
-          previews.every(([row], i) => group.children[i] === row), 'two previews in order');
-        const backgrounds = previews.map(([row]) =>
-          frame.contentWindow.getComputedStyle(row.querySelector('summary')).backgroundImage);
-        check(backgrounds[0] === backgrounds[1], 'matching resource backgrounds');
-        const boxes = previews.map(([row]) => row.getBoundingClientRect());
-        check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
-          Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),
-          'collapsed previews align with equal spacing');
-        for (const [details, heading] of previews) {
-          const summary = details.querySelector('summary.wn-preview');
-          check(!details.open && summary.querySelector('strong').textContent === heading, heading + ' collapsed');
-          const icon = summary.querySelector('img');
-          await icon.decode();
-          const copy = summary.querySelector('span');
-          const arrow = summary.querySelector('svg');
-          check(icon.offsetWidth > 0 && summary.offsetHeight >= 44 &&
-            icon.getBoundingClientRect().right <= copy.getBoundingClientRect().left &&
-            copy.getBoundingClientRect().right <= arrow.getBoundingClientRect().left &&
-            copy.scrollWidth <= copy.clientWidth + 1 && summary.scrollWidth <= summary.clientWidth + 1,
-            heading + ' artwork, text and arrow fit');
-          summary.click();
-          check(previews.every(([row]) => row.open === (row === details)), heading + ' opens independently');
-          if (details.matches('.wn-extras')) {
-            const panel = details.querySelector('.hb-ember-card');
-            const features = panel.querySelectorAll('.hb-ember-feature');
-            check(panel.offsetHeight > 0 && features.length === 4 &&
-              [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
-              panel.querySelector('.hb-ember-disclaimer').offsetHeight > 0, 'full Ember panel fits');
-          } else if (details.matches('.wn-kit-slot')) {
-            const form = details.querySelector('.wn-kit-form');
-            check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
-              form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
-            // Exercise validation without entering an address or requesting an email.
-            form.querySelector('button[type=submit]').click();
-            check(form.querySelector('[role=status]').textContent.includes('valid email'), 'kit email validation');
-          }
-          summary.click();
-          // A closed details can still lay out its descendants. Measure the row itself.
-          check(!details.open && Math.abs(details.offsetHeight - summary.offsetHeight) <= 1, heading + ' closes to its summary');
+        const kit = get('.wn-kit-slot');
+        const ember = get('.wn-extras');
+        check(group.children.length === 2 && group.firstElementChild === kit && group.lastElementChild === ember,
+          'kit followed by Ember');
+        check(!group.querySelector('details, summary, .wn-preview'), 'no resource dropdowns');
+        const first = kit.getBoundingClientRect(), second = ember.getBoundingClientRect();
+        check(Math.abs(second.top - first.bottom - 12) < 1 && Math.abs(first.left - second.left) < 1 &&
+          Math.abs(first.right - second.right) < 1, 'resource cards align');
+        {
+          const panel = ember.querySelector('.hb-ember-card');
+          const features = panel.querySelectorAll('.hb-ember-feature');
+          check(panel.offsetHeight > 0 && features.length === 4 &&
+            [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
+            panel.querySelector('.hb-ember-disclaimer').offsetHeight > 0, 'full Ember panel fits');
+          const form = kit.querySelector('.wn-kit-form');
+          check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
+            form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
+          // Exercise validation without entering an address or requesting an email.
+          form.querySelector('button[type=submit]').click();
+          check(form.querySelector('[role=status]').textContent.includes('valid email'), 'kit email validation');
         }
-        const tour = get('#wn-tour-card').shadowRoot;
+      const tour = get('#wn-tour-card').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
           const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
           check(feature.pathname === '/landing/product-tour/' + id + '.webp', id + ' screenshot fallback');
@@ -198,7 +174,6 @@ async function run() {
         check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       });
       await focusChecks;
-      for (const sel of ['.wn-extras', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
       check(get('#hb-features').lastElementChild === get('#wn-resources') &&
@@ -220,14 +195,11 @@ async function run() {
       check(Math.abs(ribbonBounds.left - panelBounds.left) < 1 &&
         Math.abs(ribbonBounds.right - panelBounds.right) < 1, 'ribbon matches pricing edges');
       if (width >= 1024) check(Math.abs(ribbonBounds.height - priceBounds.height) < 1, 'ribbon matches pricing height');
-      for (const summary of doc.querySelectorAll('summary.wn-preview')) {
-        const rect = summary.getBoundingClientRect();
+      for (const resource of doc.querySelectorAll('#wn-resources > div')) {
+        const rect = resource.getBoundingClientRect();
         check(Math.abs(panelBounds.left - rect.left) < 1 && Math.abs(panelBounds.right - rect.right) < 1,
-          'open preview aligns with pricing');
+          'resources align with pricing');
       }
-      const kitBounds = get('.wn-kit-slot').getBoundingClientRect();
-      check(Math.abs(panelBounds.left - kitBounds.left) < 1 && Math.abs(panelBounds.right - kitBounds.right) < 1,
-        'pricing aligns with kit');
       const prices = [...pricing.querySelectorAll('.wn-rates dd')];
       check(prices.map(el => el.textContent).join(' ') === 'A$4.99 A$44.99', 'both rates visible');
       for (const el of [pricing, ...prices, ...pricing.querySelectorAll('.wn-price-trial, .wn-price-cta, .wn-price-saving')]) {

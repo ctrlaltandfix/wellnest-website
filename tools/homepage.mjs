@@ -9,15 +9,6 @@ const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, 
   return `<li style="--score:${score}"><span>${day}</span><b>${score}<small>/10</small></b></li>`;
 }).join('');
 
-// Keep the native disclosures readable before the interactive previews load.
-function previewLabel(art, heading, description) {
-  return `<img src="${art}" alt="" width="88" height="60">
-    <span><strong>${heading}</strong> ${description}</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-}
-const emberLabel = previewLabel('/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.');
-const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.');
-
 const previewArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 
 // This is a fixed example, never a visitor’s medication record.
@@ -251,7 +242,7 @@ export function homepage(text, file) {
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=feature-previews');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=visible-resources');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -268,12 +259,6 @@ export function homepage(text, file) {
     const i = once(start), j = text.indexOf(end, i + start.length);
     if (j <= i || j - i > 35000) throw Error(file + ': unexpected homepage section order');
     text = text.slice(0, i) + content + text.slice(j);
-  }
-  function preview(name, label, body) {
-    const html = '<summary class="wn-preview">' + label + '</summary>' + body;
-    return app
-      ? '(0,R.jsx)(`details`,{className:`' + name + '`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}})'
-      : '<details class="' + name + '">' + html + '</details>';
   }
   // Replace just the body of the Meds tab. Keep the live tab state, action
   // and click handler in the original component.
@@ -368,25 +353,22 @@ export function homepage(text, file) {
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
     : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
-  // Reuse the original card in each build. A collapsed panel cannot rely on scroll reveal.
+  // Keep the original Ember card visible immediately in both builds.
   const ember = app
     ? fragment('(0,R.jsx)(`section`,{className:`hb-ember-section`', '`})]})})})', 8000)
         .replace('"data-hb-reveal":!0,', '')
     : fragment('<section class="hb-ember-section"', '</section>', 8000)
         .replace(' data-hb-reveal="true"', '');
-  const previews = [
-    preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
-    app
-      ? '(0,R.jsxs)(`details`,{className:`wn-extras`,children:[' +
-        '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(emberLabel) + '}}),' + ember + ']})'
-      : preview('wn-extras', emberLabel, ember),
-  ];
+  const resources = app
+    ? '(0,R.jsx)(`div`,{className:`wn-kit-slot`,children:(0,R.jsx)(`div`,{id:`wn-kit-mount`})}),' +
+      '(0,R.jsx)(`div`,{className:`wn-extras`,children:' + ember + '})'
+    : '<div class="wn-kit-slot"><div id="wn-kit-mount"></div></div><div class="wn-extras">' + ember + '</div>';
   const features = app
     ? '(0,R.jsxs)(`section`,{id:`hb-features`,className:`wn-brief`,children:[' +
       '(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(example) + '}}),' +
-      '(0,R.jsxs)(`div`,{id:`wn-resources`,role:`group`,"aria-label":"WellNest previews and resources",children:[' + previews.join(',') + ']})]}),'
+      '(0,R.jsxs)(`div`,{id:`wn-resources`,role:`group`,"aria-label":"WellNest resources",children:[' + resources + ']})]}),'
     : '<section id="hb-features" class="wn-brief"><div>' + example + '</div>' +
-      '<div id="wn-resources" role="group" aria-label="WellNest previews and resources">' + previews.join('') + '</div></section>';
+      '<div id="wn-resources" role="group" aria-label="WellNest resources">' + resources + '</div></section>';
   const storySection = app
     ? '(0,R.jsx)(`section`,{id:`wn-story`,className:`wn-brief`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(story) + '}}),'
     : '<section id="wn-story" class="wn-brief">' + story + '</section>';
