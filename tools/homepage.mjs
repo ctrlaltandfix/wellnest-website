@@ -24,6 +24,33 @@ const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free 
 
 const conditionArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 
+// This is a fixed example, never a visitor’s medication record.
+const medicationPreview = `
+  <div class="hb-fc-top"><span class="hb-fc-badge"><span class="hb-fc-pulse" aria-hidden="true"></span>Daily care routine</span></div>
+  <h2 class="hb-fc-title">Track doses and refills</h2>
+  <div class="wn-dose-board">
+    <div class="wn-dose-progress">
+      <p><b>3 of 4</b> doses taken today</p>
+      <div aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <dl>
+      <div>
+        <dt>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Next dose
+        </dt>
+        <dd>Gabapentin <time datetime="20:00">8 pm</time></dd>
+      </div>
+      <div>
+        <dt>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20q2 3 4 0"/></svg>
+          Refill reminder
+        </dt>
+        <dd>Catapres <span>In 5 days</span></dd>
+      </div>
+    </dl>
+  </div>`;
+
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
@@ -253,7 +280,7 @@ export function homepage(text, file) {
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=trial-actions');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=medication-preview');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -277,6 +304,20 @@ export function homepage(text, file) {
       ? '(0,R.jsx)(`details`,{className:`' + name + '`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}})'
       : '<details class="' + name + '">' + html + '</details>';
   }
+  // Replace just the body of the Meds tab. Keep the live tab state, action
+  // and click handler in the original component.
+  const medsStart = app
+    ? 'id:"hb-fc-p2","aria-labelledby":"hb-fc-t2","aria-hidden":e!==2,children:['
+    : 'id="hb-fc-p2" aria-labelledby="hb-fc-t2" aria-hidden="true">';
+  const medsActions = app ? '(0,R.jsxs)("div",{className:"hb-fc-actions"' : '<div class="hb-fc-actions">';
+  const medsBody = fragment(medsStart, medsActions, 6000);
+  if (!medsBody.includes('3 of 4 doses taken today') || medsBody.includes('hb-fc-p3')) {
+    throw Error(file + ': check medication preview boundaries');
+  }
+  region(medsStart, medsActions, medsStart + (app
+    ? '(0,R.jsx)("div",{className:"wn-med-preview",dangerouslySetInnerHTML:{__html:' + JSON.stringify(medicationPreview) + '}}),'
+    : '<div class="wn-med-preview">' + medicationPreview + '</div>'));
+
   const title = 'Multiple conditions. ';
   const accent = 'One clear picture.';
   const intro = 'Keep your symptoms, flare-ups and medications together across ';

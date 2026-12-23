@@ -63,6 +63,14 @@ async function run() {
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
       for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
+      const meds = get('#hb-fc-p2');
+      const preview = meds.querySelector('.wn-dose-board');
+      const tips = [...preview.querySelectorAll('dd')];
+      const action = meds.querySelector('.hb-fc-btn');
+      check(preview.scrollWidth <= preview.clientWidth + 1 && tips.length === 2 &&
+        tips.every(row => row.scrollWidth <= row.clientWidth + 1), 'medication preview fits');
+      check(preview.getBoundingClientRect().bottom <= action.getBoundingClientRect().top &&
+        action.pathname === '/pricing', 'medication action below preview');
       const storyLink = get('.hb-nav-links a[href$="#wn-founder"]');
       check(storyLink?.textContent === 'My Story' && storyLink.previousElementSibling?.textContent === 'Pricing',
         'Pricing immediately before My Story');

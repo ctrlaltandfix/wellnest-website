@@ -393,6 +393,61 @@ html body #root #homebeta #hb-main .hb-hero-lead {
 }
 #homebeta #hb-main .hb-fc-playback:hover { background: #dbe8db; }
 
+/* Keep the medication example the same height as its neighbouring tabs. */
+#homebeta #hb-fc-p2 .wn-med-preview {
+  display: flex; flex-direction: column; flex: 1;
+}
+#homebeta #hb-main #hb-fc-p2 .hb-fc-title {
+  min-height: 0; margin-bottom: max(16px, 5cqi);
+}
+#homebeta .wn-dose-board {
+  --pad: clamp(14px, 4cqi, 24px);
+  display: flex; flex-direction: column; flex: 1;
+  border-radius: 18px; overflow: hidden;
+  background: white; box-shadow: 0 2px 12px #113d330a, 0 0 0 1px #113d331c;
+}
+#homebeta .wn-dose-progress {
+  background: linear-gradient(108deg, #0c3b32, #17634d);
+  color: #f6fff9; padding: var(--pad);
+}
+#homebeta .wn-dose-progress p {
+  margin: 0; font: 550 clamp(14px, 3.4cqi, 18px)/1.3 var(--wn-body);
+}
+#homebeta #hb-main .hb-fc .wn-dose-progress b {
+  color: var(--wn-lime) !important; font-size: 1.45em; margin-right: .12em;
+}
+#homebeta .wn-dose-progress > div { display: flex; gap: 6px; margin-top: 12px; }
+#homebeta .wn-dose-progress span {
+  height: 8px; flex: 1; border-radius: 6px; background: var(--wn-lime);
+}
+#homebeta .wn-dose-progress span:last-child { background: #ffffff38; }
+#homebeta .wn-dose-board dl {
+  display: grid; grid-template-rows: 1fr 1fr; flex: 1; margin: 0; padding: 0 var(--pad);
+}
+#homebeta .wn-dose-board dl > div {
+  --icon: clamp(32px, 9cqi, 48px);
+  position: relative; padding: 12px 0 12px calc(var(--icon) + 12px);
+  display: grid; align-content: center; gap: 3px;
+}
+#homebeta .wn-dose-board dl > div + div { border-top: 1px solid #dfece4; }
+#homebeta .wn-dose-board dt {
+  font: 550 clamp(13px, 3cqi, 16px)/1.3 var(--wn-body); color: #48675e;
+}
+#homebeta .wn-dose-board svg {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  box-sizing: border-box; width: var(--icon); height: var(--icon);
+  padding: calc(var(--icon) * .21); background: #d9f6ea; color: #146449;
+  border-radius: 30%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round;
+}
+#homebeta .wn-dose-board dl > div + div svg { color: #92430e; background: #ffedd7; }
+#homebeta .wn-dose-board dd {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 10px;
+  margin: 0; color: var(--wn-ink); font: 750 clamp(16px, 4cqi, 22px)/1.2 var(--wn-body);
+}
+#homebeta .wn-dose-board dd > * {
+  font: 700 clamp(14px, 3.5cqi, 19px)/1.35 var(--wn-body);
+}
+
 /* Feature introduction and tour */
 html body #homebeta #hb-features.hb-section .hb-container,
 html body #homebeta section.hb-product-tour > .hb-container {

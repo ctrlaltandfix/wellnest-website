@@ -46,6 +46,17 @@ test('homepage and app show one matching diary example and retain the guide and 
   assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
 });
 
+test('the Meds preview shows progress, next dose and refill without changing the action', () => {
+  for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
+    const meds = page.slice(page.indexOf('hb-fc-p2', page.indexOf('hb-fc-panels')), page.indexOf('hb-fc-p3', page.indexOf('hb-fc-panels')));
+    for (const label of ['Track doses and refills', '<b>3 of 4</b> doses taken today', 'Next dose', '8 pm', 'Refill reminder', 'In 5 days', 'Track medications free']) {
+      assert.ok(meds.includes(label), label);
+    }
+    assert.doesNotMatch(meds, /mg ·|96%|second-guess/);
+    assert.match(meds, /hb-fc-btn"[, ]+href[=:]"\/pricing"/);
+  }
+});
+
 test('Track by condition only links to the four condition trackers', () => {
   for (const page of [build('index.html'), build('404.html')]) {
     const row = page.split('<nav id="hb-conditions"')[1].split('</nav>')[0];
