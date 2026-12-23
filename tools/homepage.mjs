@@ -252,8 +252,8 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=clear-picture')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=clear-picture');
+      .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=trial-actions');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -314,24 +314,25 @@ export function homepage(text, file) {
   // The hero and sticky trial buttons both clear any pending paid checkout.
   // Keep the header's pricing link and the invitation-specific offer intact.
   const signup = '/signup?from_url=%2Fdashboard&free=1';
+  // The two check icons match. Put the offer first in both render paths.
   const trial = '30 days of Premium';
   const action = 'Start my free trial';
   const noCard = 'No credit card required';
   if (app) {
     const hero = 'href:`/pricing`,className:`hb-button hb-button-lime`,onClick:()=>q_(`hero_cta_click`,{placement:`hero`}),children:[`Start free`';
     swap(hero, hero.replace('/pricing', signup).replace('Start free', action));
-    swap('` No credit card needed at sign-up`]}),(0,R.jsxs)(`span`', '` ' + noCard + '`]}),(0,R.jsxs)(`span`');
+    swap('` No credit card needed at sign-up`]}),(0,R.jsxs)(`span`', '` ' + trial + '`]}),(0,R.jsxs)(`span`');
     const sticky = 'href:`/pricing`,tabIndex:r?0:-1,onClick:()=>q_(`sticky_cta_click`';
     swap(sticky, sticky.replace('/pricing', signup));
-    swap('` 30 day free trial`', '` ' + trial + '`');
+    swap('` 30 day free trial`', '` ' + noCard + '`');
   } else {
     const prefix = text.includes('href="/wellnest-website/pricing"') ? '/wellnest-website' : '';
     const hero = '<a href="' + prefix + '/pricing" class="hb-button hb-button-lime">Start free';
     swap(hero, hero.replace('/pricing', signup.replace('&', '&amp;')).replace('Start free', action));
-    swap(' No credit card needed at sign-up</span>', ' ' + noCard + '</span>');
+    swap(' No credit card needed at sign-up</span>', ' ' + trial + '</span>');
     const sticky = '<a href="' + prefix + '/pricing" tabindex="-1">Sign up</a>';
     swap(sticky, sticky.replace('/pricing', signup.replace('&', '&amp;')));
-    swap(' 30 day free trial</span>', ' ' + trial + '</span>');
+    swap(' 30 day free trial</span>', ' ' + noCard + '</span>');
   }
 
   // The trial and the no-account tour are the main choices. Keep the

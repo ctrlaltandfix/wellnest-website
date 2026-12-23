@@ -77,13 +77,9 @@
     line-height: 1.45 !important;
     margin-bottom: 18px;
   }
-  #root #homebeta #hb-main .hb-hero-ctas { gap: 10px; align-items: stretch; }
-  #root #homebeta #hb-main .hb-hero-primary-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 9px;
-  }
+  #root #homebeta #hb-main .hb-hero-ctas { gap: 12px; width: 100%; }
+  #root #homebeta #hb-main .hb-hero-primary-actions,
+  #root #homebeta #hb-main .hb-hero-risk { gap: 8px; }
   #root #homebeta #hb-main .hb-hero-primary-actions .hb-button {
     width: 100%;
     min-height: 50px;
@@ -93,13 +89,12 @@
     text-wrap: balance;
     font-size: 15px;
   }
-  #root #homebeta #hb-main .hb-hero-risk { gap: 6px 12px; justify-content: center; }
-  #root #homebeta #hb-main .hb-hero-risk span { white-space: normal; }
+  #root #homebeta #hb-main .hb-hero-risk span { gap: 5px; white-space: normal; }
   #root #homebeta #hb-main .hb-hero-price { margin: -4px 0 0; text-align: center; }
   #root #homebeta #hb-main .hb-hero-demo-link {
     width: 100%;
     margin: 0;
-    border-radius: 16px;
+    border-radius: 99px;
     font-size: 14px;
     background: #ffffff10;
     border-color: #eeffe74d;
@@ -229,7 +224,11 @@
 }
 
 @media screen and (max-width: 440px) {
-  #root #homebeta #hb-main .hb-hero-primary-actions .hb-button { font-size: 14px; padding-inline: 6px; }
+  #root #homebeta #hb-main .hb-hero-primary-actions .hb-button { font-size: 14px; padding-inline: 4px; gap: 4px; }
+  #root #homebeta #hb-main .hb-button-lime span { width: 20px; height: 20px; }
+  #root #homebeta #hb-main .hb-button-lime span svg { width: 13px; height: 13px; }
+  #root #homebeta #hb-main .hb-hero-risk { font-size: 12.5px; }
+  #root #homebeta #hb-main .hb-hero-risk svg { width: 16px; height: 16px; padding: 2px; }
   #root #homebeta #hb-main .hb-fc .hb-fc-tabs {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -240,6 +239,8 @@
 }
 @media screen and (max-width: 389px) {
   #root #homebeta #hb-main .hb-hero-primary-actions { grid-template-columns: minmax(0, 1fr); }
-  #root #homebeta #hb-main .hb-hero-risk { font-size: 12.5px; gap: 5px 8px; }
+  #root #homebeta #hb-main .hb-hero-risk { grid-template-columns: fit-content(100%); gap: 5px; font-size: 13px; }
+  #root #homebeta #hb-main .hb-hero-risk:not(:has(strong)) span { justify-content: flex-start; }
+  #root #homebeta #hb-main .hb-hero-risk::after { display: none; }
   #root #homebeta #hb-main .hb-fc .hb-fc-tab { font-size: 13px; }
 }

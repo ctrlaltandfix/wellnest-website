@@ -77,7 +77,18 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const trial = get('.hb-hero-primary-actions .hb-button');
           const demo = get('.hb-hero-demo-link');
           check(trial.textContent.trim() === 'Start my free trial' && demo.textContent.trim() === 'See how it works', 'hero actions');
-          if (width >= 390) check(Math.abs(trial.getBoundingClientRect().top - demo.getBoundingClientRect().top) < 1, 'aligned hero actions');
+          const a = trial.getBoundingClientRect(), b = demo.getBoundingClientRect();
+          check(Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1, 'equal hero buttons');
+          check(a.height <= 56 && b.height <= 56, 'single-line buttons ' + [a.height, b.height]);
+          const perks = [...get('.hb-hero-risk').children];
+          check(perks.map(el => el.textContent.trim()).join(' / ') === '30 days of Premium / No credit card required', 'trial terms');
+          const [offer, noCard] = perks.map(el => el.getBoundingClientRect());
+          if (width >= 390) {
+            check(Math.abs(a.top - b.top) < 1 && a.right < b.left, 'aligned hero actions');
+            check(Math.abs(offer.top - noCard.top) < 1 && offer.right < noCard.left && offer.top > b.bottom, 'trial terms below buttons');
+          } else {
+            check(a.bottom < b.top && b.bottom < offer.top && offer.bottom < noCard.top, 'stacked actions and terms');
+          }
           const heading = get('#hb-main h1');
           check(heading.textContent.trim() === 'Multiple conditions. One clear picture.', 'hero headline');
           for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
