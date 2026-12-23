@@ -1342,13 +1342,13 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 @media (prefers-reduced-motion: no-preference) {
   #homebeta .wn-preview svg { transition: transform .18s ease; }
 }
-#homebeta .wn-gallery, #root #homebeta .wn-audience-links {
+#root #homebeta .wn-audience-links {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-block: 14px;
 }
 #root #homebeta .wn-report { background: transparent; padding: 0 !important; }
 #root #homebeta .wn-report #wn-appointment-card { width: 100%; }
 #root #homebeta .wn-report a.hb-night-layout:not([data-wn-replaced]) { display: block; width: min(100%,480px); margin: auto; }
-#root #homebeta .wn-brief :is(.wn-examples,.wn-prep-fold,.wn-storage) a { color: #155942; text-decoration: underline; font-weight: 700; }
+#root #homebeta .wn-brief :is(.wn-prep-fold,.wn-storage) a { color: #155942; text-decoration: underline; font-weight: 700; }
 #homebeta .wn-audience-links a {
   --graphic: url("./wn-audience-art.svg"); --frames: 400%; --shape: 224/160;
   justify-content: center; padding: 10px; border-radius: 16px; background: #e5f5e0;
@@ -1436,7 +1436,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   #root #homebeta .wn-brief #hb-conditions li + li { margin-top: 5px; }
 }
 @media (max-width: 760px) {
-  #root #homebeta .wn-gallery, #root #homebeta .wn-storage div { grid-template-columns: minmax(0,1fr); }
+  #root #homebeta .wn-storage div { grid-template-columns: minmax(0,1fr); }
   #root #homebeta .wn-audience-links { gap: 8px; }
   #root #homebeta .wn-audience-links a { flex-direction: column; text-align: center; }
   #root #homebeta .wn-phones img { max-width: 390px; }
