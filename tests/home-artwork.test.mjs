@@ -62,7 +62,7 @@ async function run() {
     const check = (ok, label) => { if (!ok) failures.push(width + ' ' + label); };
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
-      for (let i = 0; i < 60 && !get('#wn-appointment-card'); i++) await tick();
+      for (let i = 0; i < 60 && !get('.wn-kit-card'); i++) await tick();
       const meds = get('#hb-fc-p2');
       const preview = meds.querySelector('.wn-dose-board');
       const tips = [...preview.querySelectorAll('dd')];
@@ -83,7 +83,7 @@ async function run() {
         await tick();
         const dialog = get('#wn-tour-card')?.shadowRoot?.querySelector('dialog[open]');
         check(dialog?.getAttribute('aria-label') === 'WellNest product tour' && dialog.offsetWidth > 0, 'hero opens product tour');
-        check(!get('.wn-tour-fold').open, 'inline tour remains collapsed');
+        check(!get('.wn-tour-fold, .wn-prep-fold, .wn-storage, #wn-appointment-card, .wn-phones'), 'removed resources absent');
         dialog.querySelector('.tour-dismiss').click();
         await tick();
         check(!dialog.isConnected && doc.body.style.overflow === overflow, 'tour closes and restores scrolling');
@@ -116,25 +116,17 @@ async function run() {
         check(info.open && popover.width > 0 && popover.left >= 0 && popover.right <= width + 1, 'trial details open within viewport');
         trialToggle.click();
         check(!info.open, 'trial details close');
-        const fold = get('.wn-tour-fold');
         check(!frame.contentDocument.querySelector('.wn-examples, .wn-gallery, #wn-records-card, #wn-care-card, #wn-condition-card'), 'sample disclosure removed');
-        const prep = get('.wn-prep-fold');
-        const card = get('#wn-appointment-card');
-        check(prep.contains(card), 'separate appointment prep row');
         const previews = [
-          [prep, 'Appointment prep'],
-          [fold, 'Take a look inside the app'],
           [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
           [get('.wn-extras'), 'Meet Ember · Coming soon'],
-          [get('.wn-storage'), 'Privacy and backup'],
         ];
         const group = get('#wn-resources');
         check(group.children.length === previews.length &&
-          previews.every(([row], i) => group.children[i] === row), 'five previews in order');
+          previews.every(([row], i) => group.children[i] === row), 'two previews in order');
         const backgrounds = previews.map(([row]) =>
           frame.contentWindow.getComputedStyle(row.querySelector('summary')).backgroundImage);
-        check(backgrounds.slice(0, -1).every(background => background === backgrounds[0]) &&
-          backgrounds.at(-1) !== backgrounds[0], 'only Privacy and backup has a different gradient');
+        check(backgrounds[0] === backgrounds[1], 'matching resource backgrounds');
         const boxes = previews.map(([row]) => row.getBoundingClientRect());
         check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
           Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),
@@ -153,13 +145,7 @@ async function run() {
             heading + ' artwork, text and arrow fit');
           summary.click();
           check(previews.every(([row]) => row.open === (row === details)), heading + ' opens independently');
-          if (details === prep) {
-            const gap = details.querySelector('.wn-audience-links a').getBoundingClientRect().top - card.getBoundingClientRect().bottom;
-            check(gap >= 0 && gap <= 16, 'appointment links gap ' + gap);
-          }
-          if (details.matches('.wn-storage')) {
-            check(details.querySelector('a[href="/privacypolicy"]')?.offsetWidth > 0, 'privacy policy link');
-          } else if (details.matches('.wn-extras')) {
+          if (details.matches('.wn-extras')) {
             const panel = details.querySelector('.hb-ember-card');
             const features = panel.querySelectorAll('.hb-ember-feature');
             check(panel.offsetHeight > 0 && features.length === 4 &&
@@ -173,37 +159,22 @@ async function run() {
             form.querySelector('button[type=submit]').click();
             check(form.querySelector('[role=status]').textContent.includes('valid email'), 'kit email validation');
           }
-          if (details === prep) {
-            check(card.offsetHeight > 0 && prep.offsetHeight >= summary.offsetHeight + card.offsetHeight,
-              'appointment prep expands to fit the report');
-            card.shadowRoot.querySelector('.expand').click();
-            check(card.shadowRoot.querySelector('dialog[open]'), 'full appointment report opens');
-            card.shadowRoot.querySelector('[aria-label="Close report"]').click();
-          }
           summary.click();
           // A closed details can still lay out its descendants. Measure the row itself.
           check(!details.open && Math.abs(details.offsetHeight - summary.offsetHeight) <= 1, heading + ' closes to its summary');
         }
-        const tour = get('#hb-product-tour').shadowRoot;
+        const tour = get('#wn-tour-card').shadowRoot;
         for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
           const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
           check(feature.pathname === '/landing/product-tour/' + id + '.webp', id + ' screenshot fallback');
           feature.click();
           await tick();
           const active = tour.querySelector('[data-active=true] img');
-          check(fold.open && active.src === feature.href && tour.querySelector('.tour-play').textContent === 'Play tour', id + ' preview');
-          check(tour.activeElement === tour.querySelector('[aria-selected=true]'), id + ' tour focus');
-          fold.open = false;
+          check(active?.src === feature.href && tour.querySelector('.tour-play').textContent === 'Play tour', id + ' preview');
+          tour.querySelector('.tour-dismiss').click();
+          await tick();
+          check(doc.activeElement === feature, id + ' preview returns focus');
         }
-        // Expanded dialogs also claim focus. Keep them in the same iframe queue.
-        fold.open = true;
-        tour.querySelector('.tour-expand').click();
-        await tick();
-        check(tour.querySelector('dialog[open]'), 'expanded player');
-        tour.querySelector('dialog [aria-label="Close product tour"]').click();
-        await tick();
-        check(!tour.querySelector('dialog[open]'), 'inline player restored');
-        fold.open = false;
         // Activating a label also moves focus, so keep these in the same queue.
         const toggle = get('.wn-rotation');
         const intro = get('.wn-diary-story');
@@ -227,7 +198,7 @@ async function run() {
         check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       });
       await focusChecks;
-      for (const sel of ['.wn-tour-fold', '.wn-prep-fold', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
+      for (const sel of ['.wn-extras', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
       check(get('#hb-features').lastElementChild === get('#wn-resources') &&
@@ -254,9 +225,9 @@ async function run() {
         check(Math.abs(panelBounds.left - rect.left) < 1 && Math.abs(panelBounds.right - rect.right) < 1,
           'open preview aligns with pricing');
       }
-      const tourBounds = get('.wn-tour-fold').getBoundingClientRect();
-      check(Math.abs(panelBounds.left - tourBounds.left) < 1 && Math.abs(panelBounds.right - tourBounds.right) < 1,
-        'pricing aligns with app tour');
+      const kitBounds = get('.wn-kit-slot').getBoundingClientRect();
+      check(Math.abs(panelBounds.left - kitBounds.left) < 1 && Math.abs(panelBounds.right - kitBounds.right) < 1,
+        'pricing aligns with kit');
       const prices = [...pricing.querySelectorAll('.wn-rates dd')];
       check(prices.map(el => el.textContent).join(' ') === 'A$4.99 A$44.99', 'both rates visible');
       for (const el of [pricing, ...prices, ...pricing.querySelectorAll('.wn-price-trial, .wn-price-cta, .wn-price-saving')]) {
@@ -317,38 +288,15 @@ async function run() {
         check(copy?.offsetHeight > 0 && copy.scrollWidth <= copy.clientWidth + 1, sel + ' visible and fits');
       }
       check(get('.wn-export-note').textContent.includes('Premium'), 'PDF export plan disclosed');
-      const tour = get('#hb-product-tour').shadowRoot;
-      const tabs = [...tour.querySelectorAll('[role=tab]')];
-      const shots = [];
-      for (const tab of tabs) {
-        tab.click();
-        await tick();
-        const img = tour.querySelector('[data-active=true] img');
-        check(tab.getAttribute('aria-selected') === 'true' && img.alt.includes(tab.textContent), 'matching slide');
-        shots.push(img);
-      }
-      check(shots.length === 11, 'all tour screens');
-      const banner = get('.wn-phones img');
-      await Promise.all([...shots, banner, get('.wn-founder-portrait img'), get('.hb-ember-mascot img')].map(async img => {
+      await Promise.all([get('.wn-founder-portrait img'), get('.hb-ember-mascot img')].map(async img => {
         img.loading = 'eager';
         try { await img.decode(); } catch { check(false, 'missing ' + img.src.split('/').pop()); }
       }));
-      check(banner.currentSrc.includes('banner-mobile') === (width <= 700), 'responsive banner');
-      for (const img of shots) {
-        const rect = img.getBoundingClientRect();
-        check(rect.width > 0 && Math.abs(rect.height - rect.width * img.naturalHeight / img.naturalWidth) < 1 &&
-          frame.contentWindow.getComputedStyle(img).objectFit === 'contain', 'uncropped ' + img.src.split('/').pop());
-      }
-      for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art', '.wn-phones img',
-        '#wn-appointment-card', '.wn-kit-card']) {
+      for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art',
+        '.wn-kit-card']) {
         const rect = get(sel)?.getBoundingClientRect();
         check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
       }
-      const player = tour.querySelector('.tour').getBoundingClientRect();
-      check(player.width > 0 && player.left >= -1 && player.right <= width + 1, 'inline player in bounds');
-      tour.querySelector('[aria-label="Next screenshot"]').click();
-      await tick();
-      check(tabs[0].getAttribute('aria-selected') === 'true', 'tour wraps');
     } catch (error) {
       check(false, error.message);
     }
