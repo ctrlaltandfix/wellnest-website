@@ -15,9 +15,6 @@ function previewLabel(art, heading, description) {
     <span><strong>${heading}</strong> ${description}</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 }
-const prepLabel = previewLabel('/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.');
-const tourLabel = previewLabel('/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.');
-const privacyLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.');
 const emberLabel = previewLabel('/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.');
 const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.');
 
@@ -188,24 +185,6 @@ const example = `
     </a>
   </nav>`;
 
-const prep = `
-    <div class="hb-night-section wn-report">
-      <a class="hb-night-layout" href="/wellnest-sample-pain-report.pdf">
-        <img src="/landing/pain-report-preview.webp" alt="Sample pain report with dated entries" width="1440" height="1361" loading="lazy">
-      </a>
-    </div>
-    <div class="wn-audience-links">
-      <a href="/appointment-prep-checklist">Appointment checklist</a>
-      <a href="/for-clinicians">For clinicians</a>
-    </div>`;
-
-const phones = `
-  <picture class="wn-phones">
-    <source media="(max-width: 700px)" srcset="/landing/app-banner-mobile-20261210.webp" width="390" height="920">
-    <img src="/landing/app-banner-20261210.webp" width="3024" height="1104" loading="lazy"
-      alt="WellNest on iPhone showing chronic pain, medications, asthma and the emergency plan">
-  </picture>`;
-
 const story = `
   <div id="wn-founder" aria-labelledby="wn-founder-title">
     <article class="wn-founder-card">
@@ -256,18 +235,11 @@ const story = `
     </div>
   </aside>`;
 
-const privacy = `
-    <div>
-      <a href="/privacypolicy">Privacy Policy</a>
-      <span>Download a backup for your device.</span>
-      <span>Optional cloud backup is in Settings.</span>
-    </div>`;
-
 export function homepage(text, file) {
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=roomier-tracker-tour');
   }
-  // Share the hero player, dialog and their own React runtime with the inline tour.
+  // Keep the shared player exports for cached pages.
   if (file === 'assets/wn-landing-cards-20261212b.js') {
     if (text.includes('export { fg as Player')) return text;
     for (const token of ['function fg({ active:', 'function e2({ onClose:', 'const Lt = gi.length',
@@ -385,25 +357,17 @@ export function homepage(text, file) {
     : fragment('<a href="' + (text.includes('/wellnest-website/chronic-pain-diary" class="hb-hero-demo-link"') ? '/wellnest-website' : '') +
         '/chronic-pain-diary" class="hb-hero-demo-link"', '</a>', 1400);
   const tourAction = app
-    ? '(0,R.jsxs)(`a`,{href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog",onClick:()=>q_(`hero_demo_click`),children:[(0,R.jsx)(Ae,{size:15,fill:`currentColor`}),`See how it works`]})'
-    : '<a href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>See how it works</a>';
+    ? '(0,R.jsxs)(`a`,{href:`/chronic-illness-tracker`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog",onClick:()=>q_(`hero_demo_click`),children:[(0,R.jsx)(Ae,{size:15,fill:`currentColor`}),`See how it works`]})'
+    : '<a href="/chronic-illness-tracker" class="hb-hero-demo-link" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>See how it works</a>';
   swap(store, tourAction);
   const iphone = store.replace('hb-button hb-button-appstore', 'wn-iphone');
   swap(tourLink, app
     ? '(0,R.jsx)(`div`,{className:`wn-hero-tools`,children:' + iphone + '})'
     : '<div class="wn-hero-tools">' + iphone + '</div>');
   // The card loader mounts the dialog beside this slot and hides the slot.
-  // Keep it separate from the independently usable inline tour.
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
     : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
-  // Both render paths share the same six disclosures. Keep the tour and Ember as React children.
-  const tour = app
-    ? '(0,R.jsxs)(`details`,{className:`wn-tour-fold`,children:[' +
-      '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(tourLabel) + '}}),' +
-      '(0,R.jsx)(WellNestProductTour,{inline:true}),' +
-      '(0,R.jsx)(`div`,{dangerouslySetInnerHTML:{__html:' + JSON.stringify(phones) + '}})]})'
-    : preview('wn-tour-fold', tourLabel, '<div id="hb-product-tour">' + phones + '</div>');
   // Reuse the original card in each build. A collapsed panel cannot rely on scroll reveal.
   const ember = app
     ? fragment('(0,R.jsx)(`section`,{className:`hb-ember-section`', '`})]})})})', 8000)
@@ -411,14 +375,11 @@ export function homepage(text, file) {
     : fragment('<section class="hb-ember-section"', '</section>', 8000)
         .replace(' data-hb-reveal="true"', '');
   const previews = [
-    preview('wn-prep-fold', prepLabel, prep),
-    tour,
     preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
     app
       ? '(0,R.jsxs)(`details`,{className:`wn-extras`,children:[' +
         '(0,R.jsx)(`summary`,{className:`wn-preview`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(emberLabel) + '}}),' + ember + ']})'
       : preview('wn-extras', emberLabel, ember),
-    preview('wn-storage', privacyLabel, privacy),
   ];
   const features = app
     ? '(0,R.jsxs)(`section`,{id:`hb-features`,className:`wn-brief`,children:[' +
@@ -452,8 +413,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=plan-panel")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=ribbon-frame")');
-    swap('from "./wellnest-product-tour.js"', 'from "./inline-product-tour.js"');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=home-resources")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
