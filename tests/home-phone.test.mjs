@@ -159,7 +159,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           get('.wn-plan-comparison details').open = true;
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
-            check(get('.hb-nav-signin').offsetWidth && get('.hb-nav-desktop-label').offsetWidth && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');
+            check(get('.hb-nav-signin').offsetWidth && get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-desktop-label').innerText.trim() === 'Sign Up' && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');
             check(get('.hb-hero-copy').getBoundingClientRect().right <= get('.hb-fc-stage').getBoundingClientRect().left, 'desktop hero');
             continue;
           }
@@ -168,7 +168,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           get('.hb-nav-links').classList.add('hb-nav-open');
           check(get('.hb-nav-links').offsetHeight > 0, 'expanded menu');
           check(!get('.hb-nav-signin').offsetWidth && get('.hb-nav-cta').offsetHeight >= 44, 'mobile sign up target');
-          check(get('.hb-nav-phone-label').innerText === 'Sign up' && !get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-cta').href.endsWith('/pricing'), 'mobile sign up label and destination');
+          check(get('.hb-nav-phone-label').innerText === 'Sign Up' && !get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-cta').href.endsWith('/pricing'), 'mobile sign up label and destination');
           const signin = get('.hb-mobile-signin');
           check(signin === get('.hb-nav-links').firstElementChild && signin.offsetHeight >= 44 && signin.href.endsWith('/dashboard'), 'sign in first in mobile menu');
           for (const sel of ['.hb-nav', '.hb-hero-copy', '.hb-fc-tabs', '.hb-fc-panels', '.wn-plan-comparison-scroll', '.hb-hero-primary-actions']) {
