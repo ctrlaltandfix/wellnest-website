@@ -15,17 +15,20 @@ test('homepage and app show one matching diary example and retain the guide and 
   const home = build('index.html');
   for (const page of [home, build('404.html'), app]) {
     assert.equal(page.split("Take a look inside the app").length - 1, 1);
-    for (const token of ['Your health diary ', page === app ? 'hb-hero-headline-live`,children:`between appointments`' : 'hb-hero-headline-live">between appointments</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
+    for (const token of ['Multiple conditions. ', page === app ? 'hb-hero-headline-live`,children:`One clear picture.`' : 'hb-hero-headline-live">One clear picture.</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
     assert.ok(!page.includes('wn-try'));
     const heroActions = page.slice(page.indexOf('hb-hero-primary-actions'), page.indexOf('hb-hero-primary-actions') + 260);
-    assert.match(heroActions, /href[=:]["`](?:\/wellnest-website)?\/pricing["`]/);
+    assert.ok(heroActions.includes(page === app
+      ? 'href:`/signup?from_url=%2Fdashboard&free=1`'
+      : 'href="/signup?from_url=%2Fdashboard&amp;free=1"'));
+    assert.ok(page.includes('No credit card required'));
     assert.ok(page.includes('30 days of Premium'));
     assert.ok(!page.includes(', then keep logging symptoms free'));
     assert.ok(!page.includes('hb-night-section hb-section'));
     assert.ok(page.includes('hb-hero-ctas'));
-    assert.ok(page.includes('Take a look inside') && !page.includes('Explore WellNest at your own pace.'));
+    assert.ok(page.includes('See how it works') && !page.includes('Explore WellNest at your own pace.'));
     assert.ok(page.includes(page === app
       ? 'href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"'
       : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
@@ -110,8 +113,8 @@ test('the hero prioritises signup and tour, with one crawlable guide in the hero
     const trust = page.indexOf('hb-hero-trust', primary);
     const hero = page.slice(primary, trust);
     assert.ok(primary > 0 && trust > primary);
-    assert.ok(hero.indexOf('Start free') >= 0 && hero.indexOf('Start free') < hero.indexOf('Take a look inside'));
-    assert.ok(hero.indexOf('Take a look inside') < hero.indexOf('Get the iPhone app'));
+    assert.ok(hero.indexOf('Start my free trial') >= 0 && hero.indexOf('Start my free trial') < hero.indexOf('See how it works'));
+    assert.ok(hero.indexOf('See how it works') < hero.indexOf('Get the iPhone app'));
     assert.equal(page.split('Read the chronic health tracker guide').length - 1, 1);
     assert.ok(page.slice(trust, trust + 1800).includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(!page.includes('With WellNest Premium, share a PDF summary with your doctor.'));
