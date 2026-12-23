@@ -104,22 +104,22 @@
       homeStyles.forEach(ensureStyle);
       stylesReady = true;
     }
-    if (!onLanding() || !document.querySelector('#hb-features .hb-card-mint')) return;
+    if (!onLanding() || !document.querySelector('#homebeta .hb-product-tour .wn-tour')) return;
     card = true;
-    import('./wn-landing-cards-20261212b.js?v=inline').catch(() => { card = false; });
+    import('./wn-landing-cards-20261212b.js?v=feature-dialog').catch(() => { card = false; });
   };
   new MutationObserver(loadCard).observe(document.documentElement, { childList: true, subtree: true });
   loadCard();
   // Open the full card from the hero. Keep the diary URL as a fallback.
   document.addEventListener('click', event => {
-    const link = event.target.closest?.('#homebeta a.hb-hero-demo-link');
+    const link = event.target.closest?.('#homebeta a.hb-hero-demo-link, #homebeta .wn-feature-list a[data-screen]');
     if (!link || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const tour = document.getElementById('wn-tour-card');
     if (!tour?.dataset.tourReady) return;
     event.preventDefault();
     link.focus({ preventScroll: true });
-    tour.dispatchEvent(new Event('wn-pain-tour'));
+    tour.dispatchEvent(new CustomEvent('wn-pain-tour', { detail: link.dataset.screen }));
   });
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
