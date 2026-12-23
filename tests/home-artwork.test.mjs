@@ -84,6 +84,9 @@ async function run() {
         check(guide?.offsetWidth > 0 && guide.href === 'https://wellnest.services/chronic-health-tracker-guide', 'visible hero guide');
         const trial = get('.hb-hero-primary-actions a');
         check(trial.textContent.trim() === 'Start my free trial', 'hero trial label');
+        const terms = [...get('.hb-hero-risk').children].map(el => el.textContent.trim());
+        check(terms[0] === '30 days of Premium' && terms[1] === 'No credit card required', 'trial offer first');
+        check(Math.abs(trial.offsetWidth - link.offsetWidth) <= 1, 'matching hero button widths');
         for (const button of [trial, get('.hb-sticky-cta a')]) {
           const target = new URL(button.href);
           check(target.pathname === '/signup' && target.searchParams.get('from_url') === '/dashboard' &&
