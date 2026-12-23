@@ -65,8 +65,8 @@ test('Track by condition only links to the four condition trackers', () => {
   }
 });
 
-test('the six previews form one group between condition links and My Story', () => {
-  const order = ['wn-examples', 'wn-prep-fold', 'wn-tour-fold', 'wn-kit-slot', 'wn-extras', 'wn-storage'];
+test('the five previews form one group between condition links and My Story', () => {
+  const order = ['wn-prep-fold', 'wn-tour-fold', 'wn-kit-slot', 'wn-extras', 'wn-storage'];
   for (const page of [build('index.html'), build('404.html')]) {
     const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/details><\/div><\/section>/)[1];
     assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
@@ -82,7 +82,6 @@ test('homepage previews have matching illustrations and copy before and after st
   const fallback = build('404.html');
   const app = build(bundle);
   for (const [fold, art, heading, description] of [
-    ['wn-examples', '/assets/wn-how-compass.svg', 'Explore sample records and reports', 'See how daily notes become a pain report.'],
     ['wn-prep-fold', '/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.'],
     ['wn-tour-fold', '/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.'],
     ['wn-kit-slot', '/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.'],
@@ -110,9 +109,8 @@ test('homepage previews have matching illustrations and copy before and after st
 
 test('appointment prep has its own disclosure with a PDF fallback and checklist', () => {
   for (const page of [build('index.html'), build('404.html')]) {
-    const samples = page.match(/<details class="wn-examples">([\s\S]*?)<\/details>/)[1];
+    assert.doesNotMatch(page, /wn-examples|wn-gallery|Explore sample records and reports/);
     const prep = page.match(/<details class="wn-prep-fold">([\s\S]*?)<\/details>/)[1];
-    assert.ok(samples.includes('wn-gallery') && !samples.includes('hb-night-section'));
     assert.ok(prep.includes('class="hb-night-layout" href="/wellnest-sample-pain-report.pdf"'));
     assert.ok(prep.includes('href="/appointment-prep-checklist"'));
   }
