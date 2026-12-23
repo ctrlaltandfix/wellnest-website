@@ -127,11 +127,11 @@ async function run() {
         check(Math.abs(second.top - first.bottom - 12) < 1 && Math.abs(first.left - second.left) < 1 &&
           Math.abs(first.right - second.right) < 1, 'resource cards align');
         {
-          const panel = ember.querySelector('.hb-ember-card');
-          const features = panel.querySelectorAll('.hb-ember-feature');
-          check(panel.offsetHeight > 0 && features.length === 4 &&
-            [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
-            panel.querySelector('.hb-ember-disclaimer').offsetHeight > 0, 'full Ember panel fits');
+          const panel = ember.querySelector('.wn-ember');
+          const features = panel.querySelectorAll('li');
+          check(panel.offsetHeight > 0 && panel.offsetHeight < (width >= 1024 ? 320 : 560) &&
+            features.length === 3 && [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
+            panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
           const form = kit.querySelector('.wn-kit-form');
           check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
             form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
@@ -260,7 +260,7 @@ async function run() {
         check(copy?.offsetHeight > 0 && copy.scrollWidth <= copy.clientWidth + 1, sel + ' visible and fits');
       }
       check(get('.wn-export-note').textContent.includes('Premium'), 'PDF export plan disclosed');
-      await Promise.all([get('.wn-founder-portrait img'), get('.hb-ember-mascot img')].map(async img => {
+      await Promise.all([get('.wn-founder-portrait img'), get('.wn-ember img')].map(async img => {
         img.loading = 'eager';
         try { await img.decode(); } catch { check(false, 'missing ' + img.src.split('/').pop()); }
       }));
