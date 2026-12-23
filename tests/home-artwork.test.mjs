@@ -117,7 +117,7 @@ async function run() {
         trialToggle.click();
         check(!info.open, 'trial details close');
         const fold = get('.wn-tour-fold');
-        check(!frame.contentDocument.querySelector('.wn-examples, .wn-gallery'), 'sample disclosure removed');
+        check(!frame.contentDocument.querySelector('.wn-examples, .wn-gallery, #wn-records-card, #wn-care-card, #wn-condition-card'), 'sample disclosure removed');
         const prep = get('.wn-prep-fold');
         const card = get('#wn-appointment-card');
         check(prep.contains(card), 'separate appointment prep row');
@@ -340,7 +340,7 @@ async function run() {
           frame.contentWindow.getComputedStyle(img).objectFit === 'contain', 'uncropped ' + img.src.split('/').pop());
       }
       for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art', '.wn-phones img',
-        '#wn-records-card', '#wn-care-card', '#wn-condition-card', '#wn-appointment-card', '.wn-kit-card']) {
+        '#wn-appointment-card', '.wn-kit-card']) {
         const rect = get(sel)?.getBoundingClientRect();
         check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
       }
