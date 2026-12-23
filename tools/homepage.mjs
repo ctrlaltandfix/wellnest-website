@@ -405,6 +405,7 @@ export function homepage(text, file) {
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
     swap('children:[`Questions?`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`We\'ve got you.`})]', 'children:[`Common questions`]');
+    swap('className:`hb-nav-signin`,href:`/dashboard`,onClick:c,children:`Sign in`', 'className:`hb-nav-signin`,href:`/dashboard`,onClick:c,children:`Sign In`');
     swap('className:`hb-nav-desktop-label`,children:`Start free `', 'className:`hb-nav-desktop-label`,children:`Sign Up `');
     swap('className:`hb-nav-phone-label`,hidden:!0,children:`Sign up`', 'className:`hb-nav-phone-label`,hidden:!0,children:`Sign Up`');
     const nav = (id, label) => '(0,R.jsx)(`a`,{href:l+`#' + id + '`,onClick:s,children:`' + label + '`})';
@@ -422,6 +423,7 @@ export function homepage(text, file) {
     swap('Questions?<br/><em>We&#x27;ve got you.</em>', 'Common questions');
     swap('<a href="#hb-features">Why WellNest</a><a href="#hb-how">How it works</a><a href="#hb-conditions">Made for you</a>',
       '<a href="#hb-how">Features</a><a href="#hb-conditions">Conditions</a>');
+    swap('/dashboard">Sign in</a><a class="hb-nav-cta"', '/dashboard">Sign In</a><a class="hb-nav-cta"');
     swap('<span class="hb-nav-desktop-label">Start free </span>', '<span class="hb-nav-desktop-label">Sign Up </span>');
     swap('<span class="hb-nav-phone-label" hidden>Sign up</span>', '<span class="hb-nav-phone-label" hidden>Sign Up</span>');
     const pricing = text.includes('<a href="/wellnest-website/pricing">Pricing</a></nav>')

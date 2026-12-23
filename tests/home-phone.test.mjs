@@ -159,7 +159,9 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           get('.wn-plan-comparison details').open = true;
           if (width > 700) {
             check(!menu.offsetWidth && get('.hb-nav-links').offsetWidth, 'desktop navigation');
-            check(get('.hb-nav-signin').offsetWidth && get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-desktop-label').innerText.trim() === 'Sign Up' && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');
+            const signIn = get('.hb-nav-signin');
+            check(signIn.innerText.trim() === 'Sign In' && signIn.pathname.endsWith('/dashboard'), 'desktop Sign In label and destination');
+            check(signIn.offsetWidth && get('.hb-nav-desktop-label').offsetWidth && get('.hb-nav-desktop-label').innerText.trim() === 'Sign Up' && !get('.hb-nav-phone-label').offsetWidth, 'desktop account links unchanged');
             check(get('.hb-hero-copy').getBoundingClientRect().right <= get('.hb-fc-stage').getBoundingClientRect().left, 'desktop hero');
             continue;
           }
