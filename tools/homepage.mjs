@@ -9,6 +9,7 @@ const exampleWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, 
   return `<li style="--score:${score}"><span>${day}</span><b>${score}<small>/10</small></b></li>`;
 }).join('');
 
+const previewArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 
 // This is a fixed example, never a visitor’s medication record.
 const medicationPreview = `
