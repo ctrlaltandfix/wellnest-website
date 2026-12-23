@@ -175,7 +175,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(get(sel).scrollWidth <= get(sel).clientWidth + 1, sel + ' fits');
           }
           get('.wn-extras').open = true;
-          const mascot = bounds('.hb-ember-mascot');
+          const mascot = bounds('.wn-ember img');
           check(mascot.width > 0 && mascot.right <= width && mascot.left >= 0, 'Ember mascot fits the screen');
           get('.wn-extras').open = false;
           get('.wn-plan-comparison details').open = true;
