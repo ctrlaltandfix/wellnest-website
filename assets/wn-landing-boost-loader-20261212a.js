@@ -123,7 +123,7 @@
   });
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
-    script.src = url(JS);
+    script.src = url(JS) + '?v=compact-kit';
     document.head.append(script);
   }
 })();
