@@ -640,7 +640,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .wn-brief #hb-conditions { scroll-margin-top: 90px; }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p, .wn-export-note),
 #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta #wn-pricing .wn-plan-intro p {
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p {
   margin: 12px 0 0;
   color: #39594d;
   font: 450 clamp(17px,1.35vw,19px)/1.5 var(--wn-body);
@@ -656,6 +656,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
 #root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #hb-ember #wn-ember-title,
 #root #homebeta #wn-pricing #wn-pricing-title {
   margin: 0;
   color: #103c30;
@@ -665,7 +666,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
 #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta #wn-pricing .wn-plan-intro p {
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p {
   margin-top: 5px;
   font-size: 16px;
 }
@@ -785,6 +786,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 }
 #homebeta .wn-entry .wn-steps { grid-template-rows: auto 1fr; }
 #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-resources #hb-ember.wn-ember,
 #root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
 #root #homebeta .wn-brief #hb-conditions {
   container-type: inline-size;
@@ -983,6 +985,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 @container (max-width: 290px) {
   #root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3),
   #root #homebeta .wn-brief #hb-conditions h2,
+#root #homebeta #hb-ember #wn-ember-title,
 #root #homebeta #wn-pricing #wn-pricing-title { font-size: 20px; }
   #homebeta .wn-sample svg { display: none; }
 }
@@ -1159,7 +1162,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #root #homebeta .hb-questions .hb-kicker, #root #homebeta #hb-main .hb-hero-price { display: none !important; }
 html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width: var(--wn-frame-width) !important; max-width: none !important; }
 #root #homebeta #wn-pricing { padding-block: clamp(28px, 4vw, 52px); }
-#root #homebeta #wn-pricing .wn-plan-intro { margin-bottom: 16px; }
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) { margin-bottom: 16px; }
 #root #homebeta #wn-pricing .wn-price-preview { margin-top: auto; }
 #root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 14px; padding: 0 20px; border-radius: 14px; }
 #root #homebeta #wn-pricing .wn-plan-comparison summary { font-weight: 700; cursor: pointer; padding-block: 16px; font-size: 18px; }
@@ -1172,8 +1175,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 @media (max-width: 540px) {
   #root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p),
   #root #homebeta .wn-brief #hb-conditions p,
-#root #homebeta #wn-pricing .wn-plan-intro p { font-size: 15px; }
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) p { font-size: 15px; }
   #root #homebeta :is(.wn-explanation, .wn-entry),
+#root #homebeta #wn-resources #hb-ember.wn-ember,
 #root #homebeta #wn-pricing > .hb-container.wn-price-container.wn-plan-panel,
   #root #homebeta .wn-brief #hb-conditions { border-radius: 22px; }
 }
@@ -1202,7 +1206,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   margin-top: clamp(24px,2vw,34px);
 }
 #root #homebeta .wn-brief #hb-conditions > div,
-#root #homebeta #wn-pricing .wn-plan-intro {
+#root #homebeta :is(#wn-pricing .wn-plan-intro, #hb-ember .wn-ember-intro) {
   grid-column: 1/-1;
   padding: 2px 2px 0;
 }
@@ -1305,31 +1309,26 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 #root #homebeta .wn-phones img { margin: 20px auto; }
 
-/* Compact Ember preview */
-#homebeta .wn-extras { container-type: inline-size; }
-#homebeta .wn-ember {
-  display:grid; grid-template-columns:minmax(0,1fr) clamp(110px,12cqw,164px);
-  align-items:center; gap:16px 24px; padding:clamp(18px,2cqw,32px);
-  border-radius:24px; color:#fff;
-  background:radial-gradient(ellipse at 12% 0%,#237257,transparent 75%),linear-gradient(115deg,#104537,#092e27);
+/* Ember shares the pricing panel and introduction styles above. */
+#root #homebeta #hb-ember .wn-ember-heading { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+#root #homebeta #wn-ember-title em { font:inherit !important; color:inherit !important; }
+#root #homebeta #hb-ember .wn-ember-heading span { background:#defa94; color:#103c30; border-radius:30px; padding:5px 12px; font:750 14px/1.4 var(--wn-body); }
+#root #homebeta #hb-ember .wn-ember-body {
+  display:flex; align-items:center; gap:16px; padding:12px clamp(14px,2cqw,32px);
+  background:radial-gradient(ellipse at 10% 0,#287859,transparent 65%),linear-gradient(125deg,#134738,#092b25);
+  border-radius:clamp(20px,2vw,30px);
 }
-#homebeta .wn-ember-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
-#homebeta .wn-ember h2 { margin:0; color:white; font-size:clamp(26px,3cqw,38px); line-height:1.1; letter-spacing:-.04em; }
-#homebeta .wn-ember em { font-style:normal; color:#defa94; }
-#homebeta .wn-ember-heading span { color:#103c30; background:#defa94; border-radius:30px; padding:5px 12px; font-size:14px; font-weight:750; }
-#homebeta .wn-ember img { grid-column:2; grid-row:1/4; width:100%; height:auto; aspect-ratio:1; object-fit:contain; background:radial-gradient(closest-side,#c5ff9030,transparent); }
-#homebeta .wn-ember ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-#homebeta .wn-ember li { display:flex; gap:10px; align-items:center; padding:12px 14px; background:#ffffff12; border-radius:14px; font-size:17px; font-weight:650; line-height:1.35; }
-#homebeta .wn-ember svg { width:22px; flex:none; stroke:#defa94; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; fill:none; }
-#homebeta .wn-ember p { margin:0; font-size:14px; line-height:1.45; color:#d5ece3; }
-@container (max-width: 850px) {
-  #homebeta .wn-ember { grid-template-columns:minmax(0,1fr) 76px; gap:12px; }
-  #homebeta .wn-ember img { grid-row:1; }
-  #homebeta .wn-ember ul, #homebeta .wn-ember p { grid-column:1/-1; }
-  #homebeta .wn-ember li { padding:8px; font-size:16px; }
+#root #homebeta #hb-ember img { order:1; width:clamp(84px,9cqw,124px); height:auto; aspect-ratio:1; object-fit:contain; }
+#root #homebeta #hb-ember ul { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
+#root #homebeta #hb-ember li { display:flex; align-items:center; gap:10px; color:#fff; font:650 clamp(16px,1.55cqw,19px)/1.35 var(--wn-body); text-wrap:balance; }
+#root #homebeta #hb-ember svg { width:22px; flex:none; stroke:#defa94; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; fill:none; }
+@container (max-width: 800px) {
+  #root #homebeta #hb-ember ul { grid-template-columns:1fr; gap:10px; }
 }
-@container (max-width: 680px) {
-  #homebeta .wn-ember ul { grid-template-columns:1fr; gap:6px; }
+@container (max-width: 480px) {
+  #root #homebeta #hb-ember .wn-ember-body { position:relative; padding:16px; }
+  #root #homebeta #hb-ember img { position:absolute; right:6px; top:-76px; width:62px; }
+  #root #homebeta #hb-ember .wn-ember-intro { padding-right:64px; }
 }
 #root #homebeta #wn-pricing .wn-price-amount { padding-right: 26%; }
 #root #homebeta #wn-pricing .wn-price-amount::after { top: 50%; max-width: 20%; }
