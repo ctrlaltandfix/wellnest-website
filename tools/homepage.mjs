@@ -252,7 +252,8 @@ export function homepage(text, file) {
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=pain-icons');
+      .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=clear-picture')
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=clear-picture');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -276,9 +277,13 @@ export function homepage(text, file) {
       ? '(0,R.jsx)(`details`,{className:`' + name + '`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(html) + '}})'
       : '<details class="' + name + '">' + html + '</details>';
   }
-  const title = 'Your health diary ';
-  const accent = 'between appointments';
-  const lead = ', see how pain and flares affect daily life and show your doctor what changed since your last visit.';
+  const title = 'Multiple conditions. ';
+  const accent = 'One clear picture.';
+  const intro = 'Keep your symptoms, flare-ups and medications together across ';
+  const lead = '. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.';
+  const leadStart = app ? 'className:`hb-hero-lead`,children:[' : '<p class="hb-hero-lead">';
+  swap(leadStart, leadStart + (app ? JSON.stringify(intro) + ',' : intro));
+  swap('Track symptoms across conditions', 'multiple conditions');
   swap(', log medications and bring a clear PDF summary to your next doctor’s visit.', lead);
 
   // Move complete anchors so their existing handlers, destinations and icons
@@ -306,22 +311,30 @@ export function homepage(text, file) {
   swap('Why people trust WellNest', 'About WellNest');
   swap('Made in Australia with lived experience', 'Made in Australia');
 
-  // Only the sticky button goes directly to free signup. The sign-up screen clears
-  // any pending paid checkout when free=1. Preserve the existing click handlers.
+  // The hero and sticky trial buttons both clear any pending paid checkout.
+  // Keep the header's pricing link and the invitation-specific offer intact.
   const signup = '/signup?from_url=%2Fdashboard&free=1';
   const trial = '30 days of Premium';
+  const action = 'Start my free trial';
+  const noCard = 'No credit card required';
   if (app) {
+    const hero = 'href:`/pricing`,className:`hb-button hb-button-lime`,onClick:()=>q_(`hero_cta_click`,{placement:`hero`}),children:[`Start free`';
+    swap(hero, hero.replace('/pricing', signup).replace('Start free', action));
+    swap('` No credit card needed at sign-up`]}),(0,R.jsxs)(`span`', '` ' + noCard + '`]}),(0,R.jsxs)(`span`');
     const sticky = 'href:`/pricing`,tabIndex:r?0:-1,onClick:()=>q_(`sticky_cta_click`';
     swap(sticky, sticky.replace('/pricing', signup));
     swap('` 30 day free trial`', '` ' + trial + '`');
   } else {
     const prefix = text.includes('href="/wellnest-website/pricing"') ? '/wellnest-website' : '';
+    const hero = '<a href="' + prefix + '/pricing" class="hb-button hb-button-lime">Start free';
+    swap(hero, hero.replace('/pricing', signup.replace('&', '&amp;')).replace('Start free', action));
+    swap(' No credit card needed at sign-up</span>', ' ' + noCard + '</span>');
     const sticky = '<a href="' + prefix + '/pricing" tabindex="-1">Sign up</a>';
     swap(sticky, sticky.replace('/pricing', signup.replace('&', '&amp;')));
     swap(' 30 day free trial</span>', ' ' + trial + '</span>');
   }
 
-  // Start free and the no-account tour are the main choices. Keep the
+  // The trial and the no-account tour are the main choices. Keep the
   // App Store destination and privacy disclosure together underneath.
   const store = app
     ? fragment('(0,R.jsxs)(`a`,{href:G_,target:`_blank`,rel:`noopener noreferrer`,className:`hb-button hb-button-appstore`', '` Get the iPhone app`]})', 1800)
@@ -331,8 +344,8 @@ export function homepage(text, file) {
     : fragment('<a href="' + (text.includes('/wellnest-website/chronic-pain-diary" class="hb-hero-demo-link"') ? '/wellnest-website' : '') +
         '/chronic-pain-diary" class="hb-hero-demo-link"', '</a>', 1400);
   const tourAction = app
-    ? '(0,R.jsxs)(`a`,{href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog",onClick:()=>q_(`hero_demo_click`),children:[(0,R.jsx)(Ae,{size:15,fill:`currentColor`}),`Take a look inside`]})'
-    : '<a href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>Take a look inside</a>';
+    ? '(0,R.jsxs)(`a`,{href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog",onClick:()=>q_(`hero_demo_click`),children:[(0,R.jsx)(Ae,{size:15,fill:`currentColor`}),`See how it works`]})'
+    : '<a href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>See how it works</a>';
   swap(store, tourAction);
   const iphone = store.replace('hb-button hb-button-appstore', 'wn-iphone');
   swap(tourLink, app

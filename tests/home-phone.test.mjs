@@ -74,8 +74,12 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const get = sel => doc.querySelector(sel);
           const check = (ok, name) => { if (!ok) results.push(width + ' ' + name); };
           const menu = get('.hb-menu-toggle');
+          const trial = get('.hb-hero-primary-actions .hb-button');
+          const demo = get('.hb-hero-demo-link');
+          check(trial.textContent.trim() === 'Start my free trial' && demo.textContent.trim() === 'See how it works', 'hero actions');
+          if (width >= 390) check(Math.abs(trial.getBoundingClientRect().top - demo.getBoundingClientRect().top) < 1, 'aligned hero actions');
           const heading = get('#hb-main h1');
-          check(heading.textContent.trim() === 'Your health diary between appointments', 'hero headline');
+          check(heading.textContent.trim() === 'Multiple conditions. One clear picture.', 'hero headline');
           for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
             const range = doc.createRange();
             range.selectNodeContents(line);

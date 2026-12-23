@@ -80,7 +80,8 @@
   #root #homebeta #hb-main .hb-hero-ctas { gap: 10px; align-items: stretch; }
   #root #homebeta #hb-main .hb-hero-primary-actions {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
     gap: 9px;
   }
   #root #homebeta #hb-main .hb-hero-primary-actions .hb-button {
@@ -97,7 +98,7 @@
   #root #homebeta #hb-main .hb-hero-price { margin: -4px 0 0; text-align: center; }
   #root #homebeta #hb-main .hb-hero-demo-link {
     width: 100%;
-    margin: 4px 0 0;
+    margin: 0;
     border-radius: 16px;
     font-size: 14px;
     background: #ffffff10;
@@ -228,6 +229,7 @@
 }
 
 @media screen and (max-width: 440px) {
+  #root #homebeta #hb-main .hb-hero-primary-actions .hb-button { font-size: 14px; padding-inline: 6px; }
   #root #homebeta #hb-main .hb-fc .hb-fc-tabs {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));

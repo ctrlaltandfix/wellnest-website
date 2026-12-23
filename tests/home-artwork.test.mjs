@@ -67,7 +67,7 @@ async function run() {
       check(storyLink?.textContent === 'My Story' && storyLink.previousElementSibling?.textContent === 'Pricing',
         'Pricing immediately before My Story');
       const link = get('.hb-hero-demo-link');
-      check(link.textContent.trim() === 'Take a look inside', 'hero tour label');
+      check(link.textContent.trim() === 'See how it works', 'hero tour label');
       const overflow = doc.body.style.overflow;
       for (let i = 0; i < 60 && !get('#wn-tour-card')?.dataset.tourReady; i++) await tick();
       focusChecks = focusChecks.then(async () => {
@@ -82,9 +82,10 @@ async function run() {
         check(doc.activeElement === link, 'tour returns focus');
         const guide = get('.hb-hero-trust a');
         check(guide?.offsetWidth > 0 && guide.href === 'https://wellnest.services/chronic-health-tracker-guide', 'visible hero guide');
-        check(get('.hb-hero-primary-actions a').getAttribute('href') === '/pricing', 'hero opens pricing');
-        {
-          const target = new URL(get('.hb-sticky-cta a').href);
+        const trial = get('.hb-hero-primary-actions a');
+        check(trial.textContent.trim() === 'Start my free trial', 'hero trial label');
+        for (const button of [trial, get('.hb-sticky-cta a')]) {
+          const target = new URL(button.href);
           check(target.pathname === '/signup' && target.searchParams.get('from_url') === '/dashboard' &&
             target.searchParams.get('free') === '1', 'direct free signup');
         }
@@ -262,12 +263,14 @@ async function run() {
       check(story.width > 0 && Math.abs(story.left - faq.left) < 1 && Math.abs(story.right - faq.right) < 1,
         'founder and FAQ edges ' + [story.left, story.right, faq.left, faq.right]);
       const heading = get('#hb-main h1');
-      const accent = get('.hb-hero-headline-live');
-      const range = doc.createRange();
-      range.selectNodeContents(accent);
-      check(heading.textContent.trim() === 'Your health diary between appointments', 'hero after startup');
-      check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
-        'between appointments fits after startup');
+      check(heading.textContent.trim() === 'Multiple conditions. One clear picture.', 'hero after startup');
+      for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
+        const range = doc.createRange();
+        range.selectNodeContents(line);
+        check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+          line.textContent + ' fits after startup');
+      }
+      check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
       check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
       check(get('.wn-feature-list').textContent.includes('Medication & treatment history'), 'visible treatment history');
       if (width >= 1440) {

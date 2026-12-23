@@ -92,15 +92,15 @@ html #homebeta #hb-main .hb-hero.hb-container {
 }
 html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-line {
   display: block; font: 800 1em/1.05 var(--wn-body) !important; letter-spacing: -.045em !important;
-  font-size: min(1em, 12cqi) !important;
+  font-size: min(.89em, 10.2cqi) !important;
   color: #fffef4 !important; background: none !important; animation: none !important;
   -webkit-text-fill-color: currentColor !important; white-space: normal !important; text-wrap: balance;
 }
 html body #homebeta #hb-main .hb-hero-copy h1 .hb-hero-headline-live {
   color: var(--wn-lime) !important; width: fit-content; position: relative;
   /* Match the first line’s visual width and fit the actual hero column. */
-  font-size: .68em !important;
-  font-size: min(.73em, 8.8cqi) !important;
+  font-size: .94em !important;
+  font-size: min(.99em, 11.35cqi) !important;
   white-space: nowrap !important;
 }
 #homebeta #hb-main .hb-hero-headline-live::after {
@@ -135,7 +135,7 @@ html body #root #homebeta #hb-main .hb-hero-lead {
   stroke-width: 3;
 }
 #homebeta #hb-main .hb-hero-price { margin: -8px 0 0; font: 400 14px/1.5 var(--wn-body); color: #e1eddf; }
-/* The tour sits beside Start free. Device and privacy links are quieter. */
+/* The tour sits beside the trial button. Device and privacy links are quieter. */
 #root #homebeta #hb-main .hb-hero-primary-actions .hb-hero-demo-link {
   position: relative;
   display: inline-flex;
@@ -424,6 +424,12 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   }
   html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
     grid-column: 1/-1; padding: 0; border: 0; font-size: clamp(18px,3vw,20px) !important;
+  }
+}
+@media (min-width: 941px) and (max-width: 1150px) {
+  #root #homebeta #hb-main .hb-hero-primary-actions :is(.hb-button, .hb-hero-demo-link) {
+    font-size: 15px;
+    padding-inline: 14px;
   }
 }
 @media (max-width: 1150px) {
