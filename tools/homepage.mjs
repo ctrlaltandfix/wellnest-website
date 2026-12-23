@@ -22,7 +22,7 @@ const privacyLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Privacy a
 const emberLabel = previewLabel('/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.');
 const kitLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.');
 
-const conditionArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
+const previewArrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 
 // This is a fixed example, never a visitor’s medication record.
 const medicationPreview = `
@@ -55,35 +55,43 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro">Keep your <a href="/chronic-pain-diary">chronic pain tracker</a>, CRPS notes, asthma readings and seizure diary together in <strong>one account</strong>.</p>
+      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>.</p>
       <ul class="wn-feature-list">
         <li><a href="/landing/product-tour/chronic-pain.webp" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
           </svg>
-          <div><strong>Pain &amp; flare tracking</strong>Rate pain from 0 to 10 and log how long each flare lasts.</div>
+          <strong>Pain &amp; flares</strong>
+          <span class="wn-feature-detail">Log pain levels (0–10), triggers and how long flares last.</span>
+          <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
         <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 6a7.07 7.07 0 0 1 10 10L16 26A7.07 7.07 0 0 1 6 16Z"/>
             <path d="M11 11l10 10M19 9q3-3 5 0"/>
           </svg>
-          <div><strong>Medication &amp; treatment history</strong>Check off doses, track refills and review past treatments.</div>
+          <strong>Medications</strong>
+          <span class="wn-feature-detail">Check off doses, track refills and review past treatments.</span>
+          <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
         <li><a href="/landing/product-tour/appointments.webp" data-screen="appointments">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
           </svg>
-          <div><strong>Appointment preparation</strong>Save questions and review changes since your last visit.</div>
+          <strong>Appointments</strong>
+          <span class="wn-feature-detail">Save questions and review changes since your last visit.</span>
+          <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
         <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M6 29V4l5 2 5-2 5 2 5-2v25l-5-2-5 2-5-2Z"/>
             <path d="M11 12h10m-10 5h10m-10 5h5"/>
           </svg>
-          <div><strong>Medical expenses</strong>Track healthcare costs, receipts and claims together.</div>
+          <strong>Medical expenses</strong>
+          <span class="wn-feature-detail">Record costs, save receipts and track claims.</span>
+          <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
       </ul>
     </div>
@@ -150,7 +158,7 @@ const example = `
         <li>Flare triggers and relief</li>
         <li>Impact on sleep and work</li>
       </ul>
-      ${conditionArrow}
+      ${previewArrow}
     </a>
     <a href="/crps-tracker">
       <span>CRPS</span>
@@ -159,7 +167,7 @@ const example = `
         <li>Skin colour and temperature</li>
         <li>Sensitivity to light touch</li>
       </ul>
-      ${conditionArrow}
+      ${previewArrow}
     </a>
     <a href="/asthma-tracker">
       <span>Asthma</span>
@@ -168,7 +176,7 @@ const example = `
         <li>Triggers and inhaler use</li>
         <li>Your asthma action plan</li>
       </ul>
-      ${conditionArrow}
+      ${previewArrow}
     </a>
     <a href="/seizure-diary">
       <span>Epilepsy</span>
@@ -177,7 +185,7 @@ const example = `
         <li>Seizure type and duration</li>
         <li>Witness notes and recovery</li>
       </ul>
-      ${conditionArrow}
+      ${previewArrow}
     </a>
   </nav>`;
 
@@ -280,7 +288,7 @@ export function homepage(text, file) {
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=medication-preview');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=feature-previews');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
