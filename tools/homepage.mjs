@@ -15,7 +15,6 @@ function previewLabel(art, heading, description) {
     <span><strong>${heading}</strong> ${description}</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 }
-const sampleLabel = previewLabel('/assets/wn-how-compass.svg', 'Explore sample records and reports', 'See how daily notes become a pain report.');
 const prepLabel = previewLabel('/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.');
 const tourLabel = previewLabel('/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.');
 const privacyLabel = previewLabel('/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.');
@@ -188,14 +187,6 @@ const example = `
       ${previewArrow}
     </a>
   </nav>`;
-
-const samples = `
-    <!-- The original interactive cards replace these fallbacks when their module loads. -->
-    <div class="wn-gallery">
-      <div class="hb-card-lilac"><a href="/wellnest-sample-pain-report.pdf">Sample report (PDF)</a></div>
-      <div class="hb-card-peach"><a href="/free-medication-list">Medication list</a></div>
-      <div class="hb-card-mint"><a href="/chronic-pain-diary">Pain diary</a></div>
-    </div>`;
 
 const prep = `
     <div class="hb-night-section wn-report">
@@ -420,7 +411,6 @@ export function homepage(text, file) {
     : fragment('<section class="hb-ember-section"', '</section>', 8000)
         .replace(' data-hb-reveal="true"', '');
   const previews = [
-    preview('wn-examples', sampleLabel, samples),
     preview('wn-prep-fold', prepLabel, prep),
     tour,
     preview('wn-kit-slot', kitLabel, '<div id="wn-kit-mount"></div>'),
