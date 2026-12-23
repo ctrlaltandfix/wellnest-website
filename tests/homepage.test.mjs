@@ -70,8 +70,9 @@ test('the kit and Ember render in order without dropdowns', () => {
     const group = page.slice(page.indexOf('wn-resources'), page.indexOf('wn-story', page.indexOf('wn-resources')));
     assert.ok(group.includes('wn-kit-mount') && group.indexOf('wn-kit-mount') < group.indexOf('wn-extras'));
     assert.doesNotMatch(group, /details|summary|wn-preview/);
-    assert.equal(group.split('hb-ember-card').length, 2);
-    assert.ok(group.includes('Gentle check-ins') && group.includes('hb-ember-disclaimer'));
+    assert.equal(group.split('Meet <em>Ember</em>').length, 2);
+    assert.ok(group.includes('Coming soon') && group.includes('Summarise changes for your doctor'));
+    assert.ok(!group.includes('Gentle check-ins'));
   }
 });
 
