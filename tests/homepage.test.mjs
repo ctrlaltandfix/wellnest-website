@@ -14,7 +14,7 @@ test('homepage and app show one matching diary example and retain the guide and 
   const app = build(bundle);
   const home = build('index.html');
   for (const page of [home, build('404.html'), app]) {
-    assert.equal(page.split("Take a look inside the app").length - 1, 1);
+    assert.doesNotMatch(page, /Take a look inside the app|Privacy and backup|Explore sample records and reports|wn-prep-fold/);
     for (const token of ['Multiple conditions. ', page === app ? 'hb-hero-headline-live`,children:`One clear picture.`' : 'hb-hero-headline-live">One clear picture.</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
