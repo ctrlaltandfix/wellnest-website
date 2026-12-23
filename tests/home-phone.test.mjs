@@ -79,6 +79,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           check(trial.textContent.trim() === 'Start my free trial' && demo.textContent.trim() === 'See how it works', 'hero actions');
           const a = trial.getBoundingClientRect(), b = demo.getBoundingClientRect();
           check(Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1, 'equal hero buttons');
+          check(a.height <= 56 && b.height <= 56, 'single-line buttons ' + [a.height, b.height]);
           const perks = [...get('.hb-hero-risk').children];
           check(perks.map(el => el.textContent.trim()).join(' / ') === '30 days of Premium / No credit card required', 'trial terms');
           const [offer, noCard] = perks.map(el => el.getBoundingClientRect());

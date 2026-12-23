@@ -225,6 +225,8 @@
 
 @media screen and (max-width: 440px) {
   #root #homebeta #hb-main .hb-hero-primary-actions .hb-button { font-size: 14px; padding-inline: 4px; gap: 4px; }
+  #root #homebeta #hb-main .hb-button-lime span { width: 20px; height: 20px; }
+  #root #homebeta #hb-main .hb-button-lime span svg { width: 13px; height: 13px; }
   #root #homebeta #hb-main .hb-hero-risk { font-size: 12.5px; }
   #root #homebeta #hb-main .hb-hero-risk svg { width: 16px; height: 16px; padding: 2px; }
   #root #homebeta #hb-main .hb-fc .hb-fc-tabs {
