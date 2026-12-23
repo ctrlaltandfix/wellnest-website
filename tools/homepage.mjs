@@ -242,7 +242,7 @@ export function homepage(text, file) {
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=visible-resources');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=ember-brief');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -353,15 +353,21 @@ export function homepage(text, file) {
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
     : '<section class="hb-product-tour" hidden><div class="wn-tour"></div></section>';
-  // Keep the original Ember card visible immediately in both builds.
-  const ember = app
-    ? fragment('(0,R.jsx)(`section`,{className:`hb-ember-section`', '`})]})})})', 8000)
-        .replace('"data-hb-reveal":!0,', '')
-    : fragment('<section class="hb-ember-section"', '</section>', 8000)
-        .replace(' data-hb-reveal="true"', '');
+  const ember = `<section id="hb-ember" class="wn-ember" aria-labelledby="wn-ember-title">
+    <div class="wn-ember-heading">
+      <h2 id="wn-ember-title">Meet <em>Ember</em></h2><span>Coming soon</span>
+    </div>
+    <img src="/landing/ember-mascot-cutout.webp" alt="" loading="lazy" width="150" height="150">
+    <ul>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM8 9h8M8 13h5"/></svg>Ask questions about your diary</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 18 7-8 5 4 8-10m-7 0h7v7"/></svg>Spot patterns in your symptoms</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H5v18h14V4h-3M9 11h6m-6 5h4"/></svg>Summarise changes for your doctor</li>
+    </ul>
+    <p>Ember is a planned AI assistant. It won’t diagnose conditions or give medical advice.</p>
+  </section>`;
   const resources = app
     ? '(0,R.jsx)(`div`,{className:`wn-kit-slot`,children:(0,R.jsx)(`div`,{id:`wn-kit-mount`})}),' +
-      '(0,R.jsx)(`div`,{className:`wn-extras`,children:' + ember + '})'
+      '(0,R.jsx)(`div`,{className:`wn-extras`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(ember) + '}})'
     : '<div class="wn-kit-slot"><div id="wn-kit-mount"></div></div><div class="wn-extras">' + ember + '</div>';
   const features = app
     ? '(0,R.jsxs)(`section`,{id:`hb-features`,className:`wn-brief`,children:[' +
