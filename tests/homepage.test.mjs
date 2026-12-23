@@ -14,7 +14,7 @@ test('homepage and app show one matching diary example and retain the guide and 
   const app = build(bundle);
   const home = build('index.html');
   for (const page of [home, build('404.html'), app]) {
-    assert.equal(page.split("Take a look inside the app").length - 1, 1);
+    assert.doesNotMatch(page, /Take a look inside the app|Privacy and backup|Explore sample records and reports|wn-prep-fold/);
     for (const token of ['Multiple conditions. ', page === app ? 'hb-hero-headline-live`,children:`One clear picture.`' : 'hb-hero-headline-live">One clear picture.</span>', 'I stopped chopping vegetables after five minutes.', 'wn-kit-mount']) {
       assert.equal(page.split(token).length - 1, 1, token);
     }
@@ -30,8 +30,8 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(page.includes('hb-hero-ctas'));
     assert.ok(page.includes('See how it works') && !page.includes('Explore WellNest at your own pace.'));
     assert.ok(page.includes(page === app
-      ? 'href:`#hb-product-tour`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"'
-      : 'href="#hb-product-tour" class="hb-hero-demo-link" aria-haspopup="dialog"'));
+      ? 'href:`/chronic-illness-tracker`,className:`hb-hero-demo-link`,"aria-haspopup":"dialog"'
+      : 'href="/chronic-illness-tracker" class="hb-hero-demo-link" aria-haspopup="dialog"'));
     assert.ok(page.includes('hb-fc'));
   }
   const intro = home.split('<section id="hb-features" class="wn-brief"><div>')[1].split('</div><div id="wn-resources"')[0];
@@ -43,7 +43,7 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(page.includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
   }
-  assert.ok(app.includes('(0,R.jsx)(WellNestProductTour,{inline:true})'));
+  assert.ok(!app.includes('WellNestProductTour,{inline:true}'));
 });
 
 test('the Meds preview shows progress, next dose and refill without changing the action', () => {
@@ -65,8 +65,8 @@ test('Track by condition only links to the four condition trackers', () => {
   }
 });
 
-test('the five previews form one group between condition links and My Story', () => {
-  const order = ['wn-prep-fold', 'wn-tour-fold', 'wn-kit-slot', 'wn-extras', 'wn-storage'];
+test('the two previews form one group between condition links and My Story', () => {
+  const order = ['wn-kit-slot', 'wn-extras'];
   for (const page of [build('index.html'), build('404.html')]) {
     const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/details><\/div><\/section>/)[1];
     assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
@@ -82,11 +82,8 @@ test('homepage previews have matching illustrations and copy before and after st
   const fallback = build('404.html');
   const app = build(bundle);
   for (const [fold, art, heading, description] of [
-    ['wn-prep-fold', '/assets/wn-visit-diary.svg', 'Appointment prep', 'Review a pain summary and a checklist for your visit.'],
-    ['wn-tour-fold', '/assets/wn-tour-preview.svg', 'Take a look inside the app', 'Browse 11 screens without signing up.'],
     ['wn-kit-slot', '/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.'],
     ['wn-extras', '/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.'],
-    ['wn-storage', '/assets/wn-privacy-ember-kit.svg', 'Privacy and backup', 'Read the privacy policy and see your backup options.'],
   ]) {
     const start = new RegExp('<details class="' + fold + '">\\s*<summary class="wn-preview">([\\s\\S]*?)</summary>');
     const label = home.match(start)[1];
@@ -94,11 +91,11 @@ test('homepage previews have matching illustrations and copy before and after st
     assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
     if (fold === 'wn-extras') {
       for (const page of [home, fallback, app]) {
-        const panel = page.slice(page.indexOf('Meet Ember · Coming soon'), page.indexOf('wn-storage'));
+        const panel = page.slice(page.indexOf('Meet Ember · Coming soon'), page.indexOf('id="wn-story"') > 0 ? page.indexOf('id="wn-story"') : undefined);
         assert.equal(panel.split('hb-ember-card').length, 2);
         assert.ok(panel.includes('Gentle check-ins') && panel.includes('hb-ember-disclaimer'));
       }
-    } else if (fold !== 'wn-tour-fold') {
+    } else {
       const html = home.split('<details class="' + fold + '">')[1].split('</details>')[0];
       assert.ok(app.includes('__html:' + JSON.stringify(html)), fold);
     }
@@ -107,12 +104,10 @@ test('homepage previews have matching illustrations and copy before and after st
   }
 });
 
-test('appointment prep has its own disclosure with a PDF fallback and checklist', () => {
+test('removed resource cards and panels stay absent', () => {
   for (const page of [build('index.html'), build('404.html')]) {
     assert.doesNotMatch(page, /wn-examples|wn-gallery|Explore sample records and reports/);
-    const prep = page.match(/<details class="wn-prep-fold">([\s\S]*?)<\/details>/)[1];
-    assert.ok(prep.includes('class="hb-night-layout" href="/wellnest-sample-pain-report.pdf"'));
-    assert.ok(prep.includes('href="/appointment-prep-checklist"'));
+    assert.doesNotMatch(page, /wn-prep-fold|wn-tour-fold|wn-storage|wn-phones|wn-audience-links/);
   }
 });
 
@@ -156,7 +151,7 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
       'more time being understood by my medical care team.', 'wn-founder-card', 'wn-founder-orbits', 'wn-founder-heart', 'wn-founder-quote',
       'wn-ribbon-art', 'A small ribbon for <em>an ongoing story.</em>', 'wn-ribbon-points',
       'Often invisible', 'You’re not on your own', 'founder-cg.webp', 'wn-steps',
-      'pain-report-preview.webp', 'app-banner-mobile-20261210.webp', 'app-banner-20261210.webp', 'ember-mascot-cutout.webp']) {
+      'ember-mascot-cutout.webp']) {
       assert.ok(page.includes(token), token);
     }
   }
@@ -166,17 +161,4 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
   }
   const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
   assert.ok(build('assets/wn-landing-boost-loader-20261212a.js').includes(version));
-});
-
-test('the inline tour cannot match the legacy modal replacement selector', async () => {
-  const { createProductTour } = await import('../assets/inline-product-tour.js');
-  const jsx = (type, props) => ({type, ...props});
-  const Tour = createProductTour({jsx, jsxs: jsx}, {
-    useRef: () => ({ current: null }), useEffect() {}, useState: value => [value, () => {}]
-  });
-  const inline = Tour({inline:true});
-  assert.equal(inline.id, 'hb-product-tour');
-  assert.equal(inline.type, 'div');
-  assert.equal(inline.role, 'region');
-  assert.equal(Tour().type, 'section');
 });
