@@ -117,12 +117,11 @@ async function run() {
         trialToggle.click();
         check(!info.open, 'trial details close');
         const fold = get('.wn-tour-fold');
-        const samples = get('.wn-examples');
+        check(!frame.contentDocument.querySelector('.wn-examples, .wn-gallery, #wn-records-card, #wn-care-card, #wn-condition-card'), 'sample disclosure removed');
         const prep = get('.wn-prep-fold');
         const card = get('#wn-appointment-card');
-        check(samples.nextElementSibling === prep && prep.contains(card), 'separate appointment prep row');
+        check(prep.contains(card), 'separate appointment prep row');
         const previews = [
-          [samples, 'Explore sample records and reports'],
           [prep, 'Appointment prep'],
           [fold, 'Take a look inside the app'],
           [get('.wn-kit-slot'), 'Get the free appointment prep kit'],
@@ -131,11 +130,11 @@ async function run() {
         ];
         const group = get('#wn-resources');
         check(group.children.length === previews.length &&
-          previews.every(([row], i) => group.children[i] === row), 'six previews in order');
+          previews.every(([row], i) => group.children[i] === row), 'five previews in order');
         const backgrounds = previews.map(([row]) =>
           frame.contentWindow.getComputedStyle(row.querySelector('summary')).backgroundImage);
-        check(backgrounds.slice(0, 5).every(background => background === backgrounds[4]) &&
-          backgrounds[5] !== backgrounds[4], 'only Privacy and backup has a different gradient');
+        check(backgrounds.slice(0, -1).every(background => background === backgrounds[0]) &&
+          backgrounds.at(-1) !== backgrounds[0], 'only Privacy and backup has a different gradient');
         const boxes = previews.map(([row]) => row.getBoundingClientRect());
         check(boxes.slice(1).every((box, i) => Math.abs(box.top - boxes[i].bottom - 12) < 1 &&
           Math.abs(box.left - boxes[0].left) < 1 && Math.abs(box.right - boxes[0].right) < 1),
@@ -228,7 +227,7 @@ async function run() {
         check(get('.wn-sample').getAttribute('href') === '/wellnest-sample-pain-report.pdf', 'sample PDF');
       });
       await focusChecks;
-      for (const sel of ['.wn-tour-fold', '.wn-examples', '.wn-prep-fold', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
+      for (const sel of ['.wn-tour-fold', '.wn-prep-fold', '.wn-extras', '.wn-storage', '.wn-kit-slot']) get(sel).open = true;
       await doc.fonts.ready;
       await tick();
       check(get('#hb-features').lastElementChild === get('#wn-resources') &&
@@ -341,7 +340,7 @@ async function run() {
           frame.contentWindow.getComputedStyle(img).objectFit === 'contain', 'uncropped ' + img.src.split('/').pop());
       }
       for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art', '.wn-phones img',
-        '#wn-records-card', '#wn-care-card', '#wn-condition-card', '#wn-appointment-card', '.wn-kit-card']) {
+        '#wn-appointment-card', '.wn-kit-card']) {
         const rect = get(sel)?.getBoundingClientRect();
         check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
       }
