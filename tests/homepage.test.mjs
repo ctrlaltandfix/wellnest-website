@@ -65,42 +65,13 @@ test('Track by condition only links to the four condition trackers', () => {
   }
 });
 
-test('the two previews form one group between condition links and My Story', () => {
-  const order = ['wn-kit-slot', 'wn-extras'];
-  for (const page of [build('index.html'), build('404.html')]) {
-    const group = page.match(/<div id="wn-resources" role="group"[^>]*>([\s\S]*?)<\/details><\/div><\/section>/)[1];
-    assert.deepEqual([...group.matchAll(/<details class="([^"]+)">/g)].map(match => match[1]), order);
-    assert.equal(page.match(/<summary class="wn-preview">/g).length, order.length);
-    assert.ok(page.indexOf('id="hb-conditions"') < page.indexOf(group));
-    assert.ok(page.indexOf(group) < page.indexOf('id="wn-story"'));
-    assert.ok(page.indexOf('wn-founder-card') < page.indexOf('wn-ribbon-card'));
-  }
-});
-
-test('homepage previews have matching illustrations and copy before and after startup', () => {
-  const home = build('index.html');
-  const fallback = build('404.html');
-  const app = build(bundle);
-  for (const [fold, art, heading, description] of [
-    ['wn-kit-slot', '/assets/wn-privacy-ember-kit.svg', 'Get the free appointment prep kit', 'Get a pain scale and visit checklist by email.'],
-    ['wn-extras', '/landing/ember-mascot-cutout.webp', 'Meet Ember · Coming soon', 'See how Ember could help you review your diary.'],
-  ]) {
-    const start = new RegExp('<details class="' + fold + '">\\s*<summary class="wn-preview">([\\s\\S]*?)</summary>');
-    const label = home.match(start)[1];
-    assert.equal(fallback.match(start)[1], label);
-    assert.ok(app.includes(JSON.stringify(label).slice(1,-1)));
-    if (fold === 'wn-extras') {
-      for (const page of [home, fallback, app]) {
-        const panel = page.slice(page.indexOf('Meet Ember · Coming soon'), page.indexOf('id="wn-story"') > 0 ? page.indexOf('id="wn-story"') : undefined);
-        assert.equal(panel.split('hb-ember-card').length, 2);
-        assert.ok(panel.includes('Gentle check-ins') && panel.includes('hb-ember-disclaimer'));
-      }
-    } else {
-      const html = home.split('<details class="' + fold + '">')[1].split('</details>')[0];
-      assert.ok(app.includes('__html:' + JSON.stringify(html)), fold);
-    }
-    assert.ok(label.includes('src="' + art + '"'));
-    assert.ok(label.includes('<strong>' + heading + '</strong> ' + description));
+test('the kit and Ember render in order without dropdowns', () => {
+  for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
+    const group = page.slice(page.indexOf('wn-resources'), page.indexOf('wn-story', page.indexOf('wn-resources')));
+    assert.ok(group.includes('wn-kit-mount') && group.indexOf('wn-kit-mount') < group.indexOf('wn-extras'));
+    assert.doesNotMatch(group, /details|summary|wn-preview/);
+    assert.equal(group.split('hb-ember-card').length, 2);
+    assert.ok(group.includes('Gentle check-ins') && group.includes('hb-ember-disclaimer'));
   }
 });
 
@@ -161,4 +132,4 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
   }
   const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
   assert.ok(build('assets/wn-landing-boost-loader-20261212a.js').includes(version));
-});
+  for (const name of ['visit-diary', 'how-steps', 'health-folder', 'condition-art', 'audience-art', 'privacy-ember-kit']) {
