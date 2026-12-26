@@ -704,6 +704,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   padding: 9px clamp(8px, 2cqi, 14px);
   border: 1px solid var(--tint);
   border-color: color-mix(in srgb, var(--tint) 82%, var(--ink));
+  background: color-mix(in srgb, var(--tint) 34%, white);
   border-radius: 12px;
 
   text-decoration: none;
@@ -741,7 +742,7 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   font: 700 14px/1.4 var(--wn-body);
 }
 #homebeta .wn-feature-preview svg { width: 18px; height: 18px; }
-#root #homebeta #hb-how .wn-feature-list a:is(:hover,:focus-visible) { background: #ffffff73; }
+#root #homebeta #hb-how .wn-feature-list a:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--tint) 50%, white); }
 #homebeta .wn-feature-list a:is(:hover,:focus-visible) .wn-feature-preview {
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -1220,6 +1221,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   padding: 10px clamp(10px, .8vw, 16px);
   border: 1px solid var(--wash);
   border-color: color-mix(in srgb, var(--wash) 86%, var(--accent));
+  background: color-mix(in srgb, var(--wash) 34%, white);
   border-radius: 12px;
 
   color: #103c30;
@@ -1269,7 +1271,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   background: var(--accent);
 }
 #root #homebeta .wn-brief #hb-conditions a:is(:hover,:focus-visible) {
-  background: #ffffff70;
+  background: color-mix(in srgb, var(--wash) 50%, white);
 }
 #root #homebeta .wn-brief #hb-conditions a:is(:hover,:focus-visible) svg {
   color: white;
