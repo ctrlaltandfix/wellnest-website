@@ -1221,7 +1221,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   padding: 10px clamp(10px, .8vw, 16px);
   border: 1px solid var(--wash);
   border-color: color-mix(in srgb, var(--wash) 86%, var(--accent));
-  background: color-mix(in srgb, var(--wash) 34%, white);
+  background: color-mix(in srgb, var(--wash) 20%, white);
   border-radius: 12px;
 
   color: #103c30;
