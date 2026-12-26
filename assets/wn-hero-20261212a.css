@@ -688,13 +688,12 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
 #homebeta .wn-feature-list {
   flex: 1 0 auto;
   display: grid;
-  gap: 0;
+  gap: 8px;
   list-style: none;
   padding: 0;
   margin: 12px 0 0;
 }
 #homebeta .wn-feature-list li { display: grid; min-width: 0; }
-#homebeta .wn-feature-list li + li { border-top: 1px solid #16483322; }
 #root #homebeta #hb-how .wn-feature-list a {
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
@@ -702,8 +701,10 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   align-items: center;
   align-content: center;
   gap: 5px 12px;
-  padding: 12px 4px;
-  border-radius: 10px;
+  padding: 9px clamp(8px, 2cqi, 14px);
+  border: 1px solid var(--tint);
+  border-color: color-mix(in srgb, var(--tint) 82%, var(--ink));
+  border-radius: 12px;
 
   text-decoration: none;
   color: #284b40;
@@ -1216,7 +1217,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 8px;
-  padding: 6px clamp(4px, .8vw, 16px);
+  padding: 10px clamp(10px, .8vw, 16px);
+  border: 1px solid var(--wash);
+  border-color: color-mix(in srgb, var(--wash) 86%, var(--accent));
   border-radius: 12px;
 
   color: #103c30;
@@ -1335,7 +1338,6 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 @media (max-width: 680px) {
   #root #homebeta .wn-brief #hb-conditions { grid-template-columns: minmax(0,1fr); gap: 10px; }
-  #root #homebeta .wn-brief #hb-conditions a + a { border-top: 1px solid #16483322; padding-top: 12px; }
   #root #homebeta .wn-brief #hb-conditions a::before { width: 52px; }
 }
 
