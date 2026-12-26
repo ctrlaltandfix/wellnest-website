@@ -1218,10 +1218,10 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 8px;
-  padding: 10px clamp(10px, .8vw, 16px);
+  padding: 18px clamp(16px, 1.2vw, 22px);
   border: 1px solid var(--wash);
   border-color: color-mix(in srgb, var(--wash) 86%, var(--accent));
-  background: color-mix(in srgb, var(--wash) 34%, white);
+  background: color-mix(in srgb, var(--wash) 20%, white);
   border-radius: 12px;
 
   color: #103c30;
@@ -1232,7 +1232,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #root #homebeta .wn-brief #hb-conditions a::before {
   grid-area: 1/1;
   width: 64px;
-  margin: -4px 0 0 -6px;
+  margin: 0;
 }
 #root #homebeta .wn-brief #hb-conditions a svg {
   grid-area: 1/3;
