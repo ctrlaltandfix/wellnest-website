@@ -799,13 +799,6 @@ html body #homebeta #hb-features .hb-section-intro .wn-intro-copy {
   border-radius: 28px;
   box-shadow: 0 16px 40px -22px #173f3240, 0 2px 6px #173f3206;
 }
-/* Keep the colour on the shortcuts and examples, with a quieter frame. */
-#root #homebeta #hb-how :is(.wn-explanation, .wn-entry),
-#root #homebeta .wn-brief #hb-conditions {
-  background: linear-gradient(135deg, #f6fbf1, #eaf6f1);
-  border-color: #164c3914;
-  box-shadow: 0 8px 26px -18px #133e3240;
-}
 #homebeta .wn-steps {
   position: relative;
   display: grid;
