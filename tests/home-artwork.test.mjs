@@ -241,8 +241,8 @@ async function run() {
       check(get('[data-screen="medications"] .wn-feature-detail').textContent.includes('past treatments'), 'visible treatment history');
       if (width >= 1440) {
         const rects = shortcuts.map(a => a.getBoundingClientRect());
-        check(rects[0].top === rects[1].top && rects[0].left === rects[2].left &&
-          rects[0].right < rects[1].left && rects[0].bottom < rects[2].top, 'two by two shortcuts');
+        check(rects.every((row, i) => row.left === rects[0].left && row.right === rects[0].right &&
+          row.height >= 44 && (!i || row.top >= rects[i - 1].bottom)), 'four stacked feature rows');
         check(get('.wn-score').offsetWidth <= 145 && get('.wn-entry').offsetHeight < 680, 'compact example');
       }
       const conditions = get('#hb-conditions');

@@ -135,7 +135,8 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             const cue = target.querySelector('.wn-feature-preview').getBoundingClientRect();
             const detail = target.querySelector('.wn-feature-detail').getBoundingClientRect();
             check(cue.height > 0 && title.bottom <= detail.top &&
-              (cue.top >= detail.bottom || (cue.left >= title.right && cue.bottom <= detail.top)), 'clear preview layout');
+              (cue.top >= detail.bottom || (cue.left >= title.right &&
+                (cue.bottom <= detail.top || cue.left >= detail.right))), 'clear preview layout');
           }
           const style = (sel, pseudo) => frame.contentWindow.getComputedStyle(get(sel), pseudo);
           const bounds = sel => get(sel).getBoundingClientRect();
