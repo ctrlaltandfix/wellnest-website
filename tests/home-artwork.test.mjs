@@ -147,13 +147,14 @@ async function run() {
           check(form.querySelector('[role=status]').textContent.includes('valid email'), 'kit email validation');
         }
       const tour = get('#wn-tour-card').shadowRoot;
-        for (const id of ['chronic-pain', 'medications', 'appointments', 'expenses']) {
+        const destinations = {"chronic-pain":"chronic-pain-diary","medications":"medication-tracker","appointments":"appointment-prep-checklist","expenses":"medical-expense-tracker"};
+        for (const [id, slug] of Object.entries(destinations)) {
           const feature = get('.wn-feature-list a[data-screen="' + id + '"]');
-          check(feature.pathname === '/landing/product-tour/' + id + '.webp', id + ' screenshot fallback');
+          check(feature.pathname === '/' + slug, id + ' public page fallback');
           feature.click();
           await tick();
           const active = tour.querySelector('[data-active=true] img');
-          check(active?.src === feature.href && tour.querySelector('.tour-play').textContent === 'Play tour', id + ' preview');
+          check(active?.src.endsWith('/landing/product-tour/' + id + '.webp') && tour.querySelector('.tour-play').textContent === 'Play tour', id + ' preview');
           tour.querySelector('.tour-dismiss').click();
           await tick();
           check(doc.activeElement === feature, id + ' preview returns focus');
