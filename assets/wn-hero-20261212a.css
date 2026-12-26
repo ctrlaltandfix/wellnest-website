@@ -1408,3 +1408,41 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
   #root #homebeta #wn-kit .wn-kit-row { flex-direction:column; }
   #root #homebeta #wn-kit .wn-kit-form { padding:14px; }
 }
+
+/* Compact homepage resources */
+#root #homebeta #wn-resources #wn-kit .wn-kit-card,
+#root #homebeta #wn-resources #hb-ember.wn-ember {
+  padding:clamp(12px,1.15vw,18px);
+  border-radius:24px;
+}
+#root #homebeta #wn-resources #wn-kit .wn-kit-card { gap:16px; }
+#root #homebeta #wn-kit .wn-kit-form { padding:12px 16px; gap:6px; border-radius:18px; }
+#root #homebeta #wn-kit .wn-kit-copy p.wn-kit-tools {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:6px 0 0;
+  font:650 14px/1.35 var(--wn-body);
+}
+#root #homebeta #wn-kit .wn-kit-tools span {
+  display:inline-flex; align-items:center; gap:5px; padding:4px 9px;
+  background:#ffffffbd; border:1px solid #b4dacc; border-radius:18px; color:#164c40;
+}
+#root #homebeta #wn-kit .wn-kit-tools span::before { content:"✓"; color:#147754; font-weight:800; }
+#root #homebeta #wn-kit .wn-kit-tools small { font-size:13px; font-weight:500; }
+#root #homebeta #hb-ember .wn-ember-intro { margin-bottom:10px; }
+#root #homebeta #hb-ember .wn-ember-body { padding:8px 14px; border-radius:18px; gap:10px; }
+#root #homebeta #hb-ember img { width:84px; filter:drop-shadow(0 0 12px #b8fc8360); }
+#root #homebeta #hb-ember li { font-size:clamp(16px,1.25cqw,18px); }
+#root #homebeta #hb-ember svg {
+  box-sizing:border-box; width:42px; height:42px; padding:9px; border-radius:14px;
+  background:#dafa98; stroke:#154735;
+}
+#root #homebeta #hb-ember li:nth-child(2) svg { background:#a8e7fa; stroke:#235875; }
+#root #homebeta #hb-ember li:nth-child(3) svg { background:#ffd4ae; stroke:#83431f; }
+@container (max-width:800px) {
+  #root #homebeta #hb-ember ul { gap:6px; }
+  #root #homebeta #hb-ember svg { width:34px; height:34px; padding:7px; border-radius:11px; }
+  #root #homebeta #hb-ember .wn-ember-body { padding:12px; }
+}
+@container (max-width:480px) {
+  #root #homebeta #hb-ember img { width:62px; }
+  #root #homebeta #wn-kit .wn-kit-form { padding:12px; }
+}
