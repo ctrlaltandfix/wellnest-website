@@ -123,7 +123,7 @@
   });
   if (!document.querySelector(`script[src*="${JS}"]`)) {
     const script = document.createElement('script');
-    script.src = url(JS) + '?v=compact-kit';
+    script.src = url(JS) + '?v=resource-icons';
     document.head.append(script);
   }
 })();

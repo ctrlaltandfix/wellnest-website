@@ -242,7 +242,7 @@ export function homepage(text, file) {
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
     text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
-      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=lighter-condition-fills');
+      .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=resource-icons');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -358,13 +358,13 @@ export function homepage(text, file) {
     <div class="wn-ember-heading">
       <h2 id="wn-ember-title">Meet <em>Ember</em></h2><span>Coming soon</span>
     </div>
-    <p>Ember is a planned AI assistant. It won’t diagnose conditions or give medical advice.</p>
+    <p>AI diary assistant. No diagnosis or medical advice.</p>
     </div>
     <div class="wn-ember-body">
     <img src="/landing/ember-mascot-cutout.webp" alt="" loading="lazy" width="150" height="150">
     <ul>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM8 9h8M8 13h5"/></svg>Ask questions about your diary</li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 18 7-8 5 4 8-10m-7 0h7v7"/></svg>Spot patterns in your symptoms</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM8 9h8M8 13h5"/></svg>Ask about your diary</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 18 7-8 5 4 8-10m-7 0h7v7"/></svg>Spot symptom patterns</li>
       <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H5v18h14V4h-3M9 11h6m-6 5h4"/></svg>Summarise changes for your doctor</li>
     </ul>
     </div>
@@ -405,7 +405,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=plan-panel")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=kit-panel")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=resource-icons")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
