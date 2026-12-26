@@ -365,7 +365,7 @@ export function homepage(text, file) {
     <ul>
       <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM8 9h8M8 13h5"/></svg>Ask about your diary</li>
       <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 18 7-8 5 4 8-10m-7 0h7v7"/></svg>Spot symptom patterns</li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H5v18h14V4h-3M9 11h6m-6 5h4"/></svg>Summarise for your doctor</li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H5v18h14V4h-3M9 11h6m-6 5h4"/></svg>Summarise changes for your doctor</li>
     </ul>
     </div>
   </div>`;
