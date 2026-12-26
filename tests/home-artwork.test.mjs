@@ -132,7 +132,7 @@ async function run() {
           const style = el => frame.contentWindow.getComputedStyle(el);
           check(style(panel).backgroundImage === style(get('.wn-plan-panel')).backgroundImage &&
             style(panel.querySelector('h2')).color === style(get('#wn-pricing-title')).color &&
-            style(features[0]).color === 'rgb(255, 255, 255)', 'Ember matches pricing with readable features');
+            [...features].every(item => style(item).color === 'rgb(22, 76, 64)' && style(item).backgroundColor === 'rgba(255, 255, 255, 0.74)'), 'Ember matches pricing with readable features');
           check(panel.offsetHeight > 0 && panel.offsetHeight < (width >= 1024 ? 320 : 560) &&
             features.length === 3 && [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
             panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
