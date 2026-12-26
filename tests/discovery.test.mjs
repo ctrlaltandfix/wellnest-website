@@ -41,7 +41,7 @@ test('all Start free links on public pages open pricing', () => {
   }
   assert.ok(built('crps-tracker.html').includes('href="/pricing" class="cp-hero-trial"'));
   assert.ok(built('assets/wn-site-chrome-20261202e.js').includes('href="/pricing">Start free'));
-  assert.ok(built('index.html').includes('<title>WellNest | Chronic Health Tracker app for Chronic Illness</title>'));
+  assert.ok(built('index.html').includes('<title>Chronic Illness Tracker &amp; Symptom Diary | WellNest</title>'));
   assert.ok(built('index.html').includes('<a href="/pricing">Start free</a>'));
 });
 

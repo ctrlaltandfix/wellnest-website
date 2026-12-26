@@ -44,7 +44,7 @@ const example = `
       <h2>What you can <em>track</em></h2>
       <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>.</p>
       <ul class="wn-feature-list">
-        <li><a href="/landing/product-tour/chronic-pain.webp" data-screen="chronic-pain">
+        <li><a href="/chronic-pain-diary" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 27C9 22 3 17 3 10.8a7 7 0 0 1 13-3.5 7 7 0 0 1 13 3.5C29 17 23 22 16 27Z"/>
             <path d="M3 16h7l3-5 4 10 3-5h8"/>
@@ -53,7 +53,7 @@ const example = `
           <span class="wn-feature-detail">Log pain levels (0–10), triggers and how long flares last.</span>
           <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
-        <li><a href="/landing/product-tour/medications.webp" data-screen="medications">
+        <li><a href="/medication-tracker" data-screen="medications">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 6a7.07 7.07 0 0 1 10 10L16 26A7.07 7.07 0 0 1 6 16Z"/>
             <path d="M11 11l10 10M19 9q3-3 5 0"/>
@@ -62,7 +62,7 @@ const example = `
           <span class="wn-feature-detail">Check off doses, track refills and review past treatments.</span>
           <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
-        <li><a href="/landing/product-tour/appointments.webp" data-screen="appointments">
+        <li><a href="/appointment-prep-checklist" data-screen="appointments">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="6" width="24" height="22" rx="4"/>
             <path d="M10 3v6m12-6v6M4 13h24m-17 7 3 3 7-7"/>
@@ -71,7 +71,7 @@ const example = `
           <span class="wn-feature-detail">Save questions and review changes since your last visit.</span>
           <span class="wn-feature-preview">Preview ${previewArrow}</span>
         </a></li>
-        <li><a href="/landing/product-tour/expenses.webp" data-screen="expenses">
+        <li><a href="/medical-expense-tracker" data-screen="expenses">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M6 29V4l5 2 5-2 5 2 5-2v25l-5-2-5 2-5-2Z"/>
             <path d="M11 12h10m-10 5h10m-10 5h5"/>
