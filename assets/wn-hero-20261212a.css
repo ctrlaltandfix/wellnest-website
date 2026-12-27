@@ -1288,8 +1288,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #homebeta #wn-resources {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  margin-block: clamp(24px,3vw,40px);
+  --resource-gap: clamp(24px,3vw,40px);
+  row-gap: var(--resource-gap);
+  margin-block: var(--resource-gap);
 }
 #root #homebeta .wn-audience-links {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding-block: 14px;
