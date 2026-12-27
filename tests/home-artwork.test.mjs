@@ -193,7 +193,11 @@ async function run() {
       const ribbon = get('#wn-ribbon');
       const ribbonCard = get('.wn-ribbon-card').getBoundingClientRect();
       const resourceGap = parseFloat(frame.contentWindow.getComputedStyle(get('#wn-resources')).rowGap);
-      check(Math.abs(ribbonCard.top - get('.wn-founder-card').getBoundingClientRect().bottom - resourceGap) < 1 && Math.abs(get('.hb-questions-layout').getBoundingClientRect().top - ribbonCard.bottom - resourceGap) < 1, 'ribbon gaps match resource cards');
+      const founderBounds = get('.wn-founder-card').getBoundingClientRect();
+      const founderTopGap = founderBounds.top - get('#wn-pricing').getBoundingClientRect().bottom;
+      const founderBottomGap = ribbonCard.top - founderBounds.bottom;
+      check(Math.abs(founderTopGap - founderBottomGap) < 1 && Math.abs(founderTopGap - resourceGap) < 1, 'equal visible gaps above and below My Story: ' + [founderTopGap, founderBottomGap, resourceGap]);
+      check(Math.abs(founderBottomGap - resourceGap) < 1 && Math.abs(get('.hb-questions-layout').getBoundingClientRect().top - ribbonCard.bottom - resourceGap) < 1, 'ribbon gaps match resource cards');
       const [first, second, last] = [...ribbon.querySelectorAll('li')].map(el => el.getBoundingClientRect());
       check(second.right < last.left && second.top === last.top && ribbon.scrollWidth <= ribbon.clientWidth + 1,
         'last two ribbon badges stay side by side');
