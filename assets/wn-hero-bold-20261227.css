@@ -218,13 +218,14 @@
   width: 132px !important;
   height: 132px !important;
   border-radius: 50% !important;
-  background: #ff9466 !important;
-  color: #0f2d26 !important;
+  background: #0f2d26 !important;
+  color: #dcfa97 !important;
+  box-shadow: 0 0 0 4px #dcfa97 !important;
   text-align: center !important;
   white-space: pre !important;
   font-size: 21px !important;
   line-height: 1 !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   letter-spacing: -.035em !important;
   transform: rotate(-9deg) !important;
   pointer-events: none !important;
