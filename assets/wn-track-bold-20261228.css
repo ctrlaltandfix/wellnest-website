@@ -12,7 +12,7 @@
   padding: clamp(20px, 2.1vw, 38px);
   border: 0;
   border-radius: 40px;
-  background: #ebf9cb;
+  background: #e3f9b0;
   box-shadow: none;
 }
 #root#root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3) {
@@ -134,7 +134,7 @@
   padding: clamp(20px, 2.1vw, 38px);
   border: 0;
   border-radius: 40px;
-  background: #ebf9cb;
+  background: #e3f9b0;
   box-shadow: none;
 }
 #root#root #homebeta .wn-brief #hb-conditions > div { padding: 0 0 clamp(6px, 1vw, 14px); }
