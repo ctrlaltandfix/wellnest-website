@@ -307,6 +307,14 @@ export function homepage(text, file) {
   }
   swap('Why people trust WellNest', 'About WellNest');
   swap('Made in Australia with lived experience', 'Made in Australia');
+  // One supporting line per trust tile. Each restates copy from the About page,
+  // the guide's own description or the founder's note.
+  const note = copy => app ? '(0,R.jsx)(`small`,{children:`' + copy + '`})' : '<small>' + copy + '</small>';
+  for (const [lead, copy] of [
+    [app ? '` Private by design`' : ' Private by design</li>', 'Your health data is never sold.'],
+    [app ? 'children:`' + guideLabel + '`})' : '>' + guideLabel + '</a></li>', 'Compare devices, privacy and cost.'],
+    [app ? '` Made in Australia`' : ' Made in Australia</li>', 'By a founder with chronic conditions.'],
+  ]) swap(lead, app ? lead + ',' + note(copy) : lead.slice(0, -5) + note(copy) + '</li>');
 
   // The hero and sticky trial buttons both clear any pending paid checkout.
   // Keep the header's pricing link and the invitation-specific offer intact.
@@ -415,7 +423,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=soft-panels")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=trust-tiles")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
