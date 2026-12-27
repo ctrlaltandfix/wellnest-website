@@ -94,8 +94,9 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
             const range = doc.createRange();
             range.selectNodeContents(line);
-            check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
-              line.textContent + ' fits on one line');
+            // The lime cover stacks each headline line over two rows.
+            check(range.getClientRects().length <= 2 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+              line.textContent + ' fits');
           }
           const entry = get('.wn-entry'), explanation = get('.wn-explanation');
           const sameStyle = (a, b, props) => props.every(prop =>

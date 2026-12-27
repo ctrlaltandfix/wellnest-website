@@ -69,7 +69,8 @@ async function run() {
       const action = meds.querySelector('.hb-fc-btn');
       check(preview.scrollWidth <= preview.clientWidth + 1 && tips.length === 2 &&
         tips.every(row => row.scrollWidth <= row.clientWidth + 1), 'medication preview fits');
-      check(preview.getBoundingClientRect().bottom <= action.getBoundingClientRect().top &&
+      // Layout offsets, because the phone that holds the card is tilted.
+      check(preview.offsetTop + preview.offsetHeight <= action.parentElement.offsetTop &&
         action.pathname === '/pricing', 'medication action below preview');
       const storyLink = get('.hb-nav-links a[href$="#wn-founder"]');
       check(storyLink?.textContent === 'My Story' && storyLink.previousElementSibling?.textContent === 'Pricing',
@@ -233,7 +234,8 @@ async function run() {
       for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
         const range = doc.createRange();
         range.selectNodeContents(line);
-        check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+        // The lime cover stacks each headline line over two rows.
+        check(range.getClientRects().length <= 2 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
           line.textContent + ' fits after startup');
       }
       check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
