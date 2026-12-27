@@ -1514,3 +1514,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 @container (max-width:500px) {
   #root #homebeta #wn-kit .wn-kit-copy { grid-template-columns:60px minmax(0,1fr); grid-template-areas:"art title" "text text"; column-gap:10px; }
 }
+
+/* Compact gaps around the founder, ribbon and FAQ cards. */
+#root #homebeta #wn-pricing { padding-bottom: clamp(14px,1.5vw,24px); }
+#root #homebeta #wn-founder { padding-bottom: 0; }
+#root #homebeta #wn-ribbon { padding-top: clamp(20px,1.5vw,24px); margin-bottom: 0; }
+#root #homebeta .hb-questions.hb-section { padding-top: clamp(20px,1.5vw,24px) !important; }
