@@ -1520,3 +1520,9 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 #root #homebeta #wn-founder { padding-block: 0; }
 #root #homebeta #wn-ribbon { padding-top: 12px; margin-bottom: 0; }
 #root #homebeta .hb-questions.hb-section { padding-top: 12px !important; }
+
+/* Equal visible gaps on either side of the awareness ribbon. */
+#root #homebeta #wn-story { --wn-ribbon-gap: 12px; padding-block: 0 !important; margin-block: 0 !important; }
+#root #homebeta #wn-story #wn-founder { margin-block: 0 !important; padding-block: 0 !important; }
+#root #homebeta #wn-story #wn-ribbon { margin-block: 0 !important; padding-block: var(--wn-ribbon-gap) !important; }
+#root #homebeta #wn-story + .hb-questions.hb-section { padding-top: 0 !important; margin-top: 0 !important; }
