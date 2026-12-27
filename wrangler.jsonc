@@ -32,5 +32,14 @@
   "keep_vars": true,
   // Who can open /admin/analytics: SHA-256 of each admin's lower-case email, comma-separated.
   // Make one with: printf '%s' 'you@example.com' | shasum -a 256
-  "vars": { "ADMIN_EMAIL_SHA256": "29467590a4eab177c0f7df700ab22ebf8cf0973b20074e961628ab27a9633fa0" }
+  "vars": { "ADMIN_EMAIL_SHA256": "29467590a4eab177c0f7df700ab22ebf8cf0973b20074e961628ab27a9633fa0" },
+  // Preview resources are isolated from production.
+  "previews": {
+    "vars": { "ADMIN_EMAIL_SHA256": "" },
+    "ai": { "binding": "AI" },
+    "d1_databases": [
+      { "binding": "DB", "database_name": "wellnest-pr-preview", "database_id": "9678d74c-d8fa-4fc9-88c7-4b2074b5ce50" },
+      { "binding": "DOODLEVERSE_DB", "database_name": "scribblesphere-billing-pr-preview", "database_id": "b135f53e-3466-46a3-af4a-a076609a7b67" }
+    ]
+  }
 }

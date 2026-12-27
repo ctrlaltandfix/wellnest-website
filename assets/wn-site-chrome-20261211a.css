@@ -422,3 +422,13 @@ html .wn-chrome-foot .wn-guides-list a { color: #a9bfb5 !important; font-weight:
 @media (max-width: 1024px) {
   #homebeta #hb-how .hb-how-banner { width: calc(100% - 24px); }
 }
+
+/* Keep both account links visible on narrow phones. */
+@media (max-width: 380px) {
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-brand { font-size: 20px !important; gap: 5px !important; }
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-brand-icon { width: 28px !important; height: 28px !important; }
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-brand-mark { width: 25px !important; height: 25px !important; }
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-nav-actions { gap: 8px !important; }
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-nav-signin { min-height: 44px; align-items: center; }
+  html :is(#homebeta, .wn-chrome-head).wn-chrome-head .hb-header .hb-nav-cta { min-height: 44px !important; padding: 0 12px !important; }
+}
