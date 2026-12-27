@@ -1516,7 +1516,7 @@ html body #root #homebeta #wn-pricing > .hb-container.wn-price-container { width
 }
 
 /* Compact gaps around the founder, ribbon and FAQ cards. */
-#root #homebeta #wn-pricing { padding-bottom: clamp(14px,1.5vw,24px); }
-#root #homebeta #wn-founder { padding-bottom: 0; }
-#root #homebeta #wn-ribbon { padding-top: clamp(20px,1.5vw,24px); margin-bottom: 0; }
-#root #homebeta .hb-questions.hb-section { padding-top: clamp(20px,1.5vw,24px) !important; }
+#root #homebeta #wn-pricing { padding-bottom: 8px; }
+#root #homebeta #wn-founder { padding-block: 0; }
+#root #homebeta #wn-ribbon { padding-top: 12px; margin-bottom: 0; }
+#root #homebeta .hb-questions.hb-section { padding-top: 12px !important; }
