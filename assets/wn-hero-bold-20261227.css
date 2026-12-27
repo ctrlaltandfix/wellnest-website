@@ -950,62 +950,93 @@
   text-underline-offset: 3px !important;
 }
 
-/* Trust strip: a dark band like the sticker, lime icon discs, guide link with the headline's curve. */
+/* Trust tiles: three filled tiles on the same columns as the links above. */
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
   grid-area: 3 / 1 / 4 / -1 !important;
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
-  align-items: center !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 12px !important;
   margin: 12px 0 30px !important;
-  padding: 14px clamp(16px, 1.9vw, 28px) !important;
-  border-radius: 26px !important;
-  background: #0f2d26 !important;
   color: #effbd9 !important;
-  font-size: clamp(15px, 1.15vw, 17px) !important;
+  font-size: clamp(16px, 1.22vw, 21px) !important;
   line-height: 1.2 !important;
-  font-weight: 700 !important;
-  letter-spacing: -.01em !important;
+  font-weight: 750 !important;
+  letter-spacing: -.025em !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-content: center !important;
+  align-items: end !important;
+  column-gap: clamp(12px, 1vw, 18px) !important;
+  row-gap: 3px !important;
   min-width: 0 !important;
+  padding: 16px clamp(14px, 1.3vw, 26px) !important;
+  border-radius: 26px !important;
+  background: #0f2d26 !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(2) {
-  justify-content: center !important;
-}
-#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(3) {
-  justify-content: flex-end !important;
+  background: #dcfa97 !important;
+  color: #0f2d26 !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust svg {
-  flex: none !important;
+  grid-row: 1 / 3 !important;
+  align-self: center !important;
   box-sizing: border-box !important;
-  width: 38px !important;
-  height: 38px !important;
+  width: clamp(44px, 3.5vw, 60px) !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
   margin: 0 !important;
-  padding: 9px !important;
+  padding: clamp(10px, .82vw, 14px) !important;
   border-radius: 50% !important;
   background: #dcfa97 !important;
   color: #0f2d26 !important;
   stroke-width: 2.2 !important;
 }
-#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(2) svg {
+  background: #0f2d26 !important;
   color: #dcfa97 !important;
-  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust small {
+  grid-column: 2 !important;
+  align-self: start !important;
+  font-size: clamp(14px, 1.02vw, 17px) !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  letter-spacing: -.01em !important;
+  text-wrap: balance !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(2) > :is(a, small) {
+  padding-right: 26px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a {
+  display: block !important;
+  color: #0f2d26 !important;
   text-decoration: none !important;
-  transition: opacity .25s ease !important;
+  text-wrap: balance !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 26px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a:focus-visible {
+  outline: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a:focus-visible::before {
+  outline: 3px solid #1c5fd6 !important;
+  outline-offset: 2px !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a::after {
   content: "" !important;
-  flex: none !important;
-  width: 20px !important;
-  height: 20px !important;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  position: absolute !important;
+  top: calc(50% - 12px) !important;
+  right: clamp(12px, 1.2vw, 24px) !important;
+  width: 24px !important;
+  height: 24px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2d26' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
 
 @media (hover: hover) {
@@ -1354,37 +1385,16 @@
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 10px !important;
+    gap: 9px !important;
     margin: 9px 0 26px !important;
-    padding: 16px 20px !important;
-    border-radius: 22px !important;
-    font-size: 16px !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(n) {
-    justify-content: flex-start !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust svg {
-    width: 34px !important;
-    height: 34px !important;
-    padding: 8px !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a {
-    display: block !important;
-    padding: 0 !important;
-    white-space: normal !important;
-    background: none !important;
-    text-decoration: none !important;
-    line-height: 1.45 !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a::after {
-    display: inline-block !important;
-    width: 17px !important;
-    height: 17px !important;
-    margin-left: 4px !important;
-    vertical-align: -2px !important;
+    font-size: 17px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
-    min-height: 32px !important;
+    padding: 14px 16px !important;
+    border-radius: 22px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a::before {
+    border-radius: 22px !important;
   }
 }
 
