@@ -145,7 +145,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= width, sel + ' visible');
           }
           check(bounds('.wn-founder-portrait img').right <= bounds('.wn-founder-heading').left, 'portrait beside heading');
-          check(style('.wn-founder-card').backgroundImage.includes('gradient'), 'founder card background');
+          check(style('.wn-founder-card').backgroundColor === 'rgb(227, 249, 176)' && style('.wn-ribbon-card').backgroundColor === 'rgb(227, 249, 176)', 'founder and ribbon card background');
           check(style('.wn-ribbon-art').backgroundImage.includes('wn-audience-art.svg'), 'ribbon graphic');
           const art = style('.wn-price-head', '::after');
           check(art.content !== 'none' && art.backgroundImage.includes('wn-plan-art.svg') && parseFloat(art.width) > 0, 'Premium artwork');

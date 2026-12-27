@@ -208,7 +208,7 @@ async function run() {
       const ribbonBounds = get('.wn-ribbon-card').getBoundingClientRect();
       check(Math.abs(ribbonBounds.left - panelBounds.left) < 1 &&
         Math.abs(ribbonBounds.right - panelBounds.right) < 1, 'ribbon matches pricing edges');
-      if (width >= 1024) check(Math.abs(ribbonBounds.height - priceBounds.height) < 1, 'ribbon matches pricing height');
+      if (width >= 1024) check(ribbonBounds.height < priceBounds.height, 'ribbon stays compact');
       for (const resource of doc.querySelectorAll('#wn-resources > div')) {
         const rect = resource.getBoundingClientRect();
         check(Math.abs(panelBounds.left - rect.left) < 1 && Math.abs(panelBounds.right - rect.right) < 1,
