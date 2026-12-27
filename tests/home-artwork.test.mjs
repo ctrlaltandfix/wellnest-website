@@ -191,9 +191,9 @@ async function run() {
         get('#wn-story').nextElementSibling === get('.hb-questions'), 'previews, pricing, story, ribbon, FAQ order');
       const pricing = get('.wn-price-card');
       const ribbon = get('#wn-ribbon');
-      check(get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top >= 12 &&
-        get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top <= 13,
-        'space above the ribbon card');
+      const ribbonCard = get('.wn-ribbon-card').getBoundingClientRect();
+      const resourceGap = parseFloat(frame.contentWindow.getComputedStyle(get('#wn-resources')).rowGap);
+      check(Math.abs(ribbonCard.top - get('.wn-founder-card').getBoundingClientRect().bottom - resourceGap) < 1 && Math.abs(get('.hb-questions-layout').getBoundingClientRect().top - ribbonCard.bottom - resourceGap) < 1, 'ribbon gaps match resource cards');
       const [first, second, last] = [...ribbon.querySelectorAll('li')].map(el => el.getBoundingClientRect());
       check(second.right < last.left && second.top === last.top && ribbon.scrollWidth <= ribbon.clientWidth + 1,
         'last two ribbon badges stay side by side');
