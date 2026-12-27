@@ -93,14 +93,14 @@
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
   display: block !important;
-  width: 5.7em !important;
-  max-width: 100% !important;
+  width: max-content !important;
+  font-size: .89em !important;
+  white-space: nowrap !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 > .hb-hero-headline-live {
   position: relative !important;
-  width: max-content !important;
-  max-width: none !important;
-  white-space: nowrap !important;
+  margin-top: .04em !important;
+  font-size: 1em !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 > .hb-hero-headline-live::after {
   content: "" !important;
@@ -1143,9 +1143,6 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
     font-size: clamp(56px, 8.7vw, 82px) !important;
   }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
-    width: auto !important;
-  }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
     max-width: 600px !important;
     font-size: 19px !important;
@@ -1209,9 +1206,6 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
     font-size: min(calc((100vw - 75px) / 8.1), 76px) !important;
     line-height: .97 !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
-    width: 5.7em !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
     margin-top: 27px !important;

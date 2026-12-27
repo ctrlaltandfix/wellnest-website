@@ -94,8 +94,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
             const range = doc.createRange();
             range.selectNodeContents(line);
-            // "Multiple conditions." may stack; "One clear picture." stays on one line.
-            check(range.getClientRects().length <= (line.matches('.hb-hero-headline-live') ? 1 : 2) && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+            check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
               line.textContent + ' fits');
           }
           const entry = get('.wn-entry'), explanation = get('.wn-explanation');
