@@ -234,8 +234,7 @@ async function run() {
       for (const line of heading.querySelectorAll('.hb-hero-headline-line')) {
         const range = doc.createRange();
         range.selectNodeContents(line);
-        // "Multiple conditions." may stack; "One clear picture." stays on one line.
-        check(range.getClientRects().length <= (line.matches('.hb-hero-headline-live') ? 1 : 2) && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
+        check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
           line.textContent + ' fits after startup');
       }
       check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
