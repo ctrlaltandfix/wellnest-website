@@ -201,7 +201,7 @@
   top: 50% !important;
   right: -30px !important;
   width: calc(100% + 30px) !important;
-  max-width: 880px !important;
+  max-width: 740px !important;
   aspect-ratio: 1 !important;
   border-radius: 50% !important;
   background: #0d3d33 url("../landing/hero-ranges-20261227.webp") center / cover no-repeat !important;
@@ -211,7 +211,7 @@
   content: "30 days of\A Premium\A included" !important;
   position: absolute !important;
   top: calc(50% - 366px) !important;
-  left: max(6px, calc(100% + 30px - min(100% + 30px, 880px) / 2 - 288px)) !important;
+  left: calc(50% - 273px) !important;
   z-index: 3 !important;
   display: grid !important;
   place-content: center !important;
@@ -233,7 +233,7 @@
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
   position: absolute !important;
   top: calc(50% - 350px) !important;
-  left: calc(100% + 30px - min(100% + 30px, 880px) / 2) !important;
+  left: calc(50% + 15px) !important;
   z-index: 2 !important;
   width: 392px !important;
   height: 850px !important;
@@ -1093,9 +1093,20 @@
   }
 }
 
+/* The circle stops growing here; the phone and sticker stay on its centre. */
+
+@media (min-width: 1561px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
+    left: calc(100% - 340px) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
+    left: calc(100% - 628px) !important;
+  }
+}
+
 @media (max-width: 1280px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    left: max(6px, calc(100% + 30px - min(100% + 30px, 880px) / 2 - 258px)) !important;
+    left: max(6px, calc(50% - 243px)) !important;
     width: 100px !important;
     height: 100px !important;
     font-size: 17.5px !important;
