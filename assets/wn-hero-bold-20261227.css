@@ -192,38 +192,37 @@
   grid-area: 1 / 2 !important;
   position: relative !important;
   z-index: 1 !important;
-  min-height: clamp(772px, 41vw, 860px) !important;
+  min-height: clamp(620px, 33vw, 680px) !important;
   overflow: hidden !important;
   border-radius: 0 40px 40px 0 !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
   position: absolute !important;
   top: 50% !important;
-  right: -30px !important;
-  width: calc(100% + 30px) !important;
-  max-width: 740px !important;
+  left: calc(50% + 15px) !important;
+  width: min(100% + 30px, 570px) !important;
   aspect-ratio: 1 !important;
   border-radius: 50% !important;
   background: #0d3d33 url("../landing/hero-ranges-20261227.webp") center / cover no-repeat !important;
-  transform: translateY(-50%) !important;
+  transform: translate(-50%, -50%) !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
   content: "30 days of\A Premium\A included" !important;
   position: absolute !important;
-  top: calc(50% - 366px) !important;
-  left: calc(50% - 273px) !important;
+  top: calc(50% - 298px) !important;
+  left: calc(50% - 241px) !important;
   z-index: 3 !important;
   display: grid !important;
   place-content: center !important;
-  width: 132px !important;
-  height: 132px !important;
+  width: 114px !important;
+  height: 114px !important;
   border-radius: 50% !important;
   background: #0f2d26 !important;
   color: #dcfa97 !important;
   box-shadow: 0 0 0 4px #dcfa97 !important;
   text-align: center !important;
   white-space: pre !important;
-  font-size: 21px !important;
+  font-size: 18.5px !important;
   line-height: 1 !important;
   font-weight: 700 !important;
   letter-spacing: -.035em !important;
@@ -232,8 +231,8 @@
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
   position: absolute !important;
-  top: calc(50% - 350px) !important;
-  left: calc(50% + 15px) !important;
+  top: calc(50% - 286px) !important;
+  left: calc(50% + 29px) !important;
   z-index: 2 !important;
   width: 392px !important;
   height: 850px !important;
@@ -243,7 +242,8 @@
   background: radial-gradient(circle at 90% 5%, #e1fba8, #e1fba800 46%) padding-box, linear-gradient(155deg, #f8fff0, #edf8ef 60%, #d8f0e4) padding-box !important;
   background-color: #071c17 !important;
   box-shadow: 0 26px 46px -14px rgba(4, 24, 19, .55) !important;
-  transform: translateX(-50%) rotate(3deg) !important;
+  transform: translateX(-50%) rotate(3deg) scale(.88) !important;
+  transform-origin: 50% 0 !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc::before {
   content: "" !important;
@@ -327,7 +327,7 @@
 /* Panels share one space, so the next can appear while the last one leaves. */
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels {
   display: grid !important;
-  height: 506px !important;
+  height: 456px !important;
   margin-top: 10px !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel {
@@ -829,7 +829,7 @@
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-note {
   position: absolute !important;
-  top: 606px !important;
+  top: 556px !important;
   right: 15px !important;
   z-index: 2 !important;
   display: flex !important;
@@ -956,7 +956,7 @@
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  margin: 12px 0 30px !important;
+  margin: 12px 0 0 !important;
   color: #effbd9 !important;
   font-size: clamp(16px, 1.22vw, 21px) !important;
   line-height: 1.2 !important;
@@ -1160,23 +1160,12 @@
   }
 }
 
-/* The circle stops growing here; the phone and sticker stay on its centre. */
-
-@media (min-width: 1561px) {
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
-    left: calc(100% - 340px) !important;
-  }
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    left: calc(100% - 628px) !important;
-  }
-}
-
 @media (max-width: 1280px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    left: max(6px, calc(50% - 243px)) !important;
+    left: max(6px, calc(50% - 226px)) !important;
     width: 100px !important;
     height: 100px !important;
-    font-size: 17.5px !important;
+    font-size: 16.5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-eyebrow {
     font-size: 12.5px !important;
@@ -1234,27 +1223,25 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
     grid-area: 2 / 1 !important;
     min-height: 0 !important;
-    height: 712px !important;
+    height: 592px !important;
     border-radius: 0 0 40px 40px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
-    right: auto !important;
     left: 50% !important;
-    width: 700px !important;
-    max-width: none !important;
-    top: 30px !important;
+    width: 570px !important;
+    top: 24px !important;
     transform: translateX(-50%) !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
-    top: 6px !important;
-    left: 50% !important;
+    top: 12px !important;
+    left: calc(50% + 14px) !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    top: 8px !important;
-    left: calc(50% - 276px) !important;
-    width: 118px !important;
-    height: 118px !important;
-    font-size: 20px !important;
+    top: 6px !important;
+    left: calc(50% - 254px) !important;
+    width: 112px !important;
+    height: 112px !important;
+    font-size: 18.5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
     grid-area: 3 / 1 / 4 / -1 !important;
@@ -1314,7 +1301,7 @@
     gap: 5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
-    height: 784px !important;
+    height: 738px !important;
     margin-top: 18px !important;
     border-radius: 0 0 28px 28px !important;
   }
@@ -1325,10 +1312,12 @@
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
     top: 48px !important;
+    left: 50% !important;
     width: min(346px, calc(100% - 20px)) !important;
     padding: 46px 11px 0 !important;
     border-radius: 58px !important;
     transform: translateX(-50%) rotate(1.2deg) !important;
+    transform-origin: 50% 50% !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
     top: 5px !important;
@@ -1342,7 +1331,7 @@
     padding: 0 2px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels {
-    height: 526px !important;
+    height: 480px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel::before {
     top: 20px !important;
@@ -1356,7 +1345,7 @@
     min-height: 29px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-note {
-    top: 636px !important;
+    top: 590px !important;
     right: 11px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
@@ -1386,7 +1375,7 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 9px !important;
-    margin: 9px 0 26px !important;
+    margin: 9px 0 0 !important;
     font-size: 17px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
@@ -1399,6 +1388,15 @@
 }
 
 @media (max-width: 389px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
+    height: 784px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels {
+    height: 526px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-note {
+    top: 636px !important;
+  }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions,
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
     grid-template-columns: minmax(0, 1fr) !important;
