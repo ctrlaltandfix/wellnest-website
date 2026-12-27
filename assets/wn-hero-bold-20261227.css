@@ -1007,10 +1007,6 @@
   width: 20px !important;
   height: 20px !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat !important;
-  transition: transform .25s ease !important;
-}
-#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a:hover::after {
-  transform: translate(2px, -2px) !important;
 }
 
 @media (hover: hover) {
@@ -1038,6 +1034,12 @@
 /* Card transitions: the old panel fades back while the new one builds in order. */
 
 @media (prefers-reduced-motion: no-preference) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a::after {
+    transition: transform .25s ease !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a:hover::after {
+    transform: translate(2px, -2px) !important;
+  }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs::before {
     transition: left .6s cubic-bezier(.22, 1, .36, 1), top .6s cubic-bezier(.22, 1, .36, 1), width .6s cubic-bezier(.22, 1, .36, 1) !important;
   }
