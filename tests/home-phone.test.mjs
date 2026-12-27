@@ -114,8 +114,8 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             frame.contentWindow.getComputedStyle(explanation).backgroundColor === 'rgb(227, 249, 176)', 'cards use the softer lime');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
           const resources = get('#wn-resources');
-          check(sameStyle(get('#wn-ember-title'), get('#wn-pricing-title'), type), 'pricing heading');
-          check(sameStyle(get('.wn-ember-intro p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
+          check(sameStyle(get('#hb-conditions h2'), get('#wn-pricing-title'), type), 'pricing heading');
+          check(sameStyle(get('#hb-conditions p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
           const gapAbove = resources.getBoundingClientRect().top - get('#hb-conditions').getBoundingClientRect().bottom;
           const gapBelow = parseFloat(frame.contentWindow.getComputedStyle(resources).marginBottom);
           check(gapBelow > 0 && Math.abs(gapAbove - gapBelow) < 1, 'balanced resource spacing');

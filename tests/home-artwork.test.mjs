@@ -131,16 +131,16 @@ async function run() {
           const panel = ember.querySelector('.wn-ember');
           const features = panel.querySelectorAll('li');
           const style = el => frame.contentWindow.getComputedStyle(el);
-          check(style(panel).backgroundImage === style(get('.wn-plan-panel')).backgroundImage &&
+          check(style(panel).backgroundColor === style(get('.wn-plan-panel')).backgroundColor &&
             style(panel.querySelector('h2')).color === style(get('#wn-pricing-title')).color &&
-            [...features].every(item => style(item).color === 'rgb(22, 76, 64)' && style(item).backgroundColor === 'rgba(255, 255, 255, 0.74)'), 'Ember matches pricing with readable features');
+            [...features].every(item => style(item).color === 'rgb(15, 45, 38)') && new Set([...features].map(item => style(item).backgroundColor)).size === 3, 'Ember matches pricing with readable features');
           check(panel.offsetHeight > 0 && panel.offsetHeight < (width >= 1024 ? 320 : 560) &&
             features.length === 3 && [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
             panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
           const form = kit.querySelector('.wn-kit-form');
           check(kit.querySelector('h2').textContent === 'Free appointment prep kit' &&
-            style(kit.querySelector('.wn-kit-card')).backgroundColor === 'rgb(29, 74, 62)' &&
-            (width < 1024 || kit.offsetHeight < 310), 'compact kit uses the softer dark green');
+            style(kit.querySelector('.wn-kit-card')).backgroundColor === style(panel).backgroundColor &&
+            (width < 1024 || kit.offsetHeight < 310), 'compact kit matches Ember');
           check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
             form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
           // Exercise validation without entering an address or requesting an email.
