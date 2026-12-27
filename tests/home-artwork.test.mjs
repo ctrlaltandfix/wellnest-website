@@ -124,7 +124,7 @@ async function run() {
           'kit followed by Ember');
         check(!group.querySelector('details, summary, .wn-preview'), 'no resource dropdowns');
         const first = kit.getBoundingClientRect(), second = ember.getBoundingClientRect();
-        check(Math.abs(second.top - first.bottom - 12) < 1 && Math.abs(first.left - second.left) < 1 &&
+        check(Math.abs(second.top - first.bottom - (first.top - get('#hb-conditions').getBoundingClientRect().bottom)) < 1 && Math.abs(first.left - second.left) < 1 &&
           Math.abs(first.right - second.right) < 1, 'resource cards align');
         {
           const panel = ember.querySelector('.wn-ember');
@@ -246,6 +246,10 @@ async function run() {
         check(get('.wn-score').offsetWidth <= 145 && get('.wn-entry').offsetHeight < 680, 'compact example');
       }
       const conditions = get('#hb-conditions');
+      const kitRect = get('.wn-kit-card').getBoundingClientRect();
+      const beforeKit = kitRect.top - conditions.getBoundingClientRect().bottom;
+      const beforeEmber = get('#hb-ember').getBoundingClientRect().top - kitRect.bottom;
+      check(beforeKit > 0 && Math.abs(beforeKit - beforeEmber) < 1, 'matching kit and Ember gaps');
       const hero = get('.hb-hero.hb-container');
       const frameWidth = parseFloat(frame.contentWindow.getComputedStyle(hero, '::before').width);
       const left = hero.getBoundingClientRect().left + (hero.offsetWidth - frameWidth) / 2;
