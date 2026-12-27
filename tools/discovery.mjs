@@ -31,7 +31,7 @@ const diary = '/seven-day-pain-diary.pdf';
 const printLabel = 'Print a 7-day pain diary (PDF)';
 const demoLabel = 'Try a digital entry free in the chronic pain tracker →';
 const bridge = 'Keep a pain diary for your next GP visit';
-const style = '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
+const style = '.wn-ps-path a[href$=chronic-pain-diary]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#143d2a;color:#fff;text-decoration:none;font-weight:700}.wn-ps-path a[href$=chronic-pain-diary]:hover{background:#20583e}.wn-ps-path a[href$=chronic-pain-diary]:focus-visible{outline:3px solid #143d2a;outline-offset:3px}' + '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
 
 // Keep the product overview outside the preview so #wd-workspace still
 // takes visitors straight to the form. The HTML is fixed, with no user data.
