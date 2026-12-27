@@ -1,5 +1,5 @@
-/* "What you can track" and "From diary to report", Dec 2026: the homepage hero's
- * lime panels, flat colour tiles, dark green controls and round icon discs.
+/* "What you can track", "From diary to report", "Track by condition" and the
+ * appointment prep kit, Dec 2026: the homepage hero's lime and dark green panels, flat colour tiles, dark green controls and round icon discs.
  * It only restyles the markup from tools/homepage.mjs. To undo it, remove this
  * stylesheet from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
 #root#root #homebeta #hb-how {
@@ -124,7 +124,93 @@
 #root#root #homebeta #hb-how .wn-entry .wn-export-note { margin-top: 0; padding: 14px 0 0; border: 0; color: var(--deep); font-weight: 500; }
 #root#root #homebeta #hb-how :is(a, button):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
 
+/* Track by condition */
+#root#root #homebeta .wn-brief #hb-conditions {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  color: var(--deep);
+  gap: 10px;
+  margin-top: 12px;
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: var(--lime);
+  box-shadow: none;
+}
+#root#root #homebeta .wn-brief #hb-conditions > div { padding: 0 0 clamp(6px, 1vw, 14px); }
+#root#root #homebeta .wn-brief #hb-conditions h2 {
+  color: var(--deep);
+  font-size: clamp(29px, 3.1vw, 48px);
+  line-height: 1.02;
+  font-weight: 750;
+  letter-spacing: -.05em;
+}
+#root#root #homebeta .wn-brief #hb-conditions p { margin-top: 10px; color: var(--deep); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.4; font-weight: 500; }
+#root#root #homebeta .wn-brief #hb-conditions a {
+  --tile: #ffc6d5;
+  --tile-on: #ffb3c7;
+  gap: 14px 10px;
+  padding: clamp(18px, 1.5vw, 26px);
+  border: 0;
+  border-radius: 26px;
+  background: var(--tile);
+  color: var(--deep);
+}
+#root#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { --tile: #ffc9a8; --tile-on: #ffba91; }
+#root#root #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { --tile: #c3cfff; --tile-on: #afbeff; }
+#root#root #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { --tile: #bdf0d3; --tile-on: #a5e8c2; }
+#root#root #homebeta .wn-brief #hb-conditions a:is(:hover, :focus-visible) { background: var(--tile-on); }
+#root#root #homebeta .wn-brief #hb-conditions a::before { width: 76px; }
+#root#root #homebeta .wn-brief #hb-conditions a span { font-size: clamp(22px, 1.55vw, 29px); line-height: 1.05; letter-spacing: -.04em; }
+#root#root #homebeta .wn-brief #hb-conditions a svg { width: 44px; height: 44px; padding: 11px; background: var(--deep); color: var(--lime); }
+#root#root #homebeta .wn-brief #hb-conditions a:is(:hover, :focus-visible) svg { background: var(--deep); color: var(--lime); }
+@media (min-width: 1421px) and (max-width: 1700px) {
+  #root#root #homebeta .wn-brief #hb-conditions a::before { width: 62px; }
+}
+#root#root #homebeta .wn-brief #hb-conditions ul { color: var(--deep); font-size: 17px; line-height: 1.35; font-weight: 500; }
+#root#root #homebeta .wn-brief #hb-conditions li { gap: 10px; }
+#root#root #homebeta .wn-brief #hb-conditions li + li { margin-top: 8px; }
+#root#root #homebeta .wn-brief #hb-conditions li::before {
+  width: 18px;
+  height: 18px;
+  margin: .12em 0 0;
+  background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.4 8.2l2.6 2.6 4.7-5.4' stroke='%23dcfa97' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+#root#root #homebeta .wn-brief #hb-conditions a:focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
+
+/* Appointment prep kit: the dark band from under the hero */
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-card {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  gap: clamp(20px, 3vw, 56px);
+  padding: clamp(22px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: var(--deep);
+  box-shadow: none;
+  color: #effbd9;
+}
+#root#root #homebeta #wn-resources #wn-kit #wn-kit-title { color: var(--lime); font-size: clamp(27px, 2.7vw, 42px); line-height: 1.03; letter-spacing: -.05em; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-copy::before { filter: none; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-copy p.wn-kit-tools { gap: 8px; margin-top: 14px; color: #effbd9; font-size: 15px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span { padding: 6px 13px 6px 11px; border: 0; background: #21493f; color: #effbd9; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span::before { color: var(--lime); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools small { padding-inline: 4px; font-size: 14px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-row { align-items: stretch; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row #wn-kit-email { min-height: 58px; padding-left: 50px; border: 0; border-radius: 29px; background-color: #fff; background-position-x: 19px; box-shadow: none; color: var(--deep); font-size: 17px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { min-height: 58px; padding: 0 26px; border-radius: 29px; background: var(--lime); box-shadow: none; color: var(--deep); font-size: 17px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button:not(:disabled)::after { background: var(--deep); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button:enabled:hover { background: #ebffb9; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row :is(#wn-kit-email, button):focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent { padding-inline: 4px; color: #effbd9; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent input { accent-color: var(--lime); width: 18px; height: 18px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent a { color: var(--lime) !important; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg { color: var(--lime); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg.is-error { color: #ffc0c0; }
+
 @media (max-width: 880px) {
+  #root#root #homebeta .wn-brief #hb-conditions h2 { font-size: clamp(29px, 6.6cqi, 48px); }
+  #root#root #homebeta #wn-resources #wn-kit #wn-kit-title { font-size: clamp(27px, 5.4cqw, 40px); }
   #root#root #homebeta #hb-how.wn-spread { gap: 12px; }
 }
 @media (max-width: 700px) {
@@ -133,7 +219,13 @@
   #root#root #homebeta #hb-how .wn-diary-story { padding-inline: 6px; }
   #root#root #homebeta #hb-how .wn-feature-list a { border-radius: 22px; }
   #root#root #homebeta #hb-how .wn-scenes figure { border-radius: 22px; }
+  #root#root #homebeta .wn-brief #hb-conditions { padding: 24px 14px 16px; border-radius: 30px; }
+  #root#root #homebeta .wn-brief #hb-conditions > div { padding-inline: 6px; }
+  #root#root #homebeta .wn-brief #hb-conditions a { border-radius: 22px; }
+  #root#root #homebeta #wn-resources #wn-kit .wn-kit-card { padding: 24px 18px 20px; border-radius: 30px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #root#root #homebeta #hb-how :is(.wn-feature-list a, .wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
+  #root#root #homebeta .wn-brief #hb-conditions a { transition: background-color .25s ease; }
+  #root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { transition: background-color .25s ease; }
 }

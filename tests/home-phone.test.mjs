@@ -101,21 +101,21 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const sameStyle = (a, b, props) => props.every(prop =>
             frame.contentWindow.getComputedStyle(a)[prop] === frame.contentWindow.getComputedStyle(b)[prop]);
           check(sameStyle(entry, explanation, ['backgroundImage','borderRadius','borderTop','boxShadow','padding']), 'paired cards');
-          for (const prop of ['backgroundImage','borderRadius','borderTop','boxShadow','padding']) {
-            check(sameStyle(get('.wn-plan-panel'), get('#hb-conditions'), [prop]), 'condition ' + prop + ' ' +
+          for (const prop of ['backgroundColor','backgroundImage','borderRadius','borderTop','boxShadow','padding']) {
+            check(sameStyle(entry, get('#hb-conditions'), [prop]), 'condition ' + prop + ' ' +
               frame.contentWindow.getComputedStyle(get('#hb-conditions'))[prop] + ' vs ' +
-              frame.contentWindow.getComputedStyle(get('.wn-plan-panel'))[prop]);
+              frame.contentWindow.getComputedStyle(entry)[prop]);
           }
           const type = ['fontSize','fontWeight','lineHeight','letterSpacing','color'];
           check(sameStyle(get('.wn-explanation h2'), get('.wn-diary-story h3'), type), 'paired headings');
           check(sameStyle(get('.wn-diary-intro'), get('.wn-diary-story p'), type), 'paired subtitles');
-          // These two cards share the hero's lime, not the paler frame used further down.
+          // The tracking cards share the hero's lime, not the paler frame used further down.
           check(frame.contentWindow.getComputedStyle(entry).backgroundColor === 'rgb(220, 250, 151)' &&
             frame.contentWindow.getComputedStyle(explanation).backgroundColor === 'rgb(220, 250, 151)', 'cards use the hero lime');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
           const resources = get('#wn-resources');
-          check(sameStyle(get('#hb-conditions h2'), get('#wn-pricing-title'), type), 'pricing heading');
-          check(sameStyle(get('#hb-conditions p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
+          check(sameStyle(get('#wn-ember-title'), get('#wn-pricing-title'), type), 'pricing heading');
+          check(sameStyle(get('.wn-ember-intro p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
           const gapAbove = resources.getBoundingClientRect().top - get('#hb-conditions').getBoundingClientRect().bottom;
           const gapBelow = parseFloat(frame.contentWindow.getComputedStyle(resources).marginBottom);
           check(gapBelow > 0 && Math.abs(gapAbove - gapBelow) < 1, 'balanced resource spacing');
