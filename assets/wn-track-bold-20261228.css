@@ -1,5 +1,5 @@
-/* "What you can track", "From diary to report", "Track by condition" and the
- * appointment prep kit, Dec 2026: softer tints of the homepage hero's lime and dark green, flat colour tiles, dark green controls and round icon discs.
+/* "What you can track", "From diary to report", "Track by condition", the
+ * appointment prep kit, Meet Ember and pricing, Dec 2026: softer tints of the homepage hero's lime and dark green, flat colour tiles, dark green controls and round icon discs.
  * It only restyles the markup from tools/homepage.mjs. To undo it, remove this
  * stylesheet from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
 #root#root #homebeta #hb-how {
@@ -179,7 +179,7 @@
 }
 #root#root #homebeta .wn-brief #hb-conditions a:focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
 
-/* Appointment prep kit: the dark band from under the hero */
+/* Appointment prep kit */
 #root#root #homebeta #wn-resources #wn-kit .wn-kit-card {
   --deep: #0f2d26;
   --lime: #dcfa97;
@@ -187,31 +187,113 @@
   padding: clamp(22px, 2.1vw, 38px);
   border: 0;
   border-radius: 40px;
-  background: #1d4a3e;
+  background: #e3f9b0;
   box-shadow: none;
-  color: #effbd9;
+  color: var(--deep);
 }
-#root#root #homebeta #wn-resources #wn-kit #wn-kit-title { color: var(--lime); font-size: clamp(27px, 2.7vw, 42px); line-height: 1.03; letter-spacing: -.05em; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-copy::before { filter: none; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-copy p.wn-kit-tools { gap: 8px; margin-top: 14px; color: #effbd9; font-size: 15px; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span { padding: 6px 13px 6px 11px; border: 0; background: #2f6254; color: #effbd9; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span::before { color: var(--lime); }
+#root#root #homebeta #wn-resources #wn-kit #wn-kit-title { color: var(--deep); font-size: clamp(27px, 2.7vw, 42px); line-height: 1.03; letter-spacing: -.05em; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-copy p.wn-kit-tools { gap: 8px; margin-top: 14px; color: var(--deep); font-size: 15px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span { padding: 7px 14px 7px 12px; border: 0; background: #bdf0d3; color: var(--deep); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span:nth-of-type(2) { background: #dccbff; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span:nth-of-type(3) { background: #c3cfff; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span:nth-of-type(4) { background: #ffc9a8; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span::before { color: var(--deep); }
 #root#root #homebeta #wn-resources #wn-kit .wn-kit-tools small { padding-inline: 4px; font-size: 14px; }
 #root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-row { align-items: stretch; }
 #root#root #homebeta #wn-resources #wn-kit .wn-kit-row #wn-kit-email { min-height: 58px; padding-left: 50px; border: 0; border-radius: 29px; background-color: #fff; background-position-x: 19px; box-shadow: none; color: var(--deep); font-size: 17px; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { min-height: 58px; padding: 0 26px; border-radius: 29px; background: var(--lime); box-shadow: none; color: var(--deep); font-size: 17px; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button:not(:disabled)::after { background: var(--deep); }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button:enabled:hover { background: #ebffb9; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-row :is(#wn-kit-email, button):focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent { padding-inline: 4px; color: #effbd9; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent input { accent-color: var(--lime); width: 18px; height: 18px; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent a { color: var(--lime) !important; }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg { color: var(--lime); }
-#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg.is-error { color: #ffc0c0; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { min-height: 58px; padding: 0 26px; border-radius: 29px; background: var(--deep); box-shadow: none; color: var(--lime); font-size: 17px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row button:enabled:hover { background: #1b4a3e; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-row :is(#wn-kit-email, button):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent { padding-inline: 4px; color: var(--deep); font-weight: 500; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent input { accent-color: var(--deep); width: 18px; height: 18px; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-consent a { color: var(--deep) !important; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg { color: #14503c; }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-form .wn-kit-msg.is-error { color: #95223a; }
+
+/* Meet Ember */
+#root#root #homebeta #wn-resources #hb-ember.wn-ember {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: #e3f9b0;
+  box-shadow: none;
+}
+#root#root #homebeta #wn-resources #hb-ember .wn-ember-layout { gap: 14px clamp(16px, 1.6vw, 28px); }
+#root#root #homebeta #wn-resources #hb-ember #wn-ember-title { color: var(--deep); font-size: clamp(27px, 2.7vw, 42px); line-height: 1.03; letter-spacing: -.05em; }
+#root#root #homebeta #wn-resources #hb-ember .wn-ember-heading span { background: var(--deep); color: var(--lime); font-size: 14px; }
+#root#root #homebeta #wn-resources #hb-ember .wn-ember-intro p { margin-top: 8px; color: var(--deep); font-size: 16px; line-height: 1.4; font-weight: 500; }
+#root#root #homebeta #wn-resources #hb-ember li {
+  gap: 13px;
+  min-height: 80px;
+  padding: 12px clamp(12px, 1.1vw, 20px);
+  border: 0;
+  border-radius: 26px;
+  background: #bdf0d3;
+  color: var(--deep);
+  font-size: clamp(16px, 1.05vw, 20px);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+#root#root #homebeta #wn-resources #hb-ember li:nth-child(2) { background: #c3cfff; }
+#root#root #homebeta #wn-resources #hb-ember li:nth-child(3) { background: #ffc9a8; }
+#root#root #homebeta #wn-resources #hb-ember li:nth-child(n) svg { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--deep); stroke: var(--lime); stroke-width: 2.1; }
+
+/* Plans and pricing */
+#root#root #homebeta #wn-pricing { padding-block: 0; background: none; }
+#root#root #homebeta #wn-pricing > .wn-plan-panel {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: #e3f9b0;
+  box-shadow: none;
+  color: var(--deep);
+}
+#root#root #homebeta #wn-pricing .wn-plan-intro { margin-bottom: clamp(16px, 1.6vw, 24px); padding: 0; }
+#root#root #homebeta #wn-pricing #wn-pricing-title {
+  color: var(--deep);
+  font-size: clamp(29px, 3.1vw, 48px);
+  line-height: 1.02;
+  font-weight: 750;
+  letter-spacing: -.05em;
+}
+#root#root #homebeta #wn-pricing .wn-plan-intro p { margin-top: 10px; color: var(--deep); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.4; font-weight: 500; }
+#root#root #homebeta #wn-pricing .wn-price-card { --inset: clamp(18px, 2.6cqw, 36px); align-items: stretch; gap: 10px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--deep); }
+#root#root #homebeta #wn-pricing .wn-price-benefits { display: grid; align-content: center; padding: var(--inset); border-radius: 26px; background: #dccbff; }
+#root#root #homebeta #wn-pricing .wn-price-name { color: var(--deep); }
+#root#root #homebeta #wn-pricing .wn-price-trial { letter-spacing: -.05em; }
+#root#root #homebeta #wn-pricing .wn-price-explain { color: var(--deep); font-weight: 500; }
+#root#root #homebeta #wn-pricing .wn-price-features li { font-weight: 700; letter-spacing: -.015em; }
+#root#root #homebeta #wn-pricing .wn-price-features svg { background: var(--deep); color: var(--lime); }
+#root#root #homebeta #wn-pricing .wn-price-billing { align-content: stretch; grid-template-rows: 1fr; gap: 0; padding: 0; border: 0; }
+#root#root #homebeta #wn-pricing .wn-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#root#root #homebeta #wn-pricing .wn-rates > div { display: grid; align-content: center; padding: clamp(16px, 4cqw, 28px); border-radius: 26px; background: #c3cfff; }
+#root#root #homebeta #wn-pricing .wn-rates > div + div { padding-left: clamp(16px, 4cqw, 28px); border: 0; background: #ffc9a8; }
+#root#root #homebeta #wn-pricing .wn-rates dt { color: var(--deep); font-weight: 700; }
+#root#root #homebeta #wn-pricing .wn-rates dd { font-size: clamp(25px, 9.6cqw, 58px); }
+#root#root #homebeta #wn-pricing .wn-price-saving { margin: 14px 4px 12px; color: var(--deep); font-weight: 500; }
+#root#root #homebeta #wn-pricing .wn-price-saving strong { color: var(--deep); font-weight: 800; }
+#root#root #homebeta #wn-pricing .wn-price-cta { min-height: 60px; border-radius: 30px; background: var(--deep); color: var(--lime); }
+#root#root #homebeta #wn-pricing .wn-price-cta:hover { background: #1b4a3e; }
+#root#root #homebeta #wn-pricing .wn-price-fine { margin-top: 10px; color: var(--deep); font-weight: 500; }
+#root#root #homebeta #wn-pricing .wn-plan-comparison { margin-top: 10px; padding: 0 clamp(16px, 2cqw, 26px); border: 0; border-radius: 26px; background: #f8ffe9; color: var(--deep); }
+#root#root #homebeta #wn-pricing .wn-plan-comparison summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 14px; color: var(--deep); font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -.028em; list-style: none; }
+#root#root #homebeta #wn-pricing .wn-plan-comparison summary::-webkit-details-marker { display: none; }
+#root#root #homebeta #wn-pricing .wn-plan-comparison summary::after { content: ""; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 22px no-repeat; }
+#root#root #homebeta #wn-pricing .wn-plan-comparison details[open] summary::after { transform: rotate(180deg); }
+#root#root #homebeta #wn-pricing .wn-plan-comparison :is(th, td) { color: var(--deep); }
+#root#root #homebeta #wn-pricing .wn-plan-comparison tbody tr:last-child > * { border-bottom: 0; }
+#root#root #homebeta #wn-pricing .wn-plan-comparison-scroll { padding-bottom: 16px; }
+#root#root #homebeta #wn-pricing :is(a, summary, .wn-plan-comparison-scroll):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
 
 @media (max-width: 880px) {
   #root#root #homebeta .wn-brief #hb-conditions h2 { font-size: clamp(29px, 6.6cqi, 48px); }
   #root#root #homebeta #wn-resources #wn-kit #wn-kit-title { font-size: clamp(27px, 5.4cqw, 40px); }
+  #root#root #homebeta #wn-resources #hb-ember #wn-ember-title { font-size: clamp(27px, 5.4cqi, 40px); }
+  #root#root #homebeta #wn-pricing #wn-pricing-title { font-size: clamp(29px, 6.6cqi, 48px); }
   #root#root #homebeta #hb-how.wn-spread { gap: 12px; }
 }
 @media (max-width: 700px) {
@@ -225,9 +307,15 @@
   #root#root #homebeta .wn-brief #hb-conditions > div { padding-inline: 6px; }
   #root#root #homebeta .wn-brief #hb-conditions a { border-radius: 22px; }
   #root#root #homebeta #wn-resources #wn-kit .wn-kit-card { padding: 24px 18px 20px; border-radius: 30px; }
+  #root#root #homebeta #wn-resources #hb-ember.wn-ember { padding: 20px 14px 16px; border-radius: 30px; }
+  #root#root #homebeta #wn-resources #hb-ember li { min-height: 68px; border-radius: 22px; }
+  #root#root #homebeta #wn-pricing > .wn-plan-panel { padding: 24px 14px 16px; border-radius: 30px; }
+  #root#root #homebeta #wn-pricing .wn-plan-intro { padding-inline: 6px; }
+  #root#root #homebeta #wn-pricing :is(.wn-price-benefits, .wn-rates > div, .wn-plan-comparison) { border-radius: 22px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #root#root #homebeta #hb-how :is(.wn-feature-list a, .wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
   #root#root #homebeta .wn-brief #hb-conditions a { transition: background-color .25s ease; }
   #root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { transition: background-color .25s ease; }
+  #root#root #homebeta #wn-pricing .wn-plan-comparison summary::after { transition: transform .25s ease; }
 }
