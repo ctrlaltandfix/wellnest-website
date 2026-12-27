@@ -246,6 +246,10 @@ async function run() {
         check(get('.wn-score').offsetWidth <= 145 && get('.wn-entry').offsetHeight < 680, 'compact example');
       }
       const conditions = get('#hb-conditions');
+      const kitRect = get('.wn-kit-card').getBoundingClientRect();
+      const beforeKit = kitRect.top - conditions.getBoundingClientRect().bottom;
+      const beforeEmber = get('#hb-ember').getBoundingClientRect().top - kitRect.bottom;
+      check(beforeKit > 0 && Math.abs(beforeKit - beforeEmber) < 1, 'matching kit and Ember gaps');
       const hero = get('.hb-hero.hb-container');
       const frameWidth = parseFloat(frame.contentWindow.getComputedStyle(hero, '::before').width);
       const left = hero.getBoundingClientRect().left + (hero.offsetWidth - frameWidth) / 2;
