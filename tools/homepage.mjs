@@ -346,9 +346,19 @@ export function homepage(text, file) {
     : '<a href="/chronic-illness-tracker" class="hb-hero-demo-link" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l16-9Z"/></svg>See how it works</a>';
   swap(store, tourAction);
   const iphone = store.replace('hb-button hb-button-appstore', 'wn-iphone');
-  swap(tourLink, app
-    ? '(0,R.jsx)(`div`,{className:`wn-hero-tools`,children:' + iphone + '})'
-    : '<div class="wn-hero-tools">' + iphone + '</div>');
+  // These links sit under the lime cover, so they follow the feature card.
+  // wn-pricing-section adds the trial disclosure between them.
+  const samplePdf = '/wellnest-sample-pain-report.pdf';
+  const sampleLabel = 'View sample report (PDF)';
+  const cardEnd = app ? '(0,R.jsx)(tv,{topic:t,onTopic:n,pickerClass:"hb-hero-picker"}),' : '<ul class="hb-hero-trust"';
+  swap((app ? ',' : '') + tourLink, '');
+  swap(cardEnd, app
+    ? cardEnd + '(0,R.jsxs)(`div`,{className:`wn-hero-tools`,children:[' + iphone +
+      ',(0,R.jsx)(`a`,{href:`' + samplePdf + '`,className:`wn-sample-tile`,children:`' + sampleLabel + '`})]}),'
+    : '<div class="wn-hero-tools">' + iphone +
+      '<a href="' + samplePdf + '" class="wn-sample-tile">' + sampleLabel + '</a></div>' + cardEnd);
+  // Give each feature preview time to settle after its transition.
+  if (app) swap('setTimeout(()=>setSlide((e+1)%ids.length),5000)', 'setTimeout(()=>setSlide((e+1)%ids.length),7000)');
   // The card loader mounts the dialog beside this slot and hides the slot.
   const modalSlot = app
     ? '(0,R.jsx)(`section`,{className:`hb-product-tour`,hidden:true,children:(0,R.jsx)(`div`,{className:`wn-tour`})}),'
@@ -404,8 +414,8 @@ export function homepage(text, file) {
   swap('Curious how it works? Here are a few things worth knowing before you begin.', 'Cloud backup is optional. You can enable it in Settings.');
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
-    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=plan-panel")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=resource-icons")');
+    swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=bold-hero")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

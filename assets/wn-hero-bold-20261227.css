@@ -1,0 +1,1382 @@
+/* Homepage hero, Dec 2026: lime cover, photo circle and the feature card in a phone.
+ *
+ * This restyles the existing hero markup (see tools/homepage.mjs); the app still
+ * runs the tabs, playback, sign-up links and tour. Several older stylesheets style
+ * the same elements with !important, so this file first clears them inside
+ * .hb-hero, then sets every value itself. The repeated #homebeta only raises
+ * specificity above those files. To undo the redesign, remove this stylesheet
+ * from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
+#homebeta#homebeta#homebeta#homebeta .hb-hero,
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker),
+#homebeta#homebeta#homebeta#homebeta .hb-hero::before,
+#homebeta#homebeta#homebeta#homebeta .hb-hero::after,
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker)::before,
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker)::after {
+  all: revert !important;
+  box-sizing: border-box !important;
+}
+
+/* Cover */
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 54% !important;
+  width: 91% !important;
+  max-width: 1920px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  color: #0f2d26 !important;
+  font-family: "Bricolage Grotesque", Geist, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  text-align: left !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero::before {
+  content: "" !important;
+  grid-area: 1 / 1 / 2 / -1 !important;
+  width: 100% !important;
+  border-radius: 40px !important;
+  background: #dcfa97 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero :where(a, summary, button) {
+  color: inherit !important;
+  font-family: inherit !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero :is(a, summary, button):focus-visible {
+  outline: 3px solid #1c5fd6 !important;
+  outline-offset: 3px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero :where(ul, dl, dd, p, h1, h2) {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero :is(.hb-hero-price, .hb-scroll-note, .hb-fc-chip, .hb-fc-share, .hb-fc-tab-bar, .hb-button > span) {
+  display: none !important;
+}
+
+/* Copy */
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-copy {
+  grid-area: 1 / 1 !important;
+  z-index: 2 !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  padding: 44px 12px 44px clamp(34px, 4.2vw, 64px) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-eyebrow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+  font-size: 13.5px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-pulse {
+  flex: none !important;
+  width: 32px !important;
+  height: 22px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 22'%3E%3Cpath d='M1 11h7l4-9 6 18 4-9h9' stroke='%230f2d26' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
+  font-size: clamp(58px, 6.1vw, 112px) !important;
+  line-height: .91 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.036em !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
+  display: block !important;
+  width: 5.7em !important;
+  max-width: 100% !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+  max-width: 510px !important;
+  margin-top: 24px !important;
+  font-size: 18.5px !important;
+  line-height: 1.42 !important;
+  font-weight: 500 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead strong {
+  font-weight: 700 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-ctas {
+  max-width: 500px !important;
+  margin-top: 26px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions,
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  height: 56px !important;
+  padding: 0 12px !important;
+  border: 2px solid #0f2d26 !important;
+  border-radius: 28px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  transition: background-color .25s ease, color .25s ease !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > .hb-button {
+  background: #0f2d26 !important;
+  color: #dcfa97 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-demo-link svg {
+  flex: none !important;
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  fill: currentColor !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+  margin-top: 12px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk > span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk svg {
+  flex: none !important;
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: #1c6a4c !important;
+  stroke: currentColor !important;
+  stroke-width: 3 !important;
+}
+
+/* Photo circle, phone and sticker */
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
+  grid-area: 1 / 2 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: clamp(772px, 41vw, 860px) !important;
+  overflow: hidden !important;
+  border-radius: 0 40px 40px 0 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
+  position: absolute !important;
+  top: 50% !important;
+  right: -30px !important;
+  width: calc(100% + 30px) !important;
+  max-width: 880px !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  background: #0d3d33 url("../landing/hero-ranges-20261227.webp") center / cover no-repeat !important;
+  transform: translateY(-50%) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
+  content: "30 days of\A Premium" !important;
+  position: absolute !important;
+  right: 14px !important;
+  bottom: 120px !important;
+  z-index: 3 !important;
+  display: grid !important;
+  place-content: center !important;
+  width: 122px !important;
+  height: 122px !important;
+  border-radius: 50% !important;
+  background: #ff9466 !important;
+  color: #0f2d26 !important;
+  text-align: center !important;
+  white-space: pre !important;
+  font-size: 21px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.035em !important;
+  transform: rotate(-9deg) !important;
+  pointer-events: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
+  position: absolute !important;
+  top: calc(50% - 350px) !important;
+  left: calc(100% + 30px - min(100% + 30px, 880px) / 2) !important;
+  z-index: 2 !important;
+  width: 392px !important;
+  height: 850px !important;
+  padding: 48px 15px 0 !important;
+  border: 11px solid #071c17 !important;
+  border-radius: 64px !important;
+  background: radial-gradient(circle at 90% 5%, #e1fba8, #e1fba800 46%) padding-box, linear-gradient(155deg, #f8fff0, #edf8ef 60%, #d8f0e4) padding-box !important;
+  background-color: #071c17 !important;
+  box-shadow: 0 26px 46px -14px rgba(4, 24, 19, .55) !important;
+  transform: translateX(-50%) rotate(3deg) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 11px !important;
+  left: 50% !important;
+  width: 100px !important;
+  height: 28px !important;
+  margin-left: -50px !important;
+  border-radius: 14px !important;
+  background: #071c17 !important;
+}
+
+/* Tabs. One lime pill glides behind the labels. */
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 5px !important;
+  border-radius: 25px !important;
+  background: #0d352c !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 5px !important;
+  left: 5px !important;
+  width: calc((100% - 14px) / 3) !important;
+  height: calc((100% - 12px) / 2) !important;
+  border-radius: 22px !important;
+  background: #dcfa97 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs:has(#hb-fc-t1.is-active)::before {
+  left: calc(7px + (100% - 14px) / 3) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs:has(#hb-fc-t2.is-active)::before {
+  left: calc(9px + (100% - 14px) / 3 * 2) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs:has(#hb-fc-t3.is-active)::before {
+  top: calc(7px + (100% - 12px) / 2) !important;
+  width: calc((100% - 12px) / 2) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs:has(#hb-fc-t4.is-active)::before {
+  top: calc(7px + (100% - 12px) / 2) !important;
+  left: calc(7px + (100% - 12px) / 2) !important;
+  width: calc((100% - 12px) / 2) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tab {
+  grid-column: span 2 !important;
+  height: 38px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  background: none !important;
+  color: #e3f7eb !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs > :is(#hb-fc-t3, #hb-fc-t4) {
+  grid-column: span 3 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs > .hb-fc-tab.is-active {
+  color: #0f2d26 !important;
+}
+
+@supports not selector(:has(*)) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs::before {
+    display: none !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs > .hb-fc-tab.is-active {
+    background: #dcfa97 !important;
+  }
+}
+
+/* Panels share one space, so the next can appear while the last one leaves. */
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels {
+  display: grid !important;
+  height: 506px !important;
+  margin-top: 10px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel {
+  grid-area: 1 / 1 !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels > .hb-fc-panel.is-active {
+  z-index: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 12px !important;
+  right: 0 !important;
+  width: 98px !important;
+  height: 68px !important;
+  background: url("wn-condition-art.svg") 50% 0 / 100% auto no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p0::before {
+  background: url("wn-health-folder.svg") center / contain no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p2::before {
+  background: url("wn-med-bottle.svg") center / contain no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p3::before {
+  background-position: 50% 100% !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p4::before {
+  background-position: 50% 66.6667% !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-med-preview {
+  display: contents !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-top {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  margin-top: 3px !important;
+  font-size: 13.5px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-weight: 700 !important;
+  color: #1c6a4c !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-pulse {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #2f9068 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-range {
+  font-weight: 500 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-range::before {
+  content: "·" !important;
+  margin: 0 5px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-title {
+  flex: none !important;
+  max-width: 238px !important;
+  min-height: 54px !important;
+  margin: -4px 0 3px !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-title em {
+  display: block !important;
+  font-style: normal !important;
+  color: #1c7a55 !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p0 .hb-fc-title,
+#homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p2 .hb-fc-title {
+  max-width: 186px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stats {
+  flex: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  padding: 10px 4px 10px 10px !important;
+  border-radius: 16px !important;
+  background: #dcf5dd !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat:nth-child(2) {
+  background: #e7eefc !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat:nth-child(3) {
+  background: #ffeedd !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-label {
+  font-size: 12.5px !important;
+  line-height: 1.15 !important;
+  font-weight: 550 !important;
+  letter-spacing: -.03em !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat strong {
+  margin: 5px 0 4px !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.045em !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat small {
+  font-size: 13px !important;
+  letter-spacing: -.02em !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-delta {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  color: #226045 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  padding: 12px 14px 10px !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-trend {
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart svg {
+  display: block !important;
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 4px 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  overflow: visible !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart svg > path:not(.hb-fc-line) {
+  fill: #d9f2e2 !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart svg > .hb-fc-line {
+  stroke: #1c7a55 !important;
+  stroke-width: 3 !important;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart svg > circle {
+  display: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-axis {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-insights {
+  flex: none !important;
+  display: grid !important;
+  gap: 7px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-insights li {
+  position: relative !important;
+  padding-left: 27px !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  font-weight: 550 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-dot {
+  position: absolute !important;
+  top: 1px !important;
+  left: 1px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #1c7a55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l3 3 5-6' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / 100% no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-actions {
+  flex: none !important;
+  margin-top: auto !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 46px !important;
+  padding: 0 18px !important;
+  border-radius: 23px !important;
+  background: #113d33 !important;
+  color: #fff !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  transition: background-color .25s ease !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-week {
+  flex: 1 1 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  min-height: 0 !important;
+  padding: 12px 10px 10px !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  min-height: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day small {
+  font-size: 12px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day-bar {
+  display: block !important;
+  flex: none !important;
+  width: 24px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 3px 0 4px !important;
+  border: 0 !important;
+  border-radius: 6px 6px 2px 2px !important;
+  background: #2f9068 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform-origin: bottom !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day.is-today .hb-fc-day-bar {
+  background: #6fbf3f !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-where {
+  flex: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-where .hb-fc-label {
+  font-size: 13px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-where .hb-fc-tags {
+  display: contents !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-row .hb-fc-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 4px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tags > span {
+  padding: 3px 9px !important;
+  border-radius: 10px !important;
+  background: #d5eadb !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-rows {
+  flex: 1 1 0 !important;
+  display: grid !important;
+  gap: 9px !important;
+  min-height: 0 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 4px 12px !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-when {
+  flex: none !important;
+  width: 54px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-when small {
+  display: block !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-row strong {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  padding: 14px 16px !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head .hb-fc-label {
+  display: block !important;
+  font-size: 14px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head strong {
+  font-size: 36px !important;
+  line-height: 1.15 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.04em !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head small {
+  font-size: 16px !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-pct {
+  align-self: flex-end !important;
+  padding-bottom: 6px !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  color: #226045 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-bar,
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-labels {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 5fr 3fr 2fr !important;
+  gap: 4px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-bar {
+  margin-top: 10px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-bar i {
+  height: 11px !important;
+  border-radius: 6px !important;
+  background: #e0735e !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-bar .is-amber {
+  background: #e9bd55 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-bar .is-green {
+  background: #6fd39b !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-marker {
+  position: absolute !important;
+  top: -7px !important;
+  bottom: auto !important;
+  width: 9px !important;
+  height: 25px !important;
+  margin: 0 0 0 -5px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: #0d352c !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-labels {
+  margin-top: 9px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress {
+  flex: none !important;
+  padding: 16px 16px 18px !important;
+  background: #124438 !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress b {
+  font-size: 23px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+  color: #dcfa97 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress > div {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress > div > span {
+  height: 8px !important;
+  border-radius: 4px !important;
+  background: #dcfa97 !important;
+  transform-origin: left !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress > div > span:last-child {
+  background: #4f7a6e !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .wn-dose-board dl {
+  flex: 1 !important;
+  display: grid !important;
+  padding: 4px 16px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dl > div {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding-left: 54px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dl > div + div {
+  border-top: 1px solid #e2ebe4 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dt {
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dt svg {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  margin: -21px 0 0 !important;
+  padding: 9px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: #d8f5e6 !important;
+  fill: none !important;
+  stroke: #1c6a4c !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  translate: none !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dl > div + div dt svg {
+  background: #ffead3 !important;
+  stroke: #a04a12 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dd {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-board dd :is(time, span) {
+  font-size: 15px !important;
+  white-space: nowrap !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-note {
+  position: absolute !important;
+  top: 606px !important;
+  right: 15px !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 550 !important;
+  color: #4a665d !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-playback {
+  display: grid !important;
+  place-items: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid #cfe0d4 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #0f2d26 !important;
+  cursor: pointer !important;
+}
+
+/* Links under the cover */
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
+  grid-area: 2 / 1 / 3 / -1 !important;
+  z-index: 4 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 80px !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 clamp(16px, 1.9vw, 28px) !important;
+  border-radius: 26px !important;
+  background: #bdf0d3 !important;
+  font-size: clamp(17px, 1.5vw, 22px) !important;
+  line-height: 1.1 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.028em !important;
+  cursor: pointer !important;
+  transition: background-color .25s ease !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a > svg {
+  flex: none !important;
+  width: 27px !important;
+  height: 27px !important;
+  margin: -3px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: #0f2d26 !important;
+  fill: currentColor !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > .wn-sample-tile {
+  grid-column: 3 !important;
+  background: #ffc9a8 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > details {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  height: 80px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
+  justify-content: space-between !important;
+  height: 80px !important;
+  background: #c3cfff !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary::marker {
+  content: "" !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a::after,
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary::after {
+  content: "" !important;
+  flex: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin-left: auto !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2d26' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > .wn-sample-tile::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2d26' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E") !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2d26' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools details[open] summary::after {
+  transform: rotate(180deg) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools .wn-start-body {
+  padding: 18px 22px 20px !important;
+  border: 1px solid #a9b8f5 !important;
+  border-radius: 22px !important;
+  background: #eef1ff !important;
+  color: #0f2d26 !important;
+  box-shadow: 0 18px 44px rgba(15, 45, 38, .22) !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools .wn-start-body p {
+  color: #0f2d26 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools .wn-start-body p + p {
+  margin-top: 10px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools .wn-start-body a {
+  color: #0f2d26 !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
+  grid-area: 3 / 1 / 4 / -1 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 10px 32px !important;
+  padding: 20px clamp(16px, 1.9vw, 28px) 30px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust svg {
+  flex: none !important;
+  width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: #1c6a4c !important;
+}
+#homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+@media (hover: hover) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > .hb-button:hover {
+    background: #1c5a49 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > .hb-hero-demo-link:hover {
+    background: #0f2d26 !important;
+    color: #dcfa97 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-btn:hover {
+    background: #1c5a49 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > .wn-iphone:hover {
+    background: #a4e6c1 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > .wn-sample-tile:hover {
+    background: #ffba91 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary:hover {
+    background: #b2c1ff !important;
+  }
+}
+
+/* Card transitions: the old panel fades back while the new one builds in order. */
+
+@media (prefers-reduced-motion: no-preference) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tabs::before {
+    transition: left .6s cubic-bezier(.22, 1, .36, 1), top .6s cubic-bezier(.22, 1, .36, 1), width .6s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tab {
+    transition: color .35s ease !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel {
+    transform: translateY(-8px) scale(.988) !important;
+    transition: opacity .38s ease, transform .38s ease, visibility 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels > .hb-fc-panel.is-active {
+    transform: none !important;
+    transition: opacity .28s ease .02s, transform 0s, visibility 0s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel::before {
+    opacity: 0 !important;
+    transform: translateY(8px) scale(.86) rotate(-5deg) !important;
+    transition: opacity 0s linear .38s, transform 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity .45s ease .1s, transform .85s cubic-bezier(.16, 1, .3, 1) .1s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel :is(.hb-fc-top, .hb-fc-title, .hb-fc-stats, .hb-fc-chart, .hb-fc-week, .hb-fc-where, .hb-fc-rows, .hb-fc-zone, .wn-dose-board, .hb-fc-insights, .hb-fc-actions) {
+    --d: .03s;
+    opacity: 0 !important;
+    transform: translateY(14px) !important;
+    transition: opacity 0s linear .38s, transform 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active :is(.hb-fc-top, .hb-fc-title, .hb-fc-stats, .hb-fc-chart, .hb-fc-week, .hb-fc-where, .hb-fc-rows, .hb-fc-zone, .wn-dose-board, .hb-fc-insights, .hb-fc-actions) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity .45s ease var(--d), transform .7s cubic-bezier(.16, 1, .3, 1) var(--d) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel .hb-fc-title {
+    --d: .06s;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel :is(.hb-fc-stats, .hb-fc-week, .hb-fc-zone, .wn-dose-board) {
+    --d: .1s;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel :is(.hb-fc-chart, .hb-fc-where, .hb-fc-rows, .hb-fc-zone + .hb-fc-stats) {
+    --d: .16s;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel .hb-fc-insights {
+    --d: .22s;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel .hb-fc-actions {
+    --d: .27s;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-chart svg {
+    clip-path: inset(-6px 100% -6px 0) !important;
+    transition: clip-path 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .hb-fc-chart svg {
+    clip-path: inset(-6px -6px -6px 0) !important;
+    transition: clip-path 1.1s cubic-bezier(.4, 0, .15, 1) .22s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day-bar {
+    transform: scaleY(.12) !important;
+    transition: transform 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .hb-fc-day-bar {
+    transform: none !important;
+    transition: transform .8s cubic-bezier(.16, 1, .3, 1) .16s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-marker {
+    transform: translateX(-150px) !important;
+    transition: transform 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .hb-fc-zone-marker {
+    transform: none !important;
+    transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) .2s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-dose-progress > div > span:not(:last-child) {
+    transform: scaleX(0) !important;
+    transition: transform 0s linear .38s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .wn-dose-progress > div > span:not(:last-child) {
+    transform: none !important;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1) .24s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .wn-dose-progress > div > span:nth-child(2) {
+    transition-delay: .34s !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel.is-active .wn-dose-progress > div > span:nth-child(3) {
+    transition-delay: .44s !important;
+  }
+}
+
+@media (max-width: 1280px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
+    top: 22px !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 4px !important;
+    width: 100px !important;
+    height: 100px !important;
+    font-size: 17.5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-eyebrow {
+    font-size: 12.5px !important;
+    letter-spacing: .05em !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    font-size: 13.8px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero {
+    width: calc(100% - 24px) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-copy {
+    padding-left: 30px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    font-size: 17px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    font-size: 13.5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > a {
+    font-size: 15.5px !important;
+  }
+}
+
+/* Tablets and phones: copy, then the phone, then the links */
+
+@media (max-width: 960px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero::before {
+    grid-area: 1 / 1 / 3 / -1 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-copy {
+    grid-area: 1 / 1 !important;
+    padding: 44px 40px 34px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
+    font-size: clamp(56px, 8.7vw, 82px) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
+    width: auto !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    max-width: 600px !important;
+    font-size: 19px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    font-size: 14.5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > a {
+    font-size: 17px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
+    grid-area: 2 / 1 !important;
+    min-height: 0 !important;
+    height: 712px !important;
+    border-radius: 0 0 40px 40px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
+    right: auto !important;
+    left: 50% !important;
+    width: 700px !important;
+    max-width: none !important;
+    top: 30px !important;
+    transform: translateX(-50%) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
+    top: 6px !important;
+    left: 50% !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
+    top: 60px !important;
+    left: calc(50% - 316px) !important;
+    width: 118px !important;
+    height: 118px !important;
+    font-size: 20px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
+    grid-area: 3 / 1 / 4 / -1 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
+    grid-area: 4 / 1 / 5 / -1 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero::before {
+    border-radius: 28px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-copy {
+    padding: 26px 18px 0 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-eyebrow {
+    gap: 8px !important;
+    margin-bottom: 18px !important;
+    font-size: clamp(9.8px, 3.05vw, 13px) !important;
+    letter-spacing: .015em !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-pulse {
+    width: 26px !important;
+    height: 18px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
+    font-size: clamp(46px, 15.2vw, 92px) !important;
+    line-height: .92 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-headline-line {
+    width: 5.7em !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    margin-top: 20px !important;
+    font-size: 18px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-ctas {
+    max-width: none !important;
+    margin-top: 22px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions,
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    gap: 8px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > a {
+    height: 54px !important;
+    padding: 0 6px !important;
+    gap: 6px !important;
+    font-size: clamp(14.5px, 3.75vw, 17px) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-demo-link svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    font-size: clamp(12.5px, 3.22vw, 14.5px) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk > span {
+    gap: 5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
+    height: 768px !important;
+    margin-top: 18px !important;
+    border-radius: 0 0 28px 28px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
+    top: 110px !important;
+    width: 600px !important;
+    background-image: url("../landing/hero-ranges-mobile-20261227.webp") !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
+    top: 32px !important;
+    width: min(346px, calc(100% - 20px)) !important;
+    padding: 46px 11px 0 !important;
+    border-radius: 58px !important;
+    transform: translateX(-50%) rotate(1.2deg) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
+    top: 0 !important;
+    right: max(4px, calc(50% - 182px)) !important;
+    left: auto !important;
+    width: 88px !important;
+    height: 88px !important;
+    font-size: 15.5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tab {
+    height: 44px !important;
+    padding: 0 2px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panels {
+    height: 526px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel::before {
+    top: 20px !important;
+    width: 84px !important;
+    height: 58px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat {
+    padding: 9px 3px 9px 9px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat .hb-fc-label {
+    min-height: 29px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-note {
+    top: 636px !important;
+    right: 11px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: 72px !important;
+    gap: 9px !important;
+    margin-top: 9px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
+    padding: 0 20px !important;
+    border-radius: 22px !important;
+    font-size: 19px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > details,
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
+    height: 72px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > details {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > .wn-sample-tile {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 14px 20px 26px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
+    min-height: 32px !important;
+  }
+}
+
+@media (max-width: 389px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions,
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-primary-actions > a {
+    font-size: 17px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
+    gap: 4px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 359px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero h1 {
+    font-size: 14.2vw !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-tab {
+    padding: 0 !important;
+    font-size: 11.5px !important;
+    letter-spacing: -.03em !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-top {
+    font-size: 12px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day-bar {
+    width: 19px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day,
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-day small {
+    font-size: 11px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta #hb-fc-p2 .hb-fc-title {
+    max-width: 150px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head strong {
+    white-space: nowrap !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat {
+    padding-left: 7px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat strong {
+    font-size: 22px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-stat small {
+    font-size: 11.5px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-fc-title {
+    max-width: 200px !important;
+    font-size: 23px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-head strong {
+    font-size: 30px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-zone-pct {
+    max-width: 84px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    text-align: right !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-btn {
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-panel::before {
+    width: 66px !important;
+    height: 46px !important;
+  }
+}
