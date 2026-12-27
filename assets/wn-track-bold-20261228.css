@@ -1,0 +1,139 @@
+/* "What you can track" and "From diary to report", Dec 2026: the homepage hero's
+ * lime panels, flat colour tiles, dark green controls and round icon discs.
+ * It only restyles the markup from tools/homepage.mjs. To undo it, remove this
+ * stylesheet from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
+#root#root #homebeta #hb-how {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  color: var(--deep);
+}
+#root#root #homebeta #hb-how.wn-spread { gap: 12px; }
+#root#root #homebeta #hb-how :is(.wn-explanation, .wn-entry) {
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: var(--lime);
+  box-shadow: none;
+}
+#root#root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-story h3) {
+  color: var(--deep);
+  font-size: clamp(29px, 6.6cqi, 48px);
+  font-size: clamp(29px, round(6.6cqi, 1px), 48px);
+  line-height: 1.02;
+  font-weight: 750;
+  letter-spacing: -.05em;
+}
+#root#root #homebeta #hb-how :is(.wn-diary-intro, .wn-diary-story p) {
+  margin-top: 10px;
+  color: var(--deep);
+  font-size: clamp(16px, 2.6cqi, 19px);
+  font-size: clamp(16px, round(2.6cqi, 1px), 19px);
+  line-height: 1.4;
+  font-weight: 500;
+}
+#root#root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-intro) { padding: 0; }
+#root#root #homebeta #hb-how .wn-diary-intro strong { color: var(--deep); }
+#root#root #homebeta #hb-how .wn-diary-intro a { color: var(--deep); text-decoration-thickness: 2px; }
+
+/* Tracking tiles */
+#root#root #homebeta #hb-how .wn-feature-list { grid-auto-rows: 1fr; gap: 10px; margin-top: clamp(16px, 3cqi, 24px); }
+#root#root #homebeta #hb-how .wn-feature-list li { --tile: #bdf0d3; --tile-on: #a5e8c2; }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(2) { --tile: #dccbff; --tile-on: #cdb6ff; }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(3) { --tile: #c3cfff; --tile-on: #afbeff; }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(4) { --tile: #ffc9a8; --tile-on: #ffba91; }
+#root#root #homebeta #hb-how .wn-feature-list a {
+  padding: 14px clamp(14px, 3cqi, 22px);
+  border: 0;
+  border-radius: 26px;
+  background: var(--tile);
+  color: var(--deep);
+  font-weight: 500;
+}
+#root#root #homebeta #hb-how .wn-feature-list a:is(:hover, :focus-visible) { background: var(--tile-on); }
+#root#root #homebeta #hb-how .wn-feature-list a > svg {
+  width: clamp(44px, 8cqi, 56px);
+  padding: clamp(10px, 1.9cqi, 13px);
+  background: var(--deep);
+  color: var(--lime);
+}
+#root#root #homebeta #hb-how .wn-feature-list strong {
+  color: var(--deep);
+  font-size: clamp(19px, 3.6cqi, 25px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+#root#root #homebeta #hb-how .wn-feature-preview { color: var(--deep); font-size: 15px; font-weight: 700; }
+#root#root #homebeta #hb-how .wn-feature-list a:is(:hover, :focus-visible) .wn-feature-preview { text-decoration: none; }
+@container (min-width: 520px) {
+  #root#root #homebeta #hb-how .wn-feature-preview {
+    padding: 8px 14px 8px 17px;
+    border: 2px solid var(--deep);
+    border-radius: 22px;
+  }
+  #root#root #homebeta #hb-how .wn-feature-list a:is(:hover, :focus-visible) .wn-feature-preview { background: var(--deep); color: var(--lime); }
+}
+
+/* Example card */
+#root#root #homebeta #hb-how .wn-diary-story { padding: 0 0 clamp(16px, 3cqi, 24px); }
+#root#root #homebeta #hb-how .wn-entry .wn-rotation {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: var(--deep);
+  color: var(--lime);
+}
+#root#root #homebeta #hb-how .wn-entry .wn-rotation:hover { background: #1b4a3e; }
+#root#root #homebeta #hb-how .wn-steps::before { border-radius: 28px; background: var(--deep); }
+#root#root #homebeta #hb-how .wn-steps > label { min-height: 46px; border-radius: 23px; color: #effbd9; font-weight: 700; }
+#root#root #homebeta #hb-how .wn-steps > label:hover { background: #1f4a3f; }
+#root#root #homebeta #hb-how .wn-steps > input:checked + label { background: var(--lime); color: var(--deep); box-shadow: none; }
+#root#root #homebeta #hb-how .wn-steps > input:focus-visible + label { outline: 3px solid #1c5fd6; }
+#root#root #homebeta #hb-how .wn-scenes { margin-top: 15px; }
+#root#root #homebeta #hb-how .wn-scenes figure { padding: clamp(16px, 3.6cqi, 26px); border-radius: 26px; background: #bdf0d3; }
+#root#root #homebeta #hb-how .wn-scenes #wn-patterns { background: #c3cfff; }
+#root#root #homebeta #hb-how .wn-scenes #wn-report { background: #ffc9a8; }
+#root#root #homebeta #hb-how .wn-scenes figcaption { color: var(--deep); font-weight: 500; }
+#root#root #homebeta #hb-how .wn-scenes figcaption strong { color: var(--deep); font-size: clamp(22px, 6cqi, 36px); line-height: 1.04; letter-spacing: -.045em; }
+#root#root #homebeta #hb-how .wn-score { color: var(--deep); }
+#root#root #homebeta #hb-how .wn-score small { color: var(--deep); }
+#root#root #homebeta #hb-how .wn-score circle { stroke: #f6fff0; }
+#root#root #homebeta #hb-how .wn-score circle + circle { stroke: var(--deep); }
+#root#root #homebeta #hb-how .wn-entry blockquote { color: var(--deep); font-weight: 650; letter-spacing: -.025em; }
+#root#root #homebeta #hb-how .wn-week { color: var(--deep); }
+#root#root #homebeta #hb-how .wn-week li::after { border-radius: 999px; background: var(--deep); }
+#root#root #homebeta #hb-how .wn-week li:last-child::after { background: var(--lime); box-shadow: inset 0 0 0 3px var(--deep); }
+#root#root #homebeta #hb-how .wn-week small { color: var(--deep); }
+#root#root #homebeta #hb-how .wn-summary { color: var(--deep); font-weight: 700; }
+#root#root #homebeta #hb-how .wn-summary dt { color: var(--deep); }
+@container (min-width: 560px) {
+  #root#root #homebeta #hb-how .wn-summary { background: #fff6ef; border-radius: 20px; }
+  #root#root #homebeta #hb-how .wn-entry blockquote { background: #f6fff0; border-left: 0; border-radius: 20px; }
+}
+
+/* Sample report */
+#root#root #homebeta #hb-how .wn-entry .wn-sample {
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 0 clamp(16px, 3cqi, 24px) 0 clamp(10px, 2cqi, 16px);
+  border-radius: 30px;
+  background: var(--deep);
+  color: var(--lime);
+  font-weight: 700;
+}
+#root#root #homebeta #hb-how .wn-entry .wn-sample:hover { background: #1b4a3e; text-decoration: none; }
+#root#root #homebeta #hb-how .wn-entry .wn-export-note { margin-top: 0; padding: 14px 0 0; border: 0; color: var(--deep); font-weight: 500; }
+#root#root #homebeta #hb-how :is(a, button):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
+
+@media (max-width: 880px) {
+  #root#root #homebeta #hb-how.wn-spread { gap: 12px; }
+}
+@media (max-width: 700px) {
+  #root#root #homebeta #hb-how :is(.wn-explanation, .wn-entry) { padding: 24px 14px 16px; border-radius: 30px; }
+  #root#root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-intro) { padding-inline: 6px; }
+  #root#root #homebeta #hb-how .wn-diary-story { padding-inline: 6px; }
+  #root#root #homebeta #hb-how .wn-feature-list a { border-radius: 22px; }
+  #root#root #homebeta #hb-how .wn-scenes figure { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root#root #homebeta #hb-how :is(.wn-feature-list a, .wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
+}
