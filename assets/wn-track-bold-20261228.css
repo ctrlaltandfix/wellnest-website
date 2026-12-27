@@ -1,5 +1,5 @@
 /* "What you can track", "From diary to report", "Track by condition", the
- * appointment prep kit, Meet Ember and pricing, Dec 2026: softer tints of the homepage hero's lime and dark green, flat colour tiles, dark green controls and round icon discs.
+ * appointment prep kit, Meet Ember, pricing, My story and the ribbon, Dec 2026: softer tints of the homepage hero's lime and dark green, flat colour tiles, dark green controls and round icon discs.
  * It only restyles the markup from tools/homepage.mjs. To undo it, remove this
  * stylesheet from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
 #root#root #homebeta #hb-how {
@@ -289,11 +289,57 @@
 #root#root #homebeta #wn-pricing .wn-plan-comparison-scroll { padding-bottom: 16px; }
 #root#root #homebeta #wn-pricing :is(a, summary, .wn-plan-comparison-scroll):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; }
 
+/* My story */
+#root#root #homebeta #wn-story #wn-founder .wn-founder-card {
+  --deep: #0f2d26;
+  gap: 14px clamp(24px, 2.6vw, 50px);
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: #e3f9b0;
+  color: var(--deep);
+}
+#root#root #homebeta #wn-story #wn-founder #wn-founder-title { color: var(--deep); font-size: clamp(29px, 3.1vw, 48px); line-height: 1.02; letter-spacing: -.05em; }
+#root#root #homebeta #wn-story #wn-founder #wn-founder-title em { color: inherit; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-byline { padding: 6px 14px; border-radius: 30px; background: var(--deep); color: #dcfa97; font-size: 14px; line-height: 1.4; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-text p { color: var(--deep); font-weight: 500; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-text p + p { margin-top: .75em; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { gap: 16px; border-radius: 26px; background: #dccbff; color: var(--deep); letter-spacing: -.035em; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote svg { box-sizing: border-box; width: 52px; height: 52px; padding: 14px; border-radius: 50%; background: var(--deep); }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote strong span { color: #5a2ca8; }
+
+/* Ribbon: the light blue stays with the ribbon itself */
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card {
+  --deep: #0f2d26;
+  grid-template-columns: minmax(210px, 21%) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 16px clamp(24px, 2.6vw, 50px);
+  min-height: 0;
+  padding: clamp(20px, 2.1vw, 38px);
+  border: 0;
+  border-radius: 40px;
+  background: #e3f9b0;
+  color: var(--deep);
+}
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { place-self: center stretch; width: auto; height: auto; border-radius: 26px; background-color: #c5e6ff; }
+#root#root #homebeta #wn-story #wn-ribbon #wn-ribbon-title { color: var(--deep); font-size: clamp(29px, 3.1vw, 48px); line-height: 1.02; letter-spacing: -.05em; }
+#root#root #homebeta #wn-story #wn-ribbon #wn-ribbon-title em { color: #17608c !important; }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-copy > p { color: var(--deep); font-weight: 500; line-height: 1.45; }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points { gap: 8px; }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li { padding: 9px 16px; border: 0; background: #bdf0d3; color: var(--deep); font-size: clamp(14px, 1vw, 17px); font-weight: 700; letter-spacing: -.015em; }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li:nth-child(2) { background: #c3cfff; }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li:nth-child(3) { background: #ffc9a8; }
+
+@media (max-width: 930px) {
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card { grid-template-columns: minmax(0, 1fr) clamp(112px, 28%, 220px); gap: 14px 18px; }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { max-width: none; }
+}
 @media (max-width: 880px) {
   #root#root #homebeta .wn-brief #hb-conditions h2 { font-size: clamp(29px, 6.6cqi, 48px); }
   #root#root #homebeta #wn-resources #wn-kit #wn-kit-title { font-size: clamp(27px, 5.4cqw, 40px); }
   #root#root #homebeta #wn-resources #hb-ember #wn-ember-title { font-size: clamp(27px, 5.4cqi, 40px); }
   #root#root #homebeta #wn-pricing #wn-pricing-title { font-size: clamp(29px, 6.6cqi, 48px); }
+  #root#root #homebeta #wn-story #wn-founder #wn-founder-title { font-size: clamp(29px, 6vw, 46px); }
+  #root#root #homebeta #wn-story #wn-ribbon #wn-ribbon-title { font-size: clamp(25px, 6vw, 46px); }
   #root#root #homebeta #hb-how.wn-spread { gap: 12px; }
 }
 @media (max-width: 700px) {
@@ -311,7 +357,20 @@
   #root#root #homebeta #wn-resources #hb-ember li { min-height: 68px; border-radius: 22px; }
   #root#root #homebeta #wn-pricing > .wn-plan-panel { padding: 24px 14px 16px; border-radius: 30px; }
   #root#root #homebeta #wn-pricing .wn-plan-intro { padding-inline: 6px; }
+  #root#root #homebeta #wn-story #wn-founder .wn-founder-card { padding: 20px 14px 14px; border-radius: 30px; }
+  #root#root #homebeta #wn-story #wn-founder .wn-founder-text { padding-inline: 6px; }
+  #root#root #homebeta #wn-story #wn-founder .wn-founder-quote { border-radius: 22px; }
+  #root#root #homebeta #wn-story #wn-founder .wn-founder-quote svg { width: 42px; height: 42px; padding: 11px; }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card { padding: 16px 14px 18px; border-radius: 30px; }
+  #root#root #homebeta #wn-story #wn-ribbon #wn-ribbon-title { padding-left: 6px; font-size: clamp(24px, 7vw, 44px); }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-copy > p { padding-inline: 6px; }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { border-radius: 22px; }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li { padding: 8px 12px; }
+  #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li:first-child { justify-self: start; }
   #root#root #homebeta #wn-pricing :is(.wn-price-benefits, .wn-rates > div, .wn-plan-comparison) { border-radius: 22px; }
+}
+@media (max-width: 359px) {
+  #root#root #homebeta #wn-story #wn-founder .wn-founder-byline { padding-inline: 10px; font-size: 12px; letter-spacing: -.02em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #root#root #homebeta #hb-how :is(.wn-feature-list a, .wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
