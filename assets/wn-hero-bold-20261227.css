@@ -108,7 +108,7 @@
   inset: 97% 1% auto 3% !important;
   height: .24em !important;
   pointer-events: none !important;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 20' preserveAspectRatio='none'%3E%3Cpath d='M2 17Q135 -6 404 5Q430 6 438 12Q254 1 6 20Z' fill='%23ff7f4d'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 20' preserveAspectRatio='none'%3E%3Cpath d='M2 17Q135 -6 404 5Q430 6 438 12Q254 1 6 20Z' fill='%230f2d26'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
   max-width: 530px !important;
