@@ -29,3 +29,11 @@ if merge enforcement is wanted.
 Avoid direct dashboard code edits. If an emergency edit is necessary, reconcile
 it into the repository before the next repository deployment. Preserve Cloudflare
 secrets, bindings and assets; never commit access tokens or production data.
+
+## Legacy identity compatibility
+
+The former Netlify deployment configuration, server functions and PostgreSQL migrations
+are retained in Git history, not the current Cloudflare runtime. The prebuilt frontend still
+uses a Netlify Identity-compatible client. The bootstrap and Worker map its identity requests
+to the Cloudflare identity API; the compatibility paths do not require a Netlify site.
+Replacing the bundled client requires a separate frontend rebuild and sign-in testing.
