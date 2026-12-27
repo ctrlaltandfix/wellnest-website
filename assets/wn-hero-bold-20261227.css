@@ -954,7 +954,7 @@
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
   grid-area: 3 / 1 / 4 / -1 !important;
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
   align-items: center !important;
   gap: 12px !important;
   margin: 12px 0 30px !important;
@@ -997,6 +997,7 @@
   gap: 6px !important;
   padding-bottom: 7px !important;
   color: #dcfa97 !important;
+  white-space: nowrap !important;
   text-decoration: none !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C60 2 140 2 198 6' fill='none' stroke='%23dcfa97' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / calc(100% - 26px) 9px no-repeat !important;
   transition: opacity .25s ease !important;
@@ -1372,6 +1373,7 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust a {
     display: block !important;
     padding: 0 !important;
+    white-space: normal !important;
     background: none !important;
     text-decoration: underline 2px #dcfa97 !important;
     text-underline-offset: 5px !important;
