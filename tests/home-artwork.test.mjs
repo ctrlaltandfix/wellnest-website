@@ -139,8 +139,8 @@ async function run() {
             panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
           const form = kit.querySelector('.wn-kit-form');
           check(kit.querySelector('h2').textContent === 'Free appointment prep kit' &&
-            style(kit.querySelector('.wn-kit-card')).backgroundColor === 'rgb(15, 45, 38)' &&
-            (width < 1024 || kit.offsetHeight < 310), 'compact kit uses the hero dark green');
+            style(kit.querySelector('.wn-kit-card')).backgroundColor === 'rgb(29, 74, 62)' &&
+            (width < 1024 || kit.offsetHeight < 310), 'compact kit uses the softer dark green');
           check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
             form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
           // Exercise validation without entering an address or requesting an email.

@@ -109,9 +109,9 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const type = ['fontSize','fontWeight','lineHeight','letterSpacing','color'];
           check(sameStyle(get('.wn-explanation h2'), get('.wn-diary-story h3'), type), 'paired headings');
           check(sameStyle(get('.wn-diary-intro'), get('.wn-diary-story p'), type), 'paired subtitles');
-          // The tracking cards share the hero's lime, not the paler frame used further down.
-          check(frame.contentWindow.getComputedStyle(entry).backgroundColor === 'rgb(220, 250, 151)' &&
-            frame.contentWindow.getComputedStyle(explanation).backgroundColor === 'rgb(220, 250, 151)', 'cards use the hero lime');
+          // The tracking cards share a softer lime than the hero, not the paler frame used further down.
+          check(frame.contentWindow.getComputedStyle(entry).backgroundColor === 'rgb(235, 249, 203)' &&
+            frame.contentWindow.getComputedStyle(explanation).backgroundColor === 'rgb(235, 249, 203)', 'cards use the softer lime');
           check(entry.offsetWidth > 0 && entry.scrollWidth <= entry.clientWidth + 1, 'example fits');
           const resources = get('#wn-resources');
           check(sameStyle(get('#wn-ember-title'), get('#wn-pricing-title'), type), 'pricing heading');
