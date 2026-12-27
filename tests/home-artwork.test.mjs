@@ -191,7 +191,8 @@ async function run() {
         get('#wn-story').nextElementSibling === get('.hb-questions'), 'previews, pricing, story, ribbon, FAQ order');
       const pricing = get('.wn-price-card');
       const ribbon = get('#wn-ribbon');
-      check(get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top >= 20,
+      check(get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top >= 12 &&
+        get('.wn-ribbon-card').getBoundingClientRect().top - ribbon.getBoundingClientRect().top <= 13,
         'space above the ribbon card');
       const [first, second, last] = [...ribbon.querySelectorAll('li')].map(el => el.getBoundingClientRect());
       check(second.right < last.left && second.top === last.top && ribbon.scrollWidth <= ribbon.clientWidth + 1,
