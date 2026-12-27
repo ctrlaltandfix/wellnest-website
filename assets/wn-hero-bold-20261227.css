@@ -210,8 +210,8 @@
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
   content: "30 days of\A Premium\A included" !important;
   position: absolute !important;
-  right: 14px !important;
-  bottom: 120px !important;
+  top: calc(50% - 366px) !important;
+  left: max(6px, calc(100% + 30px - min(100% + 30px, 880px) / 2 - 288px)) !important;
   z-index: 3 !important;
   display: grid !important;
   place-content: center !important;
@@ -1095,10 +1095,7 @@
 
 @media (max-width: 1280px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    top: 22px !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: 4px !important;
+    left: max(6px, calc(100% + 30px - min(100% + 30px, 880px) / 2 - 258px)) !important;
     width: 100px !important;
     height: 100px !important;
     font-size: 17.5px !important;
@@ -1178,8 +1175,8 @@
     left: 50% !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    top: 60px !important;
-    left: calc(50% - 316px) !important;
+    top: 8px !important;
+    left: calc(50% - 276px) !important;
     width: 118px !important;
     height: 118px !important;
     font-size: 20px !important;
@@ -1245,7 +1242,7 @@
     gap: 5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
-    height: 768px !important;
+    height: 784px !important;
     margin-top: 18px !important;
     border-radius: 0 0 28px 28px !important;
   }
@@ -1255,16 +1252,15 @@
     background-image: url("../landing/hero-ranges-mobile-20261227.webp") !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
-    top: 32px !important;
+    top: 48px !important;
     width: min(346px, calc(100% - 20px)) !important;
     padding: 46px 11px 0 !important;
     border-radius: 58px !important;
     transform: translateX(-50%) rotate(1.2deg) !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    top: 0 !important;
-    right: max(4px, calc(50% - 182px)) !important;
-    left: auto !important;
+    top: 5px !important;
+    left: max(5px, calc(50% - 180px)) !important;
     width: 92px !important;
     height: 92px !important;
     font-size: 15.5px !important;
