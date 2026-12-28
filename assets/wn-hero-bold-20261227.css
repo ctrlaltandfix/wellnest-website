@@ -1165,14 +1165,8 @@
 
 @media (min-width: 1281px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
-    font-size: 1.389vw !important;
+    font-size: min(1.397vw, 27.15px) !important;
     text-align: justify !important;
-  }
-}
-
-@media (min-width: 1761px) {
-  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
-    font-size: min(1.162vw, 22.6px) !important;
   }
 }
 
