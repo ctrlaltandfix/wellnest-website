@@ -63,6 +63,28 @@ function addPainOverview(text, app, file) {
   return text.replace(marker, () => section + marker);
 }
 
+// The client replaces the initial HTML. On a fresh deep link, Chrome can
+// lose the initial scroll position or leave the heading under the fixed nav.
+// Respect history restoration and visitors who have already started reading.
+function alignFirstVisit() {
+  const hash = location.hash;
+  if (!['#compare-by-task', '#wd-workspace'].includes(hash) ||
+      performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+  const controller = new AbortController();
+  const options = { once: true, passive: true, signal: controller.signal };
+  for (const name of ['pointerdown', 'wheel', 'keydown', 'touchstart']) {
+    window.addEventListener(name, () => controller.abort(), options);
+  }
+  window.addEventListener('load', () => requestAnimationFrame(() => {
+    if (controller.signal.aborted || location.hash !== hash) return;
+    controller.abort();
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+    const top = section.getBoundingClientRect().top;
+    if (top < 80 || top > 160) section.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }), options);
+}
+
 export function discovery(text, file) {
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && !file.endsWith('.html')) return text;
@@ -82,6 +104,9 @@ export function discovery(text, file) {
   if (!app) {
     const guide = /^(pain-scale-chart|wellnest-vs-bearable|best-chronic-illness-tracker-apps|chronic-pain-diary)(?:\/index)?\.html$/.exec(file);
     if (guide) text = articleDate(text, guide[1]);
+    if (guide && ['best-chronic-illness-tracker-apps', 'chronic-pain-diary'].includes(guide[1])) {
+      text = text.replace('</head>', () => '<script>(' + alignFirstVisit.toString() + ')()</script></head>');
+    }
   }
   if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;
   // React replaces the prerendered homepage lead. Keep its guide link outside
