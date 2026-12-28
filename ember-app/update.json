@@ -1,0 +1,12 @@
+{
+  "version": "2.1.0",
+  "shell": "2.1.0",
+  "file": "ember-2.1.0.emberupdate",
+  "sha256": "bb2728fc897eac863d540a120edea79aab935304b2f21817f447ca5c3bd0eb9c",
+  "size": 428506,
+  "notes": [
+    "Built-in updates",
+    "A size slider in Settings",
+    "New app icon"
+  ]
+}
