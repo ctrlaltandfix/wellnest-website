@@ -61,7 +61,7 @@ test('the preloaded photo is the one the hero shows', () => {
 });
 
 test('the sticker wording and the curve under "One clear picture." are present', () => {
-  assert.ok(css.includes('content: "30 days of\\A Premium\\A included"'));
+  assert.ok(css.includes('content: "30 days of\\A premium\\A included"'));
   const curve = css.split('.hb-hero h1 > .hb-hero-headline-live::after {')[1].split('}\n')[0];
   assert.match(curve, /M2 17Q135 -6 404 5Q430 6 438 12Q254 1 6 20Z/);
 });
