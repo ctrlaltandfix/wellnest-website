@@ -956,7 +956,7 @@
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  margin: 40px 0 0 !important;
+  margin: 12px 0 0 !important;
   color: #effbd9 !important;
   font-size: clamp(16px, 1.13vw, 20px) !important;
   line-height: 1.2 !important;
@@ -1375,7 +1375,7 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 9px !important;
-    margin: 30px 0 0 !important;
+    margin: 9px 0 0 !important;
     font-size: 17px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
