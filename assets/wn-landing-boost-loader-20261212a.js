@@ -27,7 +27,7 @@
   const homeStyles = [
     'wn-hero-20261212a.css?v=20261218-features',
     'wn-hero-bold-20261227.css?v=gap20',
-    'wn-track-bold-20261228.css?v=story',
+    'wn-track-bold-20261228.css?v=quote',
     'wn-how.css?v=20261216',
     'wn-conditions.css?v=20261216',
     'wn-privacy-ember-kit.css?v=20261216',

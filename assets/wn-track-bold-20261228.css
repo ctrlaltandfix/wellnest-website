@@ -304,9 +304,10 @@
 #root#root #homebeta #wn-story #wn-founder .wn-founder-byline { padding: 6px 14px; border-radius: 30px; background: var(--deep); color: #dcfa97; font-size: 14px; line-height: 1.4; }
 #root#root #homebeta #wn-story #wn-founder .wn-founder-text p { color: var(--deep); font-weight: 500; }
 #root#root #homebeta #wn-story #wn-founder .wn-founder-text p + p { margin-top: .75em; }
-#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { gap: 16px; border-radius: 26px; background: #ffc9a8; color: var(--deep); letter-spacing: -.035em; }
-#root#root #homebeta #wn-story #wn-founder .wn-founder-quote svg { box-sizing: border-box; width: 52px; height: 52px; padding: 14px; border-radius: 50%; background: var(--deep); }
-#root#root #homebeta #wn-story #wn-founder .wn-founder-quote strong span { color: #8a2f0c; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { gap: 16px; border-radius: 26px; background: var(--deep); color: #f8ffe9; letter-spacing: -.03em; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote svg { box-sizing: border-box; width: 52px; height: 52px; padding: 14px; border-radius: 50%; background: #dcfa97; color: var(--deep); fill: var(--deep); }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote strong { color: inherit; }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote strong span { color: #dcfa97; }
 
 /* Ribbon: the light blue stays with the ribbon itself */
 #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card {
@@ -367,7 +368,7 @@
 #root#root #homebeta #wn-pricing .wn-rates > div { box-shadow: var(--lift-blue); }
 #root#root #homebeta #wn-pricing .wn-rates > div + div { box-shadow: var(--lift-peach); }
 #root#root #homebeta #wn-pricing .wn-plan-comparison { box-shadow: var(--lift-cream); }
-#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { box-shadow: var(--lift-peach); }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .16), 0 2px 4px rgba(8, 34, 28, .14), 0 10px 16px -9px rgba(8, 34, 28, .5); }
 #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(40, 120, 190, .14), 0 10px 16px -9px rgba(40, 120, 190, .5); }
 #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li { box-shadow: var(--lift-chip); }
 
