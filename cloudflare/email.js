@@ -7,10 +7,11 @@
 //  - a hidden preview line, a sign-off, who sent it (business name and ABN) and why it was sent
 //  - List-Unsubscribe and one-click unsubscribe headers (RFC 8058) on anything that isn't an
 //    account email, as Gmail and Yahoo require of bulk senders
-//  - a Reply-To that is a mailbox someone reads, when EMAIL_REPLY_TO is set
+//  - a Reply-To of admin@wellnest.services, the one address people contact WellNest on
 
 export const SITE = "https://wellnest.services";
 export const DEFAULT_FROM = "WellNest <hello@wellnest.services>";
+export const CONTACT_EMAIL = "admin@wellnest.services";
 export const BUSINESS_LINE = "WellNest is run by CTRL ALT and FIX (ABN 54 632 545 705), Australia.";
 const LOGO = `${SITE}/landing/wellnest-email-logo.png`;
 
@@ -163,9 +164,7 @@ export async function sendEmail(env, { to, subject, html, text, unsubscribe, rep
     console.log(`[email not sent: RESEND_API_KEY missing] to=${to} subject=${subject}\n${text}`);
     return true;
   }
-  const payload = { from: env.EMAIL_FROM || DEFAULT_FROM, to: [to], subject, html, text };
-  const reply = replyTo || env.EMAIL_REPLY_TO;
-  if (reply) payload.reply_to = reply;
+  const payload = { from: env.EMAIL_FROM || DEFAULT_FROM, to: [to], reply_to: replyTo || CONTACT_EMAIL, subject, html, text };
   if (unsubscribe) {
     payload.headers = {
       "List-Unsubscribe": `<${unsubscribe}>`,
