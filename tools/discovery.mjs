@@ -109,7 +109,7 @@ export function discovery(text, file) {
     text = text.replace(/<a\b[^>]*href="\/pricing"[^>]*>\s*(?:<span>)?(?:Get started\b)/g,
       tag => tag.replace('href="/pricing"', 'href="/signup"'));
   }
-  text = reportStart(text, file, app);
+  if (!app) text = reportStart(text, file, false);
   if (app || file.startsWith('chronic-health-tracker-guide')) {
     text = text.replaceAll('What will your doctor see in a pain diary?', 'What can you show your GP in a pain diary?')
       .replaceAll('Try this fictional entry in the pain diary preview.', 'For an Australian GP appointment or specialist review, try this fictional entry in the chronic pain tracker.')
@@ -141,6 +141,11 @@ export function discovery(text, file) {
       throw new Error(`${file}: expected exactly one compiled hero guide target, found ${pending + applied} (${leads} hero leads). Check the hero markup in tools/discovery.mjs.`);
     }
     if (pending) text = text.replace(original, () => linked);
+    // Validate the upstream hero even when rebuilding a transformed client.
+    // The router and the examples are emitted together by reportStart.
+    if (!text.includes('const wnPreviewLinks=') || !text.includes('const wnExamples=')) {
+      text = reportStart(text, file, true);
+    }
   }
   const encode = s => app ? s : s.replaceAll('&', '&amp;');
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
