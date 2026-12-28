@@ -409,35 +409,8 @@
 #root#root #homebeta .hb-questions .hb-faq .hb-faq-plus { width: clamp(38px, 2.6vw, 48px); background: var(--deep); color: var(--lime); }
 #root#root #homebeta .hb-questions .hb-faq .hb-faq-answer { max-width: 62em; margin-top: -4px; color: var(--deep); font-size: clamp(16px, 1.1vw, 20px); line-height: 1.45; font-weight: 500; }
 
-/* The footer: the same pale lime panel, with dark links and small colour pills. */
+/* The footer's look is in wn-site-chrome-20261211a.css, shared with every other page. Here it only lines up with the cards. */
 #root#root #homebeta .hb-footer { padding-top: clamp(24px, 3vw, 40px) !important; }
-#root#root #homebeta .hb-footer .hb-footer-links { grid-template-columns: 1fr 1.45fr 1fr .8fr !important; }
-#root#root #homebeta .hb-footer .wn-guides summary { white-space: nowrap; }
-#root#root #homebeta .hb-footer > .hb-container { background: #e3f9b0 !important; color: #0f2d26 !important; border-radius: 40px !important; box-shadow: var(--lift-card) !important; }
-#root#root #homebeta .hb-footer :is(.hb-brand, .hb-brand span, .hb-brand-emphasis, .hb-footer-top p, .hb-footer-links span, .hb-footer-links a, .hb-footer-bottom, .hb-footer-bottom span, .wn-guides summary, .wn-guides-list a) { color: #0f2d26 !important; }
-#root#root #homebeta .hb-footer .hb-footer-top p { font-size: 17px !important; line-height: 1.4 !important; font-weight: 500 !important; }
-#root#root #homebeta .hb-footer .hb-footer-links span { font-size: 18px !important; font-weight: 800 !important; letter-spacing: -.03em !important; }
-#root#root #homebeta .hb-footer .hb-footer-links a { font-size: 15.5px !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
-#root#root #homebeta .hb-footer .hb-footer-links a:hover { color: #0f2d26 !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px !important; }
-#root#root #homebeta .hb-footer .hb-footer-social { flex-wrap: wrap !important; }
-#root#root #homebeta .hb-footer .hb-footer-social a { padding: 9px 13px !important; border: 0 !important; background: #c3cfff !important; color: #0f2d26 !important; font-size: 15px !important; font-weight: 700 !important; box-shadow: var(--lift-chip) !important; }
-#root#root #homebeta .hb-footer .hb-footer-social a:nth-child(2) { background: #ffc6d5 !important; }
-#root#root #homebeta .hb-footer .hb-footer-social a:nth-child(3) { background: #ffc9a8 !important; }
-#root#root #homebeta .hb-footer .hb-footer-social a:hover { background: #f8ffe9 !important; }
-#root#root #homebeta .hb-footer .wn-guides summary { font-size: 15.5px !important; font-weight: 700 !important; }
-#root#root #homebeta .hb-footer .wn-guides summary:focus-visible { outline-color: #1c5fd6; }
-#root#root #homebeta .hb-footer a:focus-visible { outline: 3px solid #1c5fd6 !important; outline-offset: 3px; border-radius: 6px; }
-#root#root #homebeta .hb-footer .wn-guides-list { border-left: 2px solid rgba(15, 45, 38, .25); }
-#root#root #homebeta .hb-footer .wn-guides-list a { font-size: 15px !important; font-weight: 500 !important; }
-@media (max-width: 1299px) {
-  #root#root #homebeta .hb-footer .hb-footer-top { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
-}
-@media (min-width: 1300px) {
-  #root#root #homebeta .hb-footer .hb-footer-top { grid-template-columns: 345px minmax(0, 1fr) !important; gap: clamp(28px, 5vw, 110px) !important; }
-  #root#root #homebeta .hb-footer .hb-footer-social { flex-wrap: nowrap !important; }
-}
-#root#root #homebeta .hb-footer .hb-footer-bottom { border-top-color: rgba(15, 45, 38, .22) !important; }
-#root#root #homebeta .hb-footer .hb-footer-bottom span { font-size: 14.5px !important; font-weight: 500 !important; }
 
 @media (max-width: 930px) {
   #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card { grid-template-columns: minmax(0, 1fr) clamp(112px, 28%, 220px); gap: 14px 18px; }
@@ -487,21 +460,14 @@
   #root#root #homebeta .hb-questions .hb-questions-layout > :first-child { min-height: 0; grid-template-columns: minmax(0, 1fr) clamp(104px, 32%, 220px); }
   #root#root #homebeta .hb-questions h2 { font-size: clamp(29px, 6.6vw, 56px); }
 }
-@media (max-width: 860px) {
-  #root#root #homebeta .hb-footer .hb-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-}
 @media (max-width: 700px) {
-  #root#root #homebeta .hb-footer .hb-footer-social { gap: 6px !important; }
-  #root#root #homebeta .hb-footer .hb-footer-social a { padding: 9px 11px !important; font-size: 14px !important; }
   #root#root #homebeta .hb-questions .hb-questions-layout > :first-child { padding: 20px 16px 18px; border-radius: 30px; }
   #root#root #homebeta .hb-questions .hb-questions-layout > :first-child::before { border-radius: 22px; }
   #root#root #homebeta .hb-questions .hb-faq { border-radius: 22px; }
   #root#root #homebeta .hb-questions .hb-faq summary { padding: 12px 14px 12px 18px; font-size: 17.5px; }
   #root#root #homebeta .hb-questions .hb-faq .hb-faq-answer { padding: 0 18px 18px; }
-  #root#root #homebeta .hb-footer > .hb-container { border-radius: 30px !important; }
 }
 @media (max-width: 359px) {
-  #root#root #homebeta .hb-footer .wn-guides summary { white-space: normal; }
   #root#root #homebeta #wn-story #wn-founder .wn-founder-byline { padding-inline: 10px; font-size: 12px; letter-spacing: -.02em; }
 }
 @media (prefers-reduced-motion: no-preference) {
