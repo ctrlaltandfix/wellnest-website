@@ -241,6 +241,9 @@ async function run() {
       }
       check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
       check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
+      for (const link of [get('.wn-diary-intro a:last-child'), get('.wn-export-note a')]) {
+        check(link.getClientRects().length === 1 && link.getBoundingClientRect().right <= width + 1, 'one continuous link target');
+      }
       const shortcuts = [...doc.querySelectorAll('.wn-feature-list a')];
       check(shortcuts.map(el => el.querySelector('strong').textContent).join('|') ===
         'Pain & flares|Medications|Appointments|Medical expenses', 'tracking categories');
@@ -363,7 +366,14 @@ async function comparisonFlow() {
     document.body.append(frame);
     await loaded;
     await tick();
-    return frame.contentDocument;
+    const doc = frame.contentDocument;
+    if (path.includes('#')) {
+      const target = doc.getElementById(path.split('#')[1]);
+      for (let i = 0; i < 15 && Math.abs(target.getBoundingClientRect().top - 100) > 40; i++) await tick();
+      const top = target.getBoundingClientRect().top;
+      if (top < 76 || top > 160) throw Error('Deep link at ' + top + ' for ' + path + ' at ' + width);
+    }
+    return doc;
   };
   try {
     for (const width of [360, 1366]) {

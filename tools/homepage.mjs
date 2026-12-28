@@ -42,7 +42,7 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>. <a href="/best-chronic-illness-tracker-apps#compare-by-task">Compare symptom trackers</a>.</p>
+      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>. <a style="display:inline-block" href="/best-chronic-illness-tracker-apps#compare-by-task">Compare 10 trackers</a>.</p>
       <ul class="wn-feature-list">
         <li><a href="/chronic-pain-diary" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -130,7 +130,7 @@ const example = `
       <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
-      <p class="wn-export-note"><a href="/chronic-pain-diary#wd-workspace">Make a free one-entry PDF</a> without signing up. With <strong>Premium</strong>, export reports from your saved diary.</p>
+      <p class="wn-export-note"><a style="display:inline-block" href="/chronic-pain-diary#wd-workspace">Make a free one-entry PDF</a> without signing up. With <strong>Premium</strong>, export reports from your saved diary.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
