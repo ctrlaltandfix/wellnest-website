@@ -44,9 +44,10 @@ test('homepage and app show one matching diary example and retain the guide and 
     assert.ok(page.includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(page.includes('/wellnest-sample-pain-report.pdf'));
     assert.ok(page.includes('Compare 10 trackers'));
-    for (const href of ['/chronic-pain-diary#wd-workspace', '/best-chronic-illness-tracker-apps#compare-by-task', 'https://apps.apple.com/app/id6759418128?action=write-review']) {
+    for (const href of ['/chronic-pain-diary#wd-workspace', '/best-chronic-illness-tracker-apps#compare-by-task']) {
       assert.ok(page.includes(href), href);
     }
+    assert.ok(!page.includes('Used WellNest on iPhone?'), 'My story has no App Store review line');
   }
   assert.ok(!app.includes('WellNestProductTour,{inline:true}'));
 });

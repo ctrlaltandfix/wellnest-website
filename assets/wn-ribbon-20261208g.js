@@ -129,7 +129,6 @@
   <div class="wn-founder-text">
     <p>At appointments, I struggled to remember when a flare started, what I’d tried and what helped. With asthma, chronic pain and epilepsy, I needed one place to keep those details.</p>
     <p>WellNest began as CRPSense (created in 2023), a small app for tracking CRPS (Complex Regional Pain Syndrome). I expanded it so I could look back at symptoms, medications and appointments together.</p>
-    <p>Used WellNest on iPhone? <a href="https://apps.apple.com/app/id6759418128?action=write-review" rel="noreferrer">Write an honest App Store review</a>. Please leave out personal health details.</p>
   </div>
   <blockquote class="wn-founder-quote">
     <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
