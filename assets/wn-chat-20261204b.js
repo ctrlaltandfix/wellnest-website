@@ -5,8 +5,8 @@
   const APP = /^\/(?:[\w-]+\/)?(?:dashboard|login|start|startfree|signin|signup|register|admin|account|settings|onboarding|medications|appointments|care-circle|journal|reports?|chronic-pain|asthma|epilepsy|exercises|practiceportal|scribblesphere|colourquest|cosmocritters|emergency-plan-shared)(?:\/|$)/i;
   if (APP.test(location.pathname) || document.querySelector('.wn-chat')) return;
   const ICON = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-    <path fill="currentColor" d="M17 6C8.6 6 2.5 11.1 2.5 18.3c0 3.6 1.6 6.6 4.5 8.9l-1.3 4.2c-.3 1 .5 1.6 1.4 1.2l6.2-2.7c1.2.3 2.4.4 3.7.4 8.3 0 14.4-5 14.4-12C31.4 11.1 25.3 6 17 6Z"/>
-    <g fill="#10503f"><circle cx="10.8" cy="18.3" r="1.8"/><circle cx="17" cy="18.3" r="1.8"/><circle cx="23.2" cy="18.3" r="1.8"/></g>
+    <path fill="currentColor" d="M11 5.5h14a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-7.2l-6.6 5.1c-.9.7-2.2.1-2.2-1.1v-4.4a8 8 0 0 1-6-7.6v-6a8 8 0 0 1 8-8Z"/>
+    <g fill="#0f2d26"><circle cx="11.4" cy="16.5" r="2"/><circle cx="18" cy="16.5" r="2"/><circle cx="24.6" cy="16.5" r="2"/></g>
   </svg>`;
   const root = document.createElement('div');
   root.className = 'wn-chat';
