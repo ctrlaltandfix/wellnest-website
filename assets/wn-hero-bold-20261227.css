@@ -110,8 +110,10 @@
   pointer-events: none !important;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 20' preserveAspectRatio='none'%3E%3Cpath d='M2 17Q135 -6 404 5Q430 6 438 12Q254 1 6 20Z' fill='%230f2d26'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important;
 }
+
+/* 8.07em is the measured width of "One clear picture." at the headline size. */
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
-  max-width: 530px !important;
+  max-width: calc(8.07 * clamp(47px, 4.94vw, 96px)) !important;
   margin-top: 38px !important;
   font-size: 18.5px !important;
   line-height: 1.42 !important;
@@ -1159,6 +1161,21 @@
   }
 }
 
+/* Sized so each line nearly fills the headline's width before it is justified. */
+
+@media (min-width: 1281px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    font-size: 1.389vw !important;
+    text-align: justify !important;
+  }
+}
+
+@media (min-width: 1761px) {
+  #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    font-size: min(1.162vw, 22.6px) !important;
+  }
+}
+
 @media (max-width: 1280px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
     left: max(6px, calc(50% - 242px)) !important;
@@ -1210,7 +1227,7 @@
     font-size: clamp(56px, 8.7vw, 82px) !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
-    max-width: 600px !important;
+    max-width: calc(8.07 * clamp(56px, 8.7vw, 82px)) !important;
     font-size: 19px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-risk {
@@ -1272,6 +1289,7 @@
     line-height: .97 !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-lead {
+    max-width: none !important;
     margin-top: 27px !important;
     font-size: 18px !important;
   }
