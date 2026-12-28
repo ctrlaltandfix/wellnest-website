@@ -5,7 +5,7 @@
 // Settings: a Subscription card with the same buttons, or, for subscribers,
 // their plan and a Manage billing button (Stripe's billing portal).
 // Nothing is shown to complimentary or admin accounts, and the dashboard
-// reminder is never shown to email.chrisgreenfield@gmail.com.
+// reminder is never shown to the site owner.
 (() => {
   const API = '';
   const DAY = 86400000;
@@ -42,16 +42,29 @@
   const onSettings = () => /^\/settings\/?$/.test(location.pathname);
   const PAID = { fullaccess: 'Premium Monthly', yearly: 'Premium Yearly' };
   let card = null;
-  // The dashboard reminder is never shown to these accounts.
-  const NO_REMINDER = new Set(['email.chrisgreenfield@gmail.com']);
+  // The dashboard reminder is never shown to the site owner. Their email isn't
+  // written here: the signed-in email is hashed (SHA-256) and compared with this
+  // fingerprint, the same one as OWNER_EMAIL_SHA256 in cloudflare/admin-link.js.
+  const OWNER_SHA256 = '29467590a4eab177c0f7df700ab22ebf8cf0973b20074e961628ab27a9633fa0';
+  let ownerEmail = null, owner = false;
   const signedInEmail = () => {
     const u = stored();
     let email = u?.email || '';
     try { email = JSON.parse(atob(u.token.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || email; } catch {}
     return String(email).trim().toLowerCase();
   };
+  async function checkOwner() {
+    const email = signedInEmail();
+    if (email === ownerEmail) return;
+    let match = false;
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+      match = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('') === OWNER_SHA256;
+    } catch {}
+    ownerEmail = email; owner = match;
+  }
   const hidden = () => {
-    if (NO_REMINDER.has(signedInEmail())) return true;
+    if (owner) return true;
     try { return Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now(); } catch { return false; }
   };
 
@@ -189,7 +202,7 @@
     if (!onSettings()) { card?.remove(); return; }
     const a = access || await load();
     if (!a || !onSettings()) return;
-    const adminPreview = a.plan === 'full' && NO_REMINDER.has(signedInEmail());
+    const adminPreview = a.plan === 'full' && owner;
     // Keep the production dashboard quiet for admin accounts, but let the
     // owner preview the customer-facing settings card without changing the
     // account's real access or billing state.
@@ -208,6 +221,7 @@
   }
 
   async function apply() {
+    await checkOwner();
     applySettings();
     if (!onDashboard() || hidden()) { banner?.remove(); return; }
     const a = access || await load();
