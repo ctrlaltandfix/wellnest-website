@@ -1,6 +1,7 @@
 /* The free tools pages, in the homepage's design (Dec 2026): a lime banner with the photo
  * circle, colour tiles in pale lime panels, light forms, and a lime closing card. Styles only.
- * Used by free-tools, free-medication-list and free-symptom-summary-maker; to undo it, remove this stylesheet from them. */
+ * Used by free-tools, free-medication-list, free-symptom-summary-maker and
+ * appointment-prep-checklist; to undo it, remove this stylesheet from them. */
 #root#root .gp-page {
   --deep: #0f2d26;
   --lime: #dcfa97;
@@ -185,6 +186,60 @@
 #root#root .gp-page .wm-notes { max-width: 60em; margin: clamp(20px, 2.2vw, 36px) auto 0; color: var(--deep); font-size: 16.5px; line-height: 1.52; font-weight: 500; }
 #root#root .gp-page .wm-notes a { color: var(--deep); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+/* Guide pages: a byline pill, the "next step" card, the free kit form and My story. */
+#root#root .gp-page.guide-nav { padding-top: calc(var(--wn-chrome-h, 80px) + 18px); }
+#root#root .gp-page.guide-nav .gp-hero { margin-top: 0; }
+#root#root .gp-page .gp-hero:has(.gp-byline) { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+#root#root .gp-page .gp-hero:has(.gp-byline) > .gp-h1 { grid-area: 2 / 1; max-width: 10.6em; font-size: clamp(34px, 4.05vw, 78px); }
+#root#root .gp-page .gp-hero:has(.gp-byline) > .gp-intro { grid-area: 1 / 2 / 5 / 3; }
+#root#root .gp-page .gp-byline { grid-area: 3 / 1; justify-self: start; margin: clamp(22px, 2vw, 34px) 0 0; padding: 9px 18px; border-radius: 26px; background: var(--deep); color: var(--lime); font-size: 16px; line-height: 1.35; font-weight: 700; letter-spacing: -.01em; }
+#root#root .gp-page .wn-guide-next { box-sizing: border-box; gap: clamp(20px, 4vw, 80px); width: var(--frame); margin: var(--gap) auto 0; padding: clamp(26px, 2.9vw, 54px) var(--pad); border: 0; border-radius: 40px; background: var(--deep); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .16), 0 2px 5px rgba(8, 34, 28, .14), 0 18px 32px -14px rgba(8, 34, 28, .5); color: var(--cream); }
+#root#root .gp-page .wn-guide-next-label { margin-bottom: 10px; color: var(--lime); font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: .06em; }
+#root#root .gp-page .wn-guide-next h2 { margin-bottom: 9px; color: var(--cream); font-size: clamp(27px, 2.7vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -.045em; }
+#root#root .gp-page .wn-guide-next p { max-width: 46em; margin-bottom: 8px; color: var(--cream); font-size: clamp(17px, 1.15vw, 20px); line-height: 1.45; font-weight: 500; }
+#root#root .gp-page .wn-guide-next small { color: var(--lime); font-size: 16px; font-weight: 700; }
+#root#root .gp-page .wn-guide-next a { gap: 12px; min-height: 60px; padding: 10px 26px; border-radius: 30px; background: var(--lime); color: var(--deep); font-size: 18px; line-height: 1.2; letter-spacing: -.02em; }
+#root#root .gp-page .wn-guide-next a:hover { background: var(--cream); text-decoration: none; }
+#root#root .gp-page .gp-ul { gap: 13px; margin: 0; }
+#root#root .gp-page .gp-ul li { padding-left: 40px; color: var(--deep); font-size: clamp(17px, 1.12vw, 20px); line-height: 1.42; font-weight: 500; }
+#root#root .gp-page .gp-ul li::before { top: .02em; width: 27px; height: 27px; background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E") center / 23px no-repeat; }
+#root#root .gp-page .gp-ul a { color: var(--deep); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+#root#root .gp-page .fk-box { margin: 0; padding: clamp(20px, 2.2vw, 42px); border: 0; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1.5px #cfe59a; }
+#root#root .gp-page .fk-kicker { margin-bottom: 9px; color: var(--deep); font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+#root#root .gp-page .fk-box h2 { margin: 0 0 12px !important; color: var(--deep); font-size: clamp(27px, 2.4vw, 42px) !important; line-height: 1.03 !important; font-weight: 800; letter-spacing: -.045em; }
+#root#root .gp-page .fk-box p.fk-desc { margin-bottom: 18px; color: var(--deep); font-size: 17px; line-height: 1.46; font-weight: 500; }
+#root#root .gp-page .fk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 24px; margin-bottom: 22px; }
+#root#root .gp-page .fk-list li { position: relative; display: block; padding: 2px 0 2px 38px; color: var(--deep); font-size: 17px; line-height: 1.32; font-weight: 600; }
+#root#root .gp-page .fk-list li::before { content: ""; position: absolute; top: 0; left: 0; width: 27px; height: 27px; border-radius: 50%; background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E") center / 23px no-repeat; }
+#root#root .gp-page .fk-row { gap: 12px; }
+#root#root .gp-page .fk-row input[type=email] { height: 58px; padding: 0 20px; border: 1.5px solid #64805a; border-radius: 29px; color: var(--deep); font-size: 17px; font-weight: 500; }
+#root#root .gp-page .fk-row input[type=email]::placeholder { color: #5b7168; opacity: 1; }
+#root#root .gp-page .fk-row button { height: 58px; padding: 0 28px; border-radius: 29px; background: var(--deep); color: var(--lime); font-size: 18px; letter-spacing: -.02em; }
+#root#root .gp-page .fk-row button:disabled { background: #5d736c; color: #fff; opacity: 1; }
+#root#root .gp-page .fk-box :is(input, button):focus-visible { outline: 3px solid #1c5fd6; outline-offset: 2px; }
+#root#root .gp-page .fk-consent { gap: 12px; margin-top: 16px; color: var(--deep); font-size: 16px; line-height: 1.45; font-weight: 500; }
+#root#root .gp-page .fk-consent input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--deep); }
+#root#root .gp-page .fk-consent a { color: var(--deep); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+#root#root .gp-page .fk-msg { padding: 14px 18px; border-radius: 18px; background: #dcfa97; font-size: 17px !important; line-height: 1.4; }
+#root#root .gp-page .fk-msg.success { color: var(--deep); }
+#root#root .gp-page .fk-msg.error { background: #ffd5cc; color: #7a1d14; }
+#root#root .gp-page .wn-story { grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); width: auto; margin: 0; padding: clamp(20px, 2.2vw, 42px); border: 0; border-radius: 26px; background: var(--cream); box-shadow: inset 0 1.5px 0 #fff, 0 2px 4px rgba(96, 128, 40, .14), 0 10px 16px -9px rgba(96, 128, 40, .5); }
+#root#root .gp-page .wn-story-name { gap: 12px 16px; margin-bottom: 14px; }
+#root#root .gp-page .wn-story-name strong { color: var(--deep); font-size: clamp(29px, 3.1vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -.05em; }
+#root#root .gp-page .wn-story-name span { padding: 7px 16px; background: var(--deep); color: var(--lime); font: 700 15px/1.4 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -.01em; }
+#root#root .gp-page .wn-story-copy p { max-width: 58em; color: var(--deep); font-family: inherit; font-size: clamp(17px, 1.12vw, 20px); line-height: 1.48; font-weight: 500; }
+
+/* The appointment checklist: one colour tile for each stage. */
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > * { margin: 0; }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > :nth-child(n+5) { grid-column: 1 / -1; }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal { padding: clamp(20px, 2vw, 38px); border-radius: 26px; background: #bdf0d3; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(18, 122, 84, .14), 0 10px 16px -9px rgba(18, 122, 84, .5); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal:nth-child(2) { background: #dccbff; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(98, 58, 190, .14), 0 10px 16px -9px rgba(98, 58, 190, .5); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal:nth-child(3) { background: #ffc9a8; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 98, 40, .14), 0 10px 16px -9px rgba(206, 98, 40, .5); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal:nth-child(4) { background: #ffc6d5; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 52, 104, .14), 0 10px 16px -9px rgba(206, 52, 104, .5); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) { background: #c3cfff; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(52, 76, 186, .14), 0 10px 16px -9px rgba(52, 76, 186, .5); }
+html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal .gp-h2 { margin-bottom: clamp(14px, 1.3vw, 22px); font-size: clamp(27px, 2.3vw, 40px); }
+
 /* Closing card */
 #root#root .gp-page .gp-cta { box-sizing: border-box; width: var(--frame); margin: var(--gap) auto 0; padding: clamp(40px, 4.4vw, 84px) clamp(20px, 4vw, 64px); border-radius: 40px; background: var(--lime); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 2px 5px rgba(70, 100, 20, .1), 0 14px 26px -12px rgba(76, 116, 18, .4), 0 24px 36px -22px rgba(15, 45, 38, .36); color: var(--deep); }
 #root#root .gp-page .gp-cta-heading { margin-bottom: clamp(22px, 2.2vw, 36px); color: var(--deep); font-size: clamp(38px, 4.6vw, 86px); line-height: .98; font-weight: 800; letter-spacing: -.05em; }
@@ -216,6 +271,12 @@
   #root#root .gp-page .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 58px; margin-top: 14px; padding: 40px 36px 36px !important; }
   #root#root .gp-page .gp-hero::before { --r: max(400px, 62vw); grid-area: 2 / 1; inset: -28px 0 0 -36px; width: auto; background-image: url("../landing/hero-ranges-mobile-20261227.webp"); clip-path: circle(var(--r) at 50% var(--r)); }
   #root#root .gp-page .gp-h1 { font-size: clamp(34px, 7.6vw, 64px); }
+  #root#root .gp-page .gp-hero:has(.gp-byline) { grid-template-rows: auto; row-gap: 0; }
+  #root#root .gp-page .gp-hero:has(.gp-byline) > .gp-h1 { grid-area: 1 / 1; max-width: 13em; font-size: clamp(34px, 6.6vw, 60px); }
+  #root#root .gp-page .gp-hero:has(.gp-byline) > .gp-byline { grid-area: 2 / 1; }
+  #root#root .gp-page .gp-hero:has(.gp-byline) > .gp-intro { grid-area: 3 / 1; margin-top: 56px; }
+  #root#root .gp-page .gp-hero:has(.gp-byline)::before { grid-area: 3 / 1; top: 28px; }
+  #root#root .gp-page .wn-guide-next { flex-direction: column; align-items: flex-start; gap: 20px; }
   #root#root .gp-page:has(.wn-maker) .gp-h1 { max-width: 13em; font-size: clamp(34px, 6.3vw, 56px); }
 }
 @media (max-width: 600px) {
@@ -234,6 +295,17 @@
   #root#root .gp-page .wn-tool-builder { padding: 20px 12px 16px; border-radius: 22px; }
   #root#root .gp-page .wn-tool-med-row { padding: 12px 12px 14px; border-radius: 20px; }
   #root#root .gp-page:has(.wn-maker) .gp-h1 { font-size: clamp(31px, 9.2vw, 46px); }
+  #root#root .gp-page .gp-hero:has(.gp-byline) > .gp-h1 { font-size: clamp(31px, 9.6vw, 48px); }
+  #root#root .gp-page .gp-byline { margin: 20px 8px 0; padding: 8px 15px; font-size: 15px; }
+  #root#root .gp-page .wn-guide-next { padding: 26px 18px 18px; border-radius: 30px; }
+  #root#root .gp-page.guide-nav { padding-top: calc(var(--wn-chrome-h, 68px) + 14px); }
+  #root#root .gp-page .wn-guide-next a { box-sizing: border-box; width: 100%; padding-inline: 12px; font-size: 16.5px; }
+  #root#root .gp-page .fk-box { padding: 22px 16px 18px; border-radius: 22px; }
+  #root#root .gp-page .fk-list { grid-template-columns: minmax(0, 1fr); }
+  #root#root .gp-page .fk-row > * { flex: 1 1 100%; }
+  #root#root .gp-page .wn-story { grid-template-columns: minmax(0, 1fr); padding: 22px 16px; border-radius: 22px; }
+  html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  html:has(link[rel="canonical"][href$="/appointment-prep-checklist"]) #root#root .gp-page > .gp-article > .reveal { padding: 22px 16px 20px; border-radius: 22px; }
   #root#root .gp-page .wm-highlights { gap: 8px; font-size: 15.5px; }
   #root#root .gp-page .wm-highlights span { min-height: 42px; padding: 7px 15px 7px 11px; }
   #root#root .gp-page :is(.wm-sheet, .wm-aside .wm-info, .wm-cta) { border-radius: 22px; }
