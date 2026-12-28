@@ -59,7 +59,7 @@ function addPainOverview(text, app, file) {
   const marker = app ? '(0,R.jsxs)(`main`,{className:`wd-main`,id:`wd-workspace`' : '<main class="wd-main" id="wd-workspace">';
   if (text.split(marker).length !== 2) throw Error('Check pain diary workspace in ' + file);
   const section = app
-    ? '(0,R.jsx)(`section`,{className:`wn-pain-overview hb-container`,"aria-labelledby":`wn-pain-heading`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(overview) + '}}),'
+    ? '!wnIntro&&(0,R.jsx)(`section`,{className:`wn-pain-overview hb-container`,"aria-labelledby":`wn-pain-heading`,dangerouslySetInnerHTML:{__html:' + JSON.stringify(overview) + '}}),'
     : '<section class="wn-pain-overview hb-container" aria-labelledby="wn-pain-heading">' + overview + '</section>';
   return text.replace(marker, () => section + marker);
 }
@@ -165,7 +165,7 @@ export function discovery(text, file) {
   }
   return text
     .replaceAll('children:`Sign up trial`', 'children:`Start free trial`')
-    .replace('`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})', '`Chronic pain tracker`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`and free diary`})')
+    .replace('`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})', 'wnIntro?wnIntro.title:`Chronic pain tracker`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:wnIntro?`for your next visit`:`and free diary`})')
     .replace('className:`demo-primary`,href:n,onClick:te,children:[`Sign up for 30 days ', 'className:`demo-primary`,href:n,onClick:te,children:[`Compare plans ')
     .replaceAll('`Sign up for 30 days', '`Start free for 30 days')
     .replace('That was a single entry. With a WellNest account you can build a dated history across appointments and export updated reports whenever you need them.',

@@ -410,6 +410,11 @@ async function comparisonFlow() {
         const get = selector => form.querySelector(selector);
         for (let i = 0; i < 40 && !get('.wn-prompt-options button:enabled'); i++) await tick();
         if (!get('.demo-tab-' + kind + '[aria-pressed=true]')) throw Error('Wrong tab ' + kind);
+        const title = kind === 'asthma' ? 'Asthma diary' : 'Seizure diary';
+        if (!form.title.startsWith(title) || !get('#wd-title').textContent.startsWith(title) ||
+            get('.wn-pain-overview') || get('.wd-hero-copy p').textContent.includes('chronic pain')) {
+          throw Error('Wrong introduction ' + form.title + ' at ' + width);
+        }
         get('.wn-example summary').click();
         const sheet = get('.wn-example[open] .wn-example-sheet');
         if (!sheet?.offsetWidth || !sheet.textContent.includes('Fictional example')) throw Error('Missing ' + kind + ' example');
@@ -466,6 +471,9 @@ async function comparisonFlow() {
       const path = pair.querySelector('.compare-try').getAttribute('href');
       if (path !== '/chronic-pain-diary#wd-workspace') throw Error('Wrong preview link');
       const diary = await screen(path, width);
+      if (!diary.title.includes('Chronic Pain Tracker') || !diary.querySelector('.wn-pain-overview')) {
+        throw Error('Missing default pain overview');
+      }
       const input = diary.querySelector('#demo-pain-notes');
       const download = diary.querySelector('button.demo-outline');
       if (!download.disabled || input.value) throw Error('Expected an empty preview');
