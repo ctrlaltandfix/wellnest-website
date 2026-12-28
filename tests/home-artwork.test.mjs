@@ -451,6 +451,16 @@ async function comparisonFlow() {
         if (get('.demo-outline').disabled || !log.includes(prompt) || !log.includes(note) || log.includes(sheet.querySelector('dd').textContent)) {
           throw Error('Unexpected ' + kind + ' report contents');
         }
+        if (kind === 'asthma') {
+          const symptoms = get('#demo-asthma-symptoms');
+          set.call(symptoms, 'Fictional symptom');
+          symptoms.dispatchEvent(new win.Event('input', {bubbles:true}));
+          await tick();
+          if (get('.demo-log-info').textContent.split('Fictional symptom').length !== 2) throw Error('Repeated symptom');
+          set.call(symptoms, '');
+          symptoms.dispatchEvent(new win.Event('input', {bubbles:true}));
+          await tick();
+        }
         const help = get('.wn-preview-help');
         help.querySelector('summary').click();
         await tick();
@@ -512,11 +522,23 @@ async function comparisonFlow() {
       await tick();
       if (download.disabled) throw Error('PDF button disabled after input');
       // Exercise PDF generation without saving a file on the runner.
+      let pdf;
+      const makeURL = win.URL.createObjectURL.bind(win.URL);
+      win.URL.createObjectURL = blob => {
+        if (blob.type === 'application/pdf') pdf = blob;
+        return makeURL(blob);
+      };
       diary.addEventListener('click', e => {
         if (e.target.closest('a[download]')) e.preventDefault();
       }, true);
       download.click();
       for (let i = 0; i < 70 && !diary.querySelector('.demo-report-ready'); i++) await tick();
+      const body = await pdf?.text();
+      if (!body?.startsWith('%PDF-') || !body.includes('Fictional test note') ||
+          !body.includes('Questions for my visit') || body.includes('FREE SAMPLE') ||
+          body.includes('Pain severity') || body.includes('Left wrist')) {
+        throw Error('Expected only the entered note in the appointment PDF at ' + width);
+      }
       if (diary.querySelector('.wn-preview-help')) throw Error('Duplicate feedback after a download');
       for (const [selector, href] of [
         ['.demo-report-ready a', '/signup?from_url=%2Fdashboard&free=1'],

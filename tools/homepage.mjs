@@ -428,7 +428,7 @@ export function homepage(text, file) {
     ['Can I try WellNest before subscribing?',
       'What can I try without an account?'],
     ['Yes. Try the interactive preview without an account, or create an account for 30 days of Premium with no card needed. After the trial you can keep logging on the free plan, or choose Premium.',
-      'Open the tour to explore sample screens, or try a pain diary entry and download a sample PDF. Create an account to keep a diary over time.'],
+      'Explore the tour or make a free PDF from one pain, asthma or seizure diary entry. You can use a note on its own. Create an account to keep a diary over time.'],
     ['What does Premium cost after the free trial?',
       'What can I show my doctor?'],
     ['Premium is A$4.99 per month or A$44.99 per year, billed yearly. You choose whether to subscribe. If you subscribe during your free trial, billing starts when it ends. Plans renew until cancelled; cancel anytime.',
