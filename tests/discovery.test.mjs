@@ -82,7 +82,7 @@ test('comparison summaries, source note and AI facts stay aligned in generated o
   assert.equal(app.split(oldPreviewAside).length - 1, 0);
   assert.equal(app.split(oldPriceCopy).length - 1, 0);
   assert.equal(app.split(oldPreviewPriceCopy).length - 1, 1);
-  assert.ok(app.includes('Your chosen tracker opens after signup. You get every Premium feature free for 30 days, with no card needed. After that, logging stays free and Premium is AU$4.99/month or AU$44.99/year.'));
+  assert.ok(app.includes('A free account includes 30 days of Premium without a card. After that, logging stays free and Premium is AU$4.99/month or AU$44.99/year.'));
 
   const llms = read('llms.txt') + read('llms-full.txt');
   assert.doesNotMatch(llms, /A?U?\$4\.99|A?U?\$44\.99/);
@@ -103,7 +103,11 @@ test('weekly printable, report preview and signup survive hydration', () => {
     for (const text of ['Free printable pain scale chart (0–10)', '/pain-scale-chart-0-10.pdf', '/seven-day-pain-diary.pdf', 'Try a digital entry free']) {
       assert.ok(chart.includes(text) && app.includes(text), text);
     }
-    assert.ok(demo.includes('href="/pricing">Start a free account'));
+    assert.ok(demo.includes('href="/pricing">Explore plans'));
+    assert.ok(demo.includes('class="demo-primary" href="/pricing">Compare plans'));
+    assert.ok(chart.includes('href="/chronic-pain-diary#wd-workspace"'));
+    assert.ok(app.includes('href:`/chronic-pain-diary#wd-workspace`,children:`Try a digital entry free'));
+    assert.ok(app.includes('className:`demo-primary`,href:n,onClick:te,children:[`Compare plans'));
     assert.ok(demo.includes('Chronic pain tracker<br/>') && app.includes('`Chronic pain tracker`'));
     for (const label of ['Track pain and flares', 'See patterns over time', 'Prepare for your specialist', 'one WellNest account', 'With Premium, export a dated PDF pain report']) {
       assert.ok(demo.includes(label) && app.includes(label), label);
@@ -192,4 +196,18 @@ test('pain diary hero and interactive preview fit phone and desktop widths', asy
       {encoding:'utf8',timeout:30000,maxBuffer:4000000});
     assert.ok(out.includes('<body>diary fits</body>'), out.slice(-350));
   } finally { rmSync(dir, {recursive:true,force:true}); }
+});
+
+test('after generating a PDF, signup and feedback links use only fixed public values', () => {
+  const app = built('assets/index-calendar-20261117-wn3.js');
+  const ready = app.split('className:`demo-report-ready`')[1].split('className:`demo-share-public`')[0];
+  assert.ok(ready.includes('won’t transfer to your account'));
+  assert.ok(ready.includes('href:`/signup?from_url=%2Fdashboard&free=1`'));
+  assert.ok(ready.includes('`wellnest_demo_to_signup`,{placement:`after_report`}'));
+  assert.ok(!ready.includes('/pricing'));
+  const feedback = app.split('className:`demo-feedback-inline`')[1].split('className:`demo-note`')[0];
+  assert.ok(feedback.includes('What would make this report more useful?'));
+  assert.ok(feedback.includes('href:`mailto:admin@wellnest.services?subject=WellNest%20report%20feedback`'));
+  assert.ok(feedback.includes('Please do not include symptoms'));
+  assert.ok(!feedback.includes('short conversation'));
 });

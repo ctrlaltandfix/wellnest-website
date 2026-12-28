@@ -27,13 +27,15 @@ function serve(req, res) {
     return res.end('<!doctype html><body><div class="cp-page" data-tracker><div class="tracker-preview"></div></div>' +
       '<script type="module" src="/assets/wn-landing-cards-20261212b.js"></script>');
   }
-  if (path === '/test') {
+  if (path === '/test' || path === '/comparison-test') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.end('<!doctype html><body><script>(' + run.toString() + ')()</script>');
+    const check = path === '/test' ? run : comparisonFlow;
+    return res.end('<!doctype html><body><script>(' + check.toString() + ')()</script>');
   }
-  const file = path === '/' ? 'index.html' : path.slice(1);
+  const guides = ['/wellnest-vs-bearable', '/best-chronic-illness-tracker-apps', '/chronic-pain-diary'];
+  const file = path === '/' ? 'index.html' : path.slice(1) + (guides.includes(path) ? '.html' : '');
   const ext = extname(file);
-  if (!mime[ext] || (file !== 'index.html' && !/^(assets|landing)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)) || !existsSync(file)) {
+  if (!mime[ext] || (file !== 'index.html' && !guides.includes(path) && !/^(assets|landing)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)) || !existsSync(file)) {
     return res.writeHead(404).end();
   }
   res.setHeader('Content-Type', mime[ext] + (['.html','.js','.css'].includes(ext) ? '; charset=utf-8' : ''));
@@ -349,7 +351,73 @@ async function run() {
   document.body.textContent = failures.join(' | ') || 'artwork passed';
 }
 
+// Exercise the generated client with local assets and fictional input only.
+async function comparisonFlow() {
+  const tick = () => new Promise(resolve => setTimeout(resolve, 60));
+  const screen = async (path, width) => {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 900;
+    frame.src = path;
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    document.body.append(frame);
+    await loaded;
+    await tick();
+    return frame.contentDocument;
+  };
+  try {
+    for (const width of [360, 1366]) {
+      const guide = await screen('/best-chronic-illness-tracker-apps#compare-by-task', width);
+      const choices = guide.querySelectorAll('#compare-by-task details');
+      if (choices.length !== 5) throw Error('Missing task comparisons');
+      for (const choice of choices) choice.open = true;
+      const pair = await screen('/wellnest-vs-bearable', width);
+      for (const box of [guide.querySelector('#compare-by-task'), pair.querySelector('.compare-decision')]) {
+        if (!box?.offsetWidth || box.scrollWidth > box.clientWidth + 1 || box.getBoundingClientRect().right > width + 1) {
+          throw Error('Comparison layout at ' + width);
+        }
+      }
+      const path = pair.querySelector('.compare-try').getAttribute('href');
+      if (path !== '/chronic-pain-diary#wd-workspace') throw Error('Wrong preview link');
+      const diary = await screen(path, width);
+      const input = diary.querySelector('#demo-pain-notes');
+      const download = diary.querySelector('button.demo-outline');
+      if (!download.disabled || input.value) throw Error('Expected an empty preview');
+      const win = diary.defaultView;
+      const setValue = Object.getOwnPropertyDescriptor(win.HTMLTextAreaElement.prototype, 'value').set;
+      setValue.call(input, 'Fictional test note');
+      input.dispatchEvent(new win.Event('input', { bubbles:true }));
+      await tick();
+      if (download.disabled) throw Error('PDF button disabled after input');
+      // Exercise PDF generation without saving a file on the runner.
+      diary.addEventListener('click', e => {
+        if (e.target.closest('a[download]')) e.preventDefault();
+      }, true);
+      download.click();
+      for (let i = 0; i < 70 && !diary.querySelector('.demo-report-ready'); i++) await tick();
+      for (const [selector, href] of [
+        ['.demo-report-ready a', '/signup?from_url=%2Fdashboard&free=1'],
+        ['.demo-actions a', '/pricing'],
+        ['.demo-feedback-inline a', 'mailto:admin@wellnest.services?subject=WellNest%20report%20feedback']
+      ]) {
+        if (diary.querySelector(selector)?.getAttribute('href') !== href) throw Error('Wrong destination for ' + selector + ' at ' + width);
+      }
+    }
+    document.body.textContent = 'comparisons passed';
+  } catch (error) {
+    document.body.textContent = error.message;
+  }
+}
+
+test('comparison pages fit and lead to a blank preview, PDF and sign-up', { skip: !chrome }, async () => {
+  await runChrome('/comparison-test', 'comparisons passed');
+});
+
 test('homepage graphics render after startup and the tour shows full screens', { skip: !chrome }, async () => {
+  await runChrome('/test', 'artwork passed');
+});
+
+async function runChrome(path, expected) {
   const server = createServer(serve);
   const profile = mkdtempSync(join(tmpdir(), 'wn-art-'));
   try {
@@ -357,12 +425,12 @@ test('homepage graphics render after startup and the tour shows full screens', {
     await once(server, 'listening');
     const { stdout } = await promisify(execFile)(chrome, ['--headless', '--disable-gpu', '--no-first-run',
       '--disable-background-networking', '--hide-scrollbars', '--user-data-dir=' + profile,
-      '--virtual-time-budget=18000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + '/test'],
+      '--virtual-time-budget=18000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + path],
       { timeout: 45000 });
-    assert.equal(stdout.match(/<body>([\s\S]*?)<\/body>/)?.[1].slice(0, 1200), 'artwork passed');
+    assert.equal(stdout.match(/<body>([\s\S]*?)<\/body>/)?.[1].slice(0, 1200), expected);
   } finally {
     server.close();
     server.closeAllConnections();
     rmSync(profile, { recursive: true, force: true });
   }
-});
+}

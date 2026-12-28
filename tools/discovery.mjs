@@ -31,7 +31,7 @@ const diary = '/seven-day-pain-diary.pdf';
 const printLabel = 'Print a 7-day pain diary (PDF)';
 const demoLabel = 'Try a digital entry free in the chronic pain tracker →';
 const bridge = 'Keep a pain diary for your next GP visit';
-const style = '.wn-ps-path a[href$=chronic-pain-diary]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#143d2a;color:#fff;text-decoration:none;font-weight:700}.wn-ps-path a[href$=chronic-pain-diary]:hover{background:#20583e}.wn-ps-path a[href$=chronic-pain-diary]:focus-visible{outline:3px solid #143d2a;outline-offset:3px}' + '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
+const style = '.wn-ps-path a[href^="/chronic-pain-diary"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:10px 16px;border-radius:999px;background:#143d2a;color:#fff;text-decoration:none;font-weight:700}.wn-ps-path a[href^="/chronic-pain-diary"]:hover{background:#20583e}.wn-ps-path a[href^="/chronic-pain-diary"]:focus-visible{outline:3px solid #143d2a;outline-offset:3px}' + '.wn-ps-path{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px 16px;margin:0 0 18px;background:#eef6ed;color:#16372f;border-radius:14px;font:500 15px/1.5 system-ui}.wn-ps-path a{display:inline-flex;align-items:center;min-height:44px;color:#15523c;font-weight:650;text-decoration:underline;text-underline-offset:3px}@media print{.wn-ps-path{display:none}}';
 
 // Keep the product overview outside the preview so #wd-workspace still
 // takes visitors straight to the form. The HTML is fixed, with no user data.
@@ -79,8 +79,9 @@ export function discovery(text, file) {
       .replaceAll('The note explains what it meant for your day.', 'The note explains what it meant for your day. Compare it with a second date when you could prepare a full meal. That gives your GP a concrete example of what changed between visits.');
     if (!app) text = articleDate(text, 'chronic-health-tracker-guide');
   }
-  if (!app && file.startsWith('pain-scale-chart')) {
-    text = articleDate(text, 'pain-scale-chart');
+  if (!app) {
+    const guide = /^(pain-scale-chart|wellnest-vs-bearable|best-chronic-illness-tracker-apps|chronic-pain-diary)(?:\/index)?\.html$/.exec(file);
+    if (guide) text = articleDate(text, guide[1]);
   }
   if (!app && !/^(?:(?:pain-scale-chart|chronic-pain-diary)(?:\/index)?|index|404)\.html$/.test(file)) return text;
   // React replaces the prerendered homepage lead. Keep its guide link outside
@@ -104,7 +105,9 @@ export function discovery(text, file) {
   const encode = s => app ? s : s.replaceAll('&', '&amp;');
   for (const [from, to] of copy) text = text.replaceAll(encode(from), encode(to));
   if (app || file.startsWith('chronic-pain-diary')) {
-    text = addPainOverview(text, app, file);
+    text = addPainOverview(text, app, file)
+      .replace('Keep going with your chosen tracker', 'Keep a diary between appointments')
+      .replace('Your chosen tracker opens after signup. You get every Premium feature free for 30 days, with no card needed.', 'A free account includes 30 days of Premium without a card.');
     if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=diary-landscape"');
   }
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
@@ -112,17 +115,21 @@ export function discovery(text, file) {
     return text
       .replace('<script defer src="/assets/wn-cpd-20261206a.js"></script>', '')
       .replace('Your story,<br/><em>a little clearer.</em>', 'Chronic pain tracker<br/><em>and free diary</em>')
-      .replace('href="/pricing">Explore plans ', 'href="/pricing">Start a free account ')
-      .replace('<div id="wn-ps-source"', '<div class="wn-ps-path"><strong>' + bridge + '</strong><a href="' + diary + '" download>' + printLabel + '</a><a href="/chronic-pain-diary">' + demoLabel + '</a></div><div id="wn-ps-source"');
+      .replace('class="demo-primary" href="/pricing">Start free for 30 days ', 'class="demo-primary" href="/pricing">Compare plans ')
+      .replace('<div id="wn-ps-source"', '<div class="wn-ps-path"><strong>' + bridge + '</strong><a href="' + diary + '" download>' + printLabel + '</a><a href="/chronic-pain-diary#wd-workspace">' + demoLabel + '</a></div><div id="wn-ps-source"');
   }
   return text
-    // The shared trial-button helper already points to pricing.
     .replaceAll('children:`Sign up trial`', 'children:`Start free trial`')
-    .replaceAll('`Sign up for 30 days', '`Start free for 30 days')
     .replace('`Your story,`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`a little clearer.`})', '`Chronic pain tracker`,(0,R.jsx)(`br`,{}),(0,R.jsx)(`em`,{children:`and free diary`})')
-    .replace('href:`/pricing`,children:[`Explore plans ', 'href:`/pricing`,children:[`Start a free account ')
+    .replace('className:`demo-primary`,href:n,onClick:te,children:[`Sign up for 30 days ', 'className:`demo-primary`,href:n,onClick:te,children:[`Compare plans ')
+    .replaceAll('`Sign up for 30 days', '`Start free for 30 days')
     .replace('That was a single entry. With a WellNest account you can build a dated history across appointments and export updated reports whenever you need them.',
-      'Keep your PDF. This preview stays in this tab. Start a new diary with a free account and get 30 days of Premium without a card.')
-    .replace('Keep a running diary · See plans →', 'Start my free diary →')
-    .replace('(0,R.jsx)(`div`,{id:`wn-ps-source`', '(0,R.jsxs)(`div`,{className:`wn-ps-path`,children:[(0,R.jsx)(`strong`,{children:`' + bridge + '`}),(0,R.jsx)(`a`,{href:`' + diary + '`,download:``,children:`' + printLabel + '`}),(0,R.jsx)(`a`,{href:`/chronic-pain-diary`,children:`' + demoLabel + '`})]}),(0,R.jsx)(`div`,{id:`wn-ps-source`');
+      'Save your PDF before leaving. This entry stays in this tab and won’t transfer to your account. Start a fresh diary with 30 days of Premium included. No card needed.')
+    // Only the completed preview goes to registration. Keep its content out of URLs and events.
+    .replace('href:`/pricing`,onClick:()=>{typeof window.gtag==`function`&&window.gtag(`event`,`wellnest_demo_to_pricing`,{placement:`after_report`})},children:`Keep a running diary · See plans →`',
+      'href:`/signup?from_url=%2Fdashboard&free=1`,onClick:()=>{typeof window.gtag==`function`&&window.gtag(`event`,`wellnest_demo_to_signup`,{placement:`after_report`})},children:`Start my free diary →`')
+    .replace('Want to help shape WellNest?`}),(0,R.jsx)(`p`,{children:`We are inviting feedback on how easy this free preview was to use. You can offer a short conversation without signing up or subscribing.',
+      'What would make this report more useful?`}),(0,R.jsx)(`p`,{children:`Tell us one thing you would change about the layout or the steps. A sentence is enough.')
+    .replace('className:`demo-feedback-link`,href:hv,onClick:()=>gv(`after_sample_report`)', 'className:`demo-feedback-link`,href:`mailto:admin@wellnest.services?subject=WellNest%20report%20feedback`,onClick:()=>gv(`after_sample_report`)')
+    .replace('(0,R.jsx)(`div`,{id:`wn-ps-source`', '(0,R.jsxs)(`div`,{className:`wn-ps-path`,children:[(0,R.jsx)(`strong`,{children:`' + bridge + '`}),(0,R.jsx)(`a`,{href:`' + diary + '`,download:``,children:`' + printLabel + '`}),(0,R.jsx)(`a`,{href:`/chronic-pain-diary#wd-workspace`,children:`' + demoLabel + '`})]}),(0,R.jsx)(`div`,{id:`wn-ps-source`');
 }
