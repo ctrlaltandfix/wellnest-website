@@ -192,7 +192,7 @@
   grid-area: 1 / 2 !important;
   position: relative !important;
   z-index: 1 !important;
-  min-height: clamp(620px, 33vw, 680px) !important;
+  min-height: clamp(636px, 33.5vw, 690px) !important;
   overflow: hidden !important;
   border-radius: 0 40px 40px 0 !important;
 }
@@ -200,7 +200,7 @@
   position: absolute !important;
   top: 50% !important;
   left: calc(50% + 15px) !important;
-  width: min(100% + 30px, 570px) !important;
+  width: min(100% + 30px, 604px) !important;
   aspect-ratio: 1 !important;
   border-radius: 50% !important;
   background: #0d3d33 url("../landing/hero-ranges-20261227.webp") center / cover no-repeat !important;
@@ -209,20 +209,20 @@
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
   content: "30 days of\A Premium\A included" !important;
   position: absolute !important;
-  top: calc(50% - 298px) !important;
-  left: calc(50% - 241px) !important;
+  top: calc(50% - 309px) !important;
+  left: calc(50% - 258px) !important;
   z-index: 3 !important;
   display: grid !important;
   place-content: center !important;
-  width: 114px !important;
-  height: 114px !important;
+  width: 121px !important;
+  height: 121px !important;
   border-radius: 50% !important;
   background: #0f2d26 !important;
   color: #dcfa97 !important;
   box-shadow: 0 0 0 4px #dcfa97 !important;
   text-align: center !important;
   white-space: pre !important;
-  font-size: 18.5px !important;
+  font-size: 19.5px !important;
   line-height: 1 !important;
   font-weight: 700 !important;
   letter-spacing: -.035em !important;
@@ -230,8 +230,8 @@
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
   position: absolute !important;
-  top: calc(50% - 286px) !important;
-  left: calc(50% + 29px) !important;
+  top: calc(50% - 300px) !important;
+  left: calc(50% + 30px) !important;
   z-index: 2 !important;
   width: 392px !important;
   height: 850px !important;
@@ -241,7 +241,7 @@
   background: radial-gradient(circle at 90% 5%, #e1fba8, #e1fba800 46%) padding-box, linear-gradient(155deg, #f8fff0, #edf8ef 60%, #d8f0e4) padding-box !important;
   background-color: #071c17 !important;
   box-shadow: 0 26px 46px -14px rgba(4, 24, 19, .55) !important;
-  transform: translateX(-50%) rotate(3deg) scale(.88) !important;
+  transform: translateX(-50%) rotate(3deg) scale(.93) !important;
   transform-origin: 50% 0 !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc::before {
@@ -1161,10 +1161,10 @@
 
 @media (max-width: 1280px) {
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
-    left: max(6px, calc(50% - 226px)) !important;
-    width: 100px !important;
-    height: 100px !important;
-    font-size: 16.5px !important;
+    left: max(6px, calc(50% - 242px)) !important;
+    width: 106px !important;
+    height: 106px !important;
+    font-size: 17.5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-eyebrow {
     font-size: 12.5px !important;
@@ -1222,13 +1222,13 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual {
     grid-area: 2 / 1 !important;
     min-height: 0 !important;
-    height: 592px !important;
+    height: 628px !important;
     border-radius: 0 0 40px 40px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc-glow {
     left: 50% !important;
-    width: 570px !important;
-    top: 24px !important;
+    width: 604px !important;
+    top: 14px !important;
     transform: translateX(-50%) !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-fc {
@@ -1237,10 +1237,10 @@
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-visual::after {
     top: 6px !important;
-    left: calc(50% - 254px) !important;
-    width: 112px !important;
-    height: 112px !important;
-    font-size: 18.5px !important;
+    left: calc(50% - 270px) !important;
+    width: 118px !important;
+    height: 118px !important;
+    font-size: 19.5px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
     grid-area: 3 / 1 / 4 / -1 !important;
