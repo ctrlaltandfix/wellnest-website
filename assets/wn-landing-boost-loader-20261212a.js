@@ -26,8 +26,8 @@
   // Install the same ordered styles as index.html once the home screen appears.
   const homeStyles = [
     'wn-hero-20261212a.css?v=20261218-features',
-    'wn-hero-bold-20261227.css?v=lead-spacing',
-    'wn-track-bold-20261228.css?v=conditions-gap',
+    'wn-hero-bold-20261227.css?v=depth',
+    'wn-track-bold-20261228.css?v=depth',
     'wn-how.css?v=20261216',
     'wn-conditions.css?v=20261216',
     'wn-privacy-ember-kit.css?v=20261216',
