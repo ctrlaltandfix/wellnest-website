@@ -863,7 +863,7 @@
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   grid-auto-rows: 80px !important;
-  gap: 12px !important;
+  gap: 20px !important;
   margin-top: 40px !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
@@ -962,8 +962,8 @@
   grid-area: 3 / 1 / 4 / -1 !important;
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  margin: 12px 0 40px !important;
+  gap: 20px !important;
+  margin: 20px 0 40px !important;
   color: #effbd9 !important;
   font-size: clamp(16px, 1.13vw, 20px) !important;
   line-height: 1.2 !important;
@@ -1370,7 +1370,7 @@
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-rows: 72px !important;
-    gap: 9px !important;
+    gap: 14px !important;
     margin-top: 30px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
@@ -1393,8 +1393,8 @@
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 9px !important;
-    margin: 9px 0 30px !important;
+    gap: 14px !important;
+    margin: 14px 0 30px !important;
     font-size: 17px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
