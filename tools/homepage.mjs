@@ -318,7 +318,7 @@ export function homepage(text, file) {
     [app ? 'children:`' + guideLabel + '`})' : '>' + guideLabel + '</a></li>', 'Compare devices, privacy and cost.'],
   ]) swap(lead, app ? lead + ',' + note(copy) : lead.slice(0, -5) + note(copy) + '</li>');
 
-  const founderNote = note('Read why Chris built WellNest.');
+  const founderNote = note('By a founder with chronic conditions.');
   if (app) {
     swap('` Made in Australia`', '(0,R.jsx)(`a`,{className:`wn-story-link`,href:`#wn-founder`,"aria-label":`Made in Australia. Read why Chris built WellNest`,children:`Made in Australia`}),'+founderNote);
   } else {
