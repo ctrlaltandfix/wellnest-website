@@ -1,0 +1,154 @@
+/* The Privacy Policy page, in the homepage's design (Dec 2026): a lime banner with
+ * the photo circle, then one pale lime panel with each heading beside its text and
+ * a colour tile for each list. Styles only; the policy's wording is untouched.
+ * To undo it, remove this stylesheet from privacypolicy.html and privacypolicy/index.html. */
+#root .bg-white:has(> .max-w-3xl > .prose) { position: relative; z-index: 1; background: #f8f8f3; }
+#root#root .max-w-3xl:has(> .prose) {
+  --deep: #0f2d26;
+  --lime: #dcfa97;
+  --gap: clamp(24px, 3vw, 40px);
+  --pad: clamp(28px, 4.2vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(380px, 38%, 620px));
+  width: min(91%, 1920px);
+  max-width: none;
+  margin: 0 auto;
+  padding: calc(var(--wn-chrome-h, 80px) + 16px) 0 0;
+  color: var(--deep);
+  font-family: "Bricolage Grotesque", Geist, sans-serif;
+}
+#root#root .max-w-3xl:has(> .prose) > a { display: none; }
+/* Banner */
+#root#root .max-w-3xl:has(> .prose) > .flex {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-area: 1 / 1 / 2 / 3;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: var(--pad);
+  border-radius: 40px;
+  background: var(--lime);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 2px 5px rgba(70, 100, 20, .1), 0 14px 26px -12px rgba(76, 116, 18, .4), 0 24px 36px -22px rgba(15, 45, 38, .36);
+}
+#root#root .max-w-3xl:has(> .prose) > .flex::after {
+  --r: min(27vw, 460px);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(46%, 860px);
+  background: #0d3d33 url("../landing/hero-ranges-20261227.webp") center / cover no-repeat;
+  clip-path: circle(var(--r) at var(--r) 50%);
+}
+#root#root .max-w-3xl:has(> .prose) > .flex > :first-child { width: 62px; height: 62px; border-radius: 50%; background: var(--deep); color: var(--lime); }
+#root#root .max-w-3xl:has(> .prose) > .flex > :first-child svg { width: 30px; height: 30px; color: var(--lime); }
+#root#root .max-w-3xl:has(> .prose) h1 { position: relative; width: fit-content; margin: 0; color: var(--deep); font-family: inherit; font-size: clamp(44px, 5.5vw, 104px); line-height: 1; font-weight: 800; letter-spacing: -.05em; white-space: nowrap; }
+#root#root .max-w-3xl:has(> .prose) h1::after { content: ""; position: absolute; inset: 100% 1% auto 2%; height: .19em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 20' preserveAspectRatio='none'%3E%3Cpath d='M2 17Q135 -6 404 5Q430 6 438 12Q254 1 6 20Z' fill='%230f2d26'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+#root#root .max-w-3xl:has(> .prose) h1 + p { width: fit-content; margin: clamp(34px, 3vw, 54px) 0 0; padding: 8px 18px; border-radius: 30px; background: var(--deep); color: var(--lime); font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -.01em; }
+#root#root .max-w-3xl:has(> .prose) > .bg-emerald-50 {
+  z-index: 1;
+  grid-area: 1 / 2;
+  align-self: center;
+  margin: var(--pad) var(--pad) var(--pad) 0;
+  padding: clamp(22px, 2.1vw, 36px);
+  border: 0;
+  border-radius: 30px;
+  background: #f8ffe9;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 10px rgba(4, 24, 19, .16), 0 30px 54px -16px rgba(4, 24, 19, .65);
+}
+#root#root .max-w-3xl:has(> .prose) > .bg-emerald-50 p { color: var(--deep); font-size: clamp(16px, 1.05vw, 19px); line-height: 1.45; font-weight: 500; }
+#root#root .max-w-3xl:has(> .prose) > .bg-emerald-50 p:first-child { margin: 0 0 10px; font-size: clamp(22px, 1.75vw, 32px); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; }
+/* The policy: headings on the left, their text on the right. */
+#root#root .max-w-3xl:has(> .prose) > .prose {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  box-sizing: border-box;
+  margin: var(--gap) 0 0;
+  padding: var(--pad);
+  max-width: none;
+  border-radius: 40px;
+  background: #e3f9b0;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 2px 5px rgba(70, 100, 20, .1), 0 14px 26px -12px rgba(76, 116, 18, .4), 0 24px 36px -22px rgba(15, 45, 38, .36);
+  color: var(--deep);
+  font-size: clamp(17px, 1.12vw, 20px);
+  line-height: 1.55;
+  font-weight: 500;
+}
+#root#root .max-w-3xl:has(> .prose) > .prose > * { grid-column: 2; margin: 0 0 16px; max-width: 46em; color: var(--deep); }
+#root#root .max-w-3xl:has(> .prose) > .prose > p:first-child { grid-column: 1 / 3; max-width: 52em; margin: 0; font-size: 1.12em; line-height: 1.5; }
+#root#root .max-w-3xl:has(> .prose) > .prose > h2 {
+  position: relative;
+  grid-column: 1;
+  grid-row: span 2;
+  align-self: start;
+  margin: 0;
+  padding: calc(var(--gap) * 2 + 2px) clamp(20px, 3vw, 56px) 0 0;
+  max-width: none;
+  color: var(--deep);
+  font-family: inherit;
+  font-size: clamp(24px, 1.95vw, 36px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+/* The line above each section runs the full width of the panel. */
+#root#root .max-w-3xl:has(> .prose) > .prose > h2::before { content: ""; position: absolute; top: var(--gap); left: 0; width: calc(min(91vw, 1920px) - 2 * var(--pad)); height: 2px; border-radius: 2px; background: rgba(15, 45, 38, .16); }
+#root#root .max-w-3xl:has(> .prose) > .prose > h2 + * { margin-top: calc(var(--gap) * 2); }
+#root#root .max-w-3xl:has(> .prose) > .prose strong { color: inherit; font-weight: 750; }
+#root#root .max-w-3xl:has(> .prose) > .prose a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+#root#root .max-w-3xl:has(> .prose) > .prose a:hover { background: var(--deep); color: var(--lime); text-decoration-color: transparent; }
+#root#root .max-w-3xl:has(> .prose) > .prose a:focus-visible { outline: 3px solid #1c5fd6; outline-offset: 3px; border-radius: 4px; }
+#root#root .max-w-3xl:has(> .prose) > .prose > :is(ul, div) { box-sizing: border-box; width: 100%; max-width: none; padding: clamp(18px, 1.7vw, 30px) clamp(18px, 1.8vw, 32px); border: 0; border-radius: 26px; }
+#root#root .max-w-3xl:has(> .prose) > .prose > ul { display: grid; gap: 13px; list-style: none; background: #bdf0d3; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(18, 122, 84, .14), 0 10px 16px -9px rgba(18, 122, 84, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(5n+2) { background: #c3cfff; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(52, 76, 186, .14), 0 10px 16px -9px rgba(52, 76, 186, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(5n+3) { background: #ffc9a8; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 98, 40, .14), 0 10px 16px -9px rgba(206, 98, 40, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(5n+4) { background: #dccbff; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(98, 58, 190, .14), 0 10px 16px -9px rgba(98, 58, 190, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(5n+5) { background: #ffc6d5; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 52, 104, .14), 0 10px 16px -9px rgba(206, 52, 104, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose li { position: relative; margin: 0; padding: 0 0 0 40px; color: inherit; line-height: 1.45; overflow-wrap: anywhere; }
+#root#root .max-w-3xl:has(> .prose) > .prose li::before { content: ""; position: absolute; top: .02em; left: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dcfa97' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E") center / 22px no-repeat; }
+#root#root .max-w-3xl:has(> .prose) > .prose > div { background: #f8ffe9; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(96, 128, 40, .14), 0 10px 16px -9px rgba(96, 128, 40, .5); }
+#root#root .max-w-3xl:has(> .prose) > .prose > div p { margin: 0; color: var(--deep); font-size: 1em; line-height: 1.5; font-weight: 500; }
+#root#root .max-w-3xl:has(> .prose) > .prose > div p:first-child { margin: 0 0 8px; font-size: 1.18em; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+#root#root .max-w-3xl:has(> .prose) > .prose > :last-child { margin-bottom: 0; }
+
+@media (max-width: 1024px) {
+  #root#root .max-w-3xl:has(> .prose) { width: calc(100% - 24px); }
+  #root#root .max-w-3xl:has(> .prose) > .prose > h2::before { width: calc(100vw - 24px - 2 * var(--pad)); }
+}
+@media (max-width: 900px) {
+  #root#root .max-w-3xl:has(> .prose) { grid-template-columns: minmax(0, 1fr); }
+  #root#root .max-w-3xl:has(> .prose) > .flex { grid-area: 1 / 1; justify-content: flex-start; padding-bottom: 0; }
+  #root#root .max-w-3xl:has(> .prose) > .flex::after { --r: max(380px, 60vw); inset: auto 0 0; width: auto; height: 262px; background-image: url("../landing/hero-ranges-mobile-20261227.webp"); clip-path: circle(var(--r) at 50% var(--r)); }
+  #root#root .max-w-3xl:has(> .prose) h1 { font-size: min(12.4vw, 76px); }
+  #root#root .max-w-3xl:has(> .prose) h1 + p { margin-top: 32px; }
+  #root#root .max-w-3xl:has(> .prose) > .bg-emerald-50 { grid-area: 1 / 1; align-self: end; margin: 300px var(--pad) var(--pad); }
+  #root#root .max-w-3xl:has(> .prose) > .prose { grid-column: 1; grid-template-columns: minmax(0, 1fr); }
+  #root#root .max-w-3xl:has(> .prose) > .prose > *, #root#root .max-w-3xl:has(> .prose) > .prose > p:first-child { grid-column: 1; max-width: none; }
+  #root#root .max-w-3xl:has(> .prose) > .prose > h2 { grid-row: auto; padding: calc(var(--gap) * 2) 0 0; margin-bottom: 14px; font-size: clamp(25px, 4vw, 32px); }
+  #root#root .max-w-3xl:has(> .prose) > .prose > h2 + * { margin-top: 0; }
+}
+@media (max-width: 520px) {
+  #root#root .max-w-3xl:has(> .prose) { --pad: 20px; padding-top: calc(var(--wn-chrome-h, 68px) + 12px); }
+  #root#root .max-w-3xl:has(> .prose) > .flex, #root#root .max-w-3xl:has(> .prose) > .prose { border-radius: 30px; }
+  #root#root .max-w-3xl:has(> .prose) > .flex { padding: 26px 20px 0; }
+  #root#root .max-w-3xl:has(> .prose) > .flex > :first-child { width: 54px; height: 54px; }
+  #root#root .max-w-3xl:has(> .prose) > .flex::after { height: 338px; }
+  #root#root .max-w-3xl:has(> .prose) > .bg-emerald-50 { margin: 262px 12px 12px; padding: 20px 18px; border-radius: 24px; }
+  #root#root .max-w-3xl:has(> .prose) > .prose { padding: 26px 16px 18px; }
+  #root#root .max-w-3xl:has(> .prose) > .prose > :is(p, h2) { padding-inline: 4px; }
+  #root#root .max-w-3xl:has(> .prose) > .prose > :is(ul, div) { padding: 18px 16px; border-radius: 22px; }
+  #root#root .max-w-3xl:has(> .prose) > .prose li { padding-left: 36px; }
+  #root#root .max-w-3xl:has(> .prose) > .prose > h2::before { left: 4px; width: calc(100vw - 64px); }
+}
+@media (max-width: 359px) {
+  #root#root .max-w-3xl:has(> .prose) > .flex::after { height: 392px; }
+}
+@media print {
+  #root#root .max-w-3xl:has(> .prose) > .flex::after { display: none; }
+}
