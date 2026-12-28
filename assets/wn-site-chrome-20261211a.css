@@ -462,6 +462,9 @@ html .wn-chrome-foot .wn-guides-list a { color: #a9bfb5 !important; font-weight:
   .hb-footer:not(#a#a#a) .hb-footer-top { grid-template-columns: 345px minmax(0, 1fr) !important; gap: clamp(28px, 5vw, 110px) !important; }
   .hb-footer:not(#a#a#a) .hb-footer-social { flex-wrap: nowrap !important; }
 }
+@media (max-width: 1024px) {
+  .hb-footer:not(#a#a#a) > .hb-container { width: calc(100% - 24px) !important; }
+}
 @media (max-width: 860px) {
   .hb-footer:not(#a#a#a) .hb-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
