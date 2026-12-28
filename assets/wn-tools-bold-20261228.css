@@ -277,7 +277,9 @@ html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article :is(.gp-h2, .gp-p) { padding: 0 !important; }
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article .gp-ul { display: grid; padding: 0 !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(20px, 3vw, 56px); margin: clamp(18px, 1.7vw, 30px) 0; }
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) :is(.gp-h2, .gp-p) { color: var(--cream); }
-html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) svg { display: block; width: 148px; height: 148px; border-radius: 16px; }
+/* Square, on a white card: a QR code needs a clear white edge to scan. */
+html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) a:has(svg) { flex: none; padding: 12px; border-radius: 18px; background: #fff; }
+html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) svg { display: block; width: 148px; height: 148px; border-radius: 0; }
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) .gp-p + div { flex-wrap: nowrap !important; }
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) .gp-small { font-size: 16px; line-height: 1.4; }
 html:has(link[rel="canonical"][href$="/for-clinicians"]) #root#root .gp-page > .gp-article > .reveal:nth-child(5) button { margin-top: 14px; min-height: 56px !important; padding: 9px 24px !important; background: var(--lime) !important; color: var(--deep) !important; font: 700 17.5px/1.2 "Bricolage Grotesque", Geist, sans-serif !important; letter-spacing: -.02em; }
