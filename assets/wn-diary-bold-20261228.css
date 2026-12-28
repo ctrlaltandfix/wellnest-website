@@ -12,7 +12,8 @@
   color: var(--deep);
 }
 
-#root#root .wd-demo { overflow: visible; }
+/* Above the footer's own background, so the last card's shadow isn't cut off. */
+#root#root .wd-demo { position: relative; z-index: 1; overflow: visible; }
 #root#root .wd-demo .wd-top { overflow: visible; }
 
 /* Banner */

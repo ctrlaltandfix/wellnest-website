@@ -183,3 +183,6 @@
   #root#root #wp-main :is(.wn-free-plan-cta, .plan-cta, .wp-bottom-button, .wp-bottom-link) { transition: background-color .25s ease, color .25s ease; }
   #root#root #wp-main .faq-item .faq-icon { transition: transform .25s ease; }
 }
+
+/* Above the footer's own background, so the last card's shadow isn't cut off. */
+#root#root .wp-pricing { position: relative; z-index: 1; overflow: visible; }

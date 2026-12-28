@@ -8,6 +8,8 @@
   background: #f8f8f3 !important;
   color: var(--si-ink);
   min-height: auto;
+  z-index: 1;
+  overflow: visible;
   font-family: "Bricolage Grotesque", Geist, sans-serif;
 }
 .si-page .si-brand, .si-page .si-nav-link { color: var(--si-ink); }
