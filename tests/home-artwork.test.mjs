@@ -32,7 +32,7 @@ function serve(req, res) {
     const check = path === '/test' ? run : comparisonFlow;
     return res.end('<!doctype html><body><script>(' + check.toString() + ')()</script>');
   }
-  const guides = ['/wellnest-vs-bearable', '/best-chronic-illness-tracker-apps', '/chronic-pain-diary'];
+  const guides = ['/wellnest-vs-bearable', '/best-chronic-illness-tracker-apps', '/chronic-pain-diary', '/seizure-diary', '/asthma-tracker'];
   const file = path === '/' ? 'index.html' : path.slice(1) + (guides.includes(path) ? '.html' : '');
   const ext = extname(file);
   if (!mime[ext] || (file !== 'index.html' && !guides.includes(path) && !/^(assets|landing)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)) || !existsSync(file)) {
@@ -65,6 +65,11 @@ async function run() {
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
       for (let i = 0; i < 60 && !get('.wn-kit-card'); i++) await tick();
+      for (const [index, kind] of [[1, 'pain'], [3, 'seizure'], [4, 'asthma']]) {
+        const link = get('#hb-fc-p' + index + ' .hb-fc-btn');
+        check(link?.getAttribute('href') === '/chronic-pain-diary?tracker=' + kind + '#wd-workspace',
+          kind + ' preview destination');
+      }
       const meds = get('#hb-fc-p2');
       const preview = meds.querySelector('.wn-dose-board');
       const tips = [...preview.querySelectorAll('dd')];
@@ -354,6 +359,22 @@ async function run() {
   document.body.textContent = failures.join(' | ') || 'artwork passed';
 }
 
+test('public guide preview links lead to the same diary on both prerendered routes', () => {
+  for (const [slug, kind] of Object.entries({
+    'asthma-tracker':'asthma', 'asthma-action-plan-guide':'asthma',
+    'seizure-diary':'seizure', 'seizure-first-aid-and-diary':'seizure',
+    'crps-tracker':'pain', 'fibromyalgia-tracker':'pain',
+    'symptom-tracker-app':'', 'chronic-illness-tracker':'', 'free-tools':''
+  })) {
+    for (const file of [slug + '.html', slug + '/index.html']) {
+      const page = discovery(stripBase(readFileSync(file, 'utf8')), file);
+      const dest = '/chronic-pain-diary' + (kind ? '?tracker=' + kind : '') + '#wd-workspace';
+      assert.ok(page.includes('href="' + dest + '"'), file + ' missing ' + dest);
+      assert.ok(!page.includes('href="/chronic-pain-diary">Try the interactive preview'), file + ' has a stale preview');
+    }
+  }
+});
+
 // Exercise the generated client with local assets and fictional input only.
 async function comparisonFlow() {
   const tick = () => new Promise(resolve => setTimeout(resolve, 60));
@@ -377,6 +398,61 @@ async function comparisonFlow() {
   };
   try {
     for (const width of [360, 1366]) {
+      for (const [route, kind, prompt] of [
+        ['/asthma-tracker', 'asthma', 'Sleep disruption'],
+        ['/seizure-diary', 'seizure', 'Witness notes']
+      ]) {
+        const page = await screen(route, width);
+        const target = page.querySelector('.cp-hero-demo')?.getAttribute('href');
+        if (target !== '/chronic-pain-diary?tracker=' + kind + '#wd-workspace') throw Error('Guide ' + route + ' gave ' + target);
+        const form = await screen(target, width);
+        const win = form.defaultView;
+        const get = selector => form.querySelector(selector);
+        for (let i = 0; i < 40 && !get('.wn-prompt-options button:enabled'); i++) await tick();
+        if (!get('.demo-tab-' + kind + '[aria-pressed=true]')) throw Error('Wrong tab ' + kind);
+        get('.wn-example summary').click();
+        const sheet = get('.wn-example[open] .wn-example-sheet');
+        if (!sheet?.offsetWidth || !sheet.textContent.includes('Fictional example')) throw Error('Missing ' + kind + ' example');
+        for (const box of [sheet, get('.demo-card'), get('.demo-tabs'), get('.wn-prompt-options')]) {
+          if (!box?.offsetWidth || box.scrollWidth > box.clientWidth + 1 || box.getBoundingClientRect().right > width + 1) {
+            throw Error(kind + ' layout ' + box?.className + ' at ' + width);
+          }
+        }
+        const pick = [...form.querySelectorAll('.wn-prompt-options button')].find(el => el.textContent === prompt);
+        pick.click();
+        await tick();
+        const input = get('#demo-' + kind + '-customValue');
+        if (!get('.demo-outline').disabled || get('.demo-log-info') || input.value) throw Error('Example or prompt counted as data');
+        const set = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set;
+        const note = 'Fictional test <b>only</b>';
+        set.call(input, note);
+        input.dispatchEvent(new win.Event('input', {bubbles:true}));
+        await tick();
+        const log = get('.demo-log-info')?.textContent || '';
+        if (get('.demo-outline').disabled || !log.includes(prompt) || !log.includes(note) || log.includes(sheet.querySelector('dd').textContent)) {
+          throw Error('Unexpected ' + kind + ' report contents');
+        }
+        let shared;
+        Object.defineProperty(win.navigator, 'share', {configurable:true, value:async data => { shared = data; }});
+        get('.demo-share-public button').click();
+        await tick();
+        if (shared?.url !== 'https://wellnest.services/chronic-pain-diary?utm_source=demo_share&utm_medium=referral&utm_campaign=first10pilot#wd-workspace' ||
+            JSON.stringify(shared).includes('Fictional test') || JSON.stringify(shared).includes(prompt)) throw Error('Share payload ' + kind);
+        get('.demo-tab-pain').click();
+        await tick();
+        if (!get('.demo-outline').disabled || get('.demo-log-info') || get('.wn-prompt-options [aria-pressed=true]')) throw Error('Cross-diary entry');
+        get('.demo-tab-' + kind).click();
+        await tick();
+        const restored = get('#demo-' + kind + '-customValue');
+        if (restored.value !== note) throw Error('Lost entry');
+        set.call(restored, '');
+        restored.dispatchEvent(new win.Event('input', {bubbles:true}));
+        await tick();
+        if (!get('.demo-outline').disabled || get('.wn-prompt-options button:disabled')) throw Error('Clearing ' + kind + ' detail');
+        [...form.querySelectorAll('.wn-prompt-options button')].find(el => el.textContent === 'Other').click();
+        await tick();
+        if (!get('#demo-' + kind + '-customLabel')) throw Error('Missing custom field');
+      }
       const guide = await screen('/best-chronic-illness-tracker-apps#compare-by-task', width);
       const choices = guide.querySelectorAll('#compare-by-task details');
       if (choices.length !== 5) throw Error('Missing task comparisons');
@@ -435,7 +511,7 @@ async function runChrome(path, expected) {
     await once(server, 'listening');
     const { stdout } = await promisify(execFile)(chrome, ['--headless', '--disable-gpu', '--no-first-run',
       '--disable-background-networking', '--hide-scrollbars', '--user-data-dir=' + profile,
-      '--virtual-time-budget=18000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + path],
+      '--virtual-time-budget=28000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + path],
       { timeout: 45000 });
     assert.equal(stdout.match(/<body>([\s\S]*?)<\/body>/)?.[1].slice(0, 1200), expected);
   } finally {
