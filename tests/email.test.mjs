@@ -46,12 +46,12 @@ test('sendEmail adds one-click unsubscribe headers only when asked', async () =>
   globalThis.fetch = async (url, init) => { calls.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); };
   try {
     await sendEmail({ RESEND_API_KEY: 'k' }, { to: 'a@example.com', subject: 's', html: 'h', text: 't' });
-    await sendEmail({ RESEND_API_KEY: 'k', EMAIL_REPLY_TO: 'help@wellnest.services' }, { to: 'a@example.com', subject: 's', html: 'h', text: 't', unsubscribe: 'https://u', tag: 'free kit' });
+    await sendEmail({ RESEND_API_KEY: 'k' }, { to: 'a@example.com', subject: 's', html: 'h', text: 't', unsubscribe: 'https://u', tag: 'free kit' });
   } finally { globalThis.fetch = realFetch; }
   assert.equal(calls[0].headers, undefined);
   assert.equal(calls[0].from, 'WellNest <hello@wellnest.services>');
   assert.deepEqual(calls[1].headers, { 'List-Unsubscribe': '<https://u>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
-  assert.equal(calls[1].reply_to, 'help@wellnest.services');
+  for (const call of calls) assert.equal(call.reply_to, 'admin@wellnest.services');
   assert.deepEqual(calls[1].tags, [{ name: 'category', value: 'free_kit' }]);
 });
 

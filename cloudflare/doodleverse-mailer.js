@@ -24,7 +24,7 @@ export class ScribblesphereMailer extends ScribblesphereMailBase {
     const response=await fetch("https://api.resend.com/emails",{
       method:"POST",headers:{Authorization:"Bearer "+this.env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":"scribblesphere-login-"+token},
       body:JSON.stringify({
-        from:scribblesphereFrom(this.env.EMAIL_FROM),to:[email],
+        from:scribblesphereFrom(this.env.EMAIL_FROM),to:[email],reply_to:"admin@wellnest.services",
         subject:"Your Scribblesphere sign-in link",
         text:"Sign in to Scribblesphere using this link:\n\n"+link+"\n\nThis link expires in 15 minutes and can be used once. If you didn't request this email, you can ignore it.",
         html:scribblesphereSignInEmail(link)
