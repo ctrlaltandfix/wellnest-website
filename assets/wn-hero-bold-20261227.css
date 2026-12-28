@@ -862,7 +862,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   grid-auto-rows: 80px !important;
   gap: 12px !important;
-  margin-top: 12px !important;
+  margin-top: 40px !important;
 }
 #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
 #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
@@ -1352,7 +1352,7 @@
     grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-rows: 72px !important;
     gap: 9px !important;
-    margin-top: 9px !important;
+    margin-top: 30px !important;
   }
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools > a,
   #homebeta#homebeta#homebeta#homebeta#homebeta .wn-hero-tools summary {
