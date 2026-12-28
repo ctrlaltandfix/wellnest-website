@@ -100,7 +100,7 @@ const feedback = `
   <summary>Need help or want to give feedback?</summary>
   <div class="wn-help-content">
     <p><strong>To start,</strong> add one note under “Add details” or choose a reading. The example stays separate.</p>
-    <p><strong>To save,</strong> select “Download my PDF” and check your browser’s downloads.</p>
+    <p><strong>To save,</strong> select “Download my PDF” and look for WellNest-diary-entry.pdf in your downloads.</p>
     <p>Choose a topic to email WellNest. ${caution}</p>
     <div class="wn-help-links">${topics.map(topic =>
       '<a href="' + compose('preview - ' + topic) + '">' + topic + '</a>').join('')}</div>
@@ -164,8 +164,21 @@ function editor(text, app) {
   const examples = Object.fromEntries(Object.entries(kinds).map(([key, item]) => [key, example(item)]));
   const prompts = Object.fromEntries(Object.entries(kinds).map(([key,item]) => [key, item.prompts]));
   // The resting state is always blank. Viewing an example does not unlock
-  // the download button. Each report still uses the existing PDF builder.
+  // the download button. Keep the app's date, field limits and validation.
   if (app) {
+    // Only the anonymous diary uses this layout. Keep jsPDF lazy and leave
+    // the dashboard's multi-entry generator and sharing flow alone.
+    text = replaceOnce(text,
+      'Av(()=>import(`./wellnestreport-822f2d5f-calendar-20261204-wn3.js`),__vite__mapDeps([0,1,2]))',
+      'Av(()=>import("./wn-diary-entry.js"),__vite__mapDeps([1,2]))');
+    text = replaceOnce(text, 'await n(r(e,S,b,t,x)),_(!0)', 'await n(r(e,S,b,t,x),e),_(!0)');
+    text = replaceOnce(text, 'Preparing sample…', 'Preparing PDF…');
+    text = replaceOnce(text, 'Could not create sample PDF', 'Could not create diary PDF');
+    text = replaceOnce(text, 'className:`demo-tab demo-tab-${t}`,onClick:()=>w(t)',
+      'className:`demo-tab demo-tab-${t}`,disabled:d,onClick:()=>w(t)');
+    // The main text already shows symptoms, pain notes or recovery.
+    text = replaceOnce(text, '![`notes`,`recovery`].includes(e.key)',
+      '![`notes`,`symptoms`,`recovery`].includes(e.key)');
     text = replaceOnce(text, 'function Mv(){',
       'const wnExamples='+JSON.stringify(examples)+',wnPrompts='+JSON.stringify(prompts)+';'+
       'const wnIntros='+JSON.stringify(guideIntros)+';function wnGuideIntro(){return wnIntros[Cv(typeof window==="undefined"?"":window.location.search)]}'+
@@ -224,7 +237,7 @@ export function reportStart(text, file, app) {
     ['What your report can organise','Your free PDF'],
     ['This free PDF uses the same visual style as WellNest dashboard reports. No fictional records are added automatically.',
       'One entry is free without signing up. Premium lets you export dated reports from your saved diary.'],
-    ['Tap or click anywhere on the scale (including the middle), or use the arrow keys to select a reading.', 'Tap the scale or use the arrow keys.']
+    ['Tap or click anywhere on the scale (including the middle), or use the arrow keys to select a reading. Nothing is added to your PDF until you choose.', 'Tap the scale or use the arrow keys. You can also download a note without a reading.']
   ];
   for (const [before, after] of copy) {
     const encode = value => app ? value : value.replaceAll("'",'&#x27;');
