@@ -202,7 +202,7 @@ const story = `
       </div>
       <div class="wn-founder-text">
         <p>At appointments, I struggled to remember when a flare started, what I’d tried and what helped. With asthma, chronic pain and epilepsy, I needed one place to keep those details.</p>
-        <p>WellNest began as CRPSense (created in 2023), a small app for tracking CRPS. I expanded it so I could look back at symptoms, medications and appointments together.</p>
+        <p>WellNest began as CRPSense (created in 2023), a small app for tracking CRPS (Complex Regional Pain Syndrome). I expanded it so I could look back at symptoms, medications and appointments together.</p>
         <p>Used WellNest on iPhone? <a href="https://apps.apple.com/app/id6759418128?action=write-review" rel="noreferrer">Write an honest App Store review</a>. Please leave out personal health details.</p>
       </div>
       <blockquote class="wn-founder-quote">
@@ -442,7 +442,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=gap20")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=story")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
