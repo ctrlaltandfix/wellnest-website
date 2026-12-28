@@ -1,4 +1,4 @@
-import { reportStart } from './report-start.mjs';
+import { dashboardFeedback, reportStart } from './report-start.mjs';
 import { readFileSync } from 'node:fs';
 
 // Keep article schema aligned with the reviewed page dates, even on rebuilds.
@@ -100,6 +100,7 @@ function alignFirstVisit() {
 }
 
 export function discovery(text, file) {
+  if (file === 'assets/dashboardbeta-calendar-20261107-wn2.js') return dashboardFeedback(text);
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && !file.endsWith('.html')) return text;
   if (!app && !/^(?:index|404)\.html$/.test(file)) {
@@ -153,7 +154,7 @@ export function discovery(text, file) {
     text = addPainOverview(text, app, file)
       .replace('Keep going with your chosen tracker', 'Keep a diary between appointments')
       .replace('Your chosen tracker opens after signup. You get every Premium feature free for 30 days, with no card needed.', 'A free account includes 30 days of Premium without a card.');
-    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=report-starters"');
+    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=report-help"');
   }
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
   if (!app) {

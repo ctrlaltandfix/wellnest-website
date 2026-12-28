@@ -245,3 +245,50 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-acti
   #root .wd-demo .demo-log { flex-wrap:wrap; }
   #root .wd-demo .demo-log-info { flex-basis:100%; }
 }
+
+/* A visitor who cannot download a report can still get help and respond. */
+#root .wd-demo .wn-preview-help {
+  margin-top: 10px;
+  border-block: 1px solid var(--demo-head-border);
+  color: #173d32;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#root .wd-demo .wn-preview-help summary {
+  min-height: 46px;
+  padding: 12px 4px;
+  color: var(--demo-head-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+#root .wd-demo .wn-preview-help summary:focus-visible {
+  outline: 3px solid var(--demo-head-ink);
+  border-radius: 8px;
+  outline-offset: 2px;
+}
+#root .wd-demo .wn-help-content { padding: 0 4px 14px; }
+#root .wd-demo .wn-help-content p { margin: 0 0 12px; font-size: 15px; color: #26493e; line-height: 1.45; }
+#root .wd-demo .wn-help-content small { font-size: 14px; }
+#root .wd-demo .wn-help-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+#root .wd-demo .wn-help-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--demo-head-ink);
+  background: #fff;
+  border: 1px solid var(--demo-head-border);
+  border-radius: 24px;
+  padding: 7px 10px;
+  min-height: 44px;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 650;
+  text-decoration: none;
+}
+#root .wd-demo .wn-help-links a:hover { color: white; background: var(--demo-head-ink); }

@@ -70,6 +70,20 @@ async function run() {
         check(link?.getAttribute('href') === '/chronic-pain-diary?tracker=' + kind + '#wd-workspace',
           kind + ' preview destination');
       }
+      const start = get('#hb-fc-p0 .hb-fc-btn');
+      check(start?.getAttribute('href') === '/chronic-pain-diary#wd-workspace' &&
+        start.textContent.trim() === 'Try one entry free', 'Summary starts one free entry');
+      check(get('.wn-sample-tile')?.pathname === '/wellnest-sample-pain-report.pdf', 'hero sample retained');
+      const why = get('.hb-hero-trust .wn-story-link');
+      check(why?.hash === '#wn-founder' && why.offsetWidth > 0 && why.scrollWidth <= why.clientWidth + 1 &&
+        frame.contentWindow.getComputedStyle(why).color === 'rgb(239, 251, 217)', 'founder link contrast and fit');
+      for (const selector of ['.wn-create-pdf', '.wn-sample']) {
+        const cta = get('.wn-report-actions ' + selector);
+        check(cta?.offsetHeight >= 44 && cta.scrollWidth <= cta.clientWidth + 1 &&
+          cta.getBoundingClientRect().right <= width + 1, selector + ' usable touch target');
+      }
+      check(get('.wn-create-pdf')?.href === start?.href && get('.wn-export-note a')?.pathname === '/pricing',
+        'report demo, creation and saved diary pricing');
       const meds = get('#hb-fc-p2');
       const preview = meds.querySelector('.wn-dose-board');
       const tips = [...preview.querySelectorAll('dd')];
@@ -437,6 +451,20 @@ async function comparisonFlow() {
         if (get('.demo-outline').disabled || !log.includes(prompt) || !log.includes(note) || log.includes(sheet.querySelector('dd').textContent)) {
           throw Error('Unexpected ' + kind + ' report contents');
         }
+        const help = get('.wn-preview-help');
+        help.querySelector('summary').click();
+        await tick();
+        const topics = ['Adding an entry', 'Saving the PDF', 'Page layout', 'Other idea'];
+        const links = [...help.querySelectorAll('a')];
+        if (!help.open || help.scrollWidth > help.clientWidth + 1 || links.length !== topics.length ||
+            !help.textContent.includes('leave out names') || links.some((link,i) =>
+              link.offsetHeight < 44 || link.getBoundingClientRect().right > width + 1 ||
+              link.getAttribute('href') !== 'mailto:admin@wellnest.services?subject=' +
+                encodeURIComponent('WellNest preview - ' + topics[i]))) {
+          throw Error('Feedback layout or unexpected email fields at ' + width);
+        }
+        help.querySelector('summary').click();
+        if (input.value !== note || get('.demo-outline').disabled) throw Error('Feedback changed the report');
         let shared;
         Object.defineProperty(win.navigator, 'share', {configurable:true, value:async data => { shared = data; }});
         get('.demo-share-public button').click();
@@ -489,6 +517,7 @@ async function comparisonFlow() {
       }, true);
       download.click();
       for (let i = 0; i < 70 && !diary.querySelector('.demo-report-ready'); i++) await tick();
+      if (diary.querySelector('.wn-preview-help')) throw Error('Duplicate feedback after a download');
       for (const [selector, href] of [
         ['.demo-report-ready a', '/signup?from_url=%2Fdashboard&free=1'],
         ['.demo-actions a', '/pricing'],

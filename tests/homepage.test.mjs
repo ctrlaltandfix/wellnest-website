@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { stripBase } from '../cloudflare/sitepaths.js';
 import { trackerComparison } from '../tools/tracker-comparison.mjs';
 import { discovery } from '../tools/discovery.mjs';
@@ -137,4 +138,46 @@ test('founder, ribbon and illustrations survive the static and app builds', () =
   }
   const version = build('index.html').match(/wn-hero-[\w-]+\.css\?v=[\w-]+/)[0];
   assert.ok(build('assets/wn-landing-boost-loader-20261212a.js').includes(version));
+});
+
+test('one-entry action, finished sample and founder link are available on first paint', () => {
+  for (const file of ['index.html','404.html']) {
+    const home = build(file);
+    assert.ok(home.includes('class="hb-fc-btn" href="/chronic-pain-diary#wd-workspace">Try one entry free'));
+    assert.ok(home.includes('href="/wellnest-sample-pain-report.pdf" class="wn-sample-tile"'));
+    assert.ok(home.includes('class="wn-story-link" href="#wn-founder"'));
+    assert.ok(home.includes('class="wn-create-pdf" href="/chronic-pain-diary#wd-workspace"'));
+    assert.ok(home.includes('class="wn-sample" href="/wellnest-sample-pain-report.pdf"'));
+  }
+});
+
+test('report help is usable before a download and contains only fixed feedback subjects', () => {
+  for (const file of ['chronic-pain-diary.html', 'chronic-pain-diary/index.html']) {
+    const page = build(file);
+    const help = page.split('<details class="wn-preview-help">')[1].split('</details>')[0];
+    assert.ok(page.includes('Download my PDF'));
+    assert.ok(help.includes('leave out names, health details'));
+    assert.equal((help.match(/href=/g)||[]).length,4);
+    for (const topic of ['Adding an entry', 'Saving the PDF', 'Page layout', 'Other idea']) {
+      assert.ok(help.includes('href="mailto:admin@wellnest.services?subject=WellNest%20preview%20-%20' +
+        encodeURIComponent(topic) + '"'));
+    }
+  }
+});
+
+test('dashboard feedback needs no record state and leaves safety and privacy links intact', () => {
+  const app = build('assets/dashboardbeta-calendar-20261107-wn2.js');
+  const index = app.indexOf('className:"wn-dashboard-feedback"');
+  const start = app.lastIndexOf('(0,$.jsx)(`footer`', index);
+  const end = app.indexOf(',(0,$.jsx)(Yt,{modalState:', index);
+  assert.ok(start >= 0 && end > index && end - start < 2000);
+  const jsx = (type, props) => ({type, ...props});
+  const footer = runInNewContext(app.slice(start,end), { $:{jsx,jsxs:jsx} });
+  const [safety, navigation, feedback] = footer.children.children;
+  assert.match(safety.children, /In an emergency call 000/);
+  assert.equal(navigation.children[1].href, '/PrivacyPolicy');
+  assert.equal(feedback.type, 'details');
+  assert.equal(feedback.children[0].children, 'Give feedback');
+  assert.match(feedback.children[1].children, /leave out names, health details/);
+  assert.equal(feedback.children[2].href,'mailto:admin@wellnest.services?subject=WellNest%20dashboard%20feedback');
 });
