@@ -378,3 +378,57 @@
   #root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { transition: background-color .25s ease; }
   #root#root #homebeta #wn-pricing .wn-plan-comparison summary::after { transition: transform .25s ease; }
 }
+
+/* Keep the sample available alongside a clear next step for visitors. */
+#root#root #homebeta #hb-how .wn-report-actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+  margin-top: 14px;
+}
+#root#root #homebeta #hb-how .wn-report-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 12px;
+  min-height: 48px;
+  border-radius: 32px;
+  font-size: clamp(15px, 3.1cqi, 18px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  color: var(--lime);
+  background: var(--deep);
+}
+#root#root #homebeta #hb-how .wn-report-actions .wn-create-pdf:hover { background: #1b4a3e; }
+#root#root #homebeta #hb-how .wn-create-pdf svg { width: 20px; height: 20px; flex: none; }
+#root#root #homebeta #hb-how .wn-report-actions .wn-sample {
+  border: 1px solid #689265;
+  background: transparent;
+  color: var(--deep);
+}
+#root#root #homebeta #hb-how .wn-report-actions .wn-sample::before { display: none; }
+#root#root #homebeta #hb-how .wn-report-actions .wn-sample:hover { background: #ffffff80; }
+#root#root #homebeta #hb-how .wn-export-note a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+@container (min-width: 380px) {
+  #root#root #homebeta #hb-how .wn-report-actions { grid-template-columns: 1.1fr 1fr; gap: 12px; }
+  #root#root #homebeta #hb-how .wn-report-actions a { min-height: 54px; }
+}
+
+/* The founder link uses the dark trust tile beside the light guide tile. */
+#root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link {
+  color: #effbd9 !important;
+  padding-right: 26px;
+}
+#root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link + small { padding-right: 26px; }
+#root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link::after {
+  filter: brightness(0) saturate(100%) invert(97%);
+}

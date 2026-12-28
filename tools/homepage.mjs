@@ -86,7 +86,7 @@ const example = `
       <div class="wn-diary-story">
         <div>
           <h3>From diary to report</h3>
-          <p>See how pain trends relate to daily life.</p>
+          <p>Show your GP what a pain score meant for your day.</p>
         </div>
         <button hidden type="button" class="wn-rotation">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path/></svg>
@@ -127,10 +127,11 @@ const example = `
           </figure>
         </div>
       </div>
-      <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-      </a>
-      <p class="wn-export-note"><a style="display:inline-block" href="/chronic-pain-diary#wd-workspace">Make a free one-entry PDF</a> without signing up. With <strong>Premium</strong>, export reports from your saved diary.</p>
+      <div class="wn-report-actions">
+        <a class="wn-create-pdf" href="/chronic-pain-diary#wd-workspace">Make a free PDF ${previewArrow}</a>
+        <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample (PDF)</a>
+      </div>
+      <p class="wn-export-note">Try one entry without signing up. <a href="/pricing">Premium</a> lets you export reports from your saved diary.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -200,8 +201,8 @@ const story = `
         <span class="wn-founder-byline">Chris · Founder, WellNest</span>
       </div>
       <div class="wn-founder-text">
-        <p>WellNest began as CRPSense (created in 2023), a small app for keeping track of CRPS (Chronic Pain &amp; Complex Regional Pain Syndrome). CRPSense grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
-        <p>I then created WellNest as I found myself finding it hard to remember what happened with my chronic illnesses (Asthma, Chronic Pain and Epilepsy) in between appointments, when it started and what helped.</p>
+        <p>At appointments, I struggled to remember when a flare started, what I’d tried and what helped. With asthma, chronic pain and epilepsy, I needed one place to keep those details.</p>
+        <p>WellNest began as CRPSense (created in 2023), a small app for tracking CRPS. I expanded it so I could look back at symptoms, medications and appointments together.</p>
         <p>Used WellNest on iPhone? <a href="https://apps.apple.com/app/id6759418128?action=write-review" rel="noreferrer">Write an honest App Store review</a>. Please leave out personal health details.</p>
       </div>
       <blockquote class="wn-founder-quote">
@@ -241,7 +242,8 @@ export function homepage(text, file) {
     return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
+    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions')
+      .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
   }
@@ -314,8 +316,14 @@ export function homepage(text, file) {
   for (const [lead, copy] of [
     [app ? '` Private by design`' : ' Private by design</li>', 'Your health data is never sold.'],
     [app ? 'children:`' + guideLabel + '`})' : '>' + guideLabel + '</a></li>', 'Compare devices, privacy and cost.'],
-    [app ? '` Made in Australia`' : ' Made in Australia</li>', 'By a founder with chronic conditions.'],
   ]) swap(lead, app ? lead + ',' + note(copy) : lead.slice(0, -5) + note(copy) + '</li>');
+
+  const founderNote = note('Read why Chris built WellNest.');
+  if (app) {
+    swap('` Made in Australia`', '(0,R.jsx)(`a`,{className:`wn-story-link`,href:`#wn-founder`,"aria-label":`Made in Australia. Read why Chris built WellNest`,children:`Made in Australia`}),'+founderNote);
+  } else {
+    swap(' Made in Australia</li>', '<a class="wn-story-link" href="#wn-founder" aria-label="Made in Australia. Read why Chris built WellNest">Made in Australia</a>'+founderNote+'</li>');
+  }
 
   // The hero and sticky trial buttons both clear any pending paid checkout.
   // Keep the header's pricing link and the invitation-specific offer intact.
@@ -366,6 +374,16 @@ export function homepage(text, file) {
       ',(0,R.jsx)(`a`,{href:`' + samplePdf + '`,className:`wn-sample-tile`,children:`' + sampleLabel + '`})]}),'
     : '<div class="wn-hero-tools">' + iphone +
       '<a href="' + samplePdf + '" class="wn-sample-tile">' + sampleLabel + '</a></div>' + cardEnd);
+  // The phone and the tile used to open the same static PDF. The tile
+  // retains the sample, while the Summary action starts a blank report.
+  const makeReport = '/chronic-pain-diary#wd-workspace';
+  if (app) {
+    swap('className:"hb-fc-btn",href:"https://wellnest.services'+samplePdf+'",children:["'+sampleLabel+'"',
+      'className:"hb-fc-btn",href:"'+makeReport+'",children:["Try one entry free"');
+  } else {
+    swap('class="hb-fc-btn" href="https://wellnest.services'+samplePdf+'">'+sampleLabel,
+      'class="hb-fc-btn" href="'+makeReport+'">Try one entry free');
+  }
   // Give each feature preview time to settle after its transition.
   if (app) swap('setTimeout(()=>setSlide((e+1)%ids.length),5000)', 'setTimeout(()=>setSlide((e+1)%ids.length),7000)');
   // The card loader mounts the dialog beside this slot and hides the slot.
@@ -424,7 +442,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=conditions-gap")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=conditions-gap-report-actions")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

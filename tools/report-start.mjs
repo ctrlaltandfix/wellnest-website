@@ -90,6 +90,37 @@ function links(text, slug, app) {
   return text;
 }
 
+// Generate subject-only email links at build time. No diary state,
+// account details, current URL or analytics data are available here.
+const email = 'admin@wellnest.services';
+const compose = subject => 'mailto:' + email + '?subject=' + encodeURIComponent('WellNest ' + subject);
+const topics = ['Adding an entry', 'Saving the PDF', 'Page layout', 'Other idea'];
+const caution = 'Please leave out names, health details, screenshots and reports.';
+const feedback = `
+  <summary>Need help or want to give feedback?</summary>
+  <div class="wn-help-content">
+    <p><strong>To start,</strong> add one note under “Add details” or choose a reading. The example stays separate.</p>
+    <p><strong>To save,</strong> select “Download my PDF” and check your browser’s downloads.</p>
+    <p>Choose a topic to email WellNest. ${caution}</p>
+    <div class="wn-help-links">${topics.map(topic =>
+      '<a href="' + compose('preview - ' + topic) + '">' + topic + '</a>').join('')}</div>
+    <small>Or email ${email}</small>
+  </div>`;
+
+// Expose a contact option in the signed-in footer as well. The disclosure
+// gives visitors the privacy reminder before they choose to open their mail app.
+export function dashboardFeedback(text) {
+  const home = '(0,$.jsx)(`a`,{href:`/`,style:{color:`inherit`},children:`Home`})';
+  const privacy = '(0,$.jsx)(`a`,{href:`/PrivacyPolicy`,style:{color:`inherit`},children:`Privacy Policy`})';
+  const pair = '(0,$.jsxs)(`div`,{style:{display:`flex`,gap:18},children:[' + home + ',' + privacy + ']})';
+  const feedback = '(0,$.jsxs)("details",{className:"wn-dashboard-feedback",style:{maxWidth:"30rem",fontSize:14,lineHeight:1.5,overflowWrap:"anywhere",color:"var(--db-ink)"},children:[' +
+    '(0,$.jsx)("summary",{style:{cursor:"pointer",fontWeight:650,padding:"12px 0"},children:"Give feedback"}),' +
+    '(0,$.jsx)("p",{children:' + JSON.stringify('What could we make easier to use? ' + caution) + '}),' +
+    '(0,$.jsx)("a",{style:{display:"inline-block",color:"inherit",padding:"12px 0",textDecoration:"underline"},href:' +
+    JSON.stringify(compose('dashboard feedback')) + ',children:"Email ' + email + '"})]})';
+  return replaceOnce(text, pair, pair + ',' + feedback);
+}
+
 // These examples are display-only. They never enter form state, URLs or PDFs.
 function example({title,example}) {
   return '<summary>See a filled '+title.toLowerCase()+' example</summary>' +
@@ -159,12 +190,15 @@ function editor(text, app) {
     text = replaceOnce(text, 'let e=yv(`demo_share`);', 'let e=yv(`demo_share`).replace("chronic-pain-diary.html?", "chronic-pain-diary?")+"#wd-workspace";');
     text = replaceOnce(text, 'method:t,placement:`after_sample_report`', 'method:t,placement:g?`after_sample_report`:`blank_preview`');
     text = replaceOnce(text, 'g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`',
+      '!g&&(0,R.jsx)("details",{className:"wn-preview-help",dangerouslySetInnerHTML:{__html:' + JSON.stringify(feedback) + '}}),' +
       '!g&&(0,R.jsxs)("div",{className:"demo-share-public",children:[(0,R.jsx)("p",{children:"Send someone the blank tool. No notes, readings or selected diary are included."}),(0,R.jsx)("button",{type:"button",onClick:ne,children:"Share blank tool →"}),v&&(0,R.jsx)("p",{role:"status",children:v})]}),g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`');
     text = replaceOnce(text, 'className:`demo-subtitle`,children:[`One blank entry dated from your computer: `,(0,R.jsx)(`strong`,{children:C.selectedDay}),`. No earlier dates or example readings will be added to your report.`]',
       'className:`demo-subtitle`,children:[(0,R.jsx)(`strong`,{children:C.selectedDay}),` · Only your entries go into the PDF.`]');
   } else {
     text = replaceOnce(text, '<p class="demo-empty">Your entry is empty. Choose a reading with the slider or fill out any field below to preview your report.</p>',
       '<details class="wn-example">'+examples.pain+'</details>');
+    const hint = 'Enter at least one field or select a slider reading to enable PDF download.</p>';
+    text = replaceOnce(text, hint, hint + '<details class="wn-preview-help">' + feedback + '</details>');
     const fields = text.match(/<label class="demo-editor-label" for="demo-pain-customLabel">[^]*?<\/label><label class="demo-editor-label" for="demo-pain-customValue">[^]*?<\/label><\/div><\/fieldset><p class="demo-note">Add an extra field only if both its name and value are entered\.<\/p>/)?.[0];
     if (!fields || fields.length > 900) throw Error('Check optional diary fields');
     text = replaceOnce(text, fields, '</div><div class="wn-prompt"><span>Add one detail for your visit (optional)</span><div class="wn-prompt-options" role="group" aria-label="Extra detail">'+
@@ -178,6 +212,7 @@ export function reportStart(text, file, app) {
   const slug = file.replace(/(?:\/index)?\.html$/, '');
   text = links(text, slug, app);
   if (!app && slug !== 'chronic-pain-diary') return text;
+  text = replaceOnce(text, 'Download sample PDF', 'Download my PDF');
   const copy = [
     ['Start with one entry.', 'One entry. '],
     ['See the bigger picture.', 'A PDF for your visit.'],
