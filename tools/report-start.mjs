@@ -14,6 +14,18 @@ const kinds = {
     example: [['Duration', '45 seconds'], ['Witness notes', 'I stopped speaking mid-sentence.'], ['Recovery', 'Felt tired afterwards.']]
   }
 };
+// Keep the introduction tied to the route the visitor followed. Switching
+// tabs inside the form must not change the height of the page above it.
+const guideIntros = {
+  asthma: {
+    title: kinds.asthma.title,
+    description: 'Record symptoms, a peak flow reading or a possible trigger. Add a note about what you were doing or how you slept.'
+  },
+  seizure: {
+    title: kinds.seizure.title,
+    description: 'Note the type of event, how long it lasted and how you felt afterwards. You can include what a witness saw.'
+  }
+};
 const routeKinds = {
   'asthma-tracker':'asthma', 'asthma-action-plan-guide':'asthma',
   'seizure-diary':'seizure', 'seizure-first-aid-and-diary':'seizure',
@@ -125,7 +137,15 @@ function editor(text, app) {
   if (app) {
     text = replaceOnce(text, 'function Mv(){',
       'const wnExamples='+JSON.stringify(examples)+',wnPrompts='+JSON.stringify(prompts)+';'+
-      extraDetail.toString()+';function Mv(){');
+      'const wnIntros='+JSON.stringify(guideIntros)+';function wnGuideIntro(){return wnIntros[Cv(typeof window==="undefined"?"":window.location.search)]}'+
+      extraDetail.toString()+';function Mv(){const wnIntro=wnGuideIntro();');
+    // Only adjust the demo's display copy for the two allowlisted deep links.
+    // Preserve its canonical path and the indexed chronic pain introduction.
+    text = replaceOnce(text, 'document.title=t.title;',
+      'if(e==="Demo"&&wnGuideIntro()){const intro=wnGuideIntro();t={...t,title:intro.title+" & free PDF | WellNest",description:intro.description}}document.title=t.title;');
+    text = replaceOnce(text, '` FREE CHRONIC PAIN DIARY`', 'wnIntro?" WELLNEST / FREE PDF":` FREE CHRONIC PAIN DIARY`');
+    text = replaceOnce(text, 'children:`See how WellNest, a chronic pain tracker and health diary,',
+      'children:wnIntro?wnIntro.description:`See how WellNest, a chronic pain tracker and health diary,');
     text = replaceOnce(text,
       '(0,R.jsx)(`p`,{className:`demo-empty`,children:`Your entry is empty. Choose a reading with the slider or fill out any field below to preview your report.`})',
       '(0,R.jsx)("details",{className:"wn-example",dangerouslySetInnerHTML:{__html:wnExamples[e]}},e)');
