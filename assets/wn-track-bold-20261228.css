@@ -8,7 +8,7 @@
   color: var(--deep);
 }
 /* The hero tiles sit midway between the links above and these cards. */
-#root#root #homebeta #hb-how.wn-spread { gap: 12px; padding-top: 40px; scroll-margin-top: 70px; }
+#root#root #homebeta #hb-how.wn-spread { gap: 12px; padding-top: 0; scroll-margin-top: 110px; }
 #root#root #homebeta #hb-how :is(.wn-explanation, .wn-entry) {
   padding: clamp(20px, 2.1vw, 38px);
   border: 0;
@@ -329,6 +329,50 @@
 #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li:nth-child(2) { background: #c3cfff; }
 #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li:nth-child(3) { background: #ffc9a8; }
 
+/* Depth: a wide shadow under each card, and a tighter one in its own colour under each tile. */
+#root#root #homebeta {
+  --lift-card: inset 0 2px 0 rgba(255, 255, 255, .5), 0 2px 5px rgba(70, 100, 20, .1), 0 14px 26px -12px rgba(76, 116, 18, .4), 0 24px 36px -22px rgba(15, 45, 38, .36);
+  --lift-mint: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(18, 122, 84, .14), 0 10px 16px -9px rgba(18, 122, 84, .5);
+  --lift-lilac: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(98, 58, 190, .14), 0 10px 16px -9px rgba(98, 58, 190, .5);
+  --lift-blue: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(52, 76, 186, .14), 0 10px 16px -9px rgba(52, 76, 186, .5);
+  --lift-peach: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 98, 40, .14), 0 10px 16px -9px rgba(206, 98, 40, .5);
+  --lift-pink: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 52, 104, .14), 0 10px 16px -9px rgba(206, 52, 104, .5);
+  --lift-cream: inset 0 1.5px 0 rgba(255, 255, 255, .9), 0 2px 4px rgba(96, 128, 40, .14), 0 10px 16px -9px rgba(96, 128, 40, .5);
+  --lift-chip: inset 0 1px 0 rgba(255, 255, 255, .5), 0 5px 9px -4px rgba(15, 45, 38, .4);
+}
+#root#root #homebeta #hb-how :is(.wn-explanation, .wn-entry) { box-shadow: var(--lift-card); }
+#root#root #homebeta .wn-brief #hb-conditions { box-shadow: var(--lift-card); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-card { box-shadow: var(--lift-card); }
+#root#root #homebeta #wn-resources #hb-ember.wn-ember { box-shadow: var(--lift-card); }
+#root#root #homebeta #wn-pricing > .wn-plan-panel { box-shadow: var(--lift-card); }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-card { box-shadow: var(--lift-card); }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card { box-shadow: var(--lift-card); }
+#root#root #homebeta #hb-how .wn-feature-list li { --lift: var(--lift-mint); }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(2) { --lift: var(--lift-lilac); }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(3) { --lift: var(--lift-blue); }
+#root#root #homebeta #hb-how .wn-feature-list li:nth-child(4) { --lift: var(--lift-peach); }
+#root#root #homebeta #hb-how .wn-feature-list a { box-shadow: var(--lift); }
+#root#root #homebeta #hb-how .wn-scenes figure { box-shadow: var(--lift-mint); }
+#root#root #homebeta #hb-how .wn-scenes #wn-patterns { box-shadow: var(--lift-blue); }
+#root#root #homebeta #hb-how .wn-scenes #wn-report { box-shadow: var(--lift-peach); }
+#root#root #homebeta .wn-brief #hb-conditions a { box-shadow: var(--lift-pink); }
+#root#root #homebeta .wn-brief #hb-conditions a[href="/crps-tracker"] { box-shadow: var(--lift-peach); }
+#root#root #homebeta .wn-brief #hb-conditions a[href="/asthma-tracker"] { box-shadow: var(--lift-blue); }
+#root#root #homebeta .wn-brief #hb-conditions a[href="/seizure-diary"] { box-shadow: var(--lift-mint); }
+#root#root #homebeta #wn-resources #wn-kit .wn-kit-tools span { box-shadow: var(--lift-chip); }
+#root#root #homebeta #wn-resources #hb-ember li { box-shadow: var(--lift-mint); }
+#root#root #homebeta #wn-resources #hb-ember li:nth-child(2) { box-shadow: var(--lift-blue); }
+#root#root #homebeta #wn-resources #hb-ember li:nth-child(3) { box-shadow: var(--lift-peach); }
+#root#root #homebeta #wn-pricing .wn-price-benefits { box-shadow: var(--lift-lilac); }
+#root#root #homebeta #wn-pricing .wn-rates > div { box-shadow: var(--lift-blue); }
+#root#root #homebeta #wn-pricing .wn-rates > div + div { box-shadow: var(--lift-peach); }
+#root#root #homebeta #wn-pricing .wn-plan-comparison { box-shadow: var(--lift-cream); }
+#root#root #homebeta #wn-story #wn-founder .wn-founder-quote { box-shadow: var(--lift-lilac); }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(40, 120, 190, .14), 0 10px 16px -9px rgba(40, 120, 190, .5); }
+#root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-points li { box-shadow: var(--lift-chip); }
+#root#root #homebeta .hb-questions .hb-questions-layout > :first-child { box-shadow: 0 2px 5px rgba(8, 34, 28, .14), 0 18px 32px -12px rgba(8, 34, 28, .5); }
+#root#root #homebeta .hb-questions .hb-faq { box-shadow: var(--lift-cream); }
+
 @media (max-width: 930px) {
   #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-card { grid-template-columns: minmax(0, 1fr) clamp(112px, 28%, 220px); gap: 14px 18px; }
   #root#root #homebeta #wn-story #wn-ribbon .wn-ribbon-art { max-width: none; }
@@ -343,7 +387,6 @@
   #root#root #homebeta #hb-how.wn-spread { gap: 12px; }
 }
 @media (max-width: 700px) {
-  #root#root #homebeta #hb-how.wn-spread { padding-top: 30px; }
   #root#root #homebeta #hb-how :is(.wn-explanation, .wn-entry) { padding: 24px 14px 16px; border-radius: 30px; }
   #root#root #homebeta #hb-how :is(.wn-explanation h2, .wn-diary-intro) { padding-inline: 6px; }
   #root#root #homebeta #hb-how .wn-diary-story { padding-inline: 6px; }
@@ -373,8 +416,11 @@
   #root#root #homebeta #wn-story #wn-founder .wn-founder-byline { padding-inline: 10px; font-size: 12px; letter-spacing: -.02em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #root#root #homebeta #hb-how :is(.wn-feature-list a, .wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
-  #root#root #homebeta .wn-brief #hb-conditions a { transition: background-color .25s ease; }
+  #root#root #homebeta #hb-how :is(.wn-feature-preview, .wn-rotation, .wn-sample, .wn-steps > label) { transition: background-color .25s ease, color .25s ease; }
+  #root#root #homebeta #hb-how .wn-feature-list a { transition: background-color .25s ease, transform .25s ease; }
+  #root#root #homebeta .wn-brief #hb-conditions a { transition: background-color .25s ease, transform .25s ease; }
+  #root#root #homebeta #hb-how .wn-feature-list a:hover { transform: translateY(-3px); }
+  #root#root #homebeta .wn-brief #hb-conditions a:hover { transform: translateY(-3px); }
   #root#root #homebeta #wn-resources #wn-kit .wn-kit-row button { transition: background-color .25s ease; }
   #root#root #homebeta #wn-pricing .wn-plan-comparison summary::after { transition: transform .25s ease; }
 }
