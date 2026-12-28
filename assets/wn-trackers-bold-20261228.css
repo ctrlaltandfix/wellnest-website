@@ -213,6 +213,12 @@
   html:has(link[rel="canonical"][href$="/emergency-action-plan"]) #root#root .cp-page > :nth-child(6) { grid-column: span 8; }
   html:has(link[rel="canonical"][href$="/emergency-action-plan"]) #root#root .cp-page > :nth-child(7) { grid-column: span 4; }
 }
+@media (min-width: 901px) and (max-width: 1320px) {
+  /* Keeps the buttons and note clear of the photo circle. */
+  #root#root .cp-page .cp-hero-actions { gap: 9px; }
+  #root#root .cp-page .cp-hero-actions .cp-hero-trial, #root#root .cp-page .cp-hero-actions .cp-hero-demo { min-height: 54px; padding: 8px 19px; font-size: 16.5px; }
+  #root#root .cp-page .cp-trial-disclosure { max-width: 23em !important; text-wrap: balance; }
+}
 @media (max-width: 1024px) {
   #root#root .cp-page { --g: 12px; }
 }
