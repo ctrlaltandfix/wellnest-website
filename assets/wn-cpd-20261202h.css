@@ -180,3 +180,68 @@ html:has(link[rel="canonical"][href$="/chronic-pain-diary"]) .wd-demo .demo-acti
 .wn-pain-grid article:nth-child(3) { --step: 100%; }
 .wn-pain-grid article { display: flex; flex-direction: column; align-items: flex-start; }
 .wn-pain-grid article p { flex: 1; }
+
+/* One-entry report builder. Keep the diary switcher and first field in reach. */
+#root .wd-demo .wd-workspace-intro { padding-top:clamp(20px,2.3vw,38px); }
+#root .wd-demo .wd-workspace-intro :is(.hb-kicker,br),
+#root .wd-demo .demo-kicker { display:none; }
+#root .wd-demo .wd-workspace-intro h2 {
+  margin:0 0 10px; font-size:clamp(28px,3.35vw,52px); line-height:1.1; text-wrap:balance;
+}
+#root .wd-demo .wd-workspace-intro em { display:inline-block; margin-left:.12em; }
+#root .wd-demo .wd-workspace-intro p { color:#38584d; line-height:1.45; max-width:76ch; text-wrap:balance; }
+#root .wd-demo .wd-workspace { padding-top:20px; }
+#root .wd-demo .demo-tabs { margin:0 0 16px; }
+#root .wd-demo .demo-tab { flex:1 1 0; padding:10px 6px; min-height:46px; min-width:0; line-height:1.2; }
+#root .wd-demo .demo-card-head { padding:20px clamp(18px,2.4vw,32px); gap:8px; }
+#root .wd-demo .demo-card-head p { margin-top:4px; font-size:15px; line-height:1.4; }
+#root .wd-demo :is(.demo-main,.demo-aside) { min-width:0; padding:clamp(16px,2vw,28px); }
+#root .wd-demo .demo-subtitle { margin:4px 0 12px; color:#435d52; }
+#root .wd-demo .wn-example {
+  color:var(--demo-head-ink); background:var(--demo-tint);
+  border:1px solid var(--demo-head-border); border-radius:14px; margin:0 0 18px;
+}
+#root .wd-demo .wn-example summary:focus-visible { outline:3px solid var(--demo-head-ink); outline-offset:2px; border-radius:12px; }
+#root .wd-demo .wn-example summary {
+  padding:12px 14px; min-height:46px; cursor:pointer; font-size:15px; font-weight:750; line-height:1.45;
+}
+#root .wd-demo .wn-example-sheet {
+  padding:14px; margin:0 10px 10px; background:#fff; border-radius:10px; color:#173d32;
+  font-size:15px; line-height:1.45; box-shadow:0 2px 8px #14392a0a;
+}
+#root .wd-demo .wn-example-sheet strong { color:var(--demo-head-ink); }
+#root .wd-demo .wn-example-sheet dl { margin:8px 0; }
+#root .wd-demo .wn-example-sheet dl div {
+  display:grid; grid-template-columns:minmax(86px,32%) 1fr; gap:12px; padding:8px 0; border-bottom:1px solid #deebe2;
+}
+#root .wd-demo .wn-example-sheet dt { color:#446254; }
+#root .wd-demo .wn-example-sheet dd { margin:0; font-weight:650; }
+#root .wd-demo .wn-example-sheet p { margin:0; color:#466257; font-size:14px; }
+#root .wd-demo .wn-prompt { display:grid; gap:10px; margin-top:15px; border-top:1px solid #e0ebe3; padding-top:14px; }
+#root .wd-demo .wn-prompt > span { color:#224d3c; font-size:15px; font-weight:700; }
+#root .wd-demo .wn-prompt-options { display:flex; flex-wrap:wrap; gap:7px; }
+#root .wd-demo .wn-prompt-options button {
+  padding:8px 13px; min-height:44px; max-width:100%; border-radius:24px; font-weight:650; font-size:14px; line-height:1.25;
+  color:var(--demo-head-ink); background:var(--demo-tint); border:1px solid var(--demo-head-border); cursor:pointer;
+}
+#root .wd-demo .wn-prompt-options button:enabled:hover { border-color:var(--demo-head-ink); }
+#root .wd-demo .wn-prompt-options button[aria-pressed=true] { color:white; background:var(--demo-head-ink); }
+#root .wd-demo .wn-prompt-options button:disabled { cursor:default; }
+#root .wd-demo .wn-prompt-options button:disabled[aria-pressed=false] { opacity:.65; }
+#root .wd-demo .wn-prompt small { color:#466257; font-size:14px; }
+#root .wd-demo .demo-editor-label :is(input,textarea) { font-size:16px; }
+#root .wd-demo :is(.demo-entry-summary,.demo-log-info,.demo-customize,.demo-editor-label) { min-width:0; overflow-wrap:anywhere; }
+#root .wd-demo .demo-editor-row { min-width:0; }
+#root .wd-demo .demo-share-public button { min-height:44px; }
+#root .wd-demo .demo-share-public p { font-size:14px; line-height:1.45; }
+#root .wd-demo .demo-outline:enabled { background:#103e32; color:#ecffc7; }
+@media (max-width:740px) {
+  #root .wd-demo .demo-columns { grid-template-columns:minmax(0,1fr); }
+  #root .wd-demo .demo-tag { display:none; }
+  #root .wd-demo .demo-tabs { gap:3px; padding:4px; margin-bottom:12px; }
+  #root .wd-demo .demo-tab { padding:8px 3px; font-size:14px; }
+  #root .wd-demo .demo-customize-body { padding:10px; }
+  #root .wd-demo .demo-editor-grid { grid-template-columns:minmax(0,1fr); }
+  #root .wd-demo .demo-log { flex-wrap:wrap; }
+  #root .wd-demo .demo-log-info { flex-basis:100%; }
+}

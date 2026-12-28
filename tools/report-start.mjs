@@ -1,0 +1,183 @@
+// Cloudflare serves both prerendered HTML and the compiled application.
+// Limit each change to a known component and fail loudly if its boundary moves.
+const kinds = {
+  pain: {
+    title: 'Pain diary', prompts: ['Daily impact', 'What helped', 'Question for my GP'],
+    example: [['Pain severity', '6/10'], ['Location', 'Left wrist'], ['Daily impact', 'I had to stop cooking after five minutes.']]
+  },
+  asthma: {
+    title: 'Asthma diary', prompts: ['Activity at the time', 'Sleep disruption', 'Question for my GP'],
+    example: [['Symptoms', 'Wheezing'], ['Possible trigger', 'Dust'], ['Activity at the time', 'Sorting boxes in the garage.']]
+  },
+  seizure: {
+    title: 'Seizure diary', prompts: ['Witness notes', 'Before the event', 'Question for my GP'],
+    example: [['Duration', '45 seconds'], ['Witness notes', 'I stopped speaking mid-sentence.'], ['Recovery', 'Felt tired afterwards.']]
+  }
+};
+const routeKinds = {
+  'asthma-tracker':'asthma', 'asthma-action-plan-guide':'asthma',
+  'seizure-diary':'seizure', 'seizure-first-aid-and-diary':'seizure',
+  'crps-tracker':'pain', 'fibromyalgia-tracker':'pain',
+  'symptom-tracker-app':'', 'chronic-illness-tracker':'', 'free-tools':''
+};
+const pages = {
+  AsthmaTracker:'asthma', AsthmaActionPlanGuide:'asthma',
+  SeizureDiary:'seizure', SeizureFirstAidAndDiary:'seizure',
+  CrpsTracker:'pain', FibromyalgiaTracker:'pain',
+  SymptomTrackerApp:'', ChronicIllnessTracker:'', FreeTools:''
+};
+const root = '/chronic-pain-diary';
+const preview = kind => root + (kind ? '?tracker=' + kind : '') + '#wd-workspace';
+
+function replaceOnce(text, before, after) {
+  const at = text.indexOf(before);
+  if (at < 0 || at !== text.lastIndexOf(before)) throw Error('Check preview boundary ' + before.slice(0,75));
+  return text.replace(before, () => after);
+}
+
+function links(text, slug, app) {
+  // Leave the main trial, pricing, medication and product tour actions alone.
+  if (app || slug === 'index' || slug === '404') {
+    for (const [kind, old, label] of [
+      ['pain', 'Start a pain diary free', 'Try the pain diary'],
+      ['asthma', 'Track asthma free', 'Try the asthma diary'],
+      ['seizure', 'Start a seizure diary free', 'Try the seizure diary']
+    ]) {
+      const action = (url, name) => app
+        ? 'className:"hb-fc-btn",href:"'+url+'",onClick:()=>q_("hero_cta_click",{placement:"preview"}),children:["'+name+'"'
+        : 'class="hb-fc-btn" href="'+url+'">'+name;
+      text = replaceOnce(text, action('/pricing', old), action(preview(kind), label));
+    }
+  }
+  if (!app) {
+    if (!Object.hasOwn(routeKinds, slug)) return text;
+    const destination = preview(routeKinds[slug]);
+    return text.replace(/<a\b[^>]*href="\/chronic-pain-diary(?:\?tracker=(?:pain|asthma|seizure))?"[^>]*>[^<]*/g, tag => {
+      if (!/cp-hero-demo|btn-secondary|wn-free-tool-card|Try the interactive preview|Try the free seizure diary report preview|Try the (asthma|seizure) report preview|Try a free sample report|Try the free health report preview|Create a sample report/.test(tag)) return tag;
+      return tag.replace(/href="[^"]+"/, 'href="' + destination + '"');
+    });
+  }
+  // Both public guide components call Sv with the page's own name. Scope
+  // new targets to this list so non-diary tools retain their own destination.
+  const lookup = JSON.stringify(Object.fromEntries(Object.entries(pages).map(([name,kind]) => [name, preview(kind)])));
+  text = replaceOnce(text, 'function Sv(e){let t=bv[e]', 'const wnPreviewLinks='+lookup+';function Sv(e){if(wnPreviewLinks[e])return wnPreviewLinks[e];let t=bv[e]');
+  for (const suffix of ['className:`btn-secondary`,children:`Try a no-signup preview`', 'children:`Try the interactive preview`']) {
+    const target = 'href:`/chronic-pain-diary`,' + suffix;
+    if (text.split(target).length !== 3) throw Error('Check shared preview actions');
+    text = text.replaceAll(target, 'href:wnPreviewLinks[e]||`/chronic-pain-diary`,' + suffix);
+  }
+  for (const [marker, kind] of [
+    ['onClick:()=>m(`demo`,`condition_screenshots`)', ''],
+    ['label:`Try the free seizure diary report preview`', 'seizure'],
+    ['label:`Try the free health report preview`', ''],
+    ['label:`Create a sample report`', ''],
+    ['title:`Interactive report preview`', '']
+  ]) {
+    text = replaceOnce(text, 'href:`/chronic-pain-diary`,'+marker, 'href:`'+preview(kind)+'`,'+marker);
+  }
+  return text;
+}
+
+// These examples are display-only. They never enter form state, URLs or PDFs.
+function example({title,example}) {
+  return '<summary>See a filled '+title.toLowerCase()+' example</summary>' +
+    '<div class="wn-example-sheet"><strong>Fictional example</strong><dl>' +
+    example.map(([label, value]) => '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('') +
+    '</dl><p>These details stay out of your PDF.</p></div>';
+}
+
+// Serialised as a client component in the existing React build. Controlled
+// values are escaped by React. Keep a separate prompt choice in each tab.
+function extraDetail(jsx, kind, prompts, values, setFields) {
+  const choice = values.prompt || '';
+  const custom = choice === 'Other';
+  const answer = values.customValue || '';
+  const label = values.customLabel || '';
+  const hasInput = Boolean(answer || label);
+  function field(key, caption, value, limit, edit) {
+    const id = 'demo-' + kind + '-' + key;
+    return jsx('label', { className:'demo-editor-label', htmlFor:id, children:[
+      caption, jsx('input', { id, type:'text', autoComplete:'off', maxLength:limit, value,
+        onChange:event => edit(event.target.value) })
+    ]}, key);
+  }
+  const buttons = [...prompts, 'Other'].map(name => jsx('button', {
+    type:'button', 'aria-pressed':choice === name, disabled:hasInput,
+    onClick:() => setFields({prompt:choice === name ? '' : name}), children:name
+  },name));
+  return jsx('div', { className:'wn-prompt', children:[
+    jsx('span', {children:'Add one detail for your visit (optional)'}),
+    jsx('div', {className:'wn-prompt-options',role:'group','aria-label':'Extra detail', children:buttons}),
+    custom && field('customLabel','Field name',label,32, customLabel => setFields({customLabel})),
+    choice && field('customValue',custom ? 'Field value' : choice,answer,100, customValue => {
+      // A suggestion alone is never an entry. Only add its label alongside an answer.
+      setFields(custom ? {customValue} : {customValue, customLabel:customValue.trim() ? choice : ''});
+    }),
+    hasInput && jsx('small',{children:'Clear this extra detail to choose another prompt.'})
+  ]});
+}
+
+function editor(text, app) {
+  const examples = Object.fromEntries(Object.entries(kinds).map(([key, item]) => [key, example(item)]));
+  const prompts = Object.fromEntries(Object.entries(kinds).map(([key,item]) => [key, item.prompts]));
+  // The resting state is always blank. Viewing an example does not unlock
+  // the download button. Each report still uses the existing PDF builder.
+  if (app) {
+    text = replaceOnce(text, 'function Mv(){',
+      'const wnExamples='+JSON.stringify(examples)+',wnPrompts='+JSON.stringify(prompts)+';'+
+      extraDetail.toString()+';function Mv(){');
+    text = replaceOnce(text,
+      '(0,R.jsx)(`p`,{className:`demo-empty`,children:`Your entry is empty. Choose a reading with the slider or fill out any field below to preview your report.`})',
+      '(0,R.jsx)("details",{className:"wn-example",dangerouslySetInnerHTML:{__html:wnExamples[e]}},e)');
+    // Use the same tab-specific state and reset semantics as the existing
+    // text fields. The exporter only sees its known customLabel/value keys.
+    text = replaceOnce(text, 'className:`demo-editor-grid`,children:cv(e).map(',
+      'className:`demo-editor-grid`,children:cv(e).filter(t=>!t.key.startsWith("custom")).map(');
+    text = replaceOnce(text,
+      '})]},t.key))})]}),(0,R.jsx)(`p`,{className:`demo-note`,children:`Add an extra field only if both its name and value are entered.`})',
+      '})]},t.key))}),extraDetail(R.jsx,e,wnPrompts[e],x,delta=>{_(!1);h("");c(prev=>({...prev,[e]:{...prev[e],...delta}}))})]})');
+    text = replaceOnce(text, 'let e=yv(`demo_share`);', 'let e=yv(`demo_share`).replace("chronic-pain-diary.html?", "chronic-pain-diary?")+"#wd-workspace";');
+    text = replaceOnce(text, 'method:t,placement:`after_sample_report`', 'method:t,placement:g?`after_sample_report`:`blank_preview`');
+    text = replaceOnce(text, 'g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`',
+      '!g&&(0,R.jsxs)("div",{className:"demo-share-public",children:[(0,R.jsx)("p",{children:"Send someone the blank tool. No notes, readings or selected diary are included."}),(0,R.jsx)("button",{type:"button",onClick:ne,children:"Share blank tool →"}),v&&(0,R.jsx)("p",{role:"status",children:v})]}),g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`');
+    text = replaceOnce(text, 'className:`demo-subtitle`,children:[`One blank entry dated from your computer: `,(0,R.jsx)(`strong`,{children:C.selectedDay}),`. No earlier dates or example readings will be added to your report.`]',
+      'className:`demo-subtitle`,children:[(0,R.jsx)(`strong`,{children:C.selectedDay}),` · Only your entries go into the PDF.`]');
+  } else {
+    text = replaceOnce(text, '<p class="demo-empty">Your entry is empty. Choose a reading with the slider or fill out any field below to preview your report.</p>',
+      '<details class="wn-example">'+examples.pain+'</details>');
+    const fields = text.match(/<label class="demo-editor-label" for="demo-pain-customLabel">[^]*?<\/label><label class="demo-editor-label" for="demo-pain-customValue">[^]*?<\/label><\/div><\/fieldset><p class="demo-note">Add an extra field only if both its name and value are entered\.<\/p>/)?.[0];
+    if (!fields || fields.length > 900) throw Error('Check optional diary fields');
+    text = replaceOnce(text, fields, '</div><div class="wn-prompt"><span>Add one detail for your visit (optional)</span><div class="wn-prompt-options" role="group" aria-label="Extra detail">'+
+      [...prompts.pain,'Other'].map(p => '<button type="button" disabled aria-pressed="false">'+p+'</button>').join('')+'</div></div></fieldset>');
+    text = replaceOnce(text, 'One blank entry dated from your computer: <strong>Loading local date…</strong>. No earlier dates or example readings will be added to your report.', '<strong>Loading local date…</strong> · Only your entries go into the PDF.');
+  }
+  return text;
+}
+
+export function reportStart(text, file, app) {
+  const slug = file.replace(/(?:\/index)?\.html$/, '');
+  text = links(text, slug, app);
+  if (!app && slug !== 'chronic-pain-diary') return text;
+  const copy = [
+    ['Start with one entry.', 'One entry. '],
+    ['See the bigger picture.', 'A PDF for your visit.'],
+    ['Choose pain, asthma or seizure tracking. Your fields start blank, and your report only includes what you enter. Nothing is saved to an account or uploaded.',
+      'Choose a diary and add a reading or a note. Your entry stays in this tab. No account needed.'],
+    ['See how your pain diary becomes an appointment summary','Pain diary'],
+    ["Start with today's date. Add a pain reading or your own notes to create a free report.",'Record where it hurt and what changed in your day.'],
+    ["Customize your sample report — today's entry",'Add details (optional)'],
+    ['What your report can organise','Your free PDF'],
+    ['This free PDF uses the same visual style as WellNest dashboard reports. No fictional records are added automatically.',
+      'One entry is free without signing up. Premium lets you export dated reports from your saved diary.'],
+    ['Tap or click anywhere on the scale (including the middle), or use the arrow keys to select a reading.', 'Tap the scale or use the arrow keys.']
+  ];
+  for (const [before, after] of copy) {
+    const encode = value => app ? value : value.replaceAll("'",'&#x27;');
+    text = text.replaceAll(encode(before), encode(after));
+  }
+  if (app) {
+    text = replaceOnce(text, "headline:`Keep today's symptoms and peak-flow reading in one place`", 'headline:`Asthma diary`');
+    text = replaceOnce(text, "headline:`Organise today's seizure information into a clear report`", 'headline:`Seizure diary`');
+  }
+  return editor(text, app);
+}

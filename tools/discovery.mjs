@@ -1,3 +1,4 @@
+import { reportStart } from './report-start.mjs';
 import { readFileSync } from 'node:fs';
 
 // Keep article schema aligned with the reviewed page dates, even on rebuilds.
@@ -108,6 +109,7 @@ export function discovery(text, file) {
     text = text.replace(/<a\b[^>]*href="\/pricing"[^>]*>\s*(?:<span>)?(?:Get started\b)/g,
       tag => tag.replace('href="/pricing"', 'href="/signup"'));
   }
+  text = reportStart(text, file, app);
   if (app || file.startsWith('chronic-health-tracker-guide')) {
     text = text.replaceAll('What will your doctor see in a pain diary?', 'What can you show your GP in a pain diary?')
       .replaceAll('Try this fictional entry in the pain diary preview.', 'For an Australian GP appointment or specialist review, try this fictional entry in the chronic pain tracker.')
@@ -115,7 +117,7 @@ export function discovery(text, file) {
     if (!app) text = articleDate(text, 'chronic-health-tracker-guide');
   }
   if (!app) {
-    const guide = /^(pain-scale-chart|wellnest-vs-bearable|best-chronic-illness-tracker-apps|chronic-pain-diary)(?:\/index)?\.html$/.exec(file);
+    const guide = /^(asthma-action-plan-guide|seizure-first-aid-and-diary|pain-scale-chart|wellnest-vs-bearable|best-chronic-illness-tracker-apps|chronic-pain-diary)(?:\/index)?\.html$/.exec(file);
     if (guide) text = articleDate(text, guide[1]);
     if (guide && ['best-chronic-illness-tracker-apps', 'chronic-pain-diary'].includes(guide[1])) {
       text = text.replace('</head>', () => '<script>(' + alignFirstVisit.toString() + ')()</script></head>');
@@ -146,7 +148,7 @@ export function discovery(text, file) {
     text = addPainOverview(text, app, file)
       .replace('Keep going with your chosen tracker', 'Keep a diary between appointments')
       .replace('Your chosen tracker opens after signup. You get every Premium feature free for 30 days, with no card needed.', 'A free account includes 30 days of Premium without a card.');
-    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=diary-landscape"');
+    if (!app) text = text.replace('wn-cpd-20261202h.css"', 'wn-cpd-20261202h.css?v=report-starters"');
   }
   text = text.replace('.wn-ps-actions{', style + '.wn-ps-actions{');
   if (!app) {
