@@ -1,7 +1,7 @@
-/* The Privacy Policy page, in the homepage's design (Dec 2026): a lime banner with
+/* The Privacy Policy and Terms of Service pages, in the homepage's design (Dec 2026): a lime banner with
  * the photo circle, then one pale lime panel with each heading beside its text and
- * a colour tile for each list. Styles only; the policy's wording is untouched.
- * To undo it, remove this stylesheet from privacypolicy.html and privacypolicy/index.html. */
+ * a colour tile for each list. Styles only; the wording is untouched.
+ * To undo it, remove this stylesheet from the privacypolicy and termsofservice pages. */
 #root .bg-white:has(> .max-w-3xl > .prose) { position: relative; z-index: 1; background: #f8f8f3; }
 #root#root .max-w-3xl:has(> .prose) {
   --deep: #0f2d26;
@@ -148,6 +148,27 @@
 }
 @media (max-width: 359px) {
   #root#root .max-w-3xl:has(> .prose) > .flex::after { height: 392px; }
+}
+
+/* Terms of Service: no summary card in the banner, the health disclaimer on cream,
+ * and the closing copyright line under the panel. */
+#root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) > .flex { min-height: clamp(290px, 27vw, 480px); box-sizing: border-box; }
+#root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) h1 { font-size: clamp(40px, 4.9vw, 92px); }
+html:has(link[rel="canonical"][href$="/termsofservice"]) #root#root .max-w-3xl:has(> .prose) > .prose > p:has(> strong:only-child) { box-sizing: border-box; width: 100%; max-width: none; padding: clamp(18px, 1.7vw, 30px) clamp(18px, 1.8vw, 32px); border-radius: 26px; background: #f8ffe9; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(96, 128, 40, .14), 0 10px 16px -9px rgba(96, 128, 40, .5); }
+/* "You agree not to": crosses rather than ticks. */
+html:has(link[rel="canonical"][href$="/termsofservice"]) #root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(1) { background: #ffc6d5; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(206, 52, 104, .14), 0 10px 16px -9px rgba(206, 52, 104, .5); }
+html:has(link[rel="canonical"][href$="/termsofservice"]) #root#root .max-w-3xl:has(> .prose) > .prose > ul:nth-of-type(1) li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc6d5' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6'/%3E%3C/svg%3E"); }
+#root#root .max-w-3xl:has(> .prose) > .prose + .border-t { grid-column: 1 / -1; margin: 26px 0 0; padding: 0 12px; border: 0; }
+#root#root .max-w-3xl:has(> .prose) > .prose + .border-t p { color: var(--deep); font-size: 16px; line-height: 1.4; font-weight: 600; }
+@media (max-width: 900px) {
+  #root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) > .flex { min-height: 0; padding-bottom: 250px; }
+  #root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) > .flex::after { height: 215px; }
+  #root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) h1 { font-size: min(10.5vw, 72px); }
+}
+@media (max-width: 520px) {
+  #root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) > .flex { padding-bottom: 190px; }
+  #root#root .max-w-3xl:has(> .prose):not(:has(> .bg-emerald-50)) > .flex::after { height: 160px; }
+  html:has(link[rel="canonical"][href$="/termsofservice"]) #root#root .max-w-3xl:has(> .prose) > .prose > p:has(> strong:only-child) { padding: 18px 16px; border-radius: 22px; }
 }
 @media print {
   #root#root .max-w-3xl:has(> .prose) > .flex::after { display: none; }
