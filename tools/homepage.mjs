@@ -42,7 +42,7 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>.</p>
+      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>. <a href="/best-chronic-illness-tracker-apps#compare-by-task">Compare symptom trackers</a>.</p>
       <ul class="wn-feature-list">
         <li><a href="/chronic-pain-diary" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -130,7 +130,7 @@ const example = `
       <a class="wn-sample" href="/wellnest-sample-pain-report.pdf">View sample report (PDF)
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
-      <p class="wn-export-note">With <strong>Premium</strong>, export a dated PDF of your pain scores and notes for your specialist.</p>
+      <p class="wn-export-note"><a href="/chronic-pain-diary#wd-workspace">Make a free one-entry PDF</a> without signing up. With <strong>Premium</strong>, export reports from your saved diary.</p>
     </div>
   </div>
   <nav id="hb-conditions" aria-label="Condition trackers">
@@ -202,6 +202,7 @@ const story = `
       <div class="wn-founder-text">
         <p>WellNest began as CRPSense (created in 2023), a small app for keeping track of CRPS (Chronic Pain &amp; Complex Regional Pain Syndrome). CRPSense grew into a place to record pain and flares, asthma, seizures, medications and appointments.</p>
         <p>I then created WellNest as I found myself finding it hard to remember what happened with my chronic illnesses (Asthma, Chronic Pain and Epilepsy) in between appointments, when it started and what helped.</p>
+        <p>Used WellNest on iPhone? <a href="https://apps.apple.com/app/id6759418128?action=write-review" rel="noreferrer">Write an honest App Store review</a>. Please leave out personal health details.</p>
       </div>
       <blockquote class="wn-founder-quote">
         <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
