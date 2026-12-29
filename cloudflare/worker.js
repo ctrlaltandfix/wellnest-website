@@ -3,6 +3,7 @@ import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, re
 import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
+import { handleEmber, handleEmberAdmin } from './ember.js';
 import {careCircleSource} from './care-circle.js';
 import {printReportsSource} from './print-reports.js';
 import {adminLinkSource} from './admin-link.js';
@@ -2992,6 +2993,7 @@ async function api(request, env, path) {
   if (parts[0] === "files" && parts[1] === "raw" && parts[2] && request.method === "GET") return handleFileRaw(request, env, parts[2]);
   if (parts[0] === "functions" && parts[1] && request.method === "POST") return handleFunction(request, env, parts[1]);
   if (path === "/api/analytics/collect") return handleCollect(request, env);
+  if (path === "/api/analytics/ember" && request.method !== "POST") return handleEmber(request, env);
   if (path === "/api/stripe/webhook") return handleStripeWebhook(request, env);
   if (path === "/api/claude/status") return json({ connected: false, reason: "Not configured" });
   if (path === "/api/calendar/subscription") return handleCalendarSubscription(request, env);
@@ -3000,6 +3002,7 @@ async function api(request, env, path) {
   const user = await currentUser(env, request);
   if (!user) return fail(401, "Authentication required");
   if (path === "/api/analytics/stats" && request.method === "GET") return handleStats(request, env, user);
+  if (path === "/api/analytics/ember" || path === "/api/analytics/ember/macs") return handleEmberAdmin(request, env, user);
   if (path === "/api/admin/accounts") return handleAccountAdmin(request, env, user, { isAdmin: isAnalyticsAdmin, ensureBilling, stripe });
   if (path === "/api/analytics/accounts" && request.method === "GET") return handleAccountAnalytics(request, env, user);
   if (parts[0] === "editor" && parts[1]) return handleEditor(request, env, user, parts[1]);
