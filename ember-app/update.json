@@ -1,12 +1,12 @@
 {
-  "version": "2.2.0",
+  "version": "2.4.0",
   "shell": "2.1.0",
-  "file": "ember-2.2.0.emberupdate",
-  "sha256": "21794c1b5c4dca835a45d509876b70fdd0c2a1ffe86b1c615e21c7b08c7cf56a",
-  "size": 435606,
+  "file": "ember-2.4.0.emberupdate",
+  "sha256": "73de3c56fd7e34fe4c141906f2b2908f9e58b9828e4818d6fca53a5e6000e347",
+  "size": 552199,
   "notes": [
-    "Daily unique visitors in the room",
-    "Hide the Dock icon in Settings",
-    "Ask me how many visitors we've had today"
+    "I've been remade like a film character, with real eyes, eyebrows and hands",
+    "My room is now a proper film set",
+    "Ask me for a high five, a thumbs up or a joke"
   ]
 }
