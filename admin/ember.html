@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>Connect Ember · WellNest</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #f8f8f3; color: #16372f; font: 16px/1.5 Geist, Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+  header { background: #081e1b; color: #f6fbf4; padding: 18px 0 38px; }
+  header a { color: #f6fbf4; font-weight: 600; font-size: 14px; text-decoration: none; }
+  header a:hover { color: #d8fb96; }
+  h1 { margin: 34px 0 0; font: 800 clamp(34px, 7vw, 50px)/1.02 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -.055em; }
+  header p { margin: 12px 0 0; color: #bbd0c5; }
+  main { padding: 28px 0 60px; }
+  .code { font: 800 40px/1 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: .02em; background: #d8fb96; color: #10251c; display: inline-block; border-radius: 16px; padding: 14px 20px 16px; margin: 12px 0 18px; }
+  main p { margin: 0 0 14px; }
+  button, .btn { font: 700 16px Geist, Inter, sans-serif; background: #10251c; color: #d8fb96; border: 0; border-radius: 999px; padding: 13px 24px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { background: #1f4a3a; }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #1f7a4d; outline-offset: 3px; }
+  button.quiet { background: none; color: #1f5b45; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+  h2 { font: 700 19px "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -.02em; margin: 40px 0 6px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #dfe5dc; padding: 10px 0; }
+  .muted { color: #5b6e66; font-size: 14px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/admin/analytics">Site statistics</a><h1>Connect Ember</h1><p>Let the Ember app on your Mac show WellNest's daily visitor numbers.</p></div></header>
+<div class="wrap"><main id="main" aria-live="polite"><p>Loading…</p></main></div>
+<script>
+(function () {
+  "use strict";
+  var main = document.getElementById("main"), asked = "";
+  // Kept for this tab only, so the request survives signing in.
+  try {
+    asked = new URLSearchParams(location.search).get("k") || sessionStorage.getItem("ember.k") || "";
+    if (!/^[a-f0-9]{64}$/.test(asked)) asked = "";
+    if (asked) sessionStorage.setItem("ember.k", asked);
+  } catch (e) {}
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") n.textContent = attrs[k]; else if (k === "click") n.addEventListener("click", attrs[k]); else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(c); });
+    return n;
+  }
+  function code(k) { return (k.slice(0, 3) + "-" + k.slice(3, 6)).toUpperCase(); }
+  function stored() { try { return JSON.parse(localStorage.getItem("gotrue.user") || "null"); } catch (e) { return null; } }
+  async function refresh() {
+    var u = stored();
+    if (!u || !u.token || !u.token.refresh_token) return false;
+    var res = await fetch("/api/_identity/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(u.token.refresh_token) });
+    if (!res.ok) return false;
+    var t = await res.json();
+    u.token = Object.assign({}, u.token, t, { expires_at: Date.now() + (t.expires_in || 3600) * 1000 });
+    try { localStorage.setItem("gotrue.user", JSON.stringify(u)); } catch (e) {}
+    return true;
+  }
+  async function call(path, body, retry) {
+    var u = stored(), headers = u && u.token && u.token.access_token ? { Authorization: "Bearer " + u.token.access_token } : {};
+    if (body) headers["Content-Type"] = "application/json";
+    var res = await fetch(path, { method: body ? "POST" : "GET", headers: headers, credentials: "include", cache: "no-store", body: body ? JSON.stringify(body) : undefined });
+    if (res.status === 401 && !retry && await refresh()) return call(path, body, true);
+    return res;
+  }
+  function when(ms) { return new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); }
+  function trouble() { main.replaceChildren(el("p", { text: "That didn't work. Check your connection, then try again." }), el("button", { text: "Try again", click: load })); }
+  async function change(body, button, after) {
+    button.disabled = true;
+    try { var res = await call("/api/analytics/ember", body); if (!res.ok) throw new Error(res.status); after(); } catch (e) { trouble(); }
+  }
+  async function load(done) {
+    var res;
+    try { res = await call("/api/analytics/ember/macs"); } catch (e) { return trouble(); }
+    if (res.status === 401) return main.replaceChildren(el("p", { text: "Sign in to WellNest with your admin account first. You'll come straight back here." }), el("a", { class: "btn", href: "/login?redirect=" + encodeURIComponent("/admin/ember"), text: "Sign in" }));
+    if (res.status === 403) { var d = await res.json().catch(function () { return {}; }); return main.replaceChildren(el("p", { text: "This account can't see site statistics" + (d.signed_in_as ? " (" + d.signed_in_as + ")" : "") + ". Sign in with your admin account instead." }), el("a", { class: "btn", href: "/login?redirect=" + encodeURIComponent("/admin/ember"), text: "Switch account" })); }
+    if (!res.ok) return trouble();
+    var macs = (await res.json()).macs, top;
+    if (done === true) top = el("div", {}, [el("p", { text: "Connected. You can close this page and go back to Ember." })]);
+    else if (asked && !macs.some(function (m) { return m.hash === asked; })) {
+      var b = el("button", { text: "Allow this Mac" });
+      b.addEventListener("click", function () { change({ allow: asked }, b, function () { try { sessionStorage.removeItem("ember.k"); } catch (e) {} history.replaceState(null, "", "/admin/ember"); load(true); }); });
+      top = el("div", {}, [el("p", { text: "Ember should be showing this code right now:" }), el("div", { class: "code", text: code(asked) }), el("p", { text: "If it matches, allow it. Ember will see how many people visit each day, and nothing else. If you didn't just start this in Ember, close this page." }), b]);
+    } else top = el("p", { text: asked ? "This Mac is already connected." : "To connect a Mac, open Ember's room and choose Connect under Visitors." });
+    main.replaceChildren(top, macs.length ? el("h2", { text: "Connected Macs" }) : null || document.createTextNode(""), el("ul", {}, macs.map(function (m) {
+      var b = el("button", { class: "quiet", text: "Remove", "aria-label": "Remove " + code(m.hash) });
+      b.addEventListener("click", function () { change({ remove: m.hash }, b, load); });
+      return el("li", {}, [el("div", {}, [el("strong", { text: code(m.hash) }), el("div", { class: "muted", text: "Added " + when(m.created) + ". Last used " + when(m.last_used) + "." })]), b]);
+    })));
+  }
+  load();
+})();
+</script>
+</body>
+</html>
