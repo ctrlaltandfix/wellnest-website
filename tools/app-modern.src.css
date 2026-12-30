@@ -309,3 +309,68 @@ P dialog[open] dl + button, P dialog[open] dl ~ button { margin-top: 10px; }
   P .db-brand > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media print { P .db-nav-pills { position: static; } }
+
+/* ---------- Section colours: each section keeps its own card colour ---------- */
+L .db-space-coral, L .db-main:has(.db-section-tone-coral), L .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #f9d9d2; }
+L .db-space-cyan, L .db-main:has(.db-section-tone-cyan) { --fill: #cfeaf3; }
+L .db-space-slate, L .db-main:has(.db-section-tone-slate) { --fill: #dbe1f8; }
+L .db-space-teal, L .db-main:has(.db-section-tone-teal), L .db-bento .db-bento-card.db-bento-routine { --fill: #cdebe3; }
+L .db-space-gold, L .db-main:has(.db-section-tone-gold), L .db-bento .db-bento-card.db-bento-appt { --fill: #f6e7b8; }
+L .db-space-aqua, L .db-main:has(.db-section-tone-aqua) { --fill: #cbecea; }
+L .db-space-forest, L .db-main:has(.db-section-tone-forest) { --fill: #d2ecd6; }
+L .db-space-indigo, L .db-main:has(.db-section-tone-indigo) { --fill: #e2daf6; }
+L .db-space-sand, L .db-main:has(.db-section-tone-sand) { --fill: #f6e0c6; }
+L .db-space-cream, L .db-main:has(.db-section-tone-cream) { --fill: #e4edcf; }
+L .db-space-mint, L .db-main:has(.db-section-tone-mint) { --fill: #d9efd6; }
+D .db-space-coral, D .db-main:has(.db-section-tone-coral), D .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #4a2723; }
+D .db-space-cyan, D .db-main:has(.db-section-tone-cyan) { --fill: #153c48; }
+D .db-space-slate, D .db-main:has(.db-section-tone-slate) { --fill: #293253; }
+D .db-space-teal, D .db-main:has(.db-section-tone-teal), D .db-bento .db-bento-card.db-bento-routine { --fill: #12413a; }
+D .db-space-gold, D .db-main:has(.db-section-tone-gold), D .db-bento .db-bento-card.db-bento-appt { --fill: #463a17; }
+D .db-space-aqua, D .db-main:has(.db-section-tone-aqua) { --fill: #113f40; }
+D .db-space-forest, D .db-main:has(.db-section-tone-forest) { --fill: #1a432d; }
+D .db-space-indigo, D .db-main:has(.db-section-tone-indigo) { --fill: #332b56; }
+D .db-space-sand, D .db-main:has(.db-section-tone-sand) { --fill: #483622; }
+D .db-space-cream, D .db-main:has(.db-section-tone-cream) { --fill: #2f3d26; }
+D .db-space-mint, D .db-main:has(.db-section-tone-mint) { --fill: #1d4131; }
+L { --m-lift: #ffffffb8; --m-lift-hover: #ffffffe6; --m-chip: #ffffffb3; }
+D { --m-lift: #ffffff12; --m-lift-hover: #ffffff1f; --m-chip: #ffffff17; }
+P .db-spaces-grid .db-overview-space-card[class*="db-space-"],
+P .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { border-color: transparent; background: var(--fill); box-shadow: none; }
+P .db-spaces-grid .db-overview-space-card[class*="db-space-"]:hover { border-color: transparent; background: color-mix(in srgb, var(--fill) 88%, var(--tone)); box-shadow: none; }
+P .db-spaces-grid .db-space-card[class*="db-space-"] .db-space-icon, P .db-bento .db-widget-title svg { background: var(--m-chip); }
+P .db-spaces-grid .db-space-details p, P .db-bento { color: var(--m-soft); }
+P .db-bento { --db-widget-muted: var(--m-soft); }
+P .db-bento :is(.db-routine-med-dose, .db-widget-appointment-link small) { color: var(--m-soft) !important; }
+P .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(4) > span { color: var(--m-soft) !important; }
+P .db-bento :is(.db-routine-med-row, .db-widget-appointment-link) { background: var(--m-lift) !important; }
+P .db-bento :is(.db-routine-med-row, .db-widget-appointment-link):hover { background: var(--m-lift-hover) !important; }
+P .db-bento .db-chip { background: var(--m-lift); }
+P .db-bento button[aria-label^="Sync"] { background: var(--m-lift) !important; }
+P .db-bento button[aria-label^="Sync"]:hover { background: var(--m-lift-hover) !important; }
+/* Inside a section: a coloured header, and its cards in the same colour. */
+P .db-section-banner[class*="db-section-tone-"] { padding: 22px 24px; border-radius: 24px; background: var(--fill); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-section-banner .db-section-back { border-color: transparent; background: var(--m-chip); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card:not(.wn-sub-card), P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-medpack, .db-docs-panel, .db-patient-card, .db-customise-panel) { border-color: transparent; background: color-mix(in srgb, var(--fill) 62%, var(--m-card)); box-shadow: none; }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record) { border-color: transparent; background: color-mix(in srgb, var(--fill) 62%, var(--m-card)); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card :is(.db-record-row, .db-med-record, .db-appointment-record) { background: var(--m-lift); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record):hover { border-color: color-mix(in srgb, var(--tone) 45%, transparent); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-badge:not([data-severity-tone]), .db-med-icon, .db-docs-icon, .db-medpack-icon) { background: var(--m-chip) !important; }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-chip, P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-docs-file { background: var(--m-lift); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-search-input { background: var(--m-card); }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-customise-panel .db-preference-tile[aria-checked=true], .db-patient-card .db-stat-card:not(.db-emerg-alert)) { border-color: transparent !important; background: var(--m-lift) !important; }
+P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card :is(.db-record-row, .db-med-record, .db-appointment-record) :is(.db-chip, .db-record-badge:not([data-severity-tone]), .db-med-icon) { background: color-mix(in srgb, var(--fill) 80%, transparent) !important; }
+P .db-record-badge:not([data-severity-tone]) { border: 0 !important; }
+/* Asthma zones: solid green, amber and red. */
+P .db-stat-card.db-asthma-zone { border-color: transparent; background: var(--zone-fill); }
+L .db-asthma-zone-green { --zone-fill: #cfeed6; }
+L .db-asthma-zone-amber { --zone-fill: #fbe3ae; }
+L .db-asthma-zone-red { --zone-fill: #fbcfc6; }
+D .db-asthma-zone-green { --zone-fill: #17472c; }
+D .db-asthma-zone-amber { --zone-fill: #514013; }
+D .db-asthma-zone-red { --zone-fill: #5e261e; }
+P .db-asthma-zone .db-asthma-zone-title { color: var(--m-ink); }
+@media (max-width: 680px) {
+  P .db-section-banner[class*="db-section-tone-"] { padding: 16px; border-radius: 20px; }
+  P .db-section-banner > div:last-child:not(.db-section-copy) { grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); }
+}
