@@ -370,7 +370,19 @@
 #root#root .db-beta[data-theme=dark] .db-asthma-zone-amber { --zone-fill: #514013; }
 #root#root .db-beta[data-theme=dark] .db-asthma-zone-red { --zone-fill: #5e261e; }
 #root#root .db-beta .db-asthma-zone .db-asthma-zone-title { color: var(--m-ink); }
+/* Overview cards: compact rows, and the chart and appointments grow to match a longer medication list. */
+#root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { gap: 10px !important; padding: 16px 18px; }
+#root#root .db-beta .db-bento .db-bento-routine .db-routine-med-row { min-height: 40px; margin-bottom: 6px; padding: 5px 10px 5px 14px !important; border-radius: 12px !important; }
+#root#root .db-beta .db-bento .db-bento-routine .db-routine-med-row:last-child { margin-bottom: 0; }
+#root#root .db-beta .db-bento .db-routine-med-name { font-size: 14.5px !important; }
+#root#root .db-beta .db-bento .db-widget-appointment-link { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; max-height: 84px; box-sizing: border-box; padding: 9px 14px !important; }
+#root#root .db-beta .db-bento .db-bento-appt > div:last-child:has(> .db-widget-appointment-link) { display: flex !important; flex: 1 1 auto; flex-direction: column; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) { display: flex; flex: 1 1 auto; flex-direction: column; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(2) { flex: 1 1 auto; height: auto !important; min-height: 124px; max-height: 240px; }
 @media (max-width: 680px) {
   #root#root .db-beta .db-section-banner[class*="db-section-tone-"] { padding: 16px; border-radius: 20px; }
   #root#root .db-beta .db-section-banner > div:last-child:not(.db-section-copy) { grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); }
+  #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { padding: 16px; }
+  #root#root .db-beta .db-bento .db-widget-appointment-link { max-height: none; }
+  #root#root .db-beta .db-bento .db-bento-routine .db-routine-med-row { min-height: 44px; }
 }
