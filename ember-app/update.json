@@ -1,10 +1,11 @@
 {
-  "version": "2.10.0",
+  "version": "2.10.1",
   "shell": "2.1.0",
-  "file": "ember-2.10.0.emberupdate",
-  "sha256": "dd7e112e9280524df2514cfe30da98b5976d7f1cd5538d8ecbf5b45b3f4aa3a9",
-  "size": 656589,
+  "file": "ember-2.10.1.emberupdate",
+  "sha256": "1e374bb91eb4f0c2ecc3db38dffedaf30868ef9edb7e2a79f8aff6dcdc81918e",
+  "size": 658566,
   "notes": [
+    "Starts more reliably after an update, and notes the reason if it can't",
     "I make a book while your changes are being published, and hold it up when they're live",
     "I type along when you type, in Chat and in Code",
     "I can live on your desktop, in the menu bar, or both. Choose in Settings",
