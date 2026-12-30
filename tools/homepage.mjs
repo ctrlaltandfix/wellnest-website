@@ -241,7 +241,7 @@ export function homepage(text, file) {
     return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions')
+    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-line')
       .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
@@ -317,7 +317,7 @@ export function homepage(text, file) {
     [app ? 'children:`' + guideLabel + '`})' : '>' + guideLabel + '</a></li>', 'Compare devices, privacy and cost.'],
   ]) swap(lead, app ? lead + ',' + note(copy) : lead.slice(0, -5) + note(copy) + '</li>');
 
-  const founderNote = note('By a founder with chronic conditions.');
+  const founderNote = note('By a founder with multiple chronic health conditions.');
   if (app) {
     swap('` Made in Australia`', '(0,R.jsx)(`a`,{className:`wn-story-link`,href:`#wn-founder`,"aria-label":`Made in Australia. Read why Chris built WellNest`,children:`Made in Australia`}),'+founderNote);
   } else {

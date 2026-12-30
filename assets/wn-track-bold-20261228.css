@@ -529,7 +529,34 @@
   color: #effbd9 !important;
   padding-right: 26px;
 }
-#root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link + small { padding-right: 26px; }
+#root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link + small {
+  padding-right: 26px;
+  white-space: nowrap !important;
+}
+/* Keep the founder line on one line: a wider third tile, then its own row. */
+@media (min-width: 1401px) {
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.55fr) !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1400px) {
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(3) { grid-column: 1 / -1 !important; }
+}
+/* Phones: the line runs the full width of the tile, under the heart. */
+@media (max-width: 700px) {
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(3) { row-gap: 6px !important; }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(3) svg { grid-row: 1 !important; }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link { align-self: center !important; }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link::after { top: 20px !important; }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link + small {
+    grid-column: 1 / -1 !important;
+    padding-right: 0;
+    font-size: clamp(10px, 3.2vw, 14px) !important;
+  }
+}
 #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust .wn-story-link::after {
   filter: brightness(0) saturate(100%) invert(97%);
 }
