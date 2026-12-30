@@ -1,12 +1,13 @@
 {
-  "version": "2.4.0",
+  "version": "2.8.0",
   "shell": "2.1.0",
-  "file": "ember-2.4.0.emberupdate",
-  "sha256": "73de3c56fd7e34fe4c141906f2b2908f9e58b9828e4818d6fca53a5e6000e347",
-  "size": 552199,
+  "file": "ember-2.8.0.emberupdate",
+  "sha256": "82083418fa20c60263ff05489f45d9cd0a5dd72aa8d8d6ed90e56238e57957b9",
+  "size": 624697,
   "notes": [
-    "I've been remade like a film character, with real eyes, eyebrows and hands",
-    "My room is now a proper film set",
-    "Ask me for a high five, a thumbs up or a joke"
+    "Code can use ChatGPT Codex as well as Claude Code. Pick either one, and both ask before every edit and command",
+    "A live view of WellNest beside your code conversation. It refreshes by itself as changes are made, before anything is published",
+    "Switch the view between your changes and the published site, at computer, tablet or phone size",
+    "Move to another Mac also brings your Codex setup, and everything comes across in one locked file"
   ]
 }
