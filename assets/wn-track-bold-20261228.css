@@ -533,7 +533,7 @@
   padding-right: 26px;
   white-space: nowrap !important;
 }
-/* Keep the founder line on one line: a wider third tile, then its own row. */
+/* Keep the founder line on one line, with all three tiles in one row above phone size. */
 @media (min-width: 1401px) {
   #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.55fr) !important;
@@ -541,9 +541,36 @@
 }
 @media (min-width: 701px) and (max-width: 1400px) {
   #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero .hb-hero-trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) minmax(0, 1.65fr) !important;
+    gap: 12px !important;
+    font-size: clamp(14px, 1.6vw, 16px) !important;
   }
-  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li:nth-child(3) { grid-column: 1 / -1 !important; }
+  /* Each supporting line runs the full width of its tile, under the icon. */
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li {
+    align-content: start !important;
+    column-gap: 8px !important;
+    row-gap: 6px !important;
+    padding: 12px !important;
+  }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li svg {
+    grid-row: 1 !important;
+    align-self: start !important;
+    width: 32px !important;
+    padding: 8px !important;
+  }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li a { align-self: center !important; }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li a::after {
+    top: 16px !important;
+    right: 12px !important;
+  }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li > small {
+    grid-column: 1 / -1 !important;
+    padding-right: 0 !important;
+    font-size: 14px !important;
+  }
+  #root #homebeta#homebeta#homebeta#homebeta#homebeta .hb-hero-trust li > .wn-story-link + small {
+    font-size: clamp(10px, 1.46vw, 14px) !important;
+  }
 }
 /* Phones: the line runs the full width of the tile, under the heart. */
 @media (max-width: 700px) {
