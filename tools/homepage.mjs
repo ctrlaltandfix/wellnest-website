@@ -241,7 +241,7 @@ export function homepage(text, file) {
     return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-line')
+    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-row')
       .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
