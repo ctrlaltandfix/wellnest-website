@@ -15,6 +15,7 @@ import { formatFooter } from "./footer.mjs";
 import { homepage } from "./homepage.mjs";
 import { discovery } from "./discovery.mjs";
 import { trackerComparison } from "./tracker-comparison.mjs";
+import { trialLinks } from "./trial-links.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "dist-cloudflare");
@@ -58,7 +59,7 @@ function walk(dir) {
       const text = readFileSync(src, "utf8");
       const file = rel.split("\\").join("/");
       let out = homepage(discovery(trackerComparison(stripBase(text), file), file), file);
-      out = formatFooter(out);
+      out = trialLinks(formatFooter(out), file);
       if (extname(name) === ".html") out = addStats(out, file);
       if (out !== text) changed++;
       writeFileSync(dest, out);
@@ -69,6 +70,7 @@ function walk(dir) {
 }
 walk(ROOT);
 cpSync(join(ROOT, "tools", "wn-stats.js"), join(OUT, "wn-stats.js"));
+cpSync(join(ROOT, "tools", "wn-trial-links.js"), join(OUT, "wn-trial-links.js"));
 
 const leftover = [];
 (function check(dir) {
