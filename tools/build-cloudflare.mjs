@@ -16,6 +16,7 @@ import { homepage } from "./homepage.mjs";
 import { discovery } from "./discovery.mjs";
 import { trackerComparison } from "./tracker-comparison.mjs";
 import { trialLinks } from "./trial-links.mjs";
+import { publicOnlyScripts } from "../cloudflare/outside-scripts.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "dist-cloudflare");
@@ -60,7 +61,7 @@ function walk(dir) {
       const file = rel.split("\\").join("/");
       let out = homepage(discovery(trackerComparison(stripBase(text), file), file), file);
       out = trialLinks(formatFooter(out), file);
-      if (extname(name) === ".html") out = addStats(out, file);
+      if (extname(name) === ".html") out = publicOnlyScripts(addStats(out, file));
       if (out !== text) changed++;
       writeFileSync(dest, out);
     } else {
