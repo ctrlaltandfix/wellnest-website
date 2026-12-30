@@ -27,12 +27,18 @@
     const box = document.createElement('section');
     box.className = 'wn-free-plan';
     box.setAttribute('aria-labelledby', 'wn-free-plan-title');
+    // The trial offer is for new visitors. Signed-in people keep the earlier wording.
+    let signedIn = false;
+    try { signedIn = !!JSON.parse(localStorage.getItem('gotrue.user') || 'null')?.token; } catch {}
+    const words = signedIn
+      ? { kicker: 'Free plan · A$0', title: 'Not ready to choose? Start free.', text: 'Every new account gets 30 days of Premium with no card required at sign-up.', action: 'Create free account' }
+      : { kicker: 'Free trial · A$0', title: 'Try Premium free for 30 days', text: 'No card needed. After 30 days you move to the Free plan and nothing is charged. You can keep logging symptoms.', action: 'Start my free trial' };
     box.innerHTML = `<div class="wn-free-plan-copy">
-<p class="wn-free-plan-kicker">Free plan · A$0</p>
-<h2 id="wn-free-plan-title">Not ready to choose? Start free.</h2>
-    <p>Every new account gets 30 days of Premium with no card required at sign-up.</p>
+<p class="wn-free-plan-kicker">${words.kicker}</p>
+<h2 id="wn-free-plan-title">${words.title}</h2>
+    <p>${words.text}</p>
 </div>
-<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">Create free account <span aria-hidden="true">→</span></a>`;
+<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">${words.action} <span aria-hidden="true">→</span></a>`;
     box.querySelector('a').addEventListener('click', () => {
       try { localStorage.removeItem('wn_pending_plan'); localStorage.removeItem('wn_pending_plan_at'); } catch {}
       if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });
@@ -61,11 +67,11 @@
       if (!note) continue;
       const yearly = card.querySelector('.plan-name')?.textContent.trim().toLowerCase() === 'yearly';
       const period = yearly ? 'yearly' : 'monthly';
-      const terms = `Card details are required at Stripe checkout. The first charge is deferred to the end of your first 30 days only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Renews ${period} until cancelled; check Stripe checkout for the price and cancel in the Stripe billing portal.`;
+      const terms = `Paid plan: card needed at Stripe checkout. With 3 or more days of your free trial left, the first charge is when the trial ends. With less, you may be charged at checkout. Renews ${period} until cancelled. Cancel in the Stripe billing portal.`;
       if (note.textContent !== terms) note.textContent = terms;
     }
     const note = page.querySelector('.pricing-note');
-    const terms = 'Both Premium plans include the same features · No card to create a free account. Card details are required at Stripe checkout. The first charge is deferred to the end of your first 30 days only if more than 2 days and 60 seconds remain; otherwise billing starts at checkout. Plans renew monthly or yearly until cancelled; check Stripe checkout for the price and cancel in the Stripe billing portal.';
+    const terms = 'Both paid plans include the same Premium features. The free trial needs no card. Paid plans do.';
     if (note && note.textContent !== terms) note.textContent = terms;
   };
 

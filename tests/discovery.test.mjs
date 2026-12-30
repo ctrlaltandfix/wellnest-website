@@ -25,7 +25,8 @@ test('HTTP public pages permanently consolidate on HTTPS while retaining attribu
   }
 });
 
-test('all Start free links on public pages open pricing', () => {
+// tools/trial-links.mjs then sends these to sign-up (tests/trial-links.test.mjs).
+test('all Start free links on public pages open pricing before the trial link step', () => {
   const pages = [...read('sitemap.xml').matchAll(/<loc>https:\/\/wellnest\.services\/([^<]*)<\/loc>/g)].map(match => match[1] || 'index');
   pages.push('founding-members', '404');
   for (const path of new Set(pages)) {

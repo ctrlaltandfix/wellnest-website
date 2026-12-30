@@ -203,8 +203,8 @@ test('paid terms observer settles and updates pricing after SPA route remounts',
   document.page = makePricingPage(document);
   document.notify();
   assertSettled();
-  assert.match(document.page.cards[0].note.textContent, /more than 2 days and 60 seconds remain/);
-  assert.match(document.page.pricingNote.textContent, /check Stripe checkout for the price/);
+  assert.match(document.page.cards[0].note.textContent, /3 or more days of your free trial left, the first charge is when the trial ends\. With less, you may be charged at checkout/);
+  assert.match(document.page.pricingNote.textContent, /The free trial needs no card\. Paid plans do\./);
 });
 
 test('pricing comparison precedes the FAQ without duplicate cards', () => {
