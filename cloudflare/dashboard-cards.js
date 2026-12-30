@@ -23,3 +23,19 @@ export function dashboardCardsSource(source) {
  if (source.split(ACHIEVEMENTS).length !== 2 || source.split(CARD_LINK).length !== 2) return source;
  return source.replace(ACHIEVEMENTS, SCRIBBLESPHERE).replace(CARD_LINK, CARD_LINK_NEW) + '\n' + SCRIBBLE_ICON_SOURCE;
 }
+
+// Overview labels in sentence case, to suit the modern app styles.
+const LABELS = [
+ ['` RECENT PAIN TRENDS`', '` Pain trends`'],
+ ['` RECENT LOGS`', '` recent logs`'],
+ ['` DAILY CARE ROUTINE`', '` Daily care routine`'],
+ ['` NEXT APPOINTMENTS`', '` Next appointments`'],
+ ["` TODAY'S MEDICATIONS`", "` Today's medications`"],
+ ['` DAILY INSPIRATION`', '` Daily inspiration`'],
+ ['` NEXT APPOINTMENT`', '` Next appointment`'],
+ ['month:`short`}).toUpperCase(),avg:r', 'month:`short`}),avg:r'],
+];
+export function dashboardLabelsSource(source) {
+ for (const [before, after] of LABELS) source = source.split(before).join(after);
+ return source;
+}

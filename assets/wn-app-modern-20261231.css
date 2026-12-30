@@ -1,0 +1,311 @@
+/* The signed-in WellNest app, modern look (Dec 2026): a calm background, flat cards, one
+ * standout snapshot card, and colour kept for icons and for meaning. Styles only.
+ * Source: tools/app-modern.src.css, built by tools/build-app-modern.mjs. To undo it,
+ * remove this stylesheet from index.html and 404.html. */
+
+/* ---------- Colours ---------- */
+#root#root .db-beta[data-theme=dark] {
+  --m-bg: #0a1411; --m-card: #121e1a; --m-raise: #1a2824; --m-hover: #20302b;
+  --m-line: #ffffff14; --m-line2: #ffffff26;
+  --m-ink: #f3f8f4; --m-soft: #c3d1c9; --m-muted: #9db0a5;
+  --m-accent: #dcfa97; --m-on-accent: #0f2d26; --m-accent-hover: #e9ffb5; --m-link: #dcfa97;
+  --m-snap: #173a30; --m-snap2: #1f4a3d; --m-focus: #dcfa97;
+  --m-danger: #ffb4a3; --m-danger-bg: #e5735e24; --m-danger-line: #e5735e5c;
+  --m-shadow: none; --m-tint: 16%;
+  --db-paper: #121e1a; --db-surface: #121e1a; --db-cream: #1a2824; --db-mint: #1a2824;
+  --db-ink: #f3f8f4; --db-ink-soft: #c3d1c9; --db-ink-muted: #9db0a5; --db-border: #ffffff14; --db-border-strong: #ffffff26;
+  --fc-card: #121e1a; --fc-card-flat: #121e1a; --fc-tile: #1a2824; --fc-tile-strong: #22332d; --fc-shadow: none; --fc-shadow-soft: none; --fc-lime: #dcfa97;
+}
+#root#root .db-beta:not([data-theme=dark]) {
+  --m-bg: #f5f6f1; --m-card: #ffffff; --m-raise: #f1f4ea; --m-hover: #e8eddd;
+  --m-line: #0f2d261a; --m-line2: #0f2d2633;
+  --m-ink: #0f2d26; --m-soft: #3c534a; --m-muted: #586d63;
+  --m-accent: #0f2d26; --m-on-accent: #dcfa97; --m-accent-hover: #1b4a3e; --m-link: #17523f;
+  --m-snap: #0f2d26; --m-snap2: #1d453b; --m-focus: #1c5fd6;
+  --m-danger: #a3271a; --m-danger-bg: #fdeae6; --m-danger-line: #e9a99e;
+  --m-shadow: 0 1px 2px #0f2d260a, 0 6px 20px -12px #0f2d2624; --m-tint: 13%;
+  --db-paper: #ffffff; --db-surface: #ffffff; --db-cream: #f1f4ea; --db-mint: #eaf3e2;
+  --db-ink: #0f2d26; --db-ink-soft: #3c534a; --db-ink-muted: #586d63; --db-border: #0f2d261a; --db-border-strong: #0f2d2633;
+}
+#root#root .db-beta { background: var(--m-bg); color: var(--m-ink); font-family: Geist, Inter, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+#root#root .db-beta :is(.db-space-coral, .db-pain-banner), #root#root .db-beta .db-main:has(.db-section-tone-coral) { --tone: #b8493c; }
+#root#root .db-beta .db-space-cyan, #root#root .db-beta .db-main:has(.db-section-tone-cyan) { --tone: #1d7390; }
+#root#root .db-beta .db-space-slate, #root#root .db-beta .db-main:has(.db-section-tone-slate) { --tone: #525da0; }
+#root#root .db-beta .db-space-teal, #root#root .db-beta .db-main:has(.db-section-tone-teal) { --tone: #1b7465; }
+#root#root .db-beta .db-space-gold, #root#root .db-beta .db-main:has(.db-section-tone-gold) { --tone: #86631a; }
+#root#root .db-beta .db-space-aqua, #root#root .db-beta .db-main:has(.db-section-tone-aqua) { --tone: #1d7375; }
+#root#root .db-beta .db-space-forest, #root#root .db-beta .db-main:has(.db-section-tone-forest) { --tone: #2a7450; }
+#root#root .db-beta .db-space-indigo, #root#root .db-beta .db-main:has(.db-section-tone-indigo) { --tone: #6b569f; }
+#root#root .db-beta .db-space-sand, #root#root .db-beta .db-main:has(.db-section-tone-sand) { --tone: #8a6233; }
+#root#root .db-beta :is(.db-space-cream, .db-space-mint), #root#root .db-beta .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #2f654e; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 { --tone: #b8493c; }
+#root#root .db-beta .db-bento-card.db-bento-routine { --tone: #1b7465; }
+#root#root .db-beta .db-bento-card.db-bento-appt { --tone: #86631a; }
+#root#root .db-beta[data-theme=dark] :is(.db-space-coral, .db-pain-banner), #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-coral), #root#root .db-beta[data-theme=dark] .db-bento-card.db-surface-mint.db-span-5 { --tone: #ff9d92; }
+#root#root .db-beta[data-theme=dark] .db-space-cyan, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-cyan) { --tone: #7fd4ec; }
+#root#root .db-beta[data-theme=dark] .db-space-slate, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-slate) { --tone: #aab6f5; }
+#root#root .db-beta[data-theme=dark] .db-space-teal, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-teal), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-routine { --tone: #72dcc6; }
+#root#root .db-beta[data-theme=dark] .db-space-gold, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-gold), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-appt { --tone: #f0cf78; }
+#root#root .db-beta[data-theme=dark] .db-space-aqua, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-aqua) { --tone: #7bdcd6; }
+#root#root .db-beta[data-theme=dark] .db-space-forest, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-forest) { --tone: #8fe0a7; }
+#root#root .db-beta[data-theme=dark] .db-space-indigo, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-indigo) { --tone: #c3b3f7; }
+#root#root .db-beta[data-theme=dark] .db-space-sand, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-sand) { --tone: #edc698; }
+#root#root .db-beta[data-theme=dark] :is(.db-space-cream, .db-space-mint), #root#root .db-beta[data-theme=dark] .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #cfe6bf; }
+
+/* ---------- Page frame and top bar ---------- */
+#root#root .db-beta .db-main { padding-block: 26px 40px; background: none; }
+#root#root .db-beta .db-main.db-main-overview { padding-top: 0; }
+#root#root .db-beta .db-top-surface { isolation: auto; overflow: visible; border: 0; background: none; color: var(--m-ink); }
+#root#root .db-beta :is(.db-ambient, .db-grain) { display: none; }
+#root#root .db-beta .db-nav { min-height: 76px; border-bottom: 1px solid var(--m-line); }
+#root#root .db-beta .db-brand { color: var(--m-ink); }
+#root#root .db-beta .db-nav-pills { gap: 2px; padding: 0; border: 0; border-radius: 14px; background: none; }
+#root#root .db-beta .db-nav-pill { min-height: 40px; padding: 8px 14px; border-radius: 12px; background: none; color: var(--m-muted); font-size: 14px; font-weight: 550; letter-spacing: -.01em; transform: none; }
+#root#root .db-beta:not([data-theme=dark]) .db-nav-pill:is(.is-active, [aria-current=page]) { background: #e6ecd9; }
+#root#root .db-beta .db-nav-pill:hover { background: var(--m-raise); color: var(--m-ink); }
+#root#root .db-beta .db-nav-pill:is(.is-active, [aria-current=page]) { background: var(--m-raise); color: var(--m-ink); font-weight: 650; box-shadow: none; }
+#root#root .db-beta :is(.db-nav-pill, .db-filter-pill)::after { display: none; }
+#root#root .db-beta .db-nav-pill:is(.is-active, [aria-current=page]) svg { color: var(--m-link); }
+#root#root .db-beta .db-icon-btn { width: 42px; height: 42px; border: 1px solid var(--m-line); border-radius: 13px; background: var(--m-card); color: var(--m-ink); transform: none; }
+#root#root .db-beta .db-icon-btn:hover, #root#root .db-beta .db-icon-btn.is-active { border-color: var(--m-line2); background: var(--m-raise); color: var(--m-ink); transform: none; }
+#root#root .db-beta .db-sos-btn { min-height: 42px; box-sizing: border-box; border: 1px solid var(--m-danger-line); border-radius: 13px; background: var(--m-danger-bg); color: var(--m-danger); font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+#root#root .db-beta .db-sos-btn:is(:hover, .is-active) { border-color: #c5402c; background: #c5402c; color: #fff; }
+#root#root .db-beta :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--m-focus); outline-offset: 2px; }
+#root#root .db-beta #dashboard-main:focus-visible { outline: 0; }
+
+/* ---------- Greeting and daily snapshot ---------- */
+#root#root .db-beta .db-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); padding-block: 30px 22px; }
+#root#root .db-beta .db-hero h1 { margin: 0 0 10px; color: var(--m-ink); font-size: clamp(1.9rem, 8.4cqw, 3.35rem); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; }
+#root#root .db-beta .db-hero h1 em { color: inherit; font-style: normal; font-weight: inherit; }
+#root#root .db-beta .db-hero-lead { max-width: 34em; margin: 0 0 24px; color: var(--m-soft); text-wrap: pretty; font-size: 16px; line-height: 1.55; }
+#root#root .db-beta .db-hero-actions { gap: 10px; }
+#root#root .db-beta :is(.db-btn-lime, .db-btn-dark), #root#root .db-beta .db-section-banner > div > .db-btn-dark:last-child { min-height: 48px; border: 0; border-radius: 15px; background: var(--m-accent); box-shadow: none; color: var(--m-on-accent); font-size: 15px; font-weight: 650; letter-spacing: -.015em; transform: none; }
+#root#root .db-beta :is(.db-btn-lime, .db-btn-dark):hover, #root#root .db-beta .db-section-banner > div > .db-btn-dark:last-child:hover { background: var(--m-accent-hover); color: var(--m-on-accent); transform: none; }
+#root#root .db-beta :is(.db-btn-lime-circle, .db-btn-dark-circle), #root#root .db-beta .db-section-banner > div > .db-btn-dark:last-child .db-btn-dark-circle { width: 28px; height: 28px; border-radius: 9px; background: color-mix(in srgb, var(--m-on-accent) 14%, transparent); color: inherit; }
+#root#root .db-beta :is(.db-btn-outline, .db-btn-ghost-dark, .db-section-back, .db-medpack-reset, .db-medpack-collapse, .db-payslip-archive-toggle, .db-btn-soft), #root#root .db-beta .db-section-banner .db-btn-dark.db-btn-dark:has(> .db-btn-dark-circle[aria-hidden="true"]), #root#root .db-beta .db-section-banner .db-btn-dark:not(:last-child) { border: 1px solid var(--m-line2); border-radius: 13px; background: var(--m-card); box-shadow: none; color: var(--m-ink); font-weight: 600; letter-spacing: -.01em; transform: none; }
+#root#root .db-beta :is(.db-btn-outline, .db-btn-ghost-dark, .db-section-back, .db-medpack-reset, .db-medpack-collapse, .db-payslip-archive-toggle, .db-btn-soft):hover, #root#root .db-beta .db-section-banner .db-btn-dark.db-btn-dark:has(> .db-btn-dark-circle[aria-hidden="true"]):hover, #root#root .db-beta .db-section-banner .db-btn-dark:not(:last-child):hover { border-color: var(--m-line2); background: var(--m-hover); color: var(--m-ink); transform: none; }
+#root#root .db-beta .db-section-banner .db-btn-dark.db-btn-dark:has(> .db-btn-dark-circle[aria-hidden="true"]) .db-btn-dark-circle, #root#root .db-beta .db-section-banner .db-btn-dark:not(:last-child) .db-btn-dark-circle { background: none; color: var(--m-muted); }
+#root#root .db-beta .db-btn-ghost-dark { min-height: 48px; border-radius: 15px; font-size: 15px; }
+#root#root .db-beta button:disabled { opacity: .55; }
+
+#root#root .db-beta .db-hero-window.db-cycle-frame { height: 232px; min-height: 232px; max-height: 232px; padding: 0; border: 0; border-radius: 26px; background: var(--m-snap); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#root#root .db-beta .db-hero-window::before, #root#root .db-beta .db-hero-window::after, #root#root .db-beta .db-window-top { display: none; }
+#root#root .db-beta .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { height: 100%; padding: 24px 28px; border: 0; border-radius: 26px; background: none; box-shadow: none; color: #f8ffe9; }
+#root#root .db-beta .db-cycle-frame .db-cycle-slide { padding-bottom: 0; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-eyebrow { gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; color: #dcfa97; font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-pill { width: 32px; height: 32px; border-radius: 11px; background: #dcfa9724; }
+#root#root .db-beta .db-cycle-middle { margin: auto 0 0; padding: 12px 0 0; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle h3 { margin-bottom: 6px; color: #f8ffe9; font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-quote { color: #f8ffe9; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-style: normal; font-weight: 600; line-height: 1.28; letter-spacing: -.03em; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { color: #d3e3d5; font-size: 15px; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link { padding: 12px 0 2px; color: #dcfa97; font-size: 15px; font-weight: 650; text-decoration: none; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link:hover { text-decoration: underline; }
+#root#root .db-beta .db-cycle-dots { top: 30px; right: 28px; bottom: auto; gap: 7px; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot { position: relative; overflow: visible; width: 9px; height: 9px; background: #ffffff59; box-shadow: none; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot::after { content: ""; position: absolute; inset: -9px -4px; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot.is-active { width: 28px; background: #dcfa9740 !important; }
+#root#root .db-beta .db-cycle-progress { background: #dcfa97; }
+#root#root .db-beta .db-cycle-widget :is(button, a):focus-visible { outline-color: #dcfa97 !important; }
+
+/* ---------- Cards ---------- */
+#root#root .db-beta :is(.db-bento-card, .db-customise-panel, .db-plan-status, .db-member-invite, .db-docs-panel, .db-patient-card, .db-medpack, .db-first-entry, .db-modal),
+#root#root .db-beta .db-bento > .db-bento-card, #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5),
+#root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card { border: 1px solid var(--m-line); border-radius: 22px; background: var(--m-card); box-shadow: var(--m-shadow); color: var(--m-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#root#root .db-beta :is(.db-bento-card, .db-section-banner, .db-customise-panel, .db-space-card, .db-membership, .db-medpack, .db-docs-panel, .db-patient-card)::before, #root#root .db-beta :is(.db-bento-card, .db-section-banner, .db-space-card)::after { display: none; }
+#root#root .db-beta :is(h1, h2, h3:not(.wncq-card *), .db-card-title, .db-record-title, .db-widget-title, .db-space-heading, .db-routine-heading) { color: var(--m-ink); }
+#root#root .db-beta :is(.db-card-title, .db-bento-card h2, .db-bento-card h3, .db-modal h2) { font-weight: 700; letter-spacing: -.035em; }
+#root#root .db-beta :is(.db-card-title, .db-section-copy h1, .db-modal h2) em { color: inherit; font: inherit; font-style: normal; letter-spacing: inherit; }
+#root#root .db-beta :is(.db-card-desc, .db-record-meta, .db-stat-sub, .db-space-card p, .db-record-note) { color: var(--m-soft); }
+#root#root .db-beta :is(.db-kicker, .db-eyebrow, .db-stat-label) { color: var(--m-muted); font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+#root#root .db-beta .db-bento { --db-widget-surface: var(--m-raise); --db-widget-row: var(--m-raise); --db-widget-border: transparent; --db-widget-ink: var(--m-ink); --db-widget-muted: var(--m-muted); --db-widget-positive: var(--m-soft); --db-widget-positive-bg: transparent; --db-widget-action: var(--m-link); gap: 16px; margin-bottom: 30px; }
+#root#root .db-beta:not([data-theme=dark]) .db-bento { --db-widget-high: #b03a22; }
+#root#root .db-beta[data-theme=dark] .db-bento { --db-widget-high: #ffad98; }
+#root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { gap: 14px !important; padding: 20px; }
+#root#root .db-beta .db-bento .db-bento-card .db-tag.db-widget-title { gap: 10px; min-height: 34px; padding: 0; color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 18px !important; font-weight: 700; letter-spacing: -.035em !important; text-transform: none; }
+#root#root .db-beta .db-bento .db-widget-title svg { box-sizing: border-box; width: 32px; height: 32px; padding: 7px; border-radius: 11px; background: color-mix(in srgb, var(--tone) var(--m-tint), transparent); color: var(--tone); }
+#root#root .db-beta .db-bento button[aria-label^="Sync"] { border: 1px solid var(--m-line2) !important; border-radius: 11px !important; padding: 5px 12px !important; color: var(--m-soft) !important; font-size: 13px !important; font-weight: 600 !important; }
+#root#root .db-beta .db-bento button[aria-label^="Sync"]:hover { background: var(--m-raise) !important; color: var(--m-ink) !important; }
+/* Pain chart: straight on the card, not in a box inside it. */
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) span { font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:first-child { color: var(--m-soft) !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(2) { border-bottom-color: var(--m-line) !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(2) > div > div { max-width: 30px !important; border-radius: 9px 9px 4px 4px !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(4) > span { padding: 0 !important; color: var(--m-muted) !important; }
+#root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:nth-child(4) > span > span { display: none; }
+#root#root .db-beta .db-routine-panel { padding: 0; border: 0; background: none; box-shadow: none; }
+#root#root .db-beta .db-routine-heading strong { font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+#root#root .db-beta .db-bento .db-routine-med-row, #root#root .db-beta .db-bento-card .db-routine-med-row { min-height: 52px; margin-bottom: 8px; padding: 9px 12px 9px 14px !important; border: 1px solid transparent !important; border-radius: 14px !important; background: var(--m-raise) !important; box-shadow: none; color: var(--m-ink); }
+#root#root .db-beta .db-bento .db-routine-med-row:hover { background: var(--m-hover) !important; }
+#root#root .db-beta .db-bento .db-routine-med-name { color: var(--m-ink); font-size: 15px !important; font-weight: 600; }
+#root#root .db-beta .db-bento .db-routine-med-dose { color: var(--m-muted); font-size: 13.5px !important; font-weight: 500; }
+#root#root .db-beta .db-bento .db-widget-appointment-link { padding: 12px 14px !important; border: 1px solid transparent !important; border-radius: 14px !important; background: var(--m-raise) !important; color: var(--m-ink) !important; }
+#root#root .db-beta .db-bento .db-widget-appointment-link:hover { background: var(--m-hover) !important; }
+#root#root .db-beta .db-bento .db-widget-appointment-link strong { margin-bottom: 2px !important; font-size: 15px !important; font-weight: 600; letter-spacing: -.01em; }
+#root#root .db-beta .db-bento .db-widget-appointment-link small { color: var(--m-muted) !important; font-size: 13.5px !important; }
+#root#root .db-beta :is(.db-text-link, .db-bento .db-cycle-text-link) { color: var(--m-link); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
+
+#root#root .db-beta .db-bento .db-routine-status { border: 2px solid color-mix(in srgb, var(--m-muted) 80%, transparent); background: none; color: var(--m-ink); }
+#root#root .db-beta .db-bento .is-taken .db-routine-status { border-color: var(--m-accent); background: var(--m-accent); color: var(--m-on-accent); }
+
+/* ---------- Section tiles ---------- */
+#root#root .db-beta .db-spaces-grid { gap: 12px; }
+#root#root .db-beta .db-spaces-grid::before { content: "Everything in WellNest"; grid-column: 1 / -1; margin-bottom: 2px; color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 22px; line-height: 1.1; font-weight: 700; letter-spacing: -.04em; }
+#root#root .db-beta .db-spaces-grid .db-overview-space-card[class*="db-space-"] { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-content: center; gap: 1px 14px; min-height: 92px; padding: 15px 16px; border: 1px solid var(--m-line); border-radius: 20px; background: var(--m-card); box-shadow: var(--m-shadow); color: var(--m-ink); transform: none; transition: background-color .16s, border-color .16s; }
+#root#root .db-beta .db-spaces-grid .db-overview-space-card[class*="db-space-"]:hover { border-color: color-mix(in srgb, var(--tone) 55%, transparent); background: var(--m-card); box-shadow: var(--m-shadow); transform: none; }
+#root#root .db-beta .db-spaces-grid .db-space-heading { display: contents; }
+#root#root .db-beta .db-spaces-grid .db-space-card[class*="db-space-"] .db-space-icon { grid-row: 1 / span 2; align-self: center; width: 46px; height: 46px; border: 0; border-radius: 15px; background: color-mix(in srgb, var(--tone) var(--m-tint), transparent); color: var(--tone); }
+#root#root .db-beta .db-spaces-grid .db-space-card[class*="db-space-"] .db-space-icon svg { width: 22px; height: 22px; color: var(--tone); }
+#root#root .db-beta .db-spaces-grid .db-overview-space-card h3 { align-self: end; font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+#root#root .db-beta .db-spaces-grid .db-overview-space-card:not(:has(.db-space-details)) h3 { grid-row: 1 / span 2; align-self: center; }
+#root#root .db-beta .db-spaces-grid .db-space-details p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--m-muted); font-size: 13.5px; line-height: 1.35; }
+
+/* ---------- Inner screens ---------- */
+#root#root .db-beta .db-section-banner[class*="db-section-tone-"] { gap: 16px 24px; margin-bottom: 22px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+#root#root .db-beta .db-section-banner .db-section-copy { grid-template-columns: 46px minmax(0, 1fr); gap: 2px 16px; }
+#root#root .db-beta .db-section-banner .db-section-copy h1 { left: 0; margin: 0; color: var(--m-ink); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
+#root#root .db-beta .db-section-banner .db-section-copy p { color: var(--m-soft); font-size: 15.5px; white-space: normal; }
+#root#root .db-beta .db-section-banner .db-section-back, #root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-section-banner .db-section-back { grid-row: 1; width: 46px; height: 46px; border: 1px solid var(--m-line); border-radius: 15px; background: var(--m-card); color: var(--m-ink); }
+#root#root .db-beta .db-section-banner .db-section-back svg { width: 21px; height: 21px; }
+#root#root .db-beta :is(.db-filter-pills, .db-contact-category-pills) { gap: 2px; padding: 4px; border: 1px solid var(--m-line); border-radius: 15px; background: var(--m-card); }
+#root#root .db-beta .db-filter-pill { min-height: 38px; padding: 7px 14px; border-radius: 11px; background: none; color: var(--m-muted); font-size: 14px; font-weight: 550; }
+#root#root .db-beta .db-filter-pill:hover { background: var(--m-raise); color: var(--m-ink); }
+#root#root .db-beta .db-filter-pill:is(.is-active, [aria-pressed=true]) { background: var(--m-hover); box-shadow: none; color: var(--m-ink); font-weight: 650; }
+#root#root .db-beta :is(.db-record-row, .db-med-record, .db-appointment-record), #root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record), #root#root .db-beta .db-pain-records .db-record-row { padding: 16px 18px; border: 1px solid var(--m-line); border-radius: 18px; background: var(--m-card); box-shadow: none; transform: none; }
+#root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card :is(.db-record-row, .db-med-record, .db-appointment-record) { border-color: transparent; background: var(--m-raise); }
+#root#root .db-beta :is(.db-record-row, .db-med-record, .db-appointment-record):hover, #root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record):hover { border-color: var(--m-line2); box-shadow: none; transform: none; }
+#root#root .db-beta .db-record-title { font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
+#root#root .db-beta .db-record-badge { border-radius: 14px; }
+#root#root .db-beta .db-record-badge:not([data-severity-tone]), #root#root .db-beta :is(.db-med-icon, .db-docs-icon, .db-medpack-icon, .db-medpack-med-icon) { border: 0; background: color-mix(in srgb, var(--tone, #2f654e) var(--m-tint), transparent) !important; color: var(--tone, var(--m-ink)) !important; }
+#root#root .db-beta .db-record-badge:not([data-severity-tone]) small { color: inherit; }
+#root#root .db-beta :is(.db-chip, .db-slot-pill), #root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-chip { border: 0; border-radius: 9px; background: var(--m-hover); color: var(--m-soft); font-size: 12.5px; font-weight: 600; letter-spacing: 0; }
+#root#root .db-beta .db-search-input { border-radius: 13px; }
+#root#root .db-beta :is(.db-field input, .db-field select, .db-field textarea, .db-search-input, .db-seizure-type-select), #root#root .db-beta .db-modal :is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea) { border: 1px solid var(--m-line2); background: var(--m-raise); color: var(--m-ink); }
+#root#root .db-beta ::placeholder { color: var(--m-muted); opacity: 1; }
+#root#root .db-beta :is(.db-empty-card, .db-asthma-empty, .db-emergency-empty, .db-docs-empty, .db-medpack-empty) { border: 1px dashed var(--m-line2); border-radius: 20px; background: none; color: var(--m-soft); }
+#root#root .db-beta .db-stat-card.db-asthma-zone { box-shadow: none; }
+#root#root .db-beta .db-record-badge small { font-size: 11px !important; letter-spacing: 0; opacity: 1; }
+#root#root .db-beta:not([data-theme=dark]) .db-record-badge:not([data-severity-tone]) { color: color-mix(in srgb, var(--tone, #2f654e) 82%, #000) !important; }
+#root#root .db-beta:not([data-theme=dark]) .db-record-badge[data-severity-tone=mild] { --db-pain-badge-ink: #1d6a43; }
+#root#root .db-beta:not([data-theme=dark]) .db-record-badge[data-severity-tone=moderate] { --db-pain-badge-ink: #7a5200; }
+#root#root .db-beta:not([data-theme=dark]) .db-record-badge:is([data-severity-tone=high], [data-severity-tone=severe]) { --db-pain-badge-ink: #a3271a; }
+/* Small headings in sentence case. */
+#root#root .db-beta :is(.db-kicker, .db-stat-label:not(:has(svg)), .db-tag:not(.db-widget-title)) { display: inline-block; text-transform: lowercase; }
+#root#root .db-beta .db-stat-label:not(:has(svg)) { display: block; }
+#root#root .db-beta :is(.db-kicker, .db-stat-label, .db-tag:not(.db-widget-title))::first-letter { text-transform: uppercase; }
+#root#root .db-beta .db-tag:not(.db-widget-title) { padding: 0; border: 0; background: none; color: var(--m-muted); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+#root#root .db-beta .db-stat-label:has(svg) { text-transform: none; }
+#root#root .db-beta span[style*="195, 236, 181"] { color: var(--m-link) !important; }
+#root#root .db-beta .db-kicker[style] { color: var(--m-muted) !important; }
+#root#root .db-beta .db-emerg-alert .db-stat-label { color: var(--m-danger); }
+#root#root .db-beta a.db-btn-dark[href^="tel:"], #root#root .db-beta a.db-btn-dark[href^="tel:"]:hover { background: #b93421 !important; color: #fff !important; }
+#root#root .db-beta .wncq-card h3, #root#root .db-beta .wncq-card h3 em { color: #1b1b2f; }
+#root#root .db-beta .db-emergency-page .db-bento-card { justify-content: flex-start; }
+/* Trial reminder and subscription: always the deep green card, whichever theme. */
+#root#root .db-beta .wn-trial-banner, #root#root .db-beta .db-main .wn-sub-card.wn-sub-card.wn-sub-card.wn-sub-card { border: 0; border-radius: 22px; background: var(--m-snap); box-shadow: none; color: #e8f5e9; }
+#root#root .db-beta .wn-sub-card .wn-sub-title { color: #f8ffe9; }
+#root#root .db-beta :is(.wn-trial-banner, .wn-sub-card) button { border-radius: 13px; }
+#root#root .db-beta #wn-site-data-reset-button { min-height: 44px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+#root#root .db-beta p:is(.db-docs-empty, .db-emergency-empty) { margin-top: 10px; padding: 10px 14px; border-radius: 13px; }
+#root#root .db-beta .db-docs-file { padding: 9px 9px 9px 14px; border: 0; border-radius: 13px; background: var(--m-raise); }
+#root#root .db-beta .db-docs-actions button { border-radius: 12px; }
+#root#root .db-beta .db-medpack-header { background: none; }
+#root#root .db-beta :is(.db-medpack-header h2, .db-docs-panel h2) { font-weight: 700; letter-spacing: -.03em; }
+#root#root .db-beta :is(.db-med-slot, .db-slot-pill) { border-radius: 11px; }
+#root#root .db-beta .db-modal { border-radius: 24px; }
+#root#root .db-beta .db-first-entry { margin-bottom: 0; padding: 20px 56px 20px 20px; }
+#root#root .db-beta .db-first-entry h2 { font-family: "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -.035em; }
+#root#root .db-beta .db-membership-actions button { border-color: var(--m-line2); border-radius: 13px; font-size: 14px; font-weight: 600; }
+#root#root .db-beta .db-membership-actions button:first-child { border-color: transparent; background: var(--m-accent); color: var(--m-on-accent); }
+#root#root .db-beta .db-first-entry-dismiss { width: 44px; height: 44px; border: 0; border-radius: 13px; background: none; color: var(--m-muted); }
+#root#root .db-beta .db-first-entry-dismiss:hover { background: var(--m-raise); }
+/* The "View" window for one record. */
+#root#root .db-beta dialog[open] { padding: 26px !important; border: 1px solid var(--m-line) !important; border-radius: 24px !important; background: var(--m-card) !important; color: var(--m-ink) !important; }
+#root#root .db-beta dialog[open] h2 { margin: 0 0 16px; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
+#root#root .db-beta dialog[open] dl > div { margin-bottom: 6px !important; padding: 10px 14px; border: 0; border-radius: 13px; background: var(--m-raise); }
+#root#root .db-beta dialog[open] dt { color: var(--m-muted); font-size: 13px; font-weight: 600 !important; }
+#root#root .db-beta dialog[open] dd { margin-top: 2px !important; color: var(--m-ink); font-weight: 500; }
+#root#root .db-beta[data-theme=dark] { color-scheme: dark; }
+#root#root .db-beta:not([data-theme=dark]) { color-scheme: light; }
+#root#root .db-beta footer { border-color: var(--m-line); color: var(--m-muted); }
+
+#root#root .db-beta .db-backup-controls .db-btn-lime:not(:first-child) { border: 1px solid var(--m-line2); background: var(--m-card); color: var(--m-ink); }
+#root#root .db-beta .db-backup-controls .db-btn-lime:not(:first-child):hover { background: var(--m-hover); }
+#root#root .db-beta dialog[open] dl + button, #root#root .db-beta dialog[open] dl ~ button { margin-top: 10px; }
+
+/* ---------- Tablets ---------- */
+@media (min-width: 900px) and (max-width: 1240px) {
+  #root#root .db-beta .wn-sub-card.wn-sub-offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 1080px) {
+  #root#root .db-beta .db-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 24px 18px; }
+}
+@media (min-width: 681px) and (max-width: 1240px) {
+  #root#root .db-beta .db-nav { flex-wrap: wrap; gap: 8px 16px; padding-block: 12px; }
+  #root#root .db-beta .db-nav-pills { order: 3; width: 100%; }
+  #root#root .db-beta .db-nav-actions { margin-left: auto; }
+}
+@media (min-width: 681px) and (max-width: 1240px) {
+  #root#root .db-beta .db-spaces-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 681px) and (max-width: 860px) {
+  #root#root .db-beta .db-spaces-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Phones: compact tiles, and the menu as a bar along the bottom ---------- */
+@media (max-width: 680px) {
+  #root#root .db-beta { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  #root#root .db-beta .db-nav { flex-wrap: nowrap; gap: 8px; min-height: 0; padding-block: 12px; border: 0; }
+  #root#root .db-beta .db-brand { min-width: 0; gap: 4px; font-size: 23px; }
+  #root#root .db-beta .db-brand-icon { width: 30px; height: 30px; }
+  #root#root .db-beta .db-brand-mark { width: 28px; height: 28px; }
+  #root#root .db-beta .db-nav-actions { flex-wrap: nowrap; gap: 6px; margin-left: auto; }
+  #root#root .db-beta .db-sos-btn { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+  #root#root .db-beta .db-sos-btn svg { display: none; }
+  #root#root .db-beta .db-icon-btn { flex: none; width: 44px; height: 44px; }
+  #root#root .db-beta .db-nav-pills { position: fixed; z-index: 60; inset: auto 0 0; order: 0; box-sizing: border-box; width: 100%; justify-content: space-between; gap: 0; padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid var(--m-line); border-radius: 0; background: var(--m-card); }
+  #root#root .db-beta .db-nav-pill { flex: 1 0 auto; flex-direction: column; justify-content: center; gap: 4px; min-height: 52px; padding: 5px 4px; border-radius: 13px; font-size: 11px; font-weight: 600; letter-spacing: -.02em; }
+  #root#root .db-beta .db-nav-pill svg { width: 21px; height: 21px; }
+  #root#root .db-beta .db-nav-pill:is(.is-active, [aria-current=page]) { background: none; color: var(--m-link); }
+  #root#root .db-beta .db-hero { gap: 18px; padding-block: 12px 16px; }
+  #root#root .db-beta .db-hero h1 { margin-bottom: 6px; font-size: clamp(1.7rem, 9cqw, 2.3rem); }
+  #root#root .db-beta .db-hero-lead { margin-bottom: 16px; font-size: 15.5px; line-height: 1.45; }
+  #root#root .db-beta .db-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #root#root .db-beta .db-hero-actions > button { justify-content: center; width: 100%; }
+  #root#root .db-beta .db-hero-window.db-cycle-frame { height: 208px; min-height: 208px; max-height: 208px; border-radius: 22px; }
+  #root#root .db-beta .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { min-height: 0; padding: 18px; }
+  #root#root .db-beta .db-cycle-dots { top: 27px; right: 20px; }
+  #root#root .db-beta .db-bento { gap: 12px; margin-bottom: 24px; }
+  #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { padding: 16px; }
+  #root#root .db-beta .db-spaces-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #root#root .db-beta .db-spaces-grid .db-overview-space-card[class*="db-space-"] { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: space-between; min-height: 112px; padding: 14px; }
+  #root#root .db-beta .db-spaces-grid .db-space-card[class*="db-space-"] .db-space-icon { grid-row: auto; justify-self: start; width: 42px; height: 42px; border-radius: 14px; }
+  #root#root .db-beta .db-spaces-grid .db-overview-space-card h3 { font-size: 16.5px; }
+  #root#root .db-beta .db-spaces-grid .db-space-details { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #root#root .db-beta .db-main { padding-block: 10px 24px; }
+  #root#root .db-beta .db-section-banner[class*="db-section-tone-"] { margin-bottom: 16px; padding: 0; }
+  #root#root .db-beta .db-section-banner .db-section-copy { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; }
+  #root#root .db-beta .db-section-banner .db-section-back { width: 44px; height: 44px; }
+  #root#root .db-beta .db-section-banner > div:last-child:not(.db-section-copy) { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); width: 100%; gap: 8px !important; }
+  #root#root .db-beta .db-section-banner > div:last-child:not(.db-section-copy) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #root#root .db-beta .db-section-banner > div:last-child:not(.db-section-copy) :is(.db-btn-dark, .db-btn-outline) { justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; gap: 6px; padding: 8px 10px; font-size: 14px; }
+  #root#root .db-beta .db-section-banner .db-btn-dark-circle { width: 24px; height: 24px; }
+  #root#root .db-beta .db-section-banner .db-btn-dark.db-btn-dark > .db-btn-dark-circle[aria-hidden="true"] { display: none; }
+  #root#root .db-beta :is(.db-record-row, .db-med-record, .db-appointment-record), #root#root .db-beta .db-main:has(.db-section-banner[class*="db-section-tone-"]) :is(.db-record-row, .db-med-record, .db-appointment-record) { padding: 14px; }
+}
+@media (max-width: 389px) {
+  #root#root .db-beta .db-nav-pill { padding-inline: 2px; font-size: 10px; }
+}
+@media (max-width: 350px) {
+  #root#root .db-beta .db-nav-pill { gap: 0; padding-inline: 8px; }
+  #root#root .db-beta .db-nav-pill:not(.is-active, [aria-current=page]) { font-size: 0; }
+  #root#root .db-beta .db-nav-pill:is(.is-active, [aria-current=page]) { gap: 4px; font-size: 11px; }
+}
+@media (max-width: 374px) {
+  #root#root .db-beta .db-bento .db-bento-card .db-tag.db-widget-title { gap: 8px; font-size: 16px !important; }
+  #root#root .db-beta .db-bento button[aria-label^="Sync"] { padding: 5px 9px !important; }
+  #root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) > div:first-child { flex-wrap: wrap; }
+  #root#root .db-beta .db-spaces-grid .db-overview-space-card h3 { font-size: 15px; letter-spacing: -.04em; }
+  #root#root .db-beta .db-brand > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media print { #root#root .db-beta .db-nav-pills { position: static; } }
