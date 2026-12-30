@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes } from 'node:crypto';
-import { handleEmber, handleEmberAdmin, dailyVisitors } from '../cloudflare/ember.js';
+import { handleEmber, handleEmberAdmin, handleEmberPeople, dailyVisitors } from '../cloudflare/ember.js';
 import { ensureSchema } from '../cloudflare/lib.js';
 
 function d1() {
@@ -74,4 +74,28 @@ test('days follow the viewer’s clock and quiet days are zero', async () => {
   const d = await dailyVisitors(env, 5, 660, now);
   assert.deepEqual(d.map(x => x.day), ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29']);
   assert.deepEqual(d.map(x => x.visitors), [1, 0, 0, 1, 1]);
+});
+
+test('who signed up needs its own permission, and never shows more than it says', async () => {
+  const env = await fresh(), P = 'https://wellnest.services/api/analytics/ember/people', visitor = newKey(), { key, hash } = newKey(), db = env.DB.raw;
+  db.exec('CREATE TABLE IF NOT EXISTS subscriptions (user_id TEXT PRIMARY KEY, customer_id TEXT, subscription_id TEXT, status TEXT, plan TEXT, current_period_end TEXT, cancel_at_period_end INTEGER)');
+  const ask = (k, method = 'GET') => handleEmberPeople(new Request(P, { method, headers: k ? { Authorization: 'Ember ' + k } : {} }), env);
+  const allow = (body, who = admin, origin = 'https://wellnest.services') => handleEmberAdmin(new Request(URL_ + '?for=people', { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', Origin: origin } }), env, who);
+  const cols = db.prepare('PRAGMA table_info(users)').all(), ago = d => new Date(Date.now() - d * 86400000).toISOString();
+  const add = (id, o) => { const row = { id, email: id + '@example.com', full_name: 'Name ' + id, provider: 'email', role: 'user', created_date: ago(1), confirmed_at: ago(1), data: '{}', ...o }; for (const c of cols) if (c.notnull && c.dflt_value === null && row[c.name] === undefined) row[c.name] = ''; const k = Object.keys(row).filter(x => cols.some(c => c.name === x)); db.prepare(`INSERT INTO users (${k.join()}) VALUES (${k.map(() => '?').join()})`).run(...k.map(x => row[x])); };
+  add('old', { created_date: ago(90), data: JSON.stringify({ diagnosis: 'SECRET-HEALTH', subscription_tier: 'free' }) }); add('new', { created_date: ago(0.1) }); add('waiting', { created_date: ago(3), confirmed_at: null }); add('gift', { created_date: ago(60), data: JSON.stringify({ complimentary_full_access: 1 }) }); add('payer', { created_date: ago(50) });
+  db.prepare("INSERT INTO subscriptions (user_id, status) VALUES ('payer', 'active')").run();
+  assert.equal((await ask(null)).status, 401); assert.equal((await ask(key)).status, 401);
+  await handleEmberAdmin(post({ allow: visitor.hash }), env, admin);
+  assert.equal((await handleEmber(app(visitor.key), env)).status, 200); assert.equal((await ask(visitor.key)).status, 401, 'a visitor key can never read names');
+  assert.equal((await allow({ allow: hash }, { email: 'x@y.z', role: 'user' })).status, 403); assert.equal((await allow({ allow: hash }, admin, 'https://evil.example')).status, 403);
+  assert.equal((await allow({ allow: hash })).status, 200);
+  const res = await ask(key); assert.equal(res.status, 200); assert.match(res.headers.get('Cache-Control'), /no-store/);
+  const text = await res.text(), b = JSON.parse(text); assert.ok(!text.includes('SECRET-HEALTH'));
+  assert.deepEqual(b.people.map(p => [p.email.split('@')[0], p.plan]), [['new', 'trial'], ['waiting', 'unconfirmed'], ['payer', 'paying'], ['gift', 'comp'], ['old', 'free']]);
+  assert.deepEqual(Object.keys(b.people[0]).sort(), ['confirmed', 'email', 'joined', 'name', 'plan']); assert.equal(b.total, 5);
+  assert.equal((await handleEmber(app(key), env)).status, 401, 'and a people key can’t read the visitor feed');
+  assert.equal((await ask(key, 'POST')).status, 405); assert.equal((await handleEmberAdmin(new Request(URL_ + '/macs'), env, admin).then(r => r.json())).macs.length, 1);
+  db.prepare('UPDATE ember_people_keys SET last_used = ?').run(Date.now() - 61 * 86400000); assert.equal((await ask(key)).status, 401, 'unused keys stop');
+  await allow({ allow: hash }); assert.equal((await ask(key, 'DELETE')).status, 200); assert.equal((await ask(key)).status, 401);
 });

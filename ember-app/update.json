@@ -1,12 +1,14 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "shell": "2.1.0",
-  "file": "ember-2.9.0.emberupdate",
-  "sha256": "c2c535928f297ea7fde5022f58f5b2743b5a981c1eeebd22d9bcef2770cbd320",
-  "size": 638166,
+  "file": "ember-2.10.0.emberupdate",
+  "sha256": "dd7e112e9280524df2514cfe30da98b5976d7f1cd5538d8ecbf5b45b3f4aa3a9",
+  "size": 656589,
   "notes": [
-    "Publish changes: see exactly what's different, then one tap sends it to GitHub, through the site's checks and live",
-    "My latest message has much more room in Code, and stays there when you come back",
-    "Fixes ChatGPT Codex not starting on some Macs"
+    "I make a book while your changes are being published, and hold it up when they're live",
+    "I type along when you type, in Chat and in Code",
+    "I can live on your desktop, in the menu bar, or both. Choose in Settings",
+    "See who has signed up: name, email, date and plan. You allow it once on the admin page",
+    "The visitor pop-up no longer slides under the picture"
   ]
 }

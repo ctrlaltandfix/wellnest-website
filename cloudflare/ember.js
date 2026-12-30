@@ -1,13 +1,18 @@
-// Daily unique visitors for the Ember Mac app.
+// What the Ember Mac app may read: daily unique visitors and, with its own separate permission, who has signed up.
 //
 //   GET    /api/analytics/ember?days=30&tz=660   daily counts, with "Authorization: Ember <key>"
 //   DELETE /api/analytics/ember                  Ember disconnects itself (same header)
 //   POST   /api/analytics/ember                  a signed-in admin allows or removes a Mac (/admin/ember)
 //   GET    /api/analytics/ember/macs             connected Macs, for that page (admin)
+//   GET    /api/analytics/ember/people           each account's name, email, sign-up date and plan (a people key)
+//   DELETE /api/analytics/ember/people           Ember disconnects itself (same header)
+//   POST and /macs with ?for=people              allow, remove and list people keys (admin)
 //
 // Ember makes its own random key and only ever shows the site a hash of it, so the
-// key is never in a link, a page or this database. A key can read these daily counts
-// and nothing else. It stops working after 180 days without use.
+// key is never in a link, a page or this database. A visitor key can read the daily counts
+// and nothing else, and stops working after 180 days without use. People keys are kept in
+// their own table, so no visitor key can ever read a name. They can't change anything, never
+// reach health records, and stop working after 60 days without use.
 import { json, fail, sha256, rateLimited } from './lib.js';
 import { isAnalyticsAdmin } from './analytics.js';
 
@@ -15,7 +20,11 @@ const DAY = 86400000;
 const MAX_MACS = 5;
 const UNUSED = 180 * DAY;
 
-const ready = env => env.DB.prepare(`CREATE TABLE IF NOT EXISTS ember_keys (
+const PEOPLE_UNUSED = 60 * DAY;
+const PEOPLE_MAX = 1000;
+const KEYS = { visitors: 'ember_keys', people: 'ember_people_keys' };
+
+const ready = (env, table = KEYS.visitors) => env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${table} (
   hash TEXT PRIMARY KEY, created INTEGER NOT NULL, last_used INTEGER NOT NULL)`).run();
 
 function keyFrom(request) {
@@ -62,12 +71,52 @@ export async function handleEmber(request, env) {
   return json({ days: await dailyVisitors(env, days, tz, now), live: live?.n || 0, generated: new Date(now).toISOString() });
 }
 
+// The same plan rules as Ember's sign-up totals (growthAccess in billing.js). The account's data is only
+// used to work out the plan and is never returned.
+const PEOPLE_SQL = `WITH a AS (
+  SELECT u.full_name AS name, u.email, u.created_date AS joined, u.id, julianday('now') - julianday(u.created_date) AS age,
+    u.confirmed_at IS NOT NULL AS confirmed, u.role = 'admin' AS admin, COALESCE(s.status, 'none') AS status,
+    COALESCE(json_extract(CASE WHEN json_valid(u.data) THEN u.data ELSE '{}' END, '$.subscription_tier'), 'free') IN ('fullaccess', 'yearly') AS tier,
+    COALESCE(json_extract(CASE WHEN json_valid(u.data) THEN u.data ELSE '{}' END, '$.complimentary_full_access'), 0) = 1 AS comp
+  FROM users u LEFT JOIN subscriptions s ON s.user_id = u.id)
+  SELECT name, email, joined, confirmed, CASE
+    WHEN status IN ('active', 'past_due') THEN 'paying'
+    WHEN status = 'trialing' THEN 'trial'
+    WHEN tier THEN 'paying'
+    WHEN comp THEN 'comp'
+    WHEN admin THEN 'admin'
+    WHEN NOT confirmed THEN 'unconfirmed'
+    WHEN age < 30 THEN 'trial'
+    ELSE 'free' END AS plan
+  FROM a ORDER BY julianday(joined) DESC, id DESC LIMIT ?`;
+
+// Who has signed up, newest first. No sign-in: a people key is the permission.
+export async function handleEmberPeople(request, env, { ensureBilling } = {}) {
+  if (await rateLimited(env, request, 'ember-people', 60, 600)) return fail(429, 'Too many requests');
+  const key = keyFrom(request);
+  if (!key) return fail(401, 'Not connected');
+  await ready(env, KEYS.people);
+  const hash = await sha256(key), now = Date.now();
+  const row = await env.DB.prepare('SELECT hash, last_used FROM ember_people_keys WHERE hash = ?').bind(hash).first();
+  if (!row || row.last_used < now - PEOPLE_UNUSED) return fail(401, 'Not connected');
+  if (request.method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM ember_people_keys WHERE hash = ?').bind(hash).run();
+    return json({ ok: true });
+  }
+  if (request.method !== 'GET') return fail(405, 'Method not allowed');
+  if (row.last_used < now - DAY / 24) await env.DB.prepare('UPDATE ember_people_keys SET last_used = ? WHERE hash = ?').bind(now, hash).run();
+  if (ensureBilling) await ensureBilling(env);
+  const [{ results }, count] = [await env.DB.prepare(PEOPLE_SQL).bind(PEOPLE_MAX).all(), await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()];
+  return json({ people: results.map(p => ({ name: p.name || '', email: p.email || '', joined: p.joined, plan: p.plan, confirmed: Boolean(p.confirmed) })), total: count?.n || 0, generated: new Date(now).toISOString() });
+}
+
 // Requests from /admin/ember, signed in.
 export async function handleEmberAdmin(request, env, user) {
   if (!(await isAnalyticsAdmin(env, user))) return fail(403, 'Only site admins can do this.', { signed_in_as: user?.email || null });
-  await ready(env);
+  const table = new URL(request.url).searchParams.get('for') === 'people' ? KEYS.people : KEYS.visitors;
+  await ready(env, table);
   if (request.method === 'GET') {
-    const { results } = await env.DB.prepare('SELECT hash, created, last_used FROM ember_keys ORDER BY created DESC').all();
+    const { results } = await env.DB.prepare(`SELECT hash, created, last_used FROM ${table} ORDER BY created DESC`).all();
     return json({ macs: results });
   }
   if (request.method !== 'POST') return fail(405, 'Method not allowed');
@@ -77,12 +126,12 @@ export async function handleEmberAdmin(request, env, user) {
   try { body = await request.json(); } catch { return fail(400, 'Invalid request'); }
   const allow = String(body?.allow || ''), remove = String(body?.remove || '');
   if (/^[a-f0-9]{64}$/.test(remove)) {
-    await env.DB.prepare('DELETE FROM ember_keys WHERE hash = ?').bind(remove).run();
+    await env.DB.prepare(`DELETE FROM ${table} WHERE hash = ?`).bind(remove).run();
     return json({ ok: true });
   }
   if (!/^[a-f0-9]{64}$/.test(allow)) return fail(400, 'Invalid request');
   const now = Date.now();
-  await env.DB.prepare('INSERT INTO ember_keys (hash, created, last_used) VALUES (?, ?, ?) ON CONFLICT (hash) DO UPDATE SET last_used = excluded.last_used').bind(allow, now, now).run();
-  await env.DB.prepare('DELETE FROM ember_keys WHERE hash NOT IN (SELECT hash FROM ember_keys ORDER BY created DESC, rowid DESC LIMIT ?)').bind(MAX_MACS).run();
+  await env.DB.prepare(`INSERT INTO ${table} (hash, created, last_used) VALUES (?, ?, ?) ON CONFLICT (hash) DO UPDATE SET last_used = excluded.last_used`).bind(allow, now, now).run();
+  await env.DB.prepare(`DELETE FROM ${table} WHERE hash NOT IN (SELECT hash FROM ${table} ORDER BY created DESC, rowid DESC LIMIT ?)`).bind(MAX_MACS).run();
   return json({ ok: true });
 }
