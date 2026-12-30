@@ -24,7 +24,7 @@ test('the links follow the feature card in HTML and React', () => {
 
 test('each trust tile has its supporting line in HTML and React', () => {
   for (const page of [build('index.html'), build('404.html'), build(bundle)]) {
-    for (const copy of ['Your health data is never sold.', 'Compare devices, privacy and cost.', 'By a founder with chronic conditions.']) {
+    for (const copy of ['Your health data is never sold.', 'Compare devices, privacy and cost.', 'By a founder with multiple chronic health conditions.']) {
       assert.equal(page.split(copy).length, 2, copy);
     }
   }
