@@ -1,13 +1,12 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "shell": "2.1.0",
-  "file": "ember-2.8.0.emberupdate",
-  "sha256": "82083418fa20c60263ff05489f45d9cd0a5dd72aa8d8d6ed90e56238e57957b9",
-  "size": 624697,
+  "file": "ember-2.9.0.emberupdate",
+  "sha256": "c2c535928f297ea7fde5022f58f5b2743b5a981c1eeebd22d9bcef2770cbd320",
+  "size": 638166,
   "notes": [
-    "Code can use ChatGPT Codex as well as Claude Code. Pick either one, and both ask before every edit and command",
-    "A live view of WellNest beside your code conversation. It refreshes by itself as changes are made, before anything is published",
-    "Switch the view between your changes and the published site, at computer, tablet or phone size",
-    "Move to another Mac also brings your Codex setup, and everything comes across in one locked file"
+    "Publish changes: see exactly what's different, then one tap sends it to GitHub, through the site's checks and live",
+    "My latest message has much more room in Code, and stays there when you come back",
+    "Fixes ChatGPT Codex not starting on some Macs"
   ]
 }
