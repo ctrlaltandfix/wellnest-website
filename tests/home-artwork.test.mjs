@@ -259,10 +259,11 @@ async function run() {
           line.textContent + ' fits after startup');
       }
       check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
-      check(get('.wn-diary-intro a').pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
-      for (const link of [get('.wn-diary-intro a:last-child'), get('.wn-export-note a')]) {
-        check(link.getClientRects().length === 1 && link.getBoundingClientRect().right <= width + 1, 'one continuous link target');
-      }
+      check(get('.wn-diary-intro')?.textContent.trim() === 'Track chronic pain, CRPS, asthma and epilepsy in one account.', 'diary introduction after startup');
+      check(get('.wn-diary-intro a')?.pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
+      const premiumLink = get('.wn-export-note a');
+      check(premiumLink?.getClientRects().length === 1 && premiumLink.getBoundingClientRect().right <= width + 1,
+        'Premium link stays on one line and fits the screen');
       const shortcuts = [...doc.querySelectorAll('.wn-feature-list a')];
       check(shortcuts.map(el => el.querySelector('strong').textContent).join('|') ===
         'Pain & flares|Medications|Appointments|Medical expenses', 'tracking categories');

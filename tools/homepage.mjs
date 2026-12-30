@@ -42,7 +42,7 @@ const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
-      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>. <a style="display:inline-block" href="/best-chronic-illness-tracker-apps#compare-by-task">Compare 10 trackers</a>.</p>
+      <p class="wn-diary-intro">Track <a href="/chronic-pain-diary" aria-label="Chronic pain tracker">chronic pain</a>, CRPS, asthma and epilepsy in <strong>one account</strong>.</p>
       <ul class="wn-feature-list">
         <li><a href="/chronic-pain-diary" data-screen="chronic-pain">
           <svg viewBox="0 0 32 32" aria-hidden="true">
