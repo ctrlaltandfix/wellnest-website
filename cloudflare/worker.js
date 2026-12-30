@@ -1,3 +1,4 @@
+import { publicOnlyScripts } from "./outside-scripts.js";
 import { logSignIn } from './synclog.js';
 import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, recentDates } from './dose-aliases.js';
 import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
@@ -4412,7 +4413,7 @@ var WELLNEST_PRODUCT_FACTS_HTML = `<!doctype html>
 function wellnestProductFacts(request, url) {
   const headers = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" };
   if (url.hostname.endsWith(".workers.dev")) headers["X-Robots-Tag"] = "noindex";
-  return new Response(request.method === "HEAD" ? null : WELLNEST_PRODUCT_FACTS_HTML, { headers });
+  return new Response(request.method === "HEAD" ? null : publicOnlyScripts(WELLNEST_PRODUCT_FACTS_HTML), { headers });
 }
 __name(wellnestProductFacts, "wellnestProductFacts");
 __name2(wellnestProductFacts, "wellnestProductFacts");
