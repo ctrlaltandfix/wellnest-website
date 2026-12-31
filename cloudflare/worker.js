@@ -5,6 +5,7 @@ import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, bui
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
 import { handleEmber, handleEmberAdmin, handleEmberPeople } from './ember.js';
+import { choiceFromCookie, saveChoice } from './marketing-choice.js';
 import {careCircleSource} from './care-circle.js';
 import {printReportsSource} from './print-reports.js';
 import {adminLinkSource} from './admin-link.js';
@@ -618,6 +619,7 @@ async function handleIdentity(request, env, path) {
         VALUES (?, ?, ?, 'email', ?, ?, ?, ?)`).bind(uuid(), email, await hashPassword(password), fullName, JSON.stringify({ full_name: fullName }), t, t).run();
     }
     user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    await saveChoice(env, user.id, body2.marketing_emails, "signup-email");
     if (!await sendConfirmation(env, user)) return fail(500, "We couldn't send your confirmation email. Please try again shortly.");
     user = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(user.id).first();
     return json(gotrueUser(user));
@@ -729,7 +731,8 @@ async function handleIdentity(request, env, path) {
   if (path === "/authorize" && method === "GET") {
     const url = new URL(request.url);
     if (url.searchParams.get("provider") !== "google" || !env.GOOGLE_CLIENT_ID) return fail(400, "Unsupported sign-in provider.");
-    const state = await signJwt(env, { purpose: "google", rt: safeRedirect(url.searchParams.get("redirect_to") || ""), n: randomToken(8) }, 600);
+    const marketing = choiceFromCookie(request);
+    const state = await signJwt(env, { purpose: "google", rt: safeRedirect(url.searchParams.get("redirect_to") || ""), n: randomToken(8), ...(marketing ? { marketing } : {}) }, 600);
     const consent = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     consent.search = new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
@@ -781,6 +784,7 @@ async function handleGoogleCallback(request, env) {
     const email = String(profile.email).toLowerCase();
     const t = now();
     let user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    const alreadyConfirmed = !!user?.confirmed_at;
     if (!user) {
       await env.DB.prepare(`INSERT INTO users (id, email, provider, confirmed_at, full_name, data, created_date, updated_date)
         VALUES (?, ?, 'google', ?, ?, ?, ?, ?)`).bind(uuid(), email, t, String(profile.name || "").slice(0, 120), JSON.stringify({ full_name: profile.name || "", avatar_url: profile.picture }), t, t).run();
@@ -788,6 +792,9 @@ async function handleGoogleCallback(request, env) {
       await env.DB.prepare("UPDATE users SET confirmed_at = ?, password_hash = NULL, updated_date = ? WHERE id = ?").bind(t, t, user.id).run();
     }
     user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+    // An earlier answer only counts if this person had already proved the address is theirs.
+    // A member who signs in again without answering keeps the choice they made.
+    if (state.marketing || !alreadyConfirmed) await saveChoice(env, user.id, state.marketing, "signup-google");
     const s = await issueSession(env, user);
     await logSignIn(env, request, user.id, s.refresh_token, state.rt);
     return back(state.rt, new URLSearchParams({ access_token: s.access_token, token_type: "bearer", expires_in: String(s.expires_in), refresh_token: s.refresh_token }).toString());

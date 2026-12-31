@@ -93,7 +93,7 @@ test('who signed up needs its own permission, and never shows more than it says'
   const res = await ask(key); assert.equal(res.status, 200); assert.match(res.headers.get('Cache-Control'), /no-store/);
   const text = await res.text(), b = JSON.parse(text); assert.ok(!text.includes('SECRET-HEALTH'));
   assert.deepEqual(b.people.map(p => [p.email.split('@')[0], p.plan]), [['new', 'trial'], ['waiting', 'unconfirmed'], ['payer', 'paying'], ['gift', 'comp'], ['old', 'free']]);
-  assert.deepEqual(Object.keys(b.people[0]).sort(), ['confirmed', 'email', 'joined', 'name', 'plan']); assert.equal(b.total, 5);
+  assert.deepEqual(Object.keys(b.people[0]).sort(), ['confirmed', 'email', 'joined', 'marketing', 'marketing_ok', 'name', 'plan']); assert.equal(b.total, 5);
   assert.equal((await handleEmber(app(key), env)).status, 401, 'and a people key can’t read the visitor feed');
   assert.equal((await ask(key, 'POST')).status, 405); assert.equal((await handleEmberAdmin(new Request(URL_ + '/macs'), env, admin).then(r => r.json())).macs.length, 1);
   db.prepare('UPDATE ember_people_keys SET last_used = ?').run(Date.now() - 61 * 86400000); assert.equal((await ask(key)).status, 401, 'unused keys stop');
