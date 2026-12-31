@@ -10,7 +10,8 @@ test('the modern app styles load after the app theme and only touch the signed-i
     const html = read(page), theme = html.indexOf('wn-app-theme-20261208a.css'), modern = html.indexOf('wn-app-modern-20261231.css');
     assert.ok(theme > 0 && modern > theme, page);
   }
-  const css = read('assets/wn-app-modern-20261231.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const css = read('assets/wn-app-modern-20261231.css').replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/@keyframes wn-app-[\w-]+ \{(?:[^{}]*\{[^{}]*\})+\s*\}/g, '');
   for (const [, selector] of css.matchAll(/([^{}]+)\{[^{}]*\}/g))
     if (!selector.trim().startsWith('@')) assert.match(selector, /#root#root \.db-beta/, selector.trim());
 });
