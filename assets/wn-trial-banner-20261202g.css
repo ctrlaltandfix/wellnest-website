@@ -150,14 +150,10 @@
   .wn-sub-card .wn-sub-plan { transition: none; }
 }
 
-/* Settings card: the reminder sentence stays on one line. The text column
-   is wider, and below 1240px the plans move under the text so the sentence
-   keeps the full width. */
+/* Let the trial and payment details wrap beside the plan buttons. */
 .wn-sub-card.wn-sub-offer { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .wn-sub-offer .wn-sub-text { max-width: none; font-size: 14.5px; }
-@media (min-width: 1241px) {
-  .wn-sub-offer .wn-sub-text { white-space: nowrap; }
-}
+.wn-sub-offer .wn-sub-text { white-space: normal; }
 @media (max-width: 1240px) {
   .wn-sub-card.wn-sub-offer { grid-template-columns: 1fr; }
   .wn-sub-plans { max-width: 560px; }

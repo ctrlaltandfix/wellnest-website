@@ -27,19 +27,19 @@
     const box = document.createElement('section');
     box.className = 'wn-free-plan';
     box.setAttribute('aria-labelledby', 'wn-free-plan-title');
-    // The trial offer is for new visitors. Signed-in people keep the earlier wording.
+    // Existing members already have an account. Never send them to sign up again.
     let signedIn = false;
     try { signedIn = !!JSON.parse(localStorage.getItem('gotrue.user') || 'null')?.token; } catch {}
     const words = signedIn
-      ? { kicker: 'Free plan · A$0', title: 'Not ready to choose? Start free.', text: 'Every new account gets 30 days of Premium with no card required at sign-up.', action: 'Create free account' }
-      : { kicker: 'Free trial · A$0', title: 'Try Premium free for 30 days', text: 'No card needed. After 30 days you move to the Free plan and nothing is charged. You can keep logging symptoms.', action: 'Start my free trial' };
+      ? { kicker: 'Your account', title: 'Manage your plan', text: 'You can keep logging symptoms for free. Check your subscription or manage billing in Settings.', action: 'View my settings' }
+      : { kicker: 'Free trial · A$0', title: 'Try Premium free for 30 days', text: 'No card needed. Unless you subscribe, you’ll move to Free after 30 days and pay nothing.', action: 'Start my free trial' };
     box.innerHTML = `<div class="wn-free-plan-copy">
 <p class="wn-free-plan-kicker">${words.kicker}</p>
 <h2 id="wn-free-plan-title">${words.title}</h2>
     <p>${words.text}</p>
 </div>
-<a class="wn-free-plan-cta" href="${SIGNUP}" data-wn-action="free_plan">${words.action} <span aria-hidden="true">→</span></a>`;
-    box.querySelector('a').addEventListener('click', () => {
+<a class="wn-free-plan-cta" href="${signedIn ? '/wellnest-website/settings' : SIGNUP}" data-wn-action="free_plan">${words.action} <span aria-hidden="true">→</span></a>`;
+    if (!signedIn) box.querySelector('a').addEventListener('click', () => {
       try { localStorage.removeItem('wn_pending_plan'); localStorage.removeItem('wn_pending_plan_at'); } catch {}
       if (typeof window.gtag === 'function') window.gtag('event', 'free_plan_click', { placement: 'pricing' });
     });
@@ -53,8 +53,10 @@
 <table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
 <tbody>
 <tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
-<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features listed above.</td></tr>
-<tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
+<tr><th scope="row">Symptom diary</th><td>Keep logging symptoms with the Free plan.</td><td>Keep logging symptoms and prepare reports from your diary.</td></tr>
+<tr><th scope="row">Appointment reports</th><td>Make a one-entry PDF in the free preview.</td><td>Choose a date range for a PDF of saved pain entries.</td></tr>
+<tr><th scope="row">Documents</th><td>Open documents you already saved.</td><td>Open saved documents and upload new ones.</td></tr>
+<tr><th scope="row">Payment</th><td>A$0. No card needed.</td><td>A$4.99 a month or A$44.99 a year. Renews until cancelled.</td></tr>
 </tbody></table></div>`;
     faq.before(comparison);
   };
@@ -67,7 +69,10 @@
       if (!note) continue;
       const yearly = card.querySelector('.plan-name')?.textContent.trim().toLowerCase() === 'yearly';
       const period = yearly ? 'yearly' : 'monthly';
-      const terms = `Paid plan: card needed at Stripe checkout. With 3 or more days of your free trial left, the first charge is when the trial ends. With less, you may be charged at checkout. Renews ${period} until cancelled. Cancel in the Stripe billing portal.`;
+      const renewal = card.querySelector('.price-trial-note');
+      const label = `Renews ${period} until cancelled.`;
+      if (renewal && renewal.textContent !== label) renewal.textContent = label;
+      const terms = `Stripe requires a card. With more than 48 hours and 1 minute left in your trial, you pay when it ends. Otherwise you pay at checkout. Cancel in Settings under Manage billing.`;
       if (note.textContent !== terms) note.textContent = terms;
     }
     const note = page.querySelector('.pricing-note');

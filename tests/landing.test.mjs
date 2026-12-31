@@ -103,7 +103,7 @@ test('homepage shows trial, both rates and savings without selecting a subscript
   });
 
   const card = document.pricing.innerHTML.split('<section class="wn-plan-comparison"')[0];
-  for (const copy of ['Free for 30 days', 'No credit card needed at sign-up. If you don’t subscribe after the trial you can still access your data if you decide to resubscribe.',
+  for (const copy of ['Free for 30 days', 'No card needed at sign-up. After 30 days, keep logging symptoms for free or subscribe to keep Premium.',
     '<dt>Monthly</dt><dd>A$4.99</dd>', '<dt>Yearly</dt><dd>A$44.99</dd>',
     'save A$14.89', 'Subscriptions renew until cancelled.', 'class="wn-price-cta" href="/pricing"']) {
     assert.ok(card.includes(copy), copy);
@@ -129,11 +129,13 @@ function makePricingPage(document) {
   const cards = ['Yearly', 'Monthly'].map(nameText => {
     const note = new FakeNode(document, 'Old plan terms');
     const name = { textContent: nameText };
+    const renewal = new FakeNode(document, 'Old renewal');
     return {
-      note,
+      note, renewal,
       querySelector(selector) {
         if (selector === '.plan-fine-print') return note;
         if (selector === '.plan-name') return name;
+        if (selector === '.price-trial-note') return renewal;
         return null;
       },
     };
@@ -191,8 +193,8 @@ test('paid terms observer settles and updates pricing after SPA route remounts',
     assert.ok(result.delivered < 100, 'observer should settle within the callback limit');
   };
   assertSettled();
-  assert.match(document.page.cards[0].note.textContent, /Renews yearly until cancelled/);
-  assert.match(document.page.cards[1].note.textContent, /Renews monthly until cancelled/);
+  assert.match(document.page.cards[0].renewal.textContent, /Renews yearly until cancelled/);
+  assert.match(document.page.cards[1].renewal.textContent, /Renews monthly until cancelled/);
 
   location.pathname = '/dashboard';
   document.page = null;
@@ -203,7 +205,7 @@ test('paid terms observer settles and updates pricing after SPA route remounts',
   document.page = makePricingPage(document);
   document.notify();
   assertSettled();
-  assert.match(document.page.cards[0].note.textContent, /3 or more days of your free trial left, the first charge is when the trial ends\. With less, you may be charged at checkout/);
+  assert.match(document.page.cards[0].note.textContent, /more than 48 hours and 1 minute left in your trial, you pay when it ends\. Otherwise you pay at checkout/);
   assert.match(document.page.pricingNote.textContent, /The free trial needs no card\. Paid plans do\./);
 });
 

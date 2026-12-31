@@ -261,7 +261,7 @@
       <h3 class="wn-price-name">${SPROUT}WellNest Premium</h3>
       <p class="wn-price-trial">Free for 30 days</p>
     </div>
-    <p class="wn-price-explain">No credit card needed at sign-up. If you don’t subscribe after the trial you can still access your data if you decide to resubscribe.</p>
+    <p class="wn-price-explain">No card needed at sign-up. After 30 days, keep logging symptoms for free or subscribe to keep Premium.</p>
     <ul class="wn-price-features">${FEATURES.map(f => `<li>${CHECK}${f}</li>`).join('')}</ul>
   </div>
   <div class="wn-price-billing">
@@ -279,8 +279,10 @@
 <table><thead><tr><th scope="col">Plan detail</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
 <tbody>
 <tr><th scope="row">After day 30</th><td>Your account stays Free unless you subscribe.</td><td>Keep Premium with an active subscription.</td></tr>
-<tr><th scope="row">Records and logging</th><td>Keep logging symptoms with the Free plan.</td><td>Access the Premium features shown in the plan details.</td></tr>
-<tr><th scope="row">Payment</th><td>No card is needed to create an account.</td><td>Card details are requested at checkout; billing terms are shown with each paid plan.</td></tr>
+<tr><th scope="row">Symptom diary</th><td>Keep logging symptoms with the Free plan.</td><td>Keep logging symptoms and prepare reports from your diary.</td></tr>
+<tr><th scope="row">Appointment reports</th><td>Make a one-entry PDF in the free preview.</td><td>Choose a date range for a PDF of saved pain entries.</td></tr>
+<tr><th scope="row">Documents</th><td>Open documents you already saved.</td><td>Open saved documents and upload new ones.</td></tr>
+<tr><th scope="row">Payment</th><td>A$0. No card needed.</td><td>A$4.99 a month or A$44.99 a year. Renews until cancelled.</td></tr>
 </tbody></table></div></details></section>
 </div>`;
 

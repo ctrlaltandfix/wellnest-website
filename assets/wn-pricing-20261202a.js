@@ -1,8 +1,7 @@
 // Pricing page: a calmer layout. Shows the shared feature list once (instead of
-// inside both plan cards), trims the intro to one sentence and drops the FAQ
+// inside both plan cards), links to the sample report and drops the FAQ
 // that repeats the plan difference. Styles live in wn-pricing-*.css.
 (() => {
-  const INTRO = 'Start with 30 days of Premium, no card needed. Choose a paid plan only if you want to keep Premium.';
   const DUP_FAQ = /difference between Monthly and Yearly/i;
   document.documentElement.setAttribute('data-wn-pricing', '');
 
@@ -17,7 +16,12 @@
       if (orig && !intro.querySelector('.wn-pricing-lede')) {
         const p = document.createElement('p');
         p.className = 'wn-pricing-lede';
-        p.textContent = INTRO;
+        p.textContent = orig.textContent + ' ';
+        const example = document.createElement('a');
+        example.href = '/wellnest-website/wellnest-sample-pain-report.pdf';
+        example.textContent = 'See a sample report (PDF)';
+        example.style.cssText = 'display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700';
+        p.append(example);
         orig.after(p);
       }
     }

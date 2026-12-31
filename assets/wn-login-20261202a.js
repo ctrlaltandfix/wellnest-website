@@ -8,6 +8,23 @@
     'No card needed to start',
     'Your health records stay private',
   ];
+  // Mirror the pricing return window for display only. The app owns the
+  // pending selection and clears it when a visitor chooses the free trial.
+  const signupOffer = () => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('free') === '1' || params.get('from_url') !== '/pricing') {
+      return { note: 'Try Premium free for 30 days. No card needed. Keep logging for free after your trial.' };
+    }
+    try {
+      const key = localStorage.getItem('wn_pending_plan');
+      const age = Date.now() - Number(localStorage.getItem('wn_pending_plan_at'));
+      const rate = key === 'yearly' ? 'A$44.99 a year' : key === 'fullaccess' ? 'A$4.99 a month' : '';
+      if (rate && age >= 0 && age < 86400000) {
+        return { paid: true, note: `You chose Premium at ${rate}. After sign-up, review your subscription in Stripe Checkout.` };
+      }
+    } catch { /* Storage may be unavailable. Avoid guessing which plan was chosen. */ }
+    return { note: 'New accounts include 30 days of Premium. Review your options on the pricing page after sign-up.' };
+  };
   // Optional marketing choice (cloudflare/marketing-choice.js keeps the same wording). Neither
   // answer is picked for anyone, and skipping it means no marketing. Email sign-up carries the
   // answer in the request; Google sign-up is a page visit, so it goes in a one-hour cookie.
@@ -67,8 +84,13 @@
     document.documentElement.setAttribute('data-wn-login', '');
     const body = page.querySelector('.si-card-body');
     const title = body && body.querySelector('.si-title');
+    const offer = title?.textContent === 'Create your account' ? signupOffer() : null;
     if (body && title) {
-      const signup = title.textContent === 'Create your account';
+      const signup = !!offer;
+      // On mobile the benefits panel is hidden. Keep billing details next
+      // to the title, leaving the form's separate password hint untouched.
+      const subtitle = body.querySelector('.si-title + .si-sub');
+      if (signup && subtitle && subtitle.textContent !== offer.note) subtitle.textContent = offer.note;
       placeMarketing(body, signup);
       let tabs = body.querySelector('.wn-login-tabs');
       const toggle = toggleButton(body);
@@ -120,6 +142,9 @@
       const lead = intro.querySelector('.si-lead');
       (lead || intro.lastElementChild).after(ul);
     }
+    const cardNote = intro?.querySelector('.wn-login-benefits li:nth-child(2)');
+    const cardText = offer?.paid ? 'Card needed at Stripe Checkout' : BENEFITS[1];
+    if (cardNote && cardNote.textContent !== cardText) cardNote.textContent = cardText;
   };
   // Start clean, so one person's answer can't carry over to the next on a shared computer.
   marketingCookie('');
