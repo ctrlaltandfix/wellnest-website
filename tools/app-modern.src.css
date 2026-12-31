@@ -39,16 +39,17 @@ P .db-space-indigo, P .db-main:has(.db-section-tone-indigo) { --tone: #6b569f; }
 P .db-space-sand, P .db-main:has(.db-section-tone-sand) { --tone: #8a6233; }
 P :is(.db-space-cream, .db-space-mint), P .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #2f654e; }
 P .db-bento-card.db-surface-mint.db-span-5 { --tone: #b8493c; }
-P .db-bento-card.db-bento-routine { --tone: #1b7465; }
-P .db-bento-card.db-bento-appt { --tone: #86631a; }
+P :is(.db-bento-card.db-bento-routine, .db-hero-window:has(.db-cycle-tone-medications)) { --tone: #1b7465; }
+P :is(.db-bento-card.db-bento-appt, .db-hero-window:has(.db-cycle-tone-schedule)) { --tone: #86631a; }
+P .db-hero-window:has(.db-cycle-tone-inspiration) { --tone: #6b569f; }
 D :is(.db-space-coral, .db-pain-banner), D .db-main:has(.db-section-tone-coral), D .db-bento-card.db-surface-mint.db-span-5 { --tone: #ff9d92; }
 D .db-space-cyan, D .db-main:has(.db-section-tone-cyan) { --tone: #7fd4ec; }
 D .db-space-slate, D .db-main:has(.db-section-tone-slate) { --tone: #aab6f5; }
-D .db-space-teal, D .db-main:has(.db-section-tone-teal), D .db-bento-card.db-bento-routine { --tone: #72dcc6; }
-D .db-space-gold, D .db-main:has(.db-section-tone-gold), D .db-bento-card.db-bento-appt { --tone: #f0cf78; }
+D .db-space-teal, D .db-main:has(.db-section-tone-teal), D .db-bento-card.db-bento-routine, D .db-hero-window:has(.db-cycle-tone-medications) { --tone: #72dcc6; }
+D .db-space-gold, D .db-main:has(.db-section-tone-gold), D .db-bento-card.db-bento-appt, D .db-hero-window:has(.db-cycle-tone-schedule) { --tone: #f0cf78; }
 D .db-space-aqua, D .db-main:has(.db-section-tone-aqua) { --tone: #7bdcd6; }
 D .db-space-forest, D .db-main:has(.db-section-tone-forest) { --tone: #8fe0a7; }
-D .db-space-indigo, D .db-main:has(.db-section-tone-indigo) { --tone: #c3b3f7; }
+D .db-space-indigo, D .db-main:has(.db-section-tone-indigo), D .db-hero-window:has(.db-cycle-tone-inspiration) { --tone: #c3b3f7; }
 D .db-space-sand, D .db-main:has(.db-section-tone-sand) { --tone: #edc698; }
 D :is(.db-space-cream, .db-space-mint), D .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #cfe6bf; }
 
@@ -87,24 +88,24 @@ P .db-section-banner .db-btn-dark.db-btn-dark:has(> .db-btn-dark-circle[aria-hid
 P .db-btn-ghost-dark { min-height: 48px; border-radius: 15px; font-size: 15px; }
 P button:disabled { opacity: .55; }
 
-P .db-hero-window.db-cycle-frame { height: 232px; min-height: 232px; max-height: 232px; padding: 0; border: 0; border-radius: 26px; background: var(--m-snap); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+P .db-hero-window.db-cycle-frame { height: 232px; min-height: 232px; max-height: 232px; padding: 0; border: 0; border-radius: 26px; background: var(--fill, var(--m-snap)); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 P .db-hero-window::before, P .db-hero-window::after, P .db-window-top { display: none; }
-P .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { height: 100%; padding: 24px 28px; border: 0; border-radius: 26px; background: none; box-shadow: none; color: #f8ffe9; }
+P .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { height: 100%; padding: 24px 28px; border: 0; border-radius: 26px; background: none; box-shadow: none; color: var(--m-ink); }
 P .db-cycle-frame .db-cycle-slide { padding-bottom: 0; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-eyebrow { gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; color: #dcfa97; font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-pill { width: 32px; height: 32px; border-radius: 11px; background: #dcfa9724; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-eyebrow { gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--m-ink); font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-pill { width: 32px; height: 32px; border-radius: 11px; background: var(--tone); color: var(--m-on-tone); }
 P .db-cycle-middle { margin: auto 0 0; padding: 12px 0 0; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle h3 { margin-bottom: 6px; color: #f8ffe9; font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-quote { color: #f8ffe9; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-style: normal; font-weight: 600; line-height: 1.28; letter-spacing: -.03em; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { color: #d3e3d5; font-size: 15px; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link { padding: 12px 0 2px; color: #dcfa97; font-size: 15px; font-weight: 650; text-decoration: none; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link:hover { text-decoration: underline; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle h3 { margin-bottom: 6px; color: var(--m-ink); font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-quote { color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-style: normal; font-weight: 600; line-height: 1.28; letter-spacing: -.03em; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { color: var(--m-soft); font-size: 15px; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link { padding: 12px 0 2px; color: var(--m-ink); font-size: 15px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--tone); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link:hover { text-decoration-color: currentColor; }
 P .db-cycle-dots { top: 30px; right: 28px; bottom: auto; gap: 7px; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot { position: relative; overflow: visible; width: 9px; height: 9px; background: #ffffff59; box-shadow: none; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot { position: relative; overflow: visible; width: 9px; height: 9px; background: var(--tone); box-shadow: none; }
 P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot::after { content: ""; position: absolute; inset: -9px -4px; }
-P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot.is-active { width: 28px; background: #dcfa9740 !important; }
-P .db-cycle-progress { background: #dcfa97; }
-P .db-cycle-widget :is(button, a):focus-visible { outline-color: #dcfa97 !important; }
+P .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot.is-active { width: 28px; background: color-mix(in srgb, var(--tone) 28%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--tone); }
+P .db-cycle-progress { background: var(--tone); }
+P .db-cycle-widget :is(button, a):focus-visible { outline-color: var(--tone) !important; }
 
 /* ---------- Cards ---------- */
 P :is(.db-bento-card, .db-customise-panel, .db-plan-status, .db-member-invite, .db-docs-panel, .db-patient-card, .db-medpack, .db-first-entry, .db-modal),
@@ -387,8 +388,6 @@ D .db-spaces-grid .db-space-card[class*="db-space-"] .db-space-icon, D .db-bento
 P .db-spaces-grid .db-overview-space-card[class*="db-space-"], P .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5), P .db-section-banner[class*="db-section-tone-"], P .db-hero-window.db-cycle-frame { box-shadow: var(--m-edge); }
 D { --m-edge: inset 0 1px 0 #ffffff1a; }
 L { --m-edge: inset 0 1px 0 #ffffffb3, 0 10px 24px -18px #0f2d2652; }
-L .db-hero-window.db-cycle-frame { box-shadow: 0 18px 36px -22px #0f2d2699; }
-P .db-hero-window.db-cycle-frame { background: var(--m-snap) linear-gradient(120deg, var(--m-snap) 35%, var(--m-snap2)); }
 P .db-bento .db-bento-card .db-tag.db-widget-title { gap: 10px !important; min-height: 34px !important; padding: 0 !important; }
 /* Date, dose ring and day badges. */
 P .db-hero-date { margin: 0 0 8px; color: var(--m-muted); font-size: 15px; font-weight: 550; line-height: 1.3; letter-spacing: -.01em; }
@@ -396,14 +395,14 @@ P .db-cycle-slide { position: relative; }
 P .db-cycle-slide:has(> .db-dose-ring, > .is-large) .db-cycle-middle { padding-right: 140px; }
 P .db-dose-ring { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 116px; height: 116px; }
 P .db-dose-ring svg { grid-area: 1 / 1; width: 100%; height: 100%; transform: rotate(-90deg); }
-P .db-dose-ring circle { fill: none; stroke: #ffffff24; stroke-width: 9; }
-P .db-dose-ring .is-value { stroke: #dcfa97; stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
-P .db-dose-ring span { grid-area: 1 / 1; color: #d3e3d5; font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
-P .db-dose-ring b { color: #f8ffe9; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
+P .db-dose-ring circle { fill: none; stroke: color-mix(in srgb, var(--tone) 26%, transparent); stroke-width: 9; }
+P .db-dose-ring .is-value { stroke: var(--tone); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+P .db-dose-ring span { grid-area: 1 / 1; color: var(--m-soft); font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
+P .db-dose-ring b { color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
 P .db-date-badge { display: grid; align-content: center; justify-items: center; box-sizing: border-box; width: 44px; height: 46px; border-radius: 12px; background: var(--tone); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.1; }
 D .db-date-badge { color: #241c04; }
 P .db-date-badge b { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
-P .db-date-badge.is-large { position: absolute; right: 0; bottom: 0; width: 104px; height: 112px; border-radius: 24px; background: #dcfa97; color: #0f2d26; font-size: 17px; }
+P .db-date-badge.is-large { position: absolute; right: 0; bottom: 0; width: 104px; height: 112px; border-radius: 24px; font-size: 17px; }
 P .db-date-badge.is-large b { font-size: 50px; line-height: 1; }
 P .db-bento .db-widget-appointment-link { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 0 12px; padding: 8px 12px !important; }
 P .db-bento .db-widget-appointment-link .db-date-badge { grid-row: 1 / span 2; align-self: center; }
@@ -449,6 +448,7 @@ P .db-top-surface { display: contents; }
   P .db-bento .db-bento-routine .db-routine-med-row { min-height: 41px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  P .db-hero-window.db-cycle-frame { transition: background-color .35s ease; }
   P .db-bento > *, P .db-bento-routine, P .db-bento-appt, P .db-spaces-grid > * { animation: wn-app-rise .38s cubic-bezier(.2, .7, .2, 1) backwards; }
   P .db-bento-routine { animation-delay: 50ms; }
   P .db-bento-appt { animation-delay: 100ms; }
@@ -573,22 +573,22 @@ D .db-modal { box-shadow: 0 30px 80px #000000a6; }
 L .db-space-coral, L .db-main:has(.db-section-tone-coral), L .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #ffc9be; }
 L .db-space-cyan, L .db-main:has(.db-section-tone-cyan) { --fill: #b9e5f6; }
 L .db-space-slate, L .db-main:has(.db-section-tone-slate) { --fill: #cdd6ff; }
-L .db-space-teal, L .db-main:has(.db-section-tone-teal), L .db-bento .db-bento-card.db-bento-routine { --fill: #b1e9dc; }
-L .db-space-gold, L .db-main:has(.db-section-tone-gold), L .db-bento .db-bento-card.db-bento-appt { --fill: #ffe08c; }
+L .db-space-teal, L .db-main:has(.db-section-tone-teal), L .db-bento .db-bento-card.db-bento-routine, L .db-hero-window:has(.db-cycle-tone-medications) { --fill: #b1e9dc; }
+L .db-space-gold, L .db-main:has(.db-section-tone-gold), L .db-bento .db-bento-card.db-bento-appt, L .db-hero-window:has(.db-cycle-tone-schedule) { --fill: #ffe08c; }
 L .db-space-aqua, L .db-main:has(.db-section-tone-aqua) { --fill: #b3ece7; }
 L .db-space-forest, L .db-main:has(.db-section-tone-forest) { --fill: #bfeec8; }
-L .db-space-indigo, L .db-main:has(.db-section-tone-indigo) { --fill: #dacdff; }
+L .db-space-indigo, L .db-main:has(.db-section-tone-indigo), L .db-hero-window:has(.db-cycle-tone-inspiration) { --fill: #dacdff; }
 L .db-space-sand, L .db-main:has(.db-section-tone-sand) { --fill: #ffd7ab; }
 L .db-space-cream, L .db-main:has(.db-section-tone-cream) { --fill: #dcf0b2; }
 L .db-space-mint, L .db-main:has(.db-section-tone-mint) { --fill: #c8f1c4; }
 D .db-space-coral, D .db-main:has(.db-section-tone-coral), D .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #6b2920; }
 D .db-space-cyan, D .db-main:has(.db-section-tone-cyan) { --fill: #0e4a63; }
 D .db-space-slate, D .db-main:has(.db-section-tone-slate) { --fill: #2f3a7c; }
-D .db-space-teal, D .db-main:has(.db-section-tone-teal), D .db-bento .db-bento-card.db-bento-routine { --fill: #0d5648; }
-D .db-space-gold, D .db-main:has(.db-section-tone-gold), D .db-bento .db-bento-card.db-bento-appt { --fill: #6b4d05; }
+D .db-space-teal, D .db-main:has(.db-section-tone-teal), D .db-bento .db-bento-card.db-bento-routine, D .db-hero-window:has(.db-cycle-tone-medications) { --fill: #0d5648; }
+D .db-space-gold, D .db-main:has(.db-section-tone-gold), D .db-bento .db-bento-card.db-bento-appt, D .db-hero-window:has(.db-cycle-tone-schedule) { --fill: #6b4d05; }
 D .db-space-aqua, D .db-main:has(.db-section-tone-aqua) { --fill: #0b5557; }
 D .db-space-forest, D .db-main:has(.db-section-tone-forest) { --fill: #165a34; }
-D .db-space-indigo, D .db-main:has(.db-section-tone-indigo) { --fill: #46338a; }
+D .db-space-indigo, D .db-main:has(.db-section-tone-indigo), D .db-hero-window:has(.db-cycle-tone-inspiration) { --fill: #46338a; }
 D .db-space-sand, D .db-main:has(.db-section-tone-sand) { --fill: #6c451b; }
 D .db-space-cream, D .db-main:has(.db-section-tone-cream) { --fill: #445a22; }
 D .db-space-mint, D .db-main:has(.db-section-tone-mint) { --fill: #185a3c; }
@@ -598,7 +598,6 @@ D { background: radial-gradient(1000px 520px at 88% -6%, #1c735640, transparent 
 L { background: radial-gradient(1000px 520px at 88% -6%, #b1e9dc73, transparent 70%), radial-gradient(760px 460px at 4% -4%, #dacdff66, transparent 70%), var(--m-bg); }
 D .db-hero h1 em { color: #dcfa97; }
 L .db-hero h1 em { padding-inline: .06em; margin-inline: -.06em; border-radius: .12em; background: linear-gradient(transparent 58%, #d3f57f 58% 90%, transparent 90%); }
-P .db-hero-window.db-cycle-frame { background: radial-gradient(70% 120% at 100% 0%, #dcfa9733, transparent 65%), linear-gradient(120deg, var(--m-snap) 25%, var(--m-snap2)), var(--m-snap); }
 D .db-nav-pill:is(.is-active, [aria-current=page]) { background: #dcfa9721; color: #dcfa97; }
 L .db-nav-pill:is(.is-active, [aria-current=page]) { background: #d3f57f; color: #0f2d26; }
 /* Small text stays easy to read on the richer cards. */
@@ -654,8 +653,8 @@ P .db-spaces-grid .db-space-heading, P .db-spaces-grid .db-space-details { posit
   P .db-spaces-grid .db-overview-space-card[class*="db-space-"]:is(:hover, :focus-visible) .db-space-icon { transform: rotate(-6deg) scale(1.08); }
 }
 /* ---------- Doses: a tick that pops, and a small cheer when the day is done ---------- */
-P .db-dose-ring .db-dose-tick { width: 46px; height: 46px; color: #dcfa97; transform: none; }
-P .db-dose-ring.is-done .is-value { filter: drop-shadow(0 0 7px #dcfa9780); }
+P .db-dose-ring .db-dose-tick { width: 46px; height: 46px; color: var(--tone); transform: none; }
+P .db-dose-ring.is-done .is-value { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--tone) 50%, transparent)); }
 P .db-bento-routine:has(.db-routine-med-row):not(:has(.db-routine-med-row:not(.is-taken))) .db-routine-heading .db-chip { background: var(--tone); color: var(--m-on-tone); }
 @media (max-width: 680px) {
   P .db-spaces-grid .db-space-details.is-live { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
