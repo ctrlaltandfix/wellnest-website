@@ -101,7 +101,10 @@ test('weekly printable, report preview and signup survive hydration', () => {
   for (const suffix of ['.html', '/index.html']) {
     const chart = built('pain-scale-chart' + suffix);
     const demo = built('chronic-pain-diary' + suffix);
-    for (const text of ['Free printable pain scale chart (0–10)', '/pain-scale-chart-0-10.pdf', '/seven-day-pain-diary.pdf', 'Try a digital entry free']) {
+    const title = 'Free Printable Pain Scale Chart (0–10) and 7-Day Diary PDF';
+    assert.ok(chart.includes('<title>' + title + '</title>'));
+    assert.ok(chart.includes('"name":"' + title + '"'));
+    for (const text of [title, 'Print a 7-day pain diary or try a digital entry without signing up.', 'Free printable pain scale chart (0–10)', '/pain-scale-chart-0-10.pdf', '/seven-day-pain-diary.pdf', 'Try a digital entry free']) {
       assert.ok(chart.includes(text) && app.includes(text), text);
     }
     assert.ok(demo.includes('href="/pricing">Explore plans'));

@@ -13,9 +13,9 @@ function articleDate(text, slug) {
 // indexed content and the interactive version identical on Cloudflare.
 const copy = [
   ['Chronic Health Tracker & Symptom Diary App | WellNest', 'Chronic Illness Tracker & Symptom Diary | WellNest'],
-  ['Pain Scale Chart 1–10 (0–10): Free Printable PDF | WellNest', 'Free Printable Pain Scale Chart 0–10 & 7-Day Diary | WellNest'],
+  ['Pain Scale Chart 1–10 (0–10): Free Printable PDF | WellNest', 'Free Printable Pain Scale Chart (0–10) and 7-Day Diary PDF'],
   ['Free printable 1–10 pain scale chart (0 = no pain) with a plain-English description for every level, so your pain scores mean the same to you and your doctor.',
-   'Print a free 0–10 pain scale with plain English descriptions for scores 1–10. Download a 7-day pain diary or try a digital entry. No account needed.'],
+   'Download a free pain scale chart with descriptions for scores 1–10 and 0 for no pain. Print a 7-day pain diary or try a digital entry without signing up.'],
   ['Pain scale chart 0–10 (free printable)', 'Free printable pain scale chart (0–10)'],
   ['A plain-English 0–10 pain scale you can print, save as a PDF or keep on your phone, so every pain score you give your doctor – or write in your diary – means the same thing.',
    'Use the chart to describe your pain from 1 to 10, or choose 0 for no pain. Print it or save the PDF on your phone.'],

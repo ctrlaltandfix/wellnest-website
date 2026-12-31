@@ -68,14 +68,20 @@
     try { return Number(localStorage.getItem(HIDE_KEY) || 0) > Date.now(); } catch { return false; }
   };
 
+  // Match the first charge rule in the Worker. Never imply that logging
+  // stops when Premium ends, or that selecting a plan restarts a trial.
   function message(a) {
-    const ends = Date.parse(a.trialEndsAt || '');
-    if (a.plan === 'trial' && Number.isFinite(ends)) {
-      const days = Math.max(0, Math.ceil((ends - Date.now()) / DAY));
-      const when = days === 0 ? 'today' : days === 1 ? 'in 1 day' : `in ${days} days`;
-      return { title: `Your free trial ends ${when}.`, body: 'Subscribe now to keep uninterrupted access to your WellNest account after your trial ends.' };
-    }
-    return { title: 'Your free trial has ended.', body: 'Subscribe to WellNest to get uninterrupted access to your full account again.' };
+    const remaining = Date.parse(a.trialEndsAt || '') - Date.now();
+    const trial = a.plan === 'trial' && remaining > 0;
+    const days = trial ? Math.ceil(remaining / DAY) : 0;
+    const when = days === 1 ? 'within a day' : `in ${days} days`;
+    const title = trial ? `Your Premium trial ends ${when}.` : 'You’re on the Free plan.';
+    const value = 'Symptom logging stays free. Premium includes dated PDF reports and new document uploads.';
+    // Display a conservative warning near the boundary in case a tab is left open.
+    const timing = !trial || remaining <= 2 * DAY + 60_000
+      ? 'If you subscribe, billing starts at checkout.'
+      : 'Check your first payment date in Stripe. Billing starts at checkout with 48 hours and 1 minute or less left in your trial.';
+    return { title, body: value + ' ' + timing + ' Plans renew until cancelled.' };
   }
 
   function wireCheckout(el, status) {
@@ -132,14 +138,12 @@
     }
     // Trial or ended trial: copy on the left, the two plans as tiles on the right.
     el.classList.add('wn-sub-offer');
-    const ends = Date.parse(a.trialEndsAt || '');
-    const days = a.plan === 'trial' && Number.isFinite(ends) ? Math.max(0, Math.ceil((ends - Date.now()) / DAY)) : null;
-    const badge = days === null ? 'Free trial ended' : days === 0 ? 'Free trial ends today' : days === 1 ? '1 day left in your free trial' : `${days} days left in your free trial`;
+    const { title, body } = message(a);
     el.innerHTML = `<div class="wn-sub-copy">
   <p class="wn-sub-badge"></p>
-  <h3 id="wn-sub-title" class="wn-sub-title">Keep WellNest Premium.</h3>
+  <h3 id="wn-sub-title" class="wn-sub-title">WellNest Premium</h3>
   <p class="wn-sub-text"></p>
-  <ul class="wn-sub-perks"><li>Every Premium feature</li><li>Your records stay yours</li><li>Cancel any time</li></ul>
+  <a href="/wellnest-website/wellnest-sample-pain-report.pdf" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See a sample report (PDF)</a>
 </div>
 <div class="wn-sub-plans">
   <button type="button" class="wn-sub-plan" data-plan="fullaccess">
@@ -154,10 +158,8 @@
   </button>
 </div>
 <p class="wn-trial-status wn-sub-status" role="status"></p>`;
-    el.querySelector('.wn-sub-badge').textContent = badge;
-    el.querySelector('.wn-sub-text').textContent = days === null
-      ? 'Subscribe to WellNest to get uninterrupted access to your full account again.'
-      : 'Subscribe now to keep uninterrupted access to your WellNest account after your trial ends.';
+    el.querySelector('.wn-sub-badge').textContent = title;
+    el.querySelector('.wn-sub-text').textContent = body;
     wireCheckout(el, el.querySelector('.wn-sub-status'));
     if (a.__preview) {
       el.querySelectorAll('[data-plan]').forEach((button) => { button.disabled = true; });
@@ -174,7 +176,7 @@
     el.innerHTML = `<div class="wn-trial-copy"><strong></strong> <span></span></div>
 <div class="wn-trial-actions">
   <button type="button" class="wn-trial-cta" data-plan="fullaccess">Subscribe for A$4.99/month</button>
-  <button type="button" class="wn-trial-alt" data-plan="yearly">Or A$44.99/year</button>
+  <button type="button" class="wn-trial-alt" data-plan="yearly">Subscribe for A$44.99/year</button>
   <button type="button" class="wn-trial-close" aria-label="Hide this reminder for today">Not now</button>
 </div>
 <p class="wn-trial-status" role="status"></p>`;
