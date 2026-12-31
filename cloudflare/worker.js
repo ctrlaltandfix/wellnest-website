@@ -3,7 +3,7 @@ import { ensureBilling, stripe, billingFunction, handleStripeWebhook, handleBill
 import { publicOnlyScripts } from "./outside-scripts.js";
 import { logSignIn } from './synclog.js';
 import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, recentDates } from './dose-aliases.js';
-import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, unsubscribeUrl, BUSINESS_LINE } from './email.js';
+import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, requestFreeKit, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
 import { handleEmber, handleEmberAdmin, handleEmberPeople } from './ember.js';
@@ -2334,36 +2334,15 @@ async function handleFunction(request, env, name) {
       const email = String(b.email || "").trim().toLowerCase();
       if (!EMAIL_RE2.test(email)) return json({ success: false, error: "Please enter a valid email address." }, 400);
       if (await rateLimited(env, request, name, 5)) return json({ success: false, error: "Too many attempts. Please try again later." }, 429);
+      if (name === "freeKit") {
+        if (b.consent !== true) return json({ success: false, error: "Please confirm you want the free kit by email." }, 400);
+        if (email.length > 254) return json({ success: false, error: "Please enter a valid email address." }, 400);
+        const result = await requestFreeKit(env, email, b.name);
+        return result ? json(result) : json({ success: false, error: "We couldn't send the email. You can still open the free tools directly." }, 503);
+      }
       const existing = await env.DB.prepare("SELECT 1 FROM waitlist WHERE email = ? AND list = ?").bind(email, name).first();
       if (!existing) {
         await env.DB.prepare("INSERT OR IGNORE INTO waitlist (email, name, list, created_date) VALUES (?, ?, ?, ?)").bind(email, String(b.name || "").slice(0, 120), name, now()).run();
-      }
-      if (name === "freeKit") {
-        const link = `${SITE}/free-tools`;
-        const unsubscribe = await unsubscribeUrl(env, email);
-        const firstName = String(b.name || "").trim().split(/\s+/)[0].slice(0, 40);
-        const message = buildEmail({
-          title: "Your free WellNest kit",
-          preheader: "Printable trackers and tools for your next appointment. Free, with no account needed.",
-          greeting: firstName ? `Hi ${firstName},` : "Hi,",
-          paragraphs: [
-            "Thanks for asking for the free WellNest kit. Everything is on one page, ready to print or fill in on screen before your next GP or specialist appointment.",
-            "The browser tools work without an account, and what you type stays on your device. The kit includes:"
-          ],
-          list: [
-            "A printable medication list",
-            "An appointment summary maker",
-            "An interactive report preview",
-            "A printable 0 to 10 pain scale",
-            "An appointment preparation checklist"
-          ],
-          button: "Open the free kit",
-          link,
-          after: ["If you'd like to keep your symptoms, medications and appointments in one place between visits, you can try the full WellNest app free for 30 days at wellnest.services."],
-          reason: "You're receiving this email because this address was entered to get the free kit at wellnest.services.",
-          unsubscribe
-        });
-        await sendEmail(env, { to: email, subject: "Your free WellNest kit", ...message, unsubscribe, tag: "free_kit" });
       }
       return json({ success: true, already_registered: !!existing });
     }

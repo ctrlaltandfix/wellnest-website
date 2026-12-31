@@ -232,7 +232,11 @@ const story = `
 
 export function homepage(text, file) {
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
-    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=roomier-tracker-tour');
+    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
+  }
+  if (file === 'assets/wn-landing-boost-loader-20261212a.js') {
+    text = text.replace('wn-landing-cards-20261212b.js?v=feature-dialog', 'wn-landing-cards-20261212b.js?v=trial-from-tour')
+      .replace("url(JS) + '?v=resource-icons'", "url(JS) + '?v=kit-actions'");
   }
   // Keep the shared player exports for cached pages.
   if (file === 'assets/wn-landing-cards-20261212b.js') {
@@ -328,13 +332,14 @@ export function homepage(text, file) {
   }
 
   // The hero and sticky trial buttons both clear any pending paid checkout.
-  // Keep the header's pricing link and the invitation-specific offer intact.
+  // The server grants the same 30 days to referred and direct signups.
   const signup = '/signup?from_url=%2Fdashboard&free=1';
   // The two check icons match. Put the offer first in both render paths.
   const trial = '30 days of Premium';
   const action = 'Start my free trial';
   const noCard = 'No credit card required';
   if (app) {
+    swap("` 60 days of Premium free`", "` " + trial + " free`");
     const hero = 'href:`/pricing`,className:`hb-button hb-button-lime`,onClick:()=>q_(`hero_cta_click`,{placement:`hero`}),children:[`Start free`';
     swap(hero, hero.replace('/pricing', signup).replace('Start free', action));
     swap('` No credit card needed at sign-up`]}),(0,R.jsxs)(`span`', '` ' + trial + '`]}),(0,R.jsxs)(`span`');
@@ -444,7 +449,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=footer")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=trial-from-tour")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

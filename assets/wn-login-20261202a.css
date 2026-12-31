@@ -129,7 +129,16 @@ html[data-wn-login] .wn-login-tabs button:focus-visible { outline: 3px solid #1c
 @media (prefers-reduced-motion: reduce) { html[data-wn-login] .wn-login-tabs button { transition: none; } }
 
 /* Optional marketing choice on sign-up: yes and no look the same. */
-html[data-wn-login] .wn-login-marketing { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; color: #0f2d26; }
+html[data-wn-login] .wn-login-marketing { min-width: 0; margin: 5px 0 0; padding: 0; border: 0; color: #0f2d26; }
+html[data-wn-login] .wn-login-marketing summary { width: fit-content; min-height: 40px; padding: 10px 0; box-sizing: border-box; font-size: 15px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+html[data-wn-login] .wn-login-marketing summary::marker { color: #257057; }
+html[data-wn-login] .wn-login-marketing summary:focus-visible { outline: 3px solid #1c5fd6; outline-offset: 2px; }
+html[data-wn-login] .wn-login-marketing fieldset { min-inline-size: 0; margin: 2px 0 10px; padding: 12px; background: #edf6db; border: 1px solid #a2bd88; border-radius: 14px; }
+html[data-wn-login] .wn-login-marketing:not([open]) + .si-providers { margin-top: 5px; }
+.si-page .si-password-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-top: -10px; }
+.si-page .si-password-tools .si-password-hint { flex: 1; color: #344e42; font-size: 14px; line-height: 1.3; }
+.si-page .si-password-tools .si-password-toggle { flex: none; min-height: 40px; margin: 0; padding: 0; font-size: 14px; text-decoration: underline; }
+.si-page .si-form > .si-alert { margin: 0; }
 html[data-wn-login] .wn-login-marketing legend { padding: 0; font-size: 15.5px; line-height: 1.4; font-weight: 700; }
 html[data-wn-login] .wn-login-marketing label { display: flex; align-items: flex-start; gap: 11px; padding: 8px 0 4px; font-size: 15px; line-height: 1.4; font-weight: 500; cursor: pointer; }
 html[data-wn-login] .wn-login-marketing input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #0f2d26; cursor: pointer; }
@@ -149,19 +158,29 @@ html[data-wn-login] .wn-login-marketing input:focus-visible { outline: 3px solid
     border-radius: 30px;
   }
   .si-page .si-main::before { --si-r: max(380px, 59vw); grid-area: 2 / 1; inset: -20px 0 0 calc(-1 * var(--si-pad-left)); clip-path: circle(var(--si-r) at 50% var(--si-r)); background-image: url("../landing/hero-ranges-mobile-20261227.webp"); }
-  .si-page .si-intro { max-width: 500px; }
-  .si-page .si-display { font-size: min(11.9cqi, 60px); }
-  .si-page .si-card { grid-area: 2 / 1; justify-self: center; }
-  .si-page .si-lead, .si-page .si-eyebrow, .si-page .si-intro .wn-login-benefits { display: none; }
+  .si-page .si-intro { display: none; }
+  .si-page .si-main::before { grid-area: 1 / 1; }
+  .si-page .si-card { grid-area: 1 / 1; justify-self: center; }
+  .si-page .si-form { gap: 12px; margin-top: 12px; }
+  .si-page .si-providers { gap: 9px; }
+  .si-page .si-input, .si-page .si-btn-outline { min-height: 50px; }
+  .si-page .si-btn-primary { min-height: 54px; padding-block: 6px; margin-top: 0; }
+  .si-page .si-password-tools { margin-top: -6px; }
 }
 @media (max-width: 520px) {
-  .si-page .si-main { gap: 34px; --si-pad-top: 26px; --si-pad-right: 12px; --si-pad-bottom: 14px; --si-pad-left: 12px; }
-  .si-page .si-intro { padding-inline: 8px; }
+  .si-page .si-main { gap: 0; --si-pad-top: 12px; --si-pad-right: 10px; --si-pad-bottom: 12px; --si-pad-left: 10px; }
   .si-page .si-card { padding: 16px 14px 18px; border-radius: 24px; }
-  .si-page .si-title { font-size: 30px; }
+  .si-page .si-title { font-size: clamp(24px, 7.6vw, 30px); }
+  .si-page .si-sub { margin-top: 6px; font-size: 15px; line-height: 1.35; }
+  .si-page .si-field { gap: 4px; }
+  .si-page .si-btn-primary { padding-left: 16px; font-size: 17px; }
   .si-page .si-btn-outline { padding-inline: 10px; font-size: min(17px, 5vw); }
-  html[data-wn-login] .wn-login-tabs { margin-bottom: 20px; }
-  html[data-wn-login] .wn-login-tabs button { padding-inline: 6px; }
+  html[data-wn-login] .wn-login-tabs { margin-bottom: 14px; }
+  html[data-wn-login] .wn-login-tabs button { min-height: 44px; padding-inline: 6px; }
+}
+@media (max-width: 364px) {
+  .si-page .si-password-tools { flex-wrap: wrap; justify-content: flex-start; gap: 0; }
+  .si-page .si-password-tools .si-password-hint { flex-basis: 100%; }
 }
 @media (forced-colors: active), print {
   .si-page .si-main { background: none; color: CanvasText; }

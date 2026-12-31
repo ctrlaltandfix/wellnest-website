@@ -65,6 +65,10 @@ function unsubscribePage(title, message, form = "") {
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
+async function ensureSuppressions(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS email_suppressions (email TEXT PRIMARY KEY COLLATE NOCASE, created TEXT NOT NULL, source TEXT)").run();
+}
+
 // GET shows a confirm button (mail scanners open links, so a visit alone never unsubscribes).
 // POST unsubscribes: from that button, or from the mail app's one-click unsubscribe.
 export async function handleUnsubscribe(request, env) {
@@ -77,7 +81,7 @@ export async function handleUnsubscribe(request, env) {
       `<form method="post"><button type="submit">Unsubscribe</button></form>`);
   }
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS email_suppressions (email TEXT PRIMARY KEY COLLATE NOCASE, created TEXT NOT NULL, source TEXT)").run();
+  await ensureSuppressions(env);
   await env.DB.prepare("INSERT OR IGNORE INTO email_suppressions (email, created, source) VALUES (?, ?, ?)").bind(address, new Date().toISOString(), "unsubscribe-link").run();
   try { await env.DB.prepare("DELETE FROM waitlist WHERE email = ?").bind(address).run(); } catch { /* no waitlist table yet */ }
   const type = request.headers.get("Content-Type") || "";
@@ -149,6 +153,59 @@ ${after.map(p).join("")}
   return { html, text };
 }
 
+// One user-requested kit only. Never change account marketing preferences or
+// add a contact until the email provider accepts this specific request.
+export async function requestFreeKit(env, email, name) {
+  if (!env.RESEND_API_KEY?.trim()) return null;
+  let existing;
+  try {
+    await ensureSuppressions(env);
+    if (await env.DB.prepare("SELECT 1 FROM email_suppressions WHERE email = ?").bind(email).first()) return null;
+    existing = await env.DB.prepare("SELECT 1 FROM waitlist WHERE email = ? AND list = 'freeKit'").bind(email).first();
+    const link = `${SITE}/free-tools`;
+    const unsubscribe = await unsubscribeUrl(env, email);
+    const firstName = String(name || "").trim().split(/\s+/)[0].slice(0, 40);
+    const message = buildEmail({
+      title: "Your free WellNest kit",
+      preheader: "Printable trackers and tools for your next appointment. Free, with no account needed.",
+      greeting: firstName ? `Hi ${firstName},` : "Hi,",
+      paragraphs: [
+        "Thanks for asking for the free WellNest kit. Everything is on one page, ready to print or fill in on screen before your next GP or specialist appointment.",
+        "The browser tools work without an account, and what you type stays on your device. The kit includes:"
+      ],
+      list: [
+        "A printable medication list",
+        "An appointment summary maker",
+        "An interactive report preview",
+        "A printable 0 to 10 pain scale",
+        "An appointment preparation checklist"
+      ],
+      button: "Open the free kit",
+      link,
+      after: ["If you'd like to keep your symptoms, medications and appointments in one place between visits, you can try the full WellNest app free for 30 days at wellnest.services."],
+      reason: "You're receiving this email because this address was entered to get the free kit at wellnest.services.",
+      unsubscribe
+    });
+    const accepted = await sendEmail(env, { to: email, subject: "Your free WellNest kit", ...message, unsubscribe, tag: "free_kit" });
+    if (!accepted) return null;
+  } catch {
+    // A provider error may include the recipient or a private unsubscribe link.
+    return null;
+  }
+  if (!existing) {
+    try {
+      // An unsubscribe can happen while waiting for the provider.
+      await env.DB.prepare(`INSERT OR IGNORE INTO waitlist (email, name, list, created_date)
+        SELECT ?, ?, 'freeKit', ? WHERE NOT EXISTS (SELECT 1 FROM email_suppressions WHERE email = ?)`)
+        .bind(email, String(name || "").slice(0, 120), new Date().toISOString(), email).run();
+    } catch {
+      // The email was already accepted. Avoid prompting a duplicate send.
+      console.error("Unable to record accepted kit request");
+    }
+  }
+  return { success: true, already_registered: !!existing };
+}
+
 // Older call sites pass (title, body, button, link).
 export function emailLayout(title, body, button, link) {
   return buildEmail({ title, paragraphs: [body], button, link, after: ["If you didn't ask for this, you can ignore this email."] }).html;
@@ -208,6 +265,7 @@ export async function sendEmail(env, { to, subject, html, text, unsubscribe, rep
     console.error("Confirmation email unavailable: missing provider configuration");
     return false;
   }
+  if (tag === "free_kit" && !env.RESEND_API_KEY?.trim()) return false;
   if (!env.RESEND_API_KEY) {
     console.log(`[email not sent: RESEND_API_KEY missing] to=${to} subject=${subject}\n${text}`);
     return true;
@@ -223,9 +281,10 @@ export async function sendEmail(env, { to, subject, html, text, unsubscribe, rep
   if (tag === "account_confirmation") return deliverConfirmation(env.RESEND_API_KEY.trim(), JSON.stringify(payload));
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${tag === "free_kit" ? env.RESEND_API_KEY.trim() : env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify(payload),
+    ...(tag === "free_kit" ? { redirect: "error", signal: AbortSignal.timeout(8000) } : {}),
   });
-  if (!res.ok) console.error("Resend error", res.status, (await res.text()).slice(0, 300));
+  if (!res.ok && tag !== "free_kit") console.error("Resend error", res.status, (await res.text()).slice(0, 300));
   return res.ok;
 }

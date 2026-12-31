@@ -117,8 +117,28 @@
     const button = form.querySelector('button');
     const msg = form.querySelector('.wn-kit-msg');
     const say = (text, kind) => { msg.textContent = text; msg.className = 'wn-kit-msg' + (kind ? ' is-' + kind : ''); };
+    // Only offer signup after the requested kit is available. Open the kit
+    // directly even if the email service is temporarily unavailable.
+    const kitResult = accepted => {
+      say(accepted ? 'Check your inbox for the kit, or open it now.' : 'We couldn’t confirm email delivery. You can still open the kit here.', accepted ? 'success' : 'error');
+      const links = document.createElement('span');
+      links.className = 'wn-kit-next';
+      const open = document.createElement('a');
+      open.href = '/wellnest-website/free-tools';
+      open.textContent = 'Open free kit';
+      links.append(open);
+      if (accepted) {
+        const diary = document.createElement('a');
+        diary.href = SIGNUP;
+        diary.setAttribute('data-wn-trial', '/pricing');
+        diary.textContent = 'Start a free health diary';
+        links.append(diary);
+      }
+      msg.append(links);
+    };
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (button.disabled) return;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { say('Please enter a valid email address.', 'error'); email.focus(); return; }
       if (!consent.checked) { say('Tick the box so we can email you the kit.', 'error'); consent.focus(); return; }
       button.disabled = true;
@@ -131,11 +151,13 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success !== true) throw new Error(data.error || 'Something went wrong. Please try again.');
-        say('Done! Check your inbox for the kit (and your junk folder, just in case).', 'success');
+        kitResult(true);
         form.reset();
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_source: 'free_kit', page_path: '/' });
-      } catch (error) {
-        say(error.message || 'Something went wrong. Please try again.', 'error');
+        try {
+          if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_source: 'free_kit', page_path: '/' });
+        } catch { /* Optional analytics must not change a successful result. */ }
+      } catch {
+        kitResult(false);
       } finally {
         button.disabled = false;
       }
