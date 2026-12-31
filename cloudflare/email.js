@@ -155,11 +155,59 @@ export function emailLayout(title, body, button, link) {
 }
 
 // ---------- sending ----------
+// Retry once within the signup request. A user-requested resend gets a new key
+// and link, but both attempts here must send the identical confirmation.
+async function deliverConfirmation(apiKey, body) {
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+    "Idempotency-Key": `account-confirmation/${crypto.randomUUID()}`,
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let response;
+    try {
+      response = await fetch("https://api.resend.com/emails", {
+        method: "POST", headers, body, redirect: "error", signal: AbortSignal.timeout(4500),
+      });
+    } catch {
+      // A lost response can mean the provider already accepted the message.
+    }
+    if (response?.ok) return true;
+    const delay = attempt === 0 ? await confirmationRetryDelay(response) : null;
+    if (delay === null) {
+      // Provider response bodies and exceptions can contain addresses or links.
+      console.error("Confirmation email failed", response?.status ?? "network error");
+      return false;
+    }
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
+  return false;
+}
+
+async function confirmationRetryDelay(response) {
+  if (!response) return 300;
+  const { status } = response;
+  if (status === 409 || status === 429) {
+    const error = await response.json().catch(() => null);
+    const transient = status === 409 ? "concurrent_idempotent_requests" : "rate_limit_exceeded";
+    if (error?.name !== transient) return null;
+  } else if (![408, 500, 502, 503, 504].includes(status)) {
+    return null;
+  }
+  // Resend specifies Retry-After in seconds. Leave longer waits for a manual resend.
+  const seconds = Number(response.headers.get("Retry-After") ?? (status === 429 ? 1 : 0));
+  return Number.isFinite(seconds) && seconds >= 0 && seconds <= 2 ? Math.max(300, seconds * 1000) : null;
+}
+
 /**
  * Send one email through Resend.
  * @param {object} o to, subject, html, text, unsubscribe (URL; adds List-Unsubscribe headers), replyTo, tag
  */
 export async function sendEmail(env, { to, subject, html, text, unsubscribe, replyTo, tag }) {
+  if (tag === "account_confirmation" && !env.RESEND_API_KEY?.trim()) {
+    console.error("Confirmation email unavailable: missing provider configuration");
+    return false;
+  }
   if (!env.RESEND_API_KEY) {
     console.log(`[email not sent: RESEND_API_KEY missing] to=${to} subject=${subject}\n${text}`);
     return true;
@@ -172,6 +220,7 @@ export async function sendEmail(env, { to, subject, html, text, unsubscribe, rep
     };
   }
   if (tag) payload.tags = [{ name: "category", value: String(tag).replace(/[^\w-]/g, "_").slice(0, 60) }];
+  if (tag === "account_confirmation") return deliverConfirmation(env.RESEND_API_KEY.trim(), JSON.stringify(payload));
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },

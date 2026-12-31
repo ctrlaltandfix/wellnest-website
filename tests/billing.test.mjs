@@ -41,9 +41,15 @@ function fakeStripe() {
     if (path.startsWith('prices/')) return ok(S.prices.find(x => x.id === path.slice(7)));
     if (path === 'customers' && method === 'GET') return ok({ data: S.customers.filter(c => c.email === p.get('email')) });
     if (path === 'customers' && method === 'POST') { const c = { id: 'cus_' + (S.customers.length + 1), email: p.get('email') }; S.customers.push(c); return ok(c); }
-    if (path.startsWith('customers/')) return ok(S.customers.find(c => c.id === path.slice(10)));
+    if (path.startsWith('customers/')) {
+      const result = S.customers.find(c => c.id === path.slice(10));
+      return result ? ok(result) : Response.json({error:{code:'resource_missing'}}, {status:404});
+    }
     if (path === 'subscriptions') return ok({ data: S.subs.filter(s => s.customer === p.get('customer')) });
-    if (path.startsWith('subscriptions/')) return ok(S.subs.find(s => s.id === path.slice(14)));
+    if (path.startsWith('subscriptions/')) {
+      const result = S.subs.find(s => s.id === path.slice(14));
+      return result ? ok(result) : Response.json({error:{code:'resource_missing'}}, {status:404});
+    }
     if (path === 'checkout/sessions') { const s = { id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1', params: Object.fromEntries(p) }; S.sessions.push(s); return ok(s); }
     if (path === 'billing_portal/sessions') return ok({ url: 'https://billing.stripe.com/p/session/1' });
     if (path === 'webhook_endpoints' && method === 'GET') return ok({ data: S.hooks });
@@ -258,4 +264,128 @@ test('?fix=webhook creates the endpoint for this site and its secret is then acc
   st = await (await handleBillingStatus(new Request('https://wellnest.services/api/billing/status?fix=webhook'), e, admin)).json();
   assert.match(st.fixed, /already set up/);
   assert.equal(S.hooks.filter(h => h.url === 'https://wellnest.services/api/stripe/webhook').length, 1);
+});
+
+test('checkout looks up a new customer once and reuses the same key after a lost response', async () => {
+  const send = globalThis.fetch;
+  const posted = new Map(), attempts = [];
+  globalThis.fetch = async (url, init) => {
+    const path = new URL(url).pathname;
+    const key = init.headers['Idempotency-Key'];
+    if (init.method === 'GET') {
+      assert.equal(key, undefined);
+      return send(url, init);
+    }
+    assert.match(key, /^wn-[a-f0-9]{64}$/);
+    attempts.push({ key, path, body: String(init.body) });
+    // Stripe accepted the first POST, but the response never reached the Worker.
+    if (posted.has(key)) return posted.get(key).clone();
+    const result = await send(url, init);
+    posted.set(key, result.clone());
+    if (path === '/v1/checkout/sessions') throw new TypeError('connection interrupted');
+    return result;
+  };
+  const originalNow = Date.now;
+  const instant = originalNow();
+  Date.now = () => instant;
+  try {
+    const response = await call('createCheckout', { productKey: 'yearly' });
+    assert.equal(response.status, 200);
+    assert.equal(S.calls.filter(c => c.method === 'GET' && c.path === 'customers').length, 1);
+    assert.equal(S.customers.length, 1);
+    assert.equal(S.sessions.length, 1);
+    assert.equal(attempts.length, 4);
+    assert.deepEqual(attempts[2], attempts[3]);
+    assert.equal(new Set(attempts.map(a => a.key)).size, 3);
+    assert.deepEqual(await call('createCheckout', { productKey: 'yearly' }), response);
+    assert.equal(S.sessions.length, 1, 'double tap reuses the same Stripe session');
+    assert.equal((await call('createCheckout', { productKey: 'fullaccess' })).status, 200);
+    assert.equal(S.sessions.length, 2, 'switching plans creates a separate session');
+    assert.equal(S.sessions[1].params['metadata[plan]'], 'fullaccess');
+  } finally {
+    Date.now = originalNow;
+    globalThis.fetch = send;
+  }
+});
+
+test('checkout recovers from a brief provider outage and stops after one retry', async () => {
+  const send = globalThis.fetch;
+  let failed = 0;
+  globalThis.fetch = async (url, init) => {
+    if (!failed++) return Response.json({}, { status: 503 });
+    return send(url, init);
+  };
+  assert.equal((await call('createCheckout', { productKey: 'fullaccess' })).status, 200);
+  assert.equal(S.sessions.length, 1);
+  failed = 0;
+  globalThis.fetch = async () => { failed++; return Response.json({}, { status: 503 }); };
+  assert.equal((await call('createCheckout', { productKey: 'yearly' })).status, 502);
+  assert.equal(failed, 2);
+  assert.equal(S.sessions.length, 1);
+});
+
+test('checkout respects a refusal to retry and never treats an invalid lookup as a new customer', async () => {
+  for (const [status, headers] of [[400, {}], [503, {'Stripe-Should-Retry': 'false'}], [429, {'Retry-After': '60'}], [200, {}]]) {
+    let count = 0;
+    globalThis.fetch = async () => {
+      count++;
+      return Response.json({ error: {message:'contains private details'} }, { status, headers });
+    };
+    const response = await call('createCheckout', { productKey: 'fullaccess' });
+    assert.equal(response.status, 502);
+    assert.doesNotMatch(JSON.stringify(response.body), /private details/);
+    assert.equal(count, 1);
+  }
+  assert.equal((await call('createCheckout', {productKey:'constructor'})).status, 400);
+  assert.equal((await call('createCheckout', {productKey:'__proto__'})).status, 400);
+});
+
+test('the local paid tier still prevents checkout when no Stripe customer is found', async () => {
+  await makeUser('member', 'member@example.test', 31, { subscription_tier:'fullaccess' });
+  assert.deepEqual((await call('createCheckout', { productKey:'yearly' }, 'member')).body, { alreadySubscribed:true });
+  assert.equal(S.customers.length, 0);
+  assert.equal(S.sessions.length, 0);
+});
+
+test('Premium access and both checkout plans use the same first-confirmation deadline', async () => {
+  const originalNow = Date.now;
+  const verified = Date.parse('2027-02-20T16:00:00Z');
+  Date.now = () => verified + 3 * DAY;
+  try {
+    await makeUser('delayed', 'delayed@example.test', 50);
+    await DB.prepare("UPDATE users SET confirmed_at = ? WHERE id = 'delayed'").bind(new Date(verified).toISOString()).run();
+    const expected = verified + 30 * DAY;
+    const access = (await call('growthAccess', {}, 'delayed')).body;
+    assert.equal(access.plan, 'trial');
+    assert.equal(Date.parse(access.trialEndsAt), expected);
+    for (const productKey of ['fullaccess', 'yearly']) {
+      assert.equal((await call('createCheckout', {productKey}, 'delayed')).status, 200);
+      assert.equal(Number(S.sessions.at(-1).params['subscription_data[trial_end]']), expected / 1000);
+    }
+    Date.now = () => expected;
+    assert.equal((await call('growthAccess', {}, 'delayed')).body.plan, 'free');
+  } finally {
+    Date.now = originalNow;
+  }
+});
+
+test('account reports count delayed confirmations as trials and preserve the original signup and legacy deadlines', async t => {
+  const { default: worker } = await import('../cloudflare/worker.js');
+  t.mock.timers.enable({ apis:['Date'], now:Date.parse('2027-01-15T00:00:00Z') });
+  await DB.prepare('DELETE FROM users').run();
+  await makeUser('admin', 'admin@example.test', 90);
+  await DB.prepare("UPDATE users SET role='admin' WHERE id='admin'").run();
+  await makeUser('late', 'late@example.test', 60);
+  await DB.prepare("UPDATE users SET confirmed_at='2027-01-01T00:00:00Z' WHERE id='late'").run();
+  await makeUser('legacy', 'legacy@example.test', 60);
+  await DB.prepare("UPDATE users SET confirmed_at='2026-12-30T12:00:00Z' WHERE id='legacy'").run();
+  assert.equal((await call('growthAccess', {}, 'legacy')).body.plan, 'free');
+  assert.equal((await call('growthAccess', {}, 'late')).body.plan, 'trial');
+  const headers = { Authorization:'Bearer ' + await signJwt(env, { sub:'admin', email:'admin@example.test' }) };
+  const response = await worker.fetch(new Request('https://wellnest.services/api/analytics/accounts?days=30', { headers }), env);
+  assert.equal(response.status, 200);
+  const { counts } = await response.json();
+  assert.equal(counts.trials, 1);
+  assert.equal(counts.new_signups, 0);
+  assert.equal(counts.paid, 0);
 });

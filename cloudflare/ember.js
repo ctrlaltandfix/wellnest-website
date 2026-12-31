@@ -13,6 +13,7 @@
 // and nothing else, and stops working after 180 days without use. People keys are kept in
 // their own table, so no visitor key can ever read a name. They can't change anything, never
 // reach health records, and stop working after 60 days without use.
+import { TRIAL_DAYS, trialStartJulian } from "./trial-window.js";
 import { json, fail, sha256, rateLimited } from './lib.js';
 import { isAnalyticsAdmin } from './analytics.js';
 import { ensureMarketing, MARKETING_SQL } from './marketing-choice.js';
@@ -75,7 +76,7 @@ export async function handleEmber(request, env) {
 // The same plan rules as Ember's sign-up totals (growthAccess in billing.js). The account's data is only
 // used to work out the plan and is never returned.
 const PEOPLE_SQL = `WITH a AS (
-  SELECT u.full_name AS name, u.email, u.created_date AS joined, u.id, julianday('now') - julianday(u.created_date) AS age,
+  SELECT u.full_name AS name, u.email, u.created_date AS joined, u.id, julianday('now') - (${trialStartJulian()}) AS age,
     u.confirmed_at IS NOT NULL AS confirmed, u.role = 'admin' AS admin, COALESCE(s.status, 'none') AS status,
     ${MARKETING_SQL} AS marketing,
     COALESCE(json_extract(CASE WHEN json_valid(u.data) THEN u.data ELSE '{}' END, '$.subscription_tier'), 'free') IN ('fullaccess', 'yearly') AS tier,
@@ -88,7 +89,7 @@ const PEOPLE_SQL = `WITH a AS (
     WHEN comp THEN 'comp'
     WHEN admin THEN 'admin'
     WHEN NOT confirmed THEN 'unconfirmed'
-    WHEN age < 30 THEN 'trial'
+    WHEN age < ${TRIAL_DAYS} THEN 'trial'
     ELSE 'free' END AS plan
   FROM a ORDER BY julianday(joined) DESC, id DESC LIMIT ?`;
 

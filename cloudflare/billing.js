@@ -20,10 +20,11 @@
 // Endpoints:
 //   POST /api/stripe/webhook   Stripe events (signature checked)
 //   GET  /api/billing/status   admins: is everything set up? (no secrets shown)
-import { SITE, ALLOWED_ORIGINS, json, fail, now } from "./lib.js";
+import { SITE, ALLOWED_ORIGINS, json, fail, now, sha256 } from "./lib.js";
 import { isAnalyticsAdmin } from "./analytics.js";
 
-export const TRIAL_DAYS = 30;
+import { trialEndsAt } from "./trial-window.js";
+export { trialEndsAt, TRIAL_DAYS } from "./trial-window.js";
 const DAY = 86_400_000;
 export const PLANS = {
   fullaccess: { name: "WellNest Premium Monthly", amount: 499, interval: "month", lookup: "wellnest_premium_monthly", env: "STRIPE_PRICE_MONTHLY" },
@@ -36,12 +37,12 @@ export const WEBHOOK_EVENTS = ["checkout.session.completed", "customer.subscript
 export const SCHEMA = `CREATE TABLE IF NOT EXISTS subscriptions (
   user_id TEXT PRIMARY KEY, customer_id TEXT, subscription_id TEXT, status TEXT NOT NULL DEFAULT 'none',
   plan TEXT, price_id TEXT, current_period_end INTEGER, cancel_at_period_end INTEGER NOT NULL DEFAULT 0, updated TEXT NOT NULL)`;
-let schemaReady = false;
-async function ensureBilling(env) {
-  if (schemaReady) return;
+const readyDatabases = new WeakSet();
+export async function ensureBilling(env) {
+  if (readyDatabases.has(env.DB)) return;
   await env.DB.prepare(SCHEMA).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS subscriptions_customer ON subscriptions(customer_id)").run();
-  schemaReady = true;
+  readyDatabases.add(env.DB);
 }
 
 // ---------- Stripe API ----------
@@ -56,45 +57,72 @@ function form(params, prefix = "", out = new URLSearchParams()) {
   return out;
 }
 
-export async function stripe(env, method, path, params) {
+export async function stripe(env, method, path, params, checkout = false) {
   if (!env.STRIPE_SECRET_KEY) throw Object.assign(new Error("Payments aren't set up yet (STRIPE_SECRET_KEY is missing)."), { status: 503 });
   const qs = method === "GET" && params ? "?" + form(params) : "";
-  const res = await fetch("https://api.stripe.com/v1/" + path + qs, {
-    method,
-    headers: { Authorization: "Bearer " + env.STRIPE_SECRET_KEY, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2024-06-20" },
-    body: method === "GET" ? undefined : form(params || {}),
-    signal: AbortSignal.timeout(20_000),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    console.error("Stripe", method, path, res.status, data?.error?.message);
-    throw Object.assign(new Error(res.status === 401 ? "Stripe rejected the secret key. Check STRIPE_SECRET_KEY in Cloudflare."
-      : "Payment provider error: " + (data?.error?.message || res.status)), { status: 502, stripe: res.status });
+  const headers = { Authorization: "Bearer " + env.STRIPE_SECRET_KEY, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2024-06-20" };
+  const body = method === "GET" ? undefined : form(params || {}).toString();
+  if (checkout && method === "POST") {
+    // The same request, even after a lost response, must reuse the same object.
+    // A short window also coalesces double taps without sharing keys across plans.
+    headers["Idempotency-Key"] = "wn-" + await sha256([path, Math.floor(Date.now() / 120000), body].join("\n"));
   }
-  return data;
+  for (let attempt = 0; ; attempt++) {
+    let res, data;
+    try {
+      res = await fetch("https://api.stripe.com/v1/" + path + qs, {
+        method, headers, body, signal: AbortSignal.timeout(checkout ? 9000 : 20000),
+      });
+      data = await res.json();
+    } catch {
+      // A dropped connection may mean Stripe has already created the object.
+    }
+    if (res?.ok && data && typeof data === "object") return data;
+    const hint = res?.headers.get("Stripe-Should-Retry");
+    const transient = !res || res.ok || [408, 409, 429, 502, 503, 504].includes(res.status);
+    const delay = Number(res?.headers.get("Retry-After") ?? (res?.status === 429 ? 1 : 0));
+    if (checkout && attempt === 0 && hint !== "false" && (hint === "true" || transient) && delay >= 0 && delay <= 2) {
+      await new Promise(resolve => setTimeout(resolve, Math.max(350, delay * 1000)));
+      continue;
+    }
+    console.error("Stripe", method, path.split("/")[0], res?.status ?? "network error");
+    const message = checkout ? "We couldn't open checkout. Please try again shortly."
+      : res?.status === 401 ? "Stripe rejected the secret key. Check STRIPE_SECRET_KEY in Cloudflare."
+      : "Payment provider error: " + (data?.error?.message || res?.status || "connection failed");
+    throw Object.assign(new Error(message), { status: 502, stripe: res?.status });
+  }
+}
+
+const checkoutStripe = (env, method, path, params) => stripe(env, method, path, params, true);
+
+// Never interpret an incomplete lookup as an empty result and create a duplicate.
+function listData(result) {
+  if (!Array.isArray(result?.data)) throw Object.assign(new Error("Couldn't confirm payment details. Please try again."), { status: 502 });
+  return result.data;
 }
 
 // The Stripe price for a plan (cached per Worker instance).
 const priceCache = {};
 export function clearPriceCache() { for (const k in priceCache) delete priceCache[k]; }
-export async function priceFor(env, key) {
+export async function priceFor(env, key, request = stripe) {
   const plan = PLANS[key];
-  if (!plan) throw Object.assign(new Error("Unknown plan."), { status: 400 });
+  if (!Object.hasOwn(PLANS, key)) throw Object.assign(new Error("Unknown plan."), { status: 400 });
   if (env[plan.env]) return env[plan.env];
   if (priceCache[key]) return priceCache[key];
-  const byLookup = await stripe(env, "GET", "prices", { lookup_keys: [plan.lookup], active: "true", limit: 1 });
-  let price = byLookup.data?.[0];
+  const byLookup = await request(env, "GET", "prices", { lookup_keys: [plan.lookup], active: "true", limit: 1 });
+  let price = listData(byLookup)[0];
   if (!price) {
     // Reuse a matching price from before (e.g. created with the old site).
-    const all = await stripe(env, "GET", "prices", { active: "true", type: "recurring", currency: "aud", limit: 100 });
-    price = (all.data || []).find(p => p.unit_amount === plan.amount && p.recurring?.interval === plan.interval && (p.recurring?.interval_count || 1) === 1);
+    const all = await request(env, "GET", "prices", { active: "true", type: "recurring", currency: "aud", limit: 100 });
+    price = listData(all).find(p => p.unit_amount === plan.amount && p.recurring?.interval === plan.interval && (p.recurring?.interval_count || 1) === 1);
   }
   if (!price) {
-    price = await stripe(env, "POST", "prices", {
+    price = await request(env, "POST", "prices", {
       currency: "aud", unit_amount: plan.amount, recurring: { interval: plan.interval }, lookup_key: plan.lookup,
       product_data: { name: plan.name }, tax_behavior: "inclusive",
     });
   }
+  if (!price?.id) throw Object.assign(new Error("Couldn't confirm the plan price. Please try again."), { status: 502 });
   return (priceCache[key] = price.id);
 }
 
@@ -104,28 +132,22 @@ async function row(env, userId) {
   return env.DB.prepare("SELECT * FROM subscriptions WHERE user_id = ?").bind(userId).first();
 }
 
-export function trialEndsAt(user) {
-  const created = Date.parse(user?.created_date || "");
-  return Number.isFinite(created) ? created + TRIAL_DAYS * DAY : 0;
-}
-
 function tierOf(user) {
   try { return JSON.parse(user.data || "{}").subscription_tier || "free"; } catch { return "free"; }
 }
 
-async function setTier(env, userId, tier) {
-  await env.DB.prepare("UPDATE users SET data = json_set(data, '$.subscription_tier', ?), updated_date = ? WHERE id = ?").bind(tier, now(), userId).run();
-}
-
 // The Stripe customer for an account: remembered, or found by email (so people who
-// subscribed before the move are recognised), or created.
-async function customerFor(env, user, create) {
+// subscribed before the move are recognised). Only checkout can create one.
+async function customerFor(env, user, request = stripe) {
   const r = await row(env, user.id);
   if (r?.customer_id) return r.customer_id;
-  const found = await stripe(env, "GET", "customers", { email: user.email, limit: 10 });
-  let customer = (found.data || []).find(c => !c.deleted);
-  if (!customer && !create) return null;
-  if (!customer) customer = await stripe(env, "POST", "customers", { email: user.email, name: user.full_name || undefined, metadata: { user_id: user.id } });
+  const found = await request(env, "GET", "customers", { email: user.email, limit: 10 });
+  const customer = listData(found).find(c => !c.deleted);
+  return customer ? rememberCustomer(env, user, customer) : null;
+}
+
+async function rememberCustomer(env, user, customer) {
+  if (!customer?.id) throw Object.assign(new Error("Couldn't confirm your billing account. Please try again."), { status: 502 });
   await env.DB.prepare(`INSERT INTO subscriptions (user_id, customer_id, updated) VALUES (?, ?, ?)
     ON CONFLICT(user_id) DO UPDATE SET customer_id = excluded.customer_id, updated = excluded.updated`).bind(user.id, customer.id, now()).run();
   return customer.id;
@@ -140,16 +162,20 @@ function planOfPrice(price) {
 export async function applySubscription(env, userId, sub) {
   await ensureBilling(env);
   const price = sub.items?.data?.[0]?.price;
-  const paid = PAID.has(sub.status);
-  await env.DB.prepare(`INSERT INTO subscriptions (user_id, customer_id, subscription_id, status, plan, price_id, current_period_end, cancel_at_period_end, updated)
+  const plan = planOfPrice(price);
+  const tier = PAID.has(sub.status) ? plan : "free";
+  const updated = now();
+  const subscription = env.DB.prepare(`INSERT INTO subscriptions (user_id, customer_id, subscription_id, status, plan, price_id, current_period_end, cancel_at_period_end, updated)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(user_id) DO UPDATE SET customer_id = excluded.customer_id, subscription_id = excluded.subscription_id, status = excluded.status,
       plan = excluded.plan, price_id = excluded.price_id, current_period_end = excluded.current_period_end,
       cancel_at_period_end = excluded.cancel_at_period_end, updated = excluded.updated`)
-    .bind(userId, typeof sub.customer === "string" ? sub.customer : sub.customer?.id, sub.id, sub.status, planOfPrice(price), price?.id || null,
-      sub.current_period_end ? sub.current_period_end * 1000 : null, sub.cancel_at_period_end ? 1 : 0, now()).run();
-  const tier = paid ? planOfPrice(price) : "free";
-  await setTier(env, userId, tier);
+    .bind(userId, typeof sub.customer === "string" ? sub.customer : sub.customer?.id, sub.id, sub.status, plan, price?.id || null,
+      sub.current_period_end ? sub.current_period_end * 1000 : null, sub.cancel_at_period_end ? 1 : 0, updated);
+  const account = env.DB.prepare("UPDATE users SET data = json_set(data, '$.subscription_tier', ?), updated_date = ? WHERE id = ?")
+    .bind(tier, updated, userId);
+  // D1 rolls back both changes if either statement fails.
+  await env.DB.batch([subscription, account]);
   return tier;
 }
 
@@ -161,10 +187,13 @@ function best(subs) {
 
 export async function syncSubscription(env, user) {
   if (!env.STRIPE_SECRET_KEY) return { synced: false };
-  const customer = await customerFor(env, user, false);
+  return syncCustomer(env, user, await customerFor(env, user), stripe);
+}
+
+async function syncCustomer(env, user, customer, request) {
   if (!customer) return { synced: false, tier: tierOf(user) };
-  const subs = await stripe(env, "GET", "subscriptions", { customer, status: "all", limit: 20 });
-  const sub = best(subs.data || []);
+  const subs = await request(env, "GET", "subscriptions", { customer, status: "all", limit: 20 });
+  const sub = best(listData(subs));
   const before = tierOf(user);
   const tier = sub ? await applySubscription(env, user.id, sub) : before;
   return { synced: tier !== before, tier };
@@ -176,7 +205,7 @@ export async function growthAccess(env, user) {
   let complimentary = false;
   try { complimentary = !!JSON.parse(user.data || "{}").complimentary_full_access; } catch {}
   const ends = trialEndsAt(user);
-  const plan = PLANS[tier] ? tier : user.role === "admin" || complimentary ? "full" : ends > Date.now() ? "trial" : "free";
+  const plan = Object.hasOwn(PLANS, tier) ? tier : user.role === "admin" || complimentary ? "full" : ends > Date.now() ? "trial" : "free";
   return { premium: plan !== "free", plan, trialEndsAt: ends ? new Date(ends).toISOString() : null, referralApplied: false };
 }
 
@@ -191,18 +220,23 @@ function safeUrl(u, fallback) {
 export async function createCheckout(env, user, b) {
   if (!user) throw Object.assign(new Error("Please sign in first."), { status: 401 });
   const key = String(b.productKey || "");
-  if (!PLANS[key]) throw Object.assign(new Error("Unknown plan."), { status: 400 });
-  // Already paying: send them to their dashboard instead of a second subscription.
-  const sync = await syncSubscription(env, user);
-  if (PLANS[sync.tier]) return { alreadySubscribed: true };
-  const customer = await customerFor(env, user, true);
-  const price = await priceFor(env, key);
+  if (!Object.hasOwn(PLANS, key)) throw Object.assign(new Error("Unknown plan."), { status: 400 });
+  // Reuse the first lookup. Check both legacy subscriptions and the local tier
+  // before creating any new Stripe objects.
+  let customer = await customerFor(env, user, checkoutStripe);
+  const sync = await syncCustomer(env, user, customer, checkoutStripe);
+  if (Object.hasOwn(PLANS, sync.tier)) return { alreadySubscribed: true };
+  if (!customer) {
+    const created = await checkoutStripe(env, "POST", "customers", { email: user.email, name: user.full_name || undefined, metadata: { user_id: user.id } });
+    customer = await rememberCustomer(env, user, created);
+  }
+  const price = await priceFor(env, key, checkoutStripe);
   // Card details now, first charge when the account's free 30 days end (Stripe
   // needs a trial end at least 2 days away; otherwise billing starts today).
   const trialEnd = trialEndsAt(user);
   const subscription_data = { metadata: { user_id: user.id, plan: key } };
   if (trialEnd > Date.now() + 2 * DAY + 60_000) subscription_data.trial_end = Math.floor(trialEnd / 1000);
-  const session = await stripe(env, "POST", "checkout/sessions", {
+  const session = await checkoutStripe(env, "POST", "checkout/sessions", {
     mode: "subscription", customer, client_reference_id: user.id,
     line_items: [{ price, quantity: 1 }],
     success_url: safeUrl(b.successUrl, SITE + "/dashboard?from_checkout=1"),
@@ -211,12 +245,13 @@ export async function createCheckout(env, user, b) {
     metadata: { user_id: user.id, plan: key },
     subscription_data,
   });
+  if (!session?.url) throw Object.assign(new Error("We couldn't open checkout. Please try again shortly."), { status: 502 });
   return { url: session.url };
 }
 
 export async function billingPortal(env, user, b) {
   if (!user) throw Object.assign(new Error("Please sign in first."), { status: 401 });
-  const customer = await customerFor(env, user, false);
+  const customer = await customerFor(env, user);
   if (!customer) throw Object.assign(new Error("There's no billing account yet. Choose a plan on the pricing page first."), { status: 404 });
   const session = await stripe(env, "POST", "billing_portal/sessions", { customer, return_url: safeUrl(b.returnUrl, SITE + "/settings") });
   return { url: session.url };
@@ -253,11 +288,29 @@ async function userForCustomer(env, customerId, metaUser) {
   if (r) return r.user_id;
   // A subscription from before the move: match the customer's email to an account.
   // (Stripe's "Send test event" uses made-up customers: no account, but not an error.)
-  let c = null;
-  try { c = await stripe(env, "GET", "customers/" + customerId); } catch { return null; }
+  const c = await webhookResource(env, "customers", customerId);
   if (!c?.email) return null;
   const u = await env.DB.prepare("SELECT id FROM users WHERE email = ? COLLATE NOCASE").bind(c.email).first();
   return u?.id || null;
+}
+
+// A Stripe test fixture may refer to a nonexistent object. A timeout, rate limit
+// or unreadable response is different: Stripe must retry that delivery.
+async function webhookResource(env, resource, id) {
+  try {
+    const obj = await stripe(env, "GET", resource + "/" + id);
+    if (!obj?.id || obj.id !== id) throw new Error("Invalid Stripe response");
+    return obj;
+  } catch (error) {
+    if (error?.stripe === 404) return null;
+    throw error;
+  }
+}
+
+async function currentSubscription(env, customerId, fallback) {
+  const subs = await stripe(env, "GET", "subscriptions", { customer: customerId, status: "all", limit: 20 });
+  if (!Array.isArray(subs?.data)) throw new Error("Invalid subscription list");
+  return best(subs.data) || fallback;
 }
 
 export async function handleStripeWebhook(request, env) {
@@ -272,23 +325,33 @@ export async function handleStripeWebhook(request, env) {
   }
   const event = JSON.parse(payload);
   const obj = event.data?.object || {};
-  if (event.type === "checkout.session.completed" && obj.mode === "subscription" && obj.subscription) {
-    let sub;
-    try { sub = await stripe(env, "GET", "subscriptions/" + obj.subscription); }
-    catch { console.error("Stripe webhook: subscription not found", obj.subscription); return json({ received: true, matched: false }); }
-    const userId = await userForCustomer(env, obj.customer, obj.client_reference_id || obj.metadata?.user_id);
-    if (userId) await applySubscription(env, userId, sub);
-  } else if (event.type?.startsWith("customer.subscription.")) {
-    const userId = await userForCustomer(env, obj.customer, obj.metadata?.user_id);
-    if (userId) {
-      // The newest state from Stripe (events can arrive out of order).
-      const subs = await stripe(env, "GET", "subscriptions", { customer: obj.customer, status: "all", limit: 20 });
-      const sub = best(subs.data || []) || obj;
-      await applySubscription(env, userId, sub);
-    } else {
-      console.error("Stripe webhook: no account for customer", obj.customer);
+  const checkout = event.type === "checkout.session.completed" && obj.mode === "subscription" && obj.subscription;
+  if (!checkout && !event.type?.startsWith("customer.subscription.")) return json({ received: true });
+  try {
+    const customerId = obj.customer?.id || obj.customer;
+    if (!customerId) return json({ received: true, matched: false });
+    let sub = checkout ? await webhookResource(env, "subscriptions", obj.subscription.id || obj.subscription) : obj;
+    if (!sub) return json({ received: true, matched: false });
+    const metaUser = (checkout && obj.client_reference_id) || obj.metadata?.user_id;
+    const userId = await userForCustomer(env, customerId, metaUser);
+    if (!userId) return json({ received: true, matched: false });
+
+    // A delayed checkout can refer to a canceled or superseded subscription.
+    // Reconcile it just like a subscription event, keeping normal checkouts fast.
+    const saved = await row(env, userId);
+    if (!checkout || !PAID.has(sub.status) || (saved?.subscription_id && saved.subscription_id !== sub.id)) {
+      sub = await currentSubscription(env, customerId, sub);
+    }
+    if (!sub.id || !sub.status || (sub.customer?.id || sub.customer) !== customerId) throw new Error("Invalid subscription");
+    // An old Stripe customer ID can still carry this user's metadata. Its
+    // cancellation says nothing about a paid plan on another customer ID.
+    if (saved?.customer_id && saved.customer_id !== customerId && PAID.has(saved.status) && !PAID.has(sub.status)) {
       return json({ received: true, matched: false });
     }
+    await applySubscription(env, userId, sub);
+  } catch {
+    console.error("Stripe webhook: subscription sync failed, retry needed");
+    return fail(503, "Unable to confirm subscription. Please retry.");
   }
   return json({ received: true });
 }
