@@ -1,0 +1,93 @@
+/* Paint only. This layer takes precedence over the original unlayered
+   !important hero reset without overriding any layout or motion rules. */
+@layer wellnest-finish {
+  #homebeta {
+    --wn-edge: inset 0 0 0 1px rgb(19 65 47 / 9%);
+    --wn-tile: var(--wn-edge), 0 2px 4px rgb(19 65 47 / 5%);
+    --lift-card: var(--wn-edge), 0 3px 6px -3px rgb(19 65 47 / 9%),
+      0 14px 28px -19px rgb(19 65 47 / 21%) !important;
+    --lift-chip: var(--wn-edge) !important;
+    --lift-mint: var(--wn-tile) !important;
+    --lift-lilac: var(--wn-tile) !important;
+    --lift-blue: var(--wn-tile) !important;
+    --lift-peach: var(--wn-tile) !important;
+    --lift-pink: var(--wn-tile) !important;
+    --lift-cream: var(--wn-tile) !important;
+  }
+
+  /* Keep the lime cover brightest by the product, with a lighter reading area. */
+  #homebeta .hb-hero::before {
+    background-image: linear-gradient(115deg, #f0ffd0, #dffa9e 62%, #c8f1b5) !important;
+    box-shadow: var(--wn-edge), 0 12px 32px -17px rgb(14 57 41 / 26%) !important;
+  }
+  #homebeta .hb-hero-eyebrow { color: #245540 !important; }
+  #homebeta .hb-hero-headline-live { color: #12573f !important; }
+  #homebeta .hb-hero-lead { color: #244437 !important; }
+  #homebeta :is(.hb-hero-lead, .wn-diary-intro, .wn-export-note) a {
+    color: #114f3a !important;
+    text-decoration-color: #508469 !important;
+    text-decoration-thickness: .085em !important;
+    text-underline-offset: .16em !important;
+  }
+  #homebeta :is(.hb-hero-lead, .wn-diary-intro, .wn-export-note) a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor !important;
+  }
+
+  /* Preserve each button's original hover colours. */
+  #homebeta .hb-nav-cta { box-shadow: var(--wn-tile) !important; }
+  #homebeta :is(.hb-hero-primary-actions .hb-button, .wn-create-pdf, .wn-price-cta, .wn-kit-row button:enabled) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 4px 9px -4px rgb(11 55 41 / 34%) !important;
+  }
+  #homebeta .hb-hero-primary-actions .hb-button {
+    color: #f5ffdf !important;
+    box-shadow: 0 5px 12px -4px rgb(11 55 41 / 38%) !important;
+  }
+  #homebeta .hb-hero-demo-link:not(:hover) {
+    border-color: #53765a !important;
+    background-color: rgb(255 255 255 / 34%) !important;
+  }
+  #homebeta #wn-kit-email:not(:focus) {
+    box-shadow: inset 0 0 0 1px rgb(22 70 49 / 35%) !important;
+  }
+
+  /* Fine edge on the phone, with the same photograph and original badge. */
+  #homebeta .hb-fc-glow {
+    box-shadow: inset 0 0 0 1px rgb(9 53 39 / 16%), 0 0 0 5px rgb(255 255 255 / 32%) !important;
+  }
+  #homebeta .hb-fc {
+    box-shadow: 0 0 0 1px #456454, 0 0 0 2px #173c30,
+      0 8px 16px -6px rgb(4 24 19 / 24%), 0 26px 44px -16px rgb(4 24 19 / 46%) !important;
+  }
+  #homebeta .hb-hero-visual::after {
+    box-shadow: 0 0 0 3px #ecffc3, 0 5px 14px -4px rgb(8 42 30 / 30%) !important;
+  }
+  #homebeta .hb-fc :is(.hb-fc-stat, .hb-fc-chart, .hb-fc-week, .hb-fc-row, .wn-dose-board, .hb-fc-zone) {
+    box-shadow: var(--wn-edge) !important;
+  }
+
+  /* Let the coloured tiles carry more of the emphasis than their surrounds.
+     The illustrations live on separate elements and keep their original art. */
+  #homebeta :is(.wn-explanation, .wn-entry, #hb-conditions, .wn-kit-card,
+      #hb-ember.wn-ember, .wn-plan-panel, .wn-founder-card, .wn-ribbon-card,
+      .hb-questions-layout > :first-child) {
+    background-image: linear-gradient(112deg, rgb(255 255 255 / 45%), rgb(255 255 255 / 29%)) !important;
+  }
+  #homebeta :is(.wn-hero-tools > a, .wn-hero-tools summary, .hb-hero-trust li,
+      .wn-founder-quote, .wn-ribbon-art) {
+    box-shadow: var(--wn-tile) !important;
+  }
+  #homebeta :is(.wn-hero-tools > a, .wn-hero-tools summary, .wn-feature-list a,
+      #hb-conditions a, .wn-scenes figure, #hb-ember li, .wn-price-benefits,
+      .wn-rates > div, .hb-faq) {
+    background-image: linear-gradient(rgb(255 255 255 / 23%), rgb(255 255 255 / 23%)) !important;
+  }
+
+  /* Emphasise clickable surfaces without moving them or suppressing focus rings. */
+  #homebeta :is(.wn-hero-tools > a, .wn-hero-tools summary, .wn-feature-list a,
+      #hb-conditions a, .hb-faq, .wn-plan-comparison):is(:hover, :focus-within) {
+    box-shadow: inset 0 0 0 1px rgb(19 65 47 / 36%), 0 5px 12px -6px rgb(19 65 47 / 20%) !important;
+  }
+  #homebeta :is(.hb-faq[open], .wn-hero-tools details[open] summary) {
+    box-shadow: inset 0 0 0 2px rgb(19 65 47 / 46%) !important;
+  }
+}

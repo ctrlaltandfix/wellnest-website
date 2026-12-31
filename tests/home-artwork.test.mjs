@@ -79,6 +79,31 @@ async function run() {
         start.textContent.trim() === 'Try one entry free', 'Summary starts one free entry');
       check(get('.wn-sample-tile')?.pathname === '/wellnest-sample-pain-report.pdf', 'hero sample retained');
       const calm = !!get('link[href*="wn-home-calm.css"]');
+      // Compare the same rendered page with and without the optional finish.
+      // Do this synchronously so the rotating examples cannot change mid-check.
+      const finish = get('link[href*="wn-home-polish.css"]');
+      if (finish) {
+        await doc.fonts.ready;
+        const sheet = finish.sheet;
+        const heading = get('.hb-hero-headline-live');
+        const colour = () => frame.contentWindow.getComputedStyle(heading).color;
+        const elements = [...doc.querySelectorAll('#homebeta *')].filter(el => el instanceof frame.contentWindow.HTMLElement);
+        const box = el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight, el.scrollWidth, el.scrollHeight].join(',');
+        const styled = elements.map(box);
+        const accent = colour();
+        try {
+          sheet.disabled = true;
+          check(colour() !== accent, 'homepage finish is applied');
+          const moved = elements.findIndex((el, i) => box(el) !== styled[i]);
+          if (moved !== -1) {
+            const el = elements[moved];
+            check(false, 'homepage finish changed layout of ' + (el.id || el.className || el.tagName) +
+              ' from ' + box(el) + ' to ' + styled[moved]);
+          }
+        } finally {
+          sheet.disabled = false;
+        }
+      }
       const why = get('.hb-hero-trust .wn-story-link');
       check(why?.hash === '#wn-founder' && why.offsetWidth > 0 && why.scrollWidth <= why.clientWidth + 1 &&
         frame.contentWindow.getComputedStyle(why).color === (calm ? 'rgb(18, 100, 80)' : 'rgb(239, 251, 217)'), 'founder link contrast and fit');
@@ -660,3 +685,20 @@ async function runChrome(path, expected) {
     rmSync(profile, { recursive: true, force: true });
   }
 }
+
+test('the homepage finish changes only style references and leaves the alternative design independent', () => {
+  const style = 'wn-home-polish.css?v=1';
+  const loader = 'assets/wn-landing-boost-loader-20261212a.js';
+  const app = 'assets/index-calendar-20261117-wn3.js';
+  for (const file of ['index.html', '404.html', loader, app]) {
+    const src = discovery(trackerComparison(stripBase(readFileSync(file, 'utf8')), file), file);
+    const build = (calm, polish) => homepage(src, file, calm, polish);
+    const original = build(false, false);
+    const polished = build(false, true);
+    const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-1'
+      : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
+    assert.equal(polished.split(marker).length, 2, file);
+    assert.ok(polished.replace(marker, file === app ? 'wn-landing-boost-loader-20261212a.js?v=trial-from-tour' : '') === original, file);
+    assert.ok(build(true, true) === build(true, false), file);
+  }
+});

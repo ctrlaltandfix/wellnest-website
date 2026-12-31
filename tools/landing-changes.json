@@ -408,6 +408,18 @@
           "after": "export const calmHomepage = true;"
         }
       ]
+    },
+    {
+      "id": 12,
+      "title": "Homepage colours, shadows and link contrast",
+      "edits": [
+        {
+          "file": "tools/homepage.mjs",
+          "count": 1,
+          "before": "export const polishHomepage = false;",
+          "after": "export const polishHomepage = true;"
+        }
+      ]
     }
   ]
 }
