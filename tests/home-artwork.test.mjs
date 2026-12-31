@@ -78,9 +78,10 @@ async function run() {
       check(start?.getAttribute('href') === '/chronic-pain-diary#wd-workspace' &&
         start.textContent.trim() === 'Try one entry free', 'Summary starts one free entry');
       check(get('.wn-sample-tile')?.pathname === '/wellnest-sample-pain-report.pdf', 'hero sample retained');
+      const calm = !!get('link[href*="wn-home-calm.css"]');
       const why = get('.hb-hero-trust .wn-story-link');
       check(why?.hash === '#wn-founder' && why.offsetWidth > 0 && why.scrollWidth <= why.clientWidth + 1 &&
-        frame.contentWindow.getComputedStyle(why).color === 'rgb(239, 251, 217)', 'founder link contrast and fit');
+        frame.contentWindow.getComputedStyle(why).color === (calm ? 'rgb(18, 100, 80)' : 'rgb(239, 251, 217)'), 'founder link contrast and fit');
       for (const selector of ['.wn-create-pdf', '.wn-sample']) {
         const cta = get('.wn-report-actions ' + selector);
         check(cta?.offsetHeight >= 44 && cta.scrollWidth <= cta.clientWidth + 1 &&
@@ -156,15 +157,16 @@ async function run() {
           const panel = ember.querySelector('.wn-ember');
           const features = panel.querySelectorAll('li');
           const style = el => frame.contentWindow.getComputedStyle(el);
+          const colours = new Set([...features].map(item => style(item).backgroundColor));
           check(style(panel).backgroundColor === style(get('.wn-plan-panel')).backgroundColor &&
             style(panel.querySelector('h2')).color === style(get('#wn-pricing-title')).color &&
-            [...features].every(item => style(item).color === 'rgb(15, 45, 38)') && new Set([...features].map(item => style(item).backgroundColor)).size === 3, 'Ember matches pricing with readable features');
+            [...features].every(item => style(item).color === 'rgb(15, 45, 38)') && colours.size === (calm ? 1 : 3), 'Ember matches pricing with readable features');
           check(panel.offsetHeight > 0 && panel.offsetHeight < (width >= 1024 ? 320 : 560) &&
             features.length === 3 && [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
             panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
           const form = kit.querySelector('.wn-kit-form');
           check(kit.querySelector('h2').textContent === 'Free appointment prep kit' &&
-            style(kit.querySelector('.wn-kit-card')).backgroundColor === style(panel).backgroundColor &&
+            style(kit.querySelector('.wn-kit-card')).backgroundColor === style(calm ? get('.wn-entry') : panel).backgroundColor &&
             (width < 1024 || kit.offsetHeight < 310), 'compact kit matches Ember');
           check(form.querySelector('input[type=email]')?.offsetWidth > 0 &&
             form.querySelector('input[type=checkbox]')?.offsetWidth > 0, 'kit email and consent');
@@ -262,7 +264,10 @@ async function run() {
         check(range.getClientRects().length === 1 && range.getBoundingClientRect().right <= heading.getBoundingClientRect().right + 1,
           line.textContent + ' fits after startup');
       }
-      check(get('.hb-hero-lead').textContent.trim() === 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.', 'hero lead');
+      const expectedLead = calm
+        ? 'Track symptoms and medication across multiple conditions. Bring a clear record of your flare-ups to your next appointment.'
+        : 'Keep your symptoms, flare-ups and medications together across multiple conditions. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.';
+      check(get('.hb-hero-lead').textContent.trim() === expectedLead, 'hero lead');
       check(get('.wn-diary-intro')?.textContent.trim() === 'Track chronic pain, CRPS, asthma and epilepsy in one account.', 'diary introduction after startup');
       check(get('.wn-diary-intro a')?.pathname === '/chronic-pain-diary', 'ongoing pain tracker link');
       const premiumLink = get('.wn-export-note a');
@@ -311,7 +316,8 @@ async function run() {
         img.loading = 'eager';
         try { await img.decode(); } catch { check(false, 'missing ' + img.src.split('/').pop()); }
       }));
-      for (const sel of ['.wn-founder-portrait img', '.wn-founder-heart', '.wn-ribbon-art',
+      if (calm) check(!get('.wn-founder-heart').getBoundingClientRect().width, 'no portrait sticker');
+      for (const sel of ['.wn-founder-portrait img', ...(calm ? [] : ['.wn-founder-heart']), '.wn-ribbon-art',
         '.wn-kit-card']) {
         const rect = get(sel)?.getBoundingClientRect();
         check(rect?.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1, sel + ' visible and in bounds');
