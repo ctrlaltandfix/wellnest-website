@@ -635,7 +635,7 @@ async function handleIdentity(request, env, path) {
     if (await rateLimited(env, request, "verify", 20)) return fail(429, "Too many attempts. Please wait a few minutes and try again.");
     if (type === "signup") {
       const user = await consumeToken(env, body2.token, "confirm");
-      if (!user) return fail(404, "This confirmation link is invalid or has expired. Please sign up again to get a new one.");
+      if (!user) return fail(404, "This confirmation link has expired or was already used. Request a new email or sign in if you’ve already confirmed.");
       await env.DB.prepare("UPDATE users SET confirmed_at = COALESCE(confirmed_at, ?), updated_date = ? WHERE id = ?").bind(now(), now(), user.id).run();
       const fresh = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(user.id).first();
       return json(await issueSession(env, fresh));
@@ -2573,6 +2573,12 @@ var worker_default = {
       res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }
     const route = url.pathname.replace(/\/+$/, "").split("/")[1] || "";
+    if (res.status === 200 && /^\/(?:login|signup)\/?$/.test(url.pathname)) {
+      // The dedicated account pages keep the fallback's indexing policy.
+      res = new Response(res.body, res);
+      res.headers.set("X-Robots-Tag", "noindex");
+      res.headers.set("Cache-Control", "private, no-store");
+    }
     if (res.status === 404 && APP_ROUTES.has(route)) {
       res = new Response(res.body, { status: 200, headers: res.headers });
       res.headers.set("X-Robots-Tag", "noindex");
