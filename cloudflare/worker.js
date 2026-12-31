@@ -3416,10 +3416,7 @@ function discoveryText(text, path) {
   if (path === "/") text = text.replace("<strong>chronic health tracker</strong>", '<a href="/chronic-illness-tracker" style="color:inherit;text-decoration:underline;text-underline-offset:3px"><strong>chronic health tracker</strong></a>');
   if (app) text = text.replace("(0,R.jsx)(`strong`,{children:`chronic health tracker`})", "(0,R.jsx)(`a`,{href:`/chronic-illness-tracker`,style:{color:`inherit`,textDecoration:`underline`,textUnderlineOffset:`3px`},children:(0,R.jsx)(`strong`,{children:`chronic health tracker`})})");
   if (path === "/chronic-illness-tracker" && !text.includes('id="wn-tracker-application"')) text = text.replace("</head>", WN_DISCOVERY_SCHEMA + "</head>");
-  const buyerGuide = path === "/chronic-health-tracker-guide" || path === "/best-chronic-illness-tracker-apps";
-  const productLink = '<a href="/chronic-illness-tracker">Explore the WellNest chronic health tracker</a>';
-  if (buyerGuide) text = text.replace('<div class="gp-guide-choice-links">', '<div class="gp-guide-choice-links">' + productLink);
-  if (app) text = text.replace('className:`gp-guide-choice-links`,children:[', 'className:`gp-guide-choice-links`,children:[(0,R.jsx)(`a`,{href:`/chronic-illness-tracker`,children:`Explore the WellNest chronic health tracker`}),');
+  // The guide's product link is now rendered with the other links at build time.
   if (app || path === "/chronic-illness-tracker") {
     text = text.replace(" Managing long-term conditions can mean juggling separate notes for pain, peak flow, seizures, medications and appointments. WellNest combines a symptom diary, medication tracker and doctor-ready PDF health summaries in one Australian web and iPhone app, so you can keep a dated health history and prepare information for your care team.", "");
   }
