@@ -404,6 +404,8 @@ D .db-date-badge { color: #241c04; }
 P .db-date-badge b { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 P .db-date-badge.is-large { position: absolute; right: 0; bottom: 0; width: 104px; height: 112px; border-radius: 24px; font-size: 17px; }
 P .db-date-badge.is-large b { font-size: 50px; line-height: 1; }
+P .db-date-badge:has(> .db-date-month) { height: 56px; }
+P .db-date-badge.is-large:has(> .db-date-month) { height: 122px; }
 P .db-bento .db-widget-appointment-link { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 0 12px; padding: 8px 12px !important; }
 P .db-bento .db-widget-appointment-link .db-date-badge { grid-row: 1 / span 2; align-self: center; }
 P .db-bento .db-widget-appointment-link strong { align-self: end; margin: 0 0 1px !important; line-height: 1.3; }
@@ -442,6 +444,7 @@ P .db-top-surface { display: contents; }
   P .db-dose-ring b { font-size: 24px; }
   P .db-date-badge.is-large { width: 78px; height: 84px; border-radius: 19px; font-size: 14.5px; }
   P .db-date-badge.is-large b { font-size: 37px; }
+  P .db-date-badge.is-large:has(> .db-date-month) { height: 94px; }
 }
 @media (min-width: 1081px) {
   P .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { padding-block: 14px 15px; }
