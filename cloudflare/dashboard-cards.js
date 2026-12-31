@@ -46,7 +46,7 @@ export function dashboardLabelsSource(source) {
 // Each one repeats what the text beside it says, so all are hidden from screen readers.
 const DETAILS = [
  ['(0,$.jsxs)(`div`,{children:[(0,$.jsxs)(`h1`,{children:[ee(),`, `',
-  '(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`p`,{className:`db-hero-date`,children:new Date().toLocaleDateString(`en-AU`,{weekday:`long`,day:`numeric`,month:`long`})}),(0,$.jsxs)(`h1`,{children:[ee(),`, `'],
+  '(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`p`,{className:`db-hero-date`,children:wnLongDate(new Date())}),(0,$.jsxs)(`h1`,{children:[ee(),`, `'],
  ['children:`View medications ↗`})]})]})]},r)',
   'children:`View medications ↗`})]}),(0,$.jsx)(WnDoseRing,{taken:b,total:y})]})]},r)'],
  ['children:[x?`Open schedule`:`Add appointment`,` ↗`]})]})]})',
@@ -56,7 +56,10 @@ const DETAILS = [
  ['children:(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`',
   'children:e.date?(0,$.jsx)(WnDateBadge,{date:e.date}):(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`'],
 ];
-const DETAIL_PARTS = 'function WnDoseRing({taken:e,total:t}){let o=(0,K.useRef)(e),[i,a]=(0,K.useState)(!1);(0,K.useEffect)(()=>{let n=e===t&&e>o.current;o.current=e;if(!n)return;a(!0);let r=setTimeout(()=>a(!1),1500);return()=>clearTimeout(r)},[e,t]);' +
+// Today's date as "Thursday, 31st of December, 2026".
+const LONG_DATE = 'function wnLongDate(e){let t=e.getDate(),n=t>10&&t<14?`th`:[`th`,`st`,`nd`,`rd`][t%10]||`th`,r=i=>e.toLocaleDateString(`en-AU`,i);' +
+ 'return`${r({weekday:`long`})}, ${t}${n} of ${r({month:`long`})}, ${e.getFullYear()}`}';
+const DETAIL_PARTS = LONG_DATE + 'function WnDoseRing({taken:e,total:t}){let o=(0,K.useRef)(e),[i,a]=(0,K.useState)(!1);(0,K.useEffect)(()=>{let n=e===t&&e>o.current;o.current=e;if(!n)return;a(!0);let r=setTimeout(()=>a(!1),1500);return()=>clearTimeout(r)},[e,t]);' +
  'if(!t)return null;let n=2*Math.PI*42,r=Math.min(1,e/t);' +
  'return(0,$.jsxs)(`div`,{className:`db-dose-ring ${e>=t?`is-done`:``} ${i?`is-cheer`:``}`,"aria-hidden":`true`,children:[(0,$.jsxs)(`svg`,{viewBox:`0 0 100 100`,children:[' +
  '(0,$.jsx)(`circle`,{cx:50,cy:50,r:42}),(0,$.jsx)(`circle`,{className:`is-value`,cx:50,cy:50,r:42,strokeDasharray:n,strokeDashoffset:n*(1-r),style:{opacity:e?1:0}})]}),' +
