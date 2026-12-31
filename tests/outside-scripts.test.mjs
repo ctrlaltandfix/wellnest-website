@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { LOADER, PRIVATE, publicOnlyScripts } from '../cloudflare/outside-scripts.js';
+import { LOADER, PRIVATE, TYPED, publicOnlyScripts } from '../cloudflare/outside-scripts.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const code = LOADER.replace(/^<script>|<\/script>$/g, '');
@@ -28,8 +28,15 @@ test('private pages load no outside script and turn Google Ads off', () => {
   }
 });
 
+test('pages where people type health details load no outside script', () => {
+  for (const path of ['/free-medication-list', '/free-symptom-summary-maker', '/demo', '/chronic-pain-diary']) {
+    assert.ok(TYPED.includes(path.slice(1)), path);
+    for (const address of [path, path + '.html', path + '/', path + '?utm_source=x']) assert.deepEqual(open(address).scripts, [], address);
+  }
+});
+
 test('public pages keep the scripts, including names that start like a private page', () => {
-  for (const path of ['/', '/pricing', '/signup?from_url=%2Fdashboard&free=1', '/asthma-tracker', '/chronic-pain-diary', '/asthma-action-plan-guide', '/press']) {
+  for (const path of ['/', '/pricing', '/signup?from_url=%2Fdashboard&free=1', '/asthma-tracker', '/free-tools', '/free-symptom-diary-template', '/medication-tracker', '/asthma-action-plan-guide', '/press']) {
     const page = open(path);
     assert.deepEqual(page.scripts, ['www.googletagmanager.com', 'cdn.seoplatform.io'], path);
     assert.equal(page.window.__gads_loaded, undefined, path);
