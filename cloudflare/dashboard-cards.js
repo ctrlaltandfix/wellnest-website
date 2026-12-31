@@ -58,10 +58,11 @@ const DETAILS = [
  ['children:(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`',
   'children:e.date?(0,$.jsx)(WnDateBadge,{date:e.date}):(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`'],
 ];
-const DETAIL_PARTS = 'function WnDoseRing({taken:e,total:t}){if(!t)return null;let n=2*Math.PI*42,r=Math.min(1,e/t);' +
- 'return(0,$.jsxs)(`div`,{className:`db-dose-ring`,"aria-hidden":`true`,children:[(0,$.jsxs)(`svg`,{viewBox:`0 0 100 100`,children:[' +
+const DETAIL_PARTS = 'function WnDoseRing({taken:e,total:t}){let o=(0,K.useRef)(e),[i,a]=(0,K.useState)(!1);(0,K.useEffect)(()=>{let n=e===t&&e>o.current;o.current=e;if(!n)return;a(!0);let r=setTimeout(()=>a(!1),1500);return()=>clearTimeout(r)},[e,t]);' +
+ 'if(!t)return null;let n=2*Math.PI*42,r=Math.min(1,e/t);' +
+ 'return(0,$.jsxs)(`div`,{className:`db-dose-ring ${e>=t?`is-done`:``} ${i?`is-cheer`:``}`,"aria-hidden":`true`,children:[(0,$.jsxs)(`svg`,{viewBox:`0 0 100 100`,children:[' +
  '(0,$.jsx)(`circle`,{cx:50,cy:50,r:42}),(0,$.jsx)(`circle`,{className:`is-value`,cx:50,cy:50,r:42,strokeDasharray:n,strokeDashoffset:n*(1-r),style:{opacity:e?1:0}})]}),' +
- '(0,$.jsxs)(`span`,{children:[(0,$.jsx)(`b`,{children:e}),`/`,t]})]})}' +
+ '(0,$.jsxs)(`span`,{children:e>=t?(0,$.jsx)(`svg`,{className:`db-dose-tick`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:3,strokeLinecap:`round`,strokeLinejoin:`round`,children:(0,$.jsx)(`path`,{d:`m5 12.5 4.5 4.5L19 7.5`})}):[(0,$.jsx)(`b`,{children:e},`n`),`/`,t]})]})}' +
  'function WnDateBadge({date:e,large:t}){let n=new Date(`${String(e||``).slice(0,10)}T12:00:00`);if(isNaN(n))return null;' +
  'return(0,$.jsxs)(`span`,{className:`db-date-badge ${t?`is-large`:``}`,"aria-hidden":`true`,children:[n.toLocaleDateString(`en-AU`,{weekday:`short`}),(0,$.jsx)(`b`,{children:n.getDate()})]})}';
 export function dashboardDetailsSource(source) {
