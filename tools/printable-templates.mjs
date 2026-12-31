@@ -1,6 +1,8 @@
 // The free printable templates (A4 PDFs in the site root), in the same look as the app's reports.
 // To change one: edit it here, run `node tools/printable-templates.mjs <folder>`, open each HTML file
 // from the site's address (it uses /landing fonts and logo) and save it as PDF with background graphics on.
+// Save all five to a separate folder. Add the trial links before publishing with
+// python3 tools/printable-signup.py <printed-folder> <output-folder> (pypdf and reportlab).
 import { writeFileSync } from 'node:fs';
 import { reportIcons, reportThemes } from '../assets/wellnest-report-style-20261231.js';
 

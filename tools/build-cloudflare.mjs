@@ -21,6 +21,8 @@ import { trialLinks } from "./trial-links.mjs";
 import { signupCallback } from "./signup-callback.mjs";
 import { shareKit } from "./share-kit.mjs";
 import { kitActions } from "./kit-actions.mjs";
+import { chartSignup } from "./chart-signup.mjs";
+import { guideSignup } from "./guide-signup.mjs";
 import { publicOnlyScripts } from "../cloudflare/outside-scripts.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -72,6 +74,8 @@ function walk(dir) {
       out = accountLoading(out, file);
       out = shareKit(out, file);
       out = kitActions(out, file);
+      out = chartSignup(out, file);
+      out = guideSignup(out, file);
       if (extname(name) === ".html") out = publicOnlyScripts(addStats(out, file));
       if (out !== text) changed++;
       writeFileSync(dest, out);
