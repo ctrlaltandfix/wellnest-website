@@ -13,7 +13,7 @@ function renderAppointmentForm(initialData, bundle = source) {
   const start = bundle.indexOf('function Xt('), end = bundle.indexOf('function ', start + 9);
   const slots = []; let cursor = 0, saved, focused = false;
   const K = { useState: initial => { const i = cursor++; if (!(i in slots)) slots[i] = typeof initial === 'function' ? initial() : initial; return [slots[i], value => { slots[i] = typeof value === 'function' ? value(slots[i]) : value; }]; } };
-  const context = { K, $: { jsx, jsxs: jsx, Fragment: 'fragment' }, wnFreq: t => t.freq || '', WnMedOptions: null, WnAppointmentContactPicker: null, J: () => '2026-12-15', Se: () => [], Jt: () => [], qt: [], Kt: [], s: 'icon' };
+  const context = { K, $: { jsx, jsxs: jsx, Fragment: 'fragment' }, wnFreq: t => t.freq || '', WnMedOptions: null, WnAppointmentContactPicker: null, WnPopHead: null, WnSeverity: null, WN_POPUPS: {}, J: () => '2026-12-15', Se: () => [], Jt: () => [], qt: [], Kt: [], s: 'icon' };
   const component = vm.runInNewContext('(' + bundle.slice(start, end) + ')', context);
   const props = { kind: 'appt', initialData, onClose() {}, onSaveRecord: (kind, form, id) => { saved = { kind, form, id }; }, contacts: [] };
   const find = (node, test) => { if (!node || typeof node !== 'object') return; if (test(node)) return node; for (const child of [node.children].flat(Infinity)) { const hit = find(child, test); if (hit) return hit; } };

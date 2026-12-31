@@ -434,7 +434,8 @@
   #root#root .db-beta [id^="appointment-"] { scroll-margin-top: 96px; }
 }
 @media (max-width: 680px) {
-  #root#root .db-beta > div[style*="position: fixed"][style*="bottom: 24px"] { right: 14px !important; bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+  #root#root .db-beta > div[style*="position: fixed"][style*="bottom: 24px"] svg { flex: none; }
+  #root#root .db-beta > div[style*="position: fixed"][style*="bottom: 24px"] { right: 14px !important; max-width: calc(100% - 28px); box-sizing: border-box; border-radius: 18px !important; bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
   #root#root .db-beta .db-nav::before { inset: 0 -14px; }
   #root#root .db-beta .db-hero-date { margin-bottom: 4px; font-size: 14.5px; }
   #root#root .db-beta .db-cycle-slide:has(> .db-dose-ring, > .is-large) .db-cycle-middle { padding-right: 92px; }
@@ -683,3 +684,165 @@ html:has(#root#root .db-beta[data-theme=light]), html:has(#root#root .db-beta[da
 @keyframes wn-app-ring { from { stroke-dashoffset: 264; } }
 @keyframes wn-app-pop { from { transform: scale(.55); } }
 @keyframes wn-app-cheer { from { opacity: 1; box-shadow: 0 0 #dcfa97, 0 0 #ffd766, 0 0 #ff9d92, 0 0 #7fd4ec, 0 0 #c3b3f7, 0 0 #dcfa97, 0 0 #ffd766, 0 0 #7fd4ec; } 60% { opacity: 1; } to { opacity: 0; box-shadow: 0 -78px #dcfa97, 56px -56px #ffd766, 78px 0 #ff9d92, 54px 54px #7fd4ec, 0 76px #c3b3f7, -56px 54px #dcfa97, -78px 0 #ffd766, -54px -56px #7fd4ec; } }
+
+/* ---------- Pop-up windows ---------- */
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=pain]) { --fill: #ffc9be; --tone: #b8493c; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=asthma], .wn-pop-head[data-kind=asthmaPlan]) { --fill: #b9e5f6; --tone: #1d7390; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=epilepsy]) { --fill: #cdd6ff; --tone: #525da0; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=med]) { --fill: #b1e9dc; --tone: #1b7465; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=appt]) { --fill: #ffe08c; --tone: #86631a; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=contact]) { --fill: #b3ece7; --tone: #1d7375; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=exercise]) { --fill: #bfeec8; --tone: #2a7450; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=reflection]) { --fill: #dacdff; --tone: #6b569f; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=expense]) { --fill: #ffd7ab; --tone: #8a6233; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog):has(.wn-pop-head[data-kind=emergency]) { --fill: #dcf0b2; --tone: #2f654e; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=pain]) { --fill: #6b2920; --tone: #ff9d92; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=asthma], .wn-pop-head[data-kind=asthmaPlan]) { --fill: #0e4a63; --tone: #7fd4ec; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=epilepsy]) { --fill: #2f3a7c; --tone: #aab6f5; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=med]) { --fill: #0d5648; --tone: #72dcc6; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=appt]) { --fill: #6b4d05; --tone: #f0cf78; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=contact]) { --fill: #0b5557; --tone: #7bdcd6; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=exercise]) { --fill: #165a34; --tone: #8fe0a7; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=reflection]) { --fill: #46338a; --tone: #c3b3f7; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=expense]) { --fill: #6c451b; --tone: #edc698; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog):has(.wn-pop-head[data-kind=emergency]) { --fill: #445a22; --tone: #cfe6bf; }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog) { --pop: color-mix(in srgb, var(--fill, #1a2824) 26%, #0f1a16); --m-soft: #dbe6df; --m-muted: #c4d3ca; }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog) { --pop: color-mix(in srgb, var(--fill, #fff) 20%, #fff); --m-soft: #30473d; --m-muted: #465b52; }
+#root#root .db-beta .db-modal-backdrop { background: #06110dad; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+#root#root .db-beta dialog::backdrop { background: #06110dad; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+#root#root .db-beta :is(.db-modal, dialog[open]):has(.wn-pop-head) { box-sizing: border-box; width: min(640px, calc(100vw - 32px)) !important; max-width: none; max-height: min(900px, calc(100dvh - 40px)) !important; padding: 0 !important; overflow-x: hidden; border: 0 !important; border-radius: 28px !important; background: var(--pop) !important; box-shadow: 0 40px 90px -20px #000000a6 !important; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tone) 45%, transparent) transparent; }
+/* Header: section colour, icon and title, always in view. */
+#root#root .db-beta .wn-pop-head { position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 22px 24px; background: radial-gradient(75% 170% at 100% 0%, color-mix(in srgb, var(--tone) var(--glow), transparent), transparent 70%), var(--fill); }
+#root#root .db-beta[data-theme=dark] .wn-pop-head { --glow: 38%; }
+#root#root .db-beta:not([data-theme=dark]) .wn-pop-head { --glow: 20%; }
+#root#root .db-beta .wn-pop-head h2, #root#root .db-beta dialog[open] .wn-pop-head h2 { margin: 0; color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.04em; overflow-wrap: anywhere; }
+#root#root .db-beta .wn-pop-head p { margin: 4px 0 0; color: var(--m-soft); font-size: 14.5px; line-height: 1.35; }
+#root#root .db-beta .wn-pop-badge { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: var(--tone); color: var(--m-on-tone); }
+#root#root .db-beta .wn-pop-badge b { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -.04em; }
+#root#root .db-beta .wn-pop-badge .db-date-badge { width: 100%; height: 100%; border-radius: inherit; }
+#root#root .db-beta .wn-pop-close { align-self: start; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--m-btn); color: var(--m-ink); cursor: pointer; transition: background-color .16s, transform .2s; }
+#root#root .db-beta .wn-pop-close:hover { background: var(--m-btn-hover); }
+#root#root .db-beta[data-theme=dark] :is(.is-mild, .is-moderate, .is-severe):is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #8ff0ae; --on-band: #10281a; }
+#root#root .db-beta[data-theme=dark] .is-moderate:is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #ffd766; --on-band: #2b2106; }
+#root#root .db-beta[data-theme=dark] .is-severe:is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #ff8f76; --on-band: #34100a; }
+#root#root .db-beta:not([data-theme=dark]) :is(.is-mild, .is-moderate, .is-severe):is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #1f7a50; --on-band: #fff; }
+#root#root .db-beta:not([data-theme=dark]) .is-moderate:is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #f0b429; --on-band: #2b2106; }
+#root#root .db-beta:not([data-theme=dark]) .is-severe:is(.wn-pop-badge, .wn-severity, .wn-severity-scale span) { --band: #c03a22; --on-band: #fff; }
+#root#root .db-beta .wn-pop-badge:is(.is-mild, .is-moderate, .is-severe) { background: var(--band); color: var(--on-band); }
+/* Body and fields. */
+#root#root .db-beta .db-modal:has(.wn-pop-head) > form > :not(.wn-pop-head), #root#root .db-beta .db-modal:not(:has(> form)) > :not(.wn-pop-head), #root#root .db-beta dialog:has(> form) > form > :not(.wn-pop-head) { margin-right: 24px; margin-left: 24px; }
+#root#root .db-beta .db-modal:has(.wn-pop-head) .db-form-grid { gap: 18px 14px; padding-top: 22px; }
+#root#root .db-beta .db-modal:not(:has(> form)) > .db-detail-grid { margin-top: 20px; }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(.db-field label, form > label, legend) { color: var(--m-soft); font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea) { border: 1px solid color-mix(in srgb, var(--tone) 34%, transparent); border-radius: 14px; background-color: var(--m-field); color: var(--m-ink); font-weight: 450; transition: border-color .16s, box-shadow .16s; }
+#root#root .db-beta[data-theme=dark] { --m-field: #ffffff0f; }
+#root#root .db-beta:not([data-theme=dark]) { --m-field: #ffffff; }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(input, select, textarea):not([type=checkbox], [type=range]):hover { border-color: color-mix(in srgb, var(--tone) 62%, transparent); }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(input, select, textarea):not([type=checkbox], [type=range]):focus { border-color: var(--tone); outline: 0; box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 28%, transparent); }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(small, .db-escripts-help) { color: var(--m-muted); font-size: 13px; line-height: 1.45; }
+#root#root .db-beta :is(.db-modal, dialog) [role=alert] { color: var(--m-danger) !important; font-weight: 600; }
+/* Chips. */
+#root#root .db-beta .db-modal:has(.wn-pop-head) .db-tag-option, #root#root .db-beta .db-modal .db-contact-category-pill span, #root#root .db-beta .wn-moods button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; min-height: 40px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); border-radius: 12px; background: var(--m-field); color: var(--m-ink); font: inherit; font-size: 14px; font-weight: 550; line-height: 1.2; cursor: pointer; transition: background-color .16s, border-color .16s, transform .16s; }
+#root#root .db-beta .db-modal:has(.wn-pop-head) .db-tag-option:hover, #root#root .db-beta .db-modal .db-contact-category-pill:hover span, #root#root .db-beta .wn-moods button:hover { border-color: var(--tone); }
+#root#root .db-beta .db-modal:has(.wn-pop-head) .db-tag-option:is(.is-selected, [aria-pressed=true]), #root#root .db-beta .db-modal .db-contact-category-pill input:checked + span, #root#root .db-beta .db-modal .db-contact-category-pill input:checked:hover + span, #root#root .db-beta .wn-moods button[aria-pressed=true] { border-color: var(--tone); background: var(--tone); color: var(--m-on-tone); font-weight: 650; }
+#root#root .db-beta .db-modal .db-contact-category-pills { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+#root#root .db-beta .db-modal .db-contact-category-pill, #root#root .db-beta .db-modal .db-contact-category-pill:hover { flex: none; border: 0; background: none; }
+#root#root .db-beta .wn-moods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; margin-bottom: 4px; }
+#root#root .db-beta .wn-moods span { font-size: 18px; line-height: 1; }
+/* Tick boxes become a full, easy-to-tap row. */
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) label:has(> input[type=checkbox]):not(.db-contact-category-pill) { display: flex; align-items: center; gap: 12px; min-height: 50px; box-sizing: border-box; padding: 10px 15px; border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); border-radius: 14px; background: var(--m-field); color: var(--m-ink); font-size: 15px; font-weight: 550; cursor: pointer; }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) label:has(> input[type=checkbox]:checked):not(.db-contact-category-pill) { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 22%, transparent); }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) label > input[type=checkbox]:not(.db-contact-category-pill > input) { flex: none; width: 21px; height: 21px; margin: 0 !important; accent-color: var(--tone); }
+/* Pain severity. */
+#root#root .db-beta .wn-severity-card { padding: 15px 16px 16px; border-radius: 18px; background: color-mix(in srgb, var(--band) 15%, var(--m-field)); transition: background-color .25s; }
+#root#root .db-beta .wn-severity-card p { display: flex; align-items: center; gap: 13px; margin: 0 0 13px; color: var(--m-soft); font-size: 14px; }
+#root#root .db-beta .wn-severity-card p b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: var(--band); color: var(--on-band); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
+#root#root .db-beta .wn-severity-card p strong { display: block; color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+#root#root .db-beta .wn-severity-card p i { margin-left: auto; font-size: 34px; font-style: normal; line-height: 1; }
+#root#root .db-beta .wn-severity-scale { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+#root#root .db-beta .wn-severity-scale span { display: grid; place-items: center; height: 44px; margin-inline: 2px; border-radius: 11px; background: color-mix(in srgb, var(--band) 17%, transparent); color: var(--m-ink); font-size: 14.5px; font-weight: 600; transition: background-color .16s, color .16s; }
+#root#root .db-beta .wn-severity-scale span.is-on { background: var(--band); color: var(--on-band); }
+#root#root .db-beta .wn-severity-scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+#root#root .db-beta .wn-severity-scale input::-webkit-slider-thumb { width: 10%; height: 44px; -webkit-appearance: none; }
+#root#root .db-beta .wn-severity-scale input::-moz-range-thumb { width: 10%; height: 44px; border: 0; }
+#root#root .db-beta .wn-severity-scale:has(input:focus-visible) { border-radius: 13px; outline: 3px solid var(--tone); outline-offset: 3px; }
+/* Asthma plan: each zone's boxes sit on its own colour. */
+#root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-form-grid { column-gap: 0; row-gap: 12px; }
+#root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(n + 2) { padding: 13px 14px 15px; background: var(--zone-fill); }
+#root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(2n + 2) { padding-right: 7px; border-radius: 18px 0 0 18px; }
+#root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(2n + 3) { padding-left: 7px; border-radius: 0 18px 18px 0; }
+#root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(n + 2) label { color: var(--m-ink); }
+#root#root .db-beta[data-theme=dark] .db-modal .db-field:is(:nth-child(2), :nth-child(3)) { --zone-fill: #17472c; }
+#root#root .db-beta[data-theme=dark] .db-modal .db-field:is(:nth-child(4), :nth-child(5)) { --zone-fill: #594510; }
+#root#root .db-beta[data-theme=dark] .db-modal .db-field:is(:nth-child(6), :nth-child(7)) { --zone-fill: #66281f; }
+#root#root .db-beta:not([data-theme=dark]) .db-modal .db-field:is(:nth-child(2), :nth-child(3)) { --zone-fill: #cfeed6; }
+#root#root .db-beta:not([data-theme=dark]) .db-modal .db-field:is(:nth-child(4), :nth-child(5)) { --zone-fill: #fbe3ae; }
+#root#root .db-beta:not([data-theme=dark]) .db-modal .db-field:is(:nth-child(6), :nth-child(7)) { --zone-fill: #fbcfc6; }
+/* Footer buttons. */
+#root#root .db-beta .db-modal:has(.wn-pop-head) > form > div:last-child:has(> [type=submit]), #root#root .db-beta dialog:has(.wn-pop-head) > form > .db-record-actions { position: sticky; z-index: 2; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; margin: 20px 0 0 !important; padding: 14px 24px 20px !important; border-top: 1px solid var(--m-line) !important; background: var(--pop) !important; }
+#root#root .db-beta .db-modal:has(.wn-pop-head):not(:has(> form)) > div:last-child { position: sticky; z-index: 2; bottom: 0; margin: 20px 0 0 !important; padding: 14px 24px 20px !important; border-top: 1px solid var(--m-line) !important; background: var(--pop); }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(.db-btn-dark, .db-btn-outline):not(.db-escript-entry *) { min-height: 48px; padding: 9px 22px; border-radius: 15px; font-size: 15px; }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) .db-btn-outline { border-color: transparent; background: var(--m-btn2); }
+#root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) .db-btn-outline:hover { background: color-mix(in srgb, var(--tone) 26%, var(--m-btn2)); }
+#root#root .db-beta[data-theme=dark] :is(.db-modal, dialog) { --tile: color-mix(in srgb, var(--tone) 13%, transparent); }
+#root#root .db-beta:not([data-theme=dark]) :is(.db-modal, dialog) { --tile: color-mix(in srgb, var(--fill) 58%, #fff); }
+#root#root .db-beta[data-theme=dark] { --m-btn2: #ffffff17; }
+#root#root .db-beta:not([data-theme=dark]) { --m-btn2: #0f2d2612; }
+/* View windows: tiles, with anything left blank tidied to the end. */
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 24px 0; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl > div, #root#root .db-beta .db-modal:has(.wn-pop-head) .db-detail-item { box-sizing: border-box; flex: 1 1 calc(50% - 4px); padding: 12px 15px; border: 0; border-radius: 15px; background: var(--tile); }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl > div { margin: 0 !important; }
+#root#root .db-beta .db-modal:not(:has(> form)) > .db-detail-item { margin-top: 8px !important; }
+#root#root .db-beta .db-modal:not(:has(> form)) > .db-detail-grid { gap: 8px; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl > .is-wide { flex-basis: 100%; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) dt, #root#root .db-beta .db-modal:has(.wn-pop-head) .db-detail-item > span { margin: 0; color: var(--m-muted); font-size: 13px; font-weight: 550 !important; letter-spacing: 0; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) dd, #root#root .db-beta .db-modal:has(.wn-pop-head) .db-detail-item > strong { margin-top: 2px !important; color: var(--m-ink); font-size: 16px; font-weight: 600; line-height: 1.4; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl > .is-empty { order: 1; display: flex; flex-basis: 100%; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: -8px !important; padding: 9px 15px; border-radius: 0; background: none; box-shadow: inset 0 -1px var(--m-line); }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl > .is-empty dd { margin: 0 !important; color: var(--m-muted); font-size: 13px; font-weight: 450; white-space: nowrap !important; }
+#root#root .db-beta dialog[open]:has(> .wn-pop-head) > button:last-child { position: sticky; bottom: 16px; justify-content: center; width: calc(100% - 48px); margin: 16px 24px 20px; background: color-mix(in srgb, var(--tone) 22%, var(--pop)); }
+#root#root .db-beta:not([data-theme=dark]) dialog[open]:has(> .wn-pop-head) > button:last-child { background: var(--fill); }
+#root#root .db-beta .wn-pop-actions { display: flex; gap: 10px; margin: 18px 24px 0; }
+#root#root .db-beta .wn-pop-actions a { display: grid; flex: 1 1 0; place-items: center; min-height: 48px; border-radius: 15px; background: var(--tone); color: var(--m-on-tone); font-size: 15px; font-weight: 650; text-decoration: none; }
+#root#root .db-beta .wn-pop-actions a:hover { filter: brightness(1.07); }
+#root#root .db-beta .db-modal .db-slot-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 13px; border: 0; border-radius: 11px; background: var(--m-field) !important; color: var(--m-ink) !important; font-size: 14px; text-transform: none; }
+#root#root .db-beta .db-modal .db-slot-pill::first-letter { text-transform: uppercase; }
+#root#root .db-beta .db-modal .db-slot-pill svg { display: block; flex: none; width: 16px; height: 16px; }
+#root#root .db-beta .db-modal .db-slot-pill:has(.lucide-check) { background: var(--tone) !important; color: var(--m-on-tone) !important; }
+#root#root .db-beta .db-modal .db-escript-entry { border: 0; border-radius: 16px; background: color-mix(in srgb, var(--tone) 12%, transparent); }
+/* Document preview. */
+#root#root .db-beta .db-docs-dialog { border: 0; border-radius: 26px; padding: 18px; background: var(--m-card); box-shadow: 0 40px 90px -20px #000000a6; }
+#root#root .db-beta .db-docs-dialog-head button { width: 44px; min-height: 44px; border: 0; border-radius: 14px; background: var(--m-btn2); }
+@media (max-width: 680px) {
+  #root#root .db-beta :is(.db-modal, dialog[open]):has(.wn-pop-head) { width: 100% !important; max-height: calc(100dvh - 24px) !important; border-radius: 26px 26px 0 0 !important; }
+  #root#root .db-beta dialog[open]:has(.wn-pop-head) { margin: auto 0 0; }
+  #root#root .db-beta .wn-pop-head { gap: 0 13px; padding: 16px; }
+  #root#root .db-beta .wn-pop-head h2, #root#root .db-beta dialog[open] .wn-pop-head h2 { font-size: 22px; }
+  #root#root .db-beta .wn-pop-head p { font-size: 14px; }
+  #root#root .db-beta .wn-pop-badge { width: 48px; height: 48px; border-radius: 15px; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head) > form > :not(.wn-pop-head), #root#root .db-beta .db-modal:not(:has(> form)) > :not(.wn-pop-head), #root#root .db-beta dialog:has(> form) > form > :not(.wn-pop-head) { margin-right: 16px; margin-left: 16px; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head) .db-form-grid { padding-top: 18px; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-form-grid { row-gap: 0; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(2n + 2) { margin-top: 12px; padding: 13px 14px 8px; border-radius: 18px 18px 0 0; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head[data-kind=asthmaPlan]) .db-field:nth-child(2n + 3) { padding: 0 14px 15px; border-radius: 0 0 18px 18px; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head) > form > div:last-child:has(> [type=submit]), #root#root .db-beta dialog:has(.wn-pop-head) > form > .db-record-actions, #root#root .db-beta .db-modal:has(.wn-pop-head):not(:has(> form)) > div:last-child { margin: 18px 0 0 !important; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)) !important; }
+  #root#root .db-beta :is(.db-modal, dialog):has(.wn-pop-head) :is(form, .db-modal) > div:last-child > button, #root#root .db-beta .db-modal:has(.wn-pop-head):not(:has(> form)) > div:last-child > button { flex: 1 1 0; justify-content: center; padding-inline: 12px; }
+  #root#root .db-beta dialog[open]:has(> .wn-pop-head) > dl, #root#root .db-beta .wn-pop-actions { margin-right: 16px; margin-left: 16px; }
+  #root#root .db-beta dialog[open]:has(> .wn-pop-head) > button:last-child { width: calc(100% - 32px); margin: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  #root#root .db-beta .db-modal:not(:has(> form)) > .db-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root#root .db-beta .wn-severity-card { padding: 13px 12px 14px; }
+  #root#root .db-beta .wn-severity-scale span { margin-inline: 1.5px; border-radius: 9px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root#root .db-beta .db-modal-backdrop { animation: wn-app-fade .2s ease-out; }
+  #root#root .db-beta .db-modal:has(.wn-pop-head), #root#root .db-beta dialog[open]:has(.wn-pop-head) { animation: wn-app-window .34s cubic-bezier(.2, .9, .25, 1.05); }
+  #root#root .db-beta .wn-pop-badge { animation: wn-app-pop .42s .08s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  #root#root .db-beta .wn-pop-close:hover { transform: rotate(90deg); }
+  #root#root .db-beta .wn-severity-card p :is(b, i) { animation: wn-app-pop .28s cubic-bezier(.3, 1.6, .5, 1); }
+  #root#root .db-beta .db-modal:has(.wn-pop-head) .db-tag-option:active, #root#root .db-beta .wn-moods button:active { transform: scale(.95); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 680px) {
+  #root#root .db-beta .db-modal:has(.wn-pop-head), #root#root .db-beta dialog[open]:has(.wn-pop-head) { animation-name: wn-app-sheet; }
+}
+@keyframes wn-app-fade { from { opacity: 0; } }
+@keyframes wn-app-window { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes wn-app-sheet { from { transform: translateY(100%); } }
