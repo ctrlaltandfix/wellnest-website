@@ -8,7 +8,7 @@
     --copy: #405a54;
     --line: #d7e3dc;
     --paper: #fafbf7;
-    --wash: #eaf3ed;
+    --calm-wash: #eaf3ed;
     --display: "Instrument Serif", Georgia, serif;
     --wn-frame-width: min(91vw, 1280px) !important;
     background: var(--paper) !important;
@@ -31,7 +31,7 @@
     border-radius: 9px !important;
     box-shadow: none !important;
   }
-  #homebeta .hb-nav-cta:hover { background: var(--wash) !important; }
+  #homebeta .hb-nav-cta:hover { background: var(--calm-wash) !important; }
 
   /* The offer and the live example share a single baseline. */
   #homebeta .hb-hero {
@@ -98,7 +98,7 @@
     background: transparent !important;
     color: var(--green) !important;
   }
-  #homebeta .hb-hero-demo-link:hover { background: var(--wash) !important; }
+  #homebeta .hb-hero-demo-link:hover { background: var(--calm-wash) !important; }
   #homebeta .hb-hero-demo-link svg { width: 12px !important; }
   #homebeta .hb-hero-risk {
     color: var(--copy) !important;
@@ -163,7 +163,7 @@
     gap: 0 !important;
     min-height: 390px !important;
   }
-  #homebeta .hb-fc-panel, #homebeta .hb-fc-panel * {
+  #homebeta .hb-fc-panel, #homebeta .hb-fc-panel::before, #homebeta .hb-fc-panel * {
     transition: none !important;
     animation: none !important;
   }
@@ -234,7 +234,7 @@
   #homebeta .wn-dose-progress {
     margin-top: 14px !important;
     border-radius: 10px !important;
-    background: var(--wash) !important;
+    background: var(--calm-wash) !important;
     color: var(--pine) !important;
   }
   #homebeta .wn-dose-progress b { color: var(--pine) !important; }
@@ -263,7 +263,7 @@
     width: 44px !important;
     height: 44px !important;
     border: 0 !important;
-    background: var(--wash) !important;
+    background: var(--calm-wash) !important;
   }
   @container (max-width: 440px) {
     #homebeta .hb-fc-tabs {
@@ -272,8 +272,8 @@
     }
     #homebeta .hb-fc-tab { height: 44px !important; }
     #homebeta .hb-fc-tab.is-active {
-      border-color: transparent !important;
-      background: var(--wash) !important;
+      border-bottom-color: var(--green) !important;
+      background: var(--calm-wash) !important;
       border-radius: 7px !important;
     }
     #homebeta .hb-fc-panel { --inset: 14px; }
@@ -320,7 +320,7 @@
     padding: 6px 10px !important;
   }
   #homebeta .wn-hero-tools :is(a.wn-iphone, a.wn-sample-tile, summary):hover {
-    background: var(--wash) !important;
+    background: var(--calm-wash) !important;
   }
   #homebeta .wn-hero-tools > a svg, #homebeta .wn-hero-tools :is(a, summary)::after {
     margin: 0 !important;
@@ -432,10 +432,22 @@
     text-underline-offset: 4px !important;
   }
   #homebeta :is(.wn-entry, .wn-kit-card, .wn-price-benefits, .wn-ribbon-card) {
-    background: var(--wash) !important;
+    background: var(--calm-wash) !important;
     border-radius: 16px !important;
   }
-  #homebeta .wn-entry { align-self: start !important; }
+  #homebeta .wn-entry { align-self: start !important; padding: clamp(14px, 2vw, 26px) !important; }
+  #homebeta .wn-scenes figcaption {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+  }
+  #homebeta .wn-scenes figure { padding: clamp(14px, 3cqi, 18px) !important; }
+  #homebeta .wn-scenes figcaption strong { font-size: clamp(21px, 5cqi, 28px) !important; }
+  #homebeta .wn-reading { grid-template-columns: min(30%, 114px) 1fr !important; }
+  #homebeta .wn-entry blockquote { padding: 12px !important; font-size: clamp(16px, 4cqi, 20px) !important; }
+  #homebeta .wn-score { font-size: clamp(23px, 8cqi, 36px) !important; }
+  #homebeta .wn-entry .wn-export-note { font-size: 15px !important; }
+  #homebeta .wn-steps > input:checked + label { border-bottom: 3px solid var(--green) !important; }
+  #homebeta :is(.wn-feature-list, #hb-conditions) a { transform: none !important; }
   #homebeta .wn-diary-story h3 { font-size: clamp(31px, 2.7vw, 40px) !important; }
   #homebeta :is(.wn-rotation, .wn-scenes figure, .wn-steps > input:checked + label) {
     background: white !important;
@@ -455,7 +467,7 @@
   #homebeta .hb-questions-layout > :first-child::before, #homebeta .wn-price-head::after,
   #homebeta .wn-founder-orbits, #homebeta .wn-founder-heart { display: none !important; }
   #homebeta .wn-entry :is(blockquote, .wn-mini-score dd, .wn-mini > p) {
-    background: var(--wash) !important;
+    background: var(--calm-wash) !important;
     color: var(--pine) !important;
   }
   #homebeta .wn-entry .wn-score circle:first-child { stroke: #dceae1 !important; }
@@ -485,11 +497,12 @@
   #homebeta #wn-kit-email { border: 1px solid #a3bbb1 !important; }
   #homebeta #hb-ember { border-block: 1px solid var(--line) !important; }
   #homebeta #hb-ember li { min-height: 50px !important; font-weight: 500 !important; }
-  #homebeta .wn-ember-heading span { background: var(--wash) !important; color: var(--green) !important; }
+  #homebeta .wn-ember-heading span { background: var(--calm-wash) !important; color: var(--green) !important; }
 
   /* Keep the price and the founder in view without competing badges. */
   #homebeta .wn-plan-panel { padding-block: 0 !important; }
   #homebeta .wn-price-card { gap: clamp(18px, 3vw, 42px) !important; }
+  #homebeta .wn-price-head { padding-right: 0 !important; }
   #homebeta .wn-price-billing { background: transparent !important; }
   #homebeta .wn-rates > div {
     background: white !important;
@@ -525,7 +538,7 @@
   #homebeta .hb-faq-items { gap: 0 !important; }
   #homebeta .hb-faq { border-top: 1px solid var(--line) !important; }
   #homebeta .hb-faq summary { min-height: 74px !important; padding-inline: 0 !important; font-weight: 600 !important; }
-  #homebeta .hb-faq-plus { background: var(--wash) !important; color: var(--green) !important; }
+  #homebeta .hb-faq-plus { background: var(--calm-wash) !important; color: var(--green) !important; }
 
   @media (max-width: 960px) {
     #homebeta .hb-hero { grid-template-columns: minmax(0,1fr) !important; padding-top: 28px !important; }
@@ -558,7 +571,6 @@
     #homebeta .wn-feature-list a { padding-block: 16px !important; }
     #homebeta #hb-conditions { gap: 8px !important; }
     #homebeta #hb-conditions a { padding: 16px 0 !important; }
-    #homebeta .wn-entry .wn-export-note { font-size: 15px !important; }
     #homebeta .wn-hero-tools details { grid-column: 1 !important; }
   }
 }
