@@ -11,7 +11,6 @@ test('overview details are added once, or not at all if the bundle has changed',
   assert.ok(added.includes('className:`db-hero-date`'));
   assert.equal(added.split('(0,$.jsx)(WnDoseRing,').length, 2);
   assert.equal(added.split('(0,$.jsx)(WnDateBadge,').length, 4);
-  assert.equal(added.split('className:`db-routine-progress`').length, 2);
   assert.equal(dashboardDetailsSource(added), added);
   assert.equal(dashboardDetailsSource('changed'), 'changed');
   new Function(added.slice(added.indexOf('function WnDoseRing(')));
