@@ -39,3 +39,31 @@ export function dashboardLabelsSource(source) {
  for (const [before, after] of LABELS) source = source.split(before).join(after);
  return source;
 }
+
+// Overview details for the modern app styles: today's date, a ring for today's
+// doses, a progress line on the care routine and a weekday badge on appointments.
+// Each one repeats what the text beside it says, so all are hidden from screen readers.
+const DETAILS = [
+ ['(0,$.jsxs)(`div`,{children:[(0,$.jsxs)(`h1`,{children:[ee(),`, `',
+  '(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`p`,{className:`db-hero-date`,children:new Date().toLocaleDateString(`en-AU`,{weekday:`long`,day:`numeric`,month:`long`})}),(0,$.jsxs)(`h1`,{children:[ee(),`, `'],
+ ['children:`View medications ↗`})]})]})]},r)',
+  'children:`View medications ↗`})]}),(0,$.jsx)(WnDoseRing,{taken:b,total:y})]})]},r)'],
+ ['children:[x?`Open schedule`:`Add appointment`,` ↗`]})]})]})',
+  'children:[x?`Open schedule`:`Add appointment`,` ↗`]})]}),(0,$.jsx)(WnDateBadge,{date:x?.date,large:!0})]})'],
+ ['children:[f,`/`,d.length,` taken`]})]}),',
+  'children:[f,`/`,d.length,` taken`]})]}),d.length>0&&(0,$.jsx)(`div`,{className:`db-routine-progress`,"aria-hidden":`true`,children:(0,$.jsx)(`i`,{style:{width:`${Math.round(f/d.length*100)}%`}})}),'],
+ ['children:[(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})',
+  'children:[(0,$.jsx)(WnDateBadge,{date:e.date}),(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})'],
+];
+const DETAIL_PARTS = 'function WnDoseRing({taken:e,total:t}){if(!t)return null;let n=2*Math.PI*42,r=Math.min(1,e/t);' +
+ 'return(0,$.jsxs)(`div`,{className:`db-dose-ring`,"aria-hidden":`true`,children:[(0,$.jsxs)(`svg`,{viewBox:`0 0 100 100`,children:[' +
+ '(0,$.jsx)(`circle`,{cx:50,cy:50,r:42}),(0,$.jsx)(`circle`,{className:`is-value`,cx:50,cy:50,r:42,strokeDasharray:n,strokeDashoffset:n*(1-r),style:{opacity:e?1:0}})]}),' +
+ '(0,$.jsxs)(`span`,{children:[(0,$.jsx)(`b`,{children:e}),`/`,t]})]})}' +
+ 'function WnDateBadge({date:e,large:t}){let n=new Date(`${String(e||``).slice(0,10)}T12:00:00`);if(isNaN(n))return null;' +
+ 'return(0,$.jsxs)(`span`,{className:`db-date-badge ${t?`is-large`:``}`,"aria-hidden":`true`,children:[n.toLocaleDateString(`en-AU`,{weekday:`short`}),(0,$.jsx)(`b`,{children:n.getDate()})]})}';
+export function dashboardDetailsSource(source) {
+ if (source.includes('function WnDoseRing(')) return source;
+ for (const [before] of DETAILS) if (source.split(before).length !== 2) return source;
+ for (const [before, after] of DETAILS) source = source.replace(before, () => after);
+ return source + '\n' + DETAIL_PARTS;
+}
