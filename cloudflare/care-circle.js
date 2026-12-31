@@ -5,14 +5,18 @@ export function contactFields(contact) {
  return [['Role',contact.role],['Categories',Array.isArray(contact.contactCategories)?contact.contactCategories.join(', '):''],['Practice / Business',contact.businessName],['Phone',contact.phone],['Email',contact.email],['Address',contact.address],['Emergency contact',contact.emerg||/emergency/i.test(contact.role||'')?'Yes':'No'],['Date of birth',contact.dob&&(contact.emerg||/emergency/i.test(contact.role||''))?new Date(contact.dob+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}):''],['Notes',contact.notes],['Additional contacts',Array.isArray(contact.people)?contact.people.map(person=>[person?.name,person?.role,person?.phone,person?.email].map(value=>String(value||'').trim()).filter(Boolean).join(' · ')).filter(Boolean).join('\n'):'']];
 }
 function renderContactReport(contacts, contactFields, wnReportDocument) {
+ // Emergency contacts first. (Inline functions only: this one's text is sent to the browser.)
+ const urgent=contacts.filter(contact=>contactFields(contact).some(([label,value])=>label==='Emergency contact'&&value==='Yes'));
  return wnReportDocument({
-  title:'Care Circle contact list',
+  kind:'contacts',title:'Care Circle contact list',pair:true,
   count:contacts.length+' '+(contacts.length===1?'contact':'contacts'),
-  date:new Date().toLocaleDateString('en-AU'),
-  items:contacts.map(contact=>({
-   heading:contact.name||'Contact',
-   fields:contactFields(contact).filter(([,value])=>value)
-  }))
+  date:new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}),
+  items:[...urgent,...contacts.filter(contact=>!urgent.includes(contact))].map(contact=>({
+   group:!urgent.length?'':urgent.includes(contact)?'Emergency contacts':'Other contacts',
+   badge:'initials',heading:contact.name||'Contact',sub:contact.role||'',
+   fields:contactFields(contact).filter(([label,value])=>value&&label!=='Role'&&!(label==='Emergency contact'&&value==='No'))
+  })),
+  footer:'Prepared with WellNest from the owner’s own records.'
  });
 }
 export function contactReport(contacts) {
@@ -95,5 +99,5 @@ export function careCircleSource(source) {
   ['address:t.address||``,emerg:!!t.emerg,conditions:', 'address:t.address||``,emerg:!!t.emerg,dob:t.emerg||/emergency/i.test(t.role||``)?t.dob||``:``,people:t.contactCategories?.includes(`expenses`)?wnCleanPeople(t.people):[],conditions:']
  ];
  if(fields.every(([before])=>out.split(before).length===2))for(const [before,after] of fields)out=out.replace(before,after);
- return out+'\n'+(source.includes('const wnReportDocument =')?'':REPORT_DOCUMENT_SOURCE+'\n')+CONTACT_CLIENT_SOURCE+'\n'+CONTACT_TYPES_SOURCE+CONTACT_PEOPLE_SOURCE;
+ return out+'\n'+(source.includes('function wnReportDocument(')?'':REPORT_DOCUMENT_SOURCE+'\n')+CONTACT_CLIENT_SOURCE+'\n'+CONTACT_TYPES_SOURCE+CONTACT_PEOPLE_SOURCE;
 }

@@ -27,21 +27,44 @@ function wnPrintHtml(r){
    footer:'Prepared with WellNest from the owner’s own records. Not a medical document.'
  });
 }
+function wnPrintDay(d){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(d||''));return m?{big:String(Number(m[3])),small:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m[2]-1]}:'';}
+function wnPrintCap(v){const t=wnPrintValue(v);return t.charAt(0).toUpperCase()+t.slice(1);}
+function wnPrintShort(d){const b=wnPrintDay(d);return b?b.big+' '+b.small:'';}
+// How often each short answer was recorded (their words, counted; nothing is interpreted).
+function wnPrintCounts(title,list,get){
+ if(list.length<2)return null;
+ const seen=new Map();
+ for(const r of list){const v=get(r),own=new Set();for(const part of Array.isArray(v)?v:String(v==null?'':v).split(/[,;\n]/)){const t=String(part==null?'':part).trim(),k=t.toLowerCase();if(!t||t.length>36||/^(none|n\/a|nil|no|-)$/i.test(t)||own.has(k))continue;own.add(k);const was=seen.get(k)||{label:wnPrintCap(t),value:0};was.value++;seen.set(k,was);}}
+ const data=[...seen.values()].sort((x,y)=>y.value-x.value).slice(0,5);
+ return data.length?{type:'rank',title,of:list.length,data:data.map(d=>({...d,text:d.value+' of '+list.length}))}:null;
+}
+function wnPrintMonths(title,list){
+ const at=list.map(r=>/^(\d{4})-(\d\d)/.exec(String(r.date||''))).filter(Boolean).map(m=>m[1]*12+Number(m[2])-1);
+ if(at.length<2)return null;
+ const last=Math.max(...at),first=Math.max(Math.min(...at),last-11),data=[];
+ for(let i=first;i<=last;i++)data.push({label:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i%12]+' '+String(Math.floor(i/12)).slice(2),value:at.filter(x=>x===i).length});
+ return data.length>1?{type:'bars',title:title+(Math.min(...at)<first?', last 12 months':''),data}:null;
+}
+function wnPrintSeries(list,get){return list.filter(r=>r.date&&Number.isFinite(get(r))).slice(0,30).reverse().map(r=>({label:wnPrintShort(r.date),value:get(r)}));}
+function wnPrintMinutes(v){const t=String(v==null?'':v).trim().toLowerCase(),m=/^(?:(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours))?\s*(?:(\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes)?)?$/.exec(t);return m&&(m[1]||m[2])?Math.round(Number(m[1]||0)*60+Number(m[2]||0)):NaN;}
 function wnPainReport(logs){
- const list=wnPrintNewest(logs),sev=list.map(r=>Number(r.severity)).filter(n=>Number.isFinite(n)&&String(n)!=='');
- const avg=sev.length?(sev.reduce((a,b)=>a+b,0)/sev.length).toFixed(1):'';
- return {title:'Pain report',count:list.length+(list.length===1?' entry':' entries'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),avg&&'Average severity: '+avg+' / 10',sev.length&&'Highest severity: '+Math.max(...sev)+' / 10'],
-  items:list.map(r=>({heading:wnPrintWhen(r)||'Pain entry',fields:[['Severity',r.severity==null||r.severity===''?'':String(r.severity)+' / 10'],['Pain type',r.type],['Locations',r.locations],['Duration',r.duration],['Triggers',r.trigger||r.triggers],['Relief',r.relief],['Notes',r.notes]]}))};
+ const score=r=>r.severity==null||r.severity===''?NaN:Number(r.severity),list=wnPrintNewest(logs),sev=list.map(score).filter(n=>Number.isFinite(n));
+ const mean=sev.length?sev.reduce((a,b)=>a+b,0)/sev.length:0,avg=sev.length?mean.toFixed(1):'',series=wnPrintSeries(list,score);
+ return {kind:'pain',title:'Pain report',count:list.length+(list.length===1?' entry':' entries'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),avg&&'Average severity: '+avg+' / 10',sev.length&&'Highest severity: '+Math.max(...sev)+' / 10'],
+  charts:[series.length>1&&{type:'bars',title:sev.length>30?'Severity, latest 30 entries':'Severity of each entry',max:10,bands:true,average:sev.length>30?0:mean,data:series},wnPrintCounts('Where it hurt',list,r=>r.locations),wnPrintCounts('Triggers recorded',list,r=>r.trigger||r.triggers),wnPrintCounts('Relief used',list,r=>r.relief)],
+  items:list.map(r=>{const n=score(r),ok=Number.isFinite(n);return {heading:wnPrintWhen(r)||'Pain entry',sub:[ok&&(n>=7?'Severe':n>=4?'Moderate':n>0?'Mild':'No')+' pain',wnPrintValue(r.type)].filter(Boolean).join(' · '),badge:ok?{big:n,small:'of 10',band:n}:'',fields:[['Locations',r.locations],['Duration',r.duration],['Triggers',r.trigger||r.triggers],['Relief',r.relief],['Notes',r.notes]]};})};
 }
 function wnAsthmaReport(logs){
- const list=wnPrintNewest(logs),peaks=list.map(r=>Number(r.peakFlow??r.peak_flow)).filter(n=>Number.isFinite(n)&&n>0);
- return {title:'Asthma report',count:list.length+(list.length===1?' entry':' entries'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),peaks.length&&'Peak flow: lowest '+Math.min(...peaks)+', highest '+Math.max(...peaks)+' L/min'],
-  items:list.map(r=>({heading:wnPrintWhen(r)||'Asthma entry',fields:[['Peak flow (L/min)',r.peakFlow??r.peak_flow],['Severity',r.severity],['Symptoms',r.symptoms],['Reliever puffs used',r.puffs??r.reliever_puffs],['Triggers',r.trigger??r.triggers],['Notes',r.notes]]}))};
+ const flow=r=>Number(r.peakFlow??r.peak_flow)||NaN,list=wnPrintNewest(logs),peaks=list.map(flow).filter(n=>Number.isFinite(n)&&n>0),series=wnPrintSeries(list,flow);
+ return {kind:'asthma',title:'Asthma report',count:list.length+(list.length===1?' entry':' entries'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),peaks.length&&'Peak flow: lowest '+Math.min(...peaks)+', highest '+Math.max(...peaks)+' L/min'],
+  charts:[series.length>1&&{type:'line',title:peaks.length>30?'Peak flow, latest 30 readings':'Peak flow readings',note:'Litres per minute (L/min), oldest to newest',data:series},wnPrintCounts('Symptoms recorded',list,r=>r.symptoms),wnPrintCounts('Triggers recorded',list,r=>r.trigger??r.triggers)],
+  items:list.map(r=>({heading:wnPrintWhen(r)||'Asthma entry',badge:wnPrintDay(r.date),right:Number.isFinite(flow(r))?flow(r)+' L/min':'',sub:Number.isFinite(flow(r))?'Peak flow reading':'',fields:[['Severity',r.severity],['Symptoms',r.symptoms],['Reliever puffs used',r.puffs??r.reliever_puffs],['Triggers',r.trigger??r.triggers],['Notes',r.notes]]}))};
 }
 function wnSeizureReport(logs){
  const list=wnPrintNewest(logs);
- return {title:'Seizure log',count:list.length+(list.length===1?' event':' events'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list)],
-  items:list.map(r=>{const med=r.medTaken??r.took_medication;return {heading:wnPrintWhen(r)||'Seizure event',fields:[['Seizure type',r.type||r.seizure_type],['Duration',r.duration],['Triggers',r.trigger??r.triggers],['Warning signs / Aura',r.aura],['Rescue medication taken',med==null||med===''?'':!!med],['Post-event recovery notes',r.notes]]};})};
+ return {kind:'seizure',title:'Seizure log',count:list.length+(list.length===1?' event':' events'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list)],
+  charts:[wnPrintMonths('Events each month',list),wnPrintCounts('Seizure types',list,r=>[r.type||r.seizure_type]),wnPrintCounts('Triggers recorded',list,r=>r.trigger??r.triggers)],
+  items:list.map(r=>{const med=r.medTaken??r.took_medication;return {heading:wnPrintWhen(r)||'Seizure event',badge:wnPrintDay(r.date),sub:wnPrintValue(r.type||r.seizure_type),right:wnPrintValue(r.duration),fields:[['Triggers',r.trigger??r.triggers],['Warning signs / Aura',r.aura],['Rescue medication taken',med==null||med===''?'':!!med],['Post-event recovery notes',r.notes]]};})};
 }
 function wnMedReport(meds){
  const list=[...(meds||[])].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
@@ -50,26 +73,30 @@ function wnMedReport(meds){
  const often=r=>/^when in (amber|red)( or (amber|red))? zone$/i.test(String(r.freq||'').trim())?'':r.freq;
  const uses={asthma:{daily:'Daily preventer','as-needed':'As needed',amber:'Amber zone',red:'Red zone'},pain:{daily:'Daily','as-needed':'As needed',flare:'During a flare'},reflection:{daily:'Daily','as-needed':'As needed'},epilepsy:{daily:'Daily','as-needed':'Rescue'}};
  const usedFor=r=>[r.asthmaRelated&&['Asthma',r.asthmaUse,uses.asthma],r.painRelated&&['Chronic pain',r.painUse,uses.pain],r.reflectionRelated&&['Reflection',r.reflectionUse,uses.reflection],r.epilepsyRelated&&['Epilepsy',r.epilepsyUse,uses.epilepsy]].filter(Boolean).map(([name,keys,labels])=>{const l=(Array.isArray(keys)?keys:[]).map(k=>labels[k]).filter(Boolean);return l.length?name+': '+l.join(' + '):name;}).join('; ');
- return {title:'Medication list',count:list.length+(list.length===1?' medication':' medications'),summary:[],
+ return {kind:'meds',title:'Medication list',count:list.length+(list.length===1?' medication':' medications'),summary:[],
   items:list.map(r=>({heading:r.name||'Medication',fields:[['Also known as',r.alsoKnownAs],['Dose',r.dose],['How often',often(r)],['Used for',usedFor(r)],['Times',times(r)],['Pharmacy',r.pharmacy],['Repeats remaining',r.repeats],['New script needed',r.needsNewScript?true:''],['Prescriber & instructions',r.notes]]}))};
 }
 function wnApptReport(appts,contacts){
  const today=new Date().toISOString().slice(0,10),list=[...(appts||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||String(a.time||'').localeCompare(String(b.time||'')));
  const practice=r=>((contacts||[]).find(c=>r.specialist&&c.name?.trim().toLowerCase()===r.specialist.trim().toLowerCase())||(contacts||[]).find(c=>r.loc&&c.address===r.loc))?.businessName||r.businessName||'';
  const upcoming=list.filter(r=>String(r.date||'')>=today);
- return {title:'Appointments',count:list.length+(list.length===1?' appointment':' appointments'),summary:[upcoming.length+' upcoming, '+(list.length-upcoming.length)+' past'],
-  items:list.map(r=>({heading:(r.title||'Appointment')+(wnPrintWhen(r)?' — '+wnPrintWhen(r):''),fields:[['When',String(r.date||'')<today?'Past':'Upcoming'],['Specialist / Clinician',r.specialist||r.spec],['Practice',practice(r)],['Clinic / Location',r.loc||r.location],['Questions & Preparation Notes',r.notes]]}))};
+ return {kind:'appts',title:'Appointments',count:list.length+(list.length===1?' appointment':' appointments'),summary:[upcoming.length+' upcoming, '+(list.length-upcoming.length)+' past'],
+  items:[...upcoming,...list.filter(r=>!upcoming.includes(r)).reverse()].map(r=>({group:upcoming.includes(r)?'Upcoming':'Past',badge:wnPrintDay(r.date),heading:r.title||'Appointment',sub:wnPrintWhen(r),fields:[['Specialist / Clinician',r.specialist||r.spec],['Practice',practice(r)],['Clinic / Location',r.loc||r.location],['Questions & Preparation Notes',r.notes]]}))};
 }
 function wnExerciseReport(list0){
- const list=wnPrintNewest(list0);
- return {title:'Exercise log',count:list.length+(list.length===1?' session':' sessions'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list)],
-  items:list.map(r=>({heading:(r.name||'Exercise')+(wnPrintDate(r.date)?' — '+wnPrintDate(r.date):''),fields:[['Type',r.type],['Duration',r.duration],['Intensity',r.intensity],['Distance',r.distance],['Notes',r.notes],['Archived',r.archived?true:'']]}))};
+ const list=wnPrintNewest(list0),mins=r=>wnPrintMinutes(r.duration),known=list.map(mins).filter(Number.isFinite),series=wnPrintSeries(list,mins);
+ return {kind:'exercise',title:'Exercise log',count:list.length+(list.length===1?' session':' sessions'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),known.length&&known.length===list.length&&'Total time: '+known.reduce((a,b)=>a+b,0)+' minutes'],
+  charts:[series.length>1&&{type:'bars',title:known.length>30?'Minutes, latest 30 sessions':'Minutes in each session',data:series},wnPrintCounts('Types of exercise',list,r=>[r.type])],
+  items:list.map(r=>({heading:r.name||'Exercise',badge:wnPrintDay(r.date),sub:[wnPrintDate(r.date),wnPrintValue(r.type)].filter(Boolean).join(' · '),right:/^\d+(\.\d+)?$/.test(wnPrintValue(r.duration))?wnPrintValue(r.duration)+' min':wnPrintValue(r.duration),fields:[['Intensity',r.intensity],['Distance',r.distance],['Archived',r.archived?true:''],['Notes',r.notes]]}))};
 }
 function wnExpenseReport(list0){
- const list=wnPrintNewest(list0),money=n=>'A$'+Number(n||0).toFixed(2);
+ const list=wnPrintNewest(list0),money=n=>'A$'+Number(n||0).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
  const active=list.filter(r=>!r.archived),total=active.reduce((a,r)=>a+(Number(r.amount)||0),0);
- return {title:'Expense report',count:list.length+(list.length===1?' expense':' expenses'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),'Total (excluding archived): '+money(total)],
-  items:list.map(r=>({heading:(r.description||r.desc||'Expense')+(wnPrintDate(r.date)?' — '+wnPrintDate(r.date):''),fields:[['Amount (AUD)',r.amount==null||r.amount===''?'':money(r.amount)],['Category',r.category||r.cat],['Claim / Rebate status',r.status],['Notes',r.notes],['Archived',r.archived?true:'']]}))};
+ const cats=new Map();for(const r of active){const k=wnPrintValue(r.category||r.cat)||'No category';cats.set(k,(cats.get(k)||0)+(Number(r.amount)||0));}
+ const data=[...cats].map(([label,value])=>({label,value,text:money(value)})).filter(d=>d.value>0).sort((x,y)=>y.value-x.value);
+ return {kind:'expense',title:'Expense report',count:list.length+(list.length===1?' expense':' expenses'),summary:[wnPrintRange(list)&&'Period: '+wnPrintRange(list),'Total (excluding archived): '+money(total)],
+  charts:[active.length>1&&{type:'rank',title:'Total by category',data}],
+  items:list.map(r=>({heading:r.description||r.desc||'Expense',badge:wnPrintDay(r.date),sub:[wnPrintDate(r.date),wnPrintValue(r.category||r.cat)].filter(Boolean).join(' · '),right:r.amount==null||r.amount===''?'':money(r.amount),fields:[['Claim / Rebate status',wnPrintCap(r.status)],['Archived',r.archived?true:''],['Notes',r.notes]]}))};
 }
 function WnPrintReport({label,records,build,onPrint}){
  const [status,setStatus]=K.useState('');
@@ -114,5 +141,5 @@ export function printReportsSource(source) {
   }
   // Medications already had its own print button lower down; the header one now runs it.
   if (out.includes("onPrint:()=>!!re({medications:O(e)})") && out.split(OLD_MED_PRINT).length === 2) out = out.replace("," + OLD_MED_PRINT, "");
-  return added ? out + "\n" + (source.includes('const wnReportDocument =') ? SECTION_REPORT_SOURCE : PRINT_CLIENT_SOURCE) : source;
+  return added ? out + "\n" + (source.includes('function wnReportDocument(') ? SECTION_REPORT_SOURCE : PRINT_CLIENT_SOURCE) : source;
 }
