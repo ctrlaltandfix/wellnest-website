@@ -232,7 +232,7 @@ const story = `
 
 // Switch only this design with tools/landing-changes.mjs undo 11 or redo 11.
 // The same switch controls first paint, React, and returning home in the app.
-export const calmHomepage = true;
+export const calmHomepage = false;
 export function homepage(text, file, calm = calmHomepage) {
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
