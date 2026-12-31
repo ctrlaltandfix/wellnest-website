@@ -1,4 +1,5 @@
-// Google Analytics, Google Ads and seoplatform.io load on public pages only.
+// Google Analytics, Google Ads and seoplatform.io load on public pages only,
+// and not on the free tools where people type health details.
 //
 // Private pages (and sign-in) have addresses such as /epilepsy that can hint at
 // a health condition, so no outside script may load there or be told about them.
@@ -10,6 +11,9 @@ export const PRIVATE = ['admin', 'appointments', 'asthma', 'achievements', 'auth
   'confirm-free-kit', 'dashboard', 'dashboard-beta', 'email-preferences', 'emergency-plan', 'emergency-plan-shared',
   'epilepsy', 'exercises', 'expenses', 'growth', 'ios-auth', 'login', 'medications', 'meeting-note-shared',
   'reflection', 'settings', 'signin'];
+
+// Public pages where people type health details without an account.
+export const TYPED = ['chronic-pain-diary', 'demo', 'free-medication-list', 'free-symptom-summary-maker'];
 
 // Kept as text, not a function, so the deploy tool's bundler can't change it.
 const LOAD = String.raw`function (pattern) {
@@ -57,7 +61,7 @@ const LOAD = String.raw`function (pattern) {
   });
 }`;
 
-export const LOADER = '<script>(' + LOAD + ')(' + JSON.stringify('^/(?:' + PRIVATE.join('|') + ')(?:/|$)') + ')</script>';
+export const LOADER = '<script>(' + LOAD + ')(' + JSON.stringify('^/(?:' + [...PRIVATE, ...TYPED].join('|') + ')(?:[.]html)?(?:/|$)') + ')</script>';
 const TAGS = /<!-- Google tag \(gtag\.js\) -->[\s\S]*?<script[^>]*src="https:\/\/cdn\.seoplatform\.io\/injector\.js[^"]*"[^>]*><\/script>/;
 
 export function publicOnlyScripts(html) {
