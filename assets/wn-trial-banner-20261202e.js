@@ -13,11 +13,11 @@
   let access = null, loading = null, banner = null;
 
   const stored = () => { try { return JSON.parse(localStorage.getItem('gotrue.user') || 'null'); } catch { return null; } };
-  async function refresh() {
+  async function refresh(signal) {
     const u = stored();
     if (!u?.token?.refresh_token) return false;
     const res = await fetch(API + '/api/_identity/token', {
-      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      method: 'POST', signal, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(u.token.refresh_token),
     });
     if (!res.ok) return false;
@@ -26,16 +26,29 @@
     try { localStorage.setItem('gotrue.user', JSON.stringify(u)); } catch {}
     return true;
   }
-  async function call(name, body = {}, retry = false) {
-    const u = stored();
-    const res = await fetch(API + '/api/functions/' + name, {
-      method: 'POST', credentials: 'include', cache: 'no-store',
-      headers: { 'Content-Type': 'application/json', ...(u?.token?.access_token ? { Authorization: 'Bearer ' + u.token.access_token } : {}) },
-      body: JSON.stringify(body),
-    });
-    if (res.status === 401 && !retry && await refresh()) return call(name, body, true);
-    if (!res.ok) throw Object.assign(new Error('request failed'), { status: res.status });
-    return res.json();
+  async function call(name, body = {}) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const timer = setTimeout(() => controller.abort(), name === 'growthAccess' ? 10_000 : 60_000);
+    try {
+      for (let attempt = 0; ; attempt++) {
+        const u = stored();
+        const res = await fetch(API + '/api/functions/' + name, {
+          method: 'POST', signal, credentials: 'include', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', ...(u?.token?.access_token ? { Authorization: 'Bearer ' + u.token.access_token } : {}) },
+          body: JSON.stringify(body),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          // Signed-out growthAccess also returns 200 Free, but omits trialEndsAt.
+          if (name !== 'growthAccess' || data?.plan !== 'free' || 'trialEndsAt' in data) return data;
+        }
+        const status = res.ok ? 401 : res.status;
+        // Never replay checkout on a failed request.
+        if (status === 401 && !attempt && name !== 'createCheckout' && await refresh(signal).catch(() => false)) continue;
+        throw Object.assign(new Error('request failed'), { status });
+      }
+    } finally { clearTimeout(timer); }
   }
 
   const onDashboard = () => /^\/dashboard\/?$/.test(location.pathname);
@@ -84,6 +97,24 @@
     return { title, body: value + ' ' + timing + ' Plans renew until cancelled.' };
   }
 
+  function recovery(status, error, message) {
+    const signIn = error?.status === 401;
+    status.textContent = signIn ? 'We couldn’t verify your session. ' : message + ' ';
+    const link = document.createElement('a');
+    link.href = signIn ? '/login?from_url=%2Fsettings' : '/pricing';
+    link.textContent = signIn ? 'Sign in to Settings' : 'Compare plans';
+    link.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:3px';
+    if (!signIn) {
+      // Pricing normally resumes a recent signup selection. A comparison should just show plans.
+      const compare = () => {
+        try { localStorage.removeItem('wn_pending_plan'); localStorage.removeItem('wn_pending_plan_at'); } catch {}
+      };
+      link.addEventListener('click', compare);
+      link.addEventListener('auxclick', compare);
+    }
+    status.append(link);
+  }
+
   function wireCheckout(el, status) {
     el.querySelectorAll('[data-plan]').forEach((button) => button.addEventListener('click', async () => {
       el.querySelectorAll('[data-plan]').forEach((b) => { b.disabled = true; });
@@ -97,8 +128,8 @@
         if (res.url) { location.assign(res.url); return; }
         if (res.alreadySubscribed) { status.textContent = 'You are already subscribed. Thank you!'; return; }
         throw new Error('no url');
-      } catch {
-        status.textContent = 'Checkout could not open. Please try again, or choose a plan on the pricing page.';
+      } catch (error) {
+        recovery(status, error, 'Checkout could not open. You can try again above.');
         el.querySelectorAll('[data-plan]').forEach((b) => { b.disabled = false; });
       }
     }));
@@ -117,6 +148,23 @@
 <p class="wn-trial-status wn-sub-status" role="status"></p>`;
     const status = el.querySelector('.wn-sub-status');
     const actions = el.querySelector('.wn-sub-actions');
+    if (a.unavailable) {
+      el.querySelector('.wn-sub-title').textContent = 'Your plan';
+      recovery(status, a, 'We couldn’t check your subscription.');
+      if (a.status !== 401) {
+        const retry = document.createElement('button');
+        retry.type = 'button'; retry.className = 'wn-trial-cta'; retry.textContent = 'Check again';
+        retry.addEventListener('click', async () => {
+          retry.disabled = true;
+          status.textContent = 'Checking your subscription…';
+          access = null;
+          await load();
+          el.remove(); card = null; schedule();
+        });
+        actions.append(retry);
+      }
+      return el;
+    }
     if (paid) {
       el.querySelector('.wn-sub-title').textContent = `You're subscribed to WellNest ${paid}.`;
       el.querySelector('.wn-sub-text').textContent = 'Thank you for supporting WellNest. Change your plan, update your card or see invoices in Stripe.';
@@ -129,8 +177,9 @@
           const res = await call('billingPortal', { returnUrl: location.href });
           if (res.url) { location.assign(res.url); return; }
           throw new Error('no url');
-        } catch {
-          status.textContent = 'Billing could not open. Please try again shortly.';
+        } catch (error) {
+          if (error?.status === 401) recovery(status, error);
+          else status.textContent = 'Billing could not open. Please try again shortly.';
           manage.disabled = false;
         }
       });
@@ -193,7 +242,11 @@
   async function load() {
     if (access || loading) return loading;
     if (!stored()?.token?.access_token) return null;
-    loading = call('growthAccess').then((a) => { access = a; return a; }).catch(() => null).finally(() => { loading = null; });
+    // Cache failures as well, so DOM mutations cannot start a retry loop.
+    loading = call('growthAccess').then(a => {
+      if (!['trial', 'free', 'full', 'fullaccess', 'yearly'].includes(a?.plan)) throw new Error('Unknown plan');
+      return access = a;
+    }).catch(error => access = { unavailable: true, status: error?.status }).finally(() => { loading = null; });
     return loading;
   }
 
@@ -211,7 +264,7 @@
     const view = adminPreview
       ? { ...a, plan: 'trial', trialEndsAt: new Date(Date.now() + 30 * DAY).toISOString(), __preview: true }
       : a;
-    if (!(view.plan === 'trial' || view.plan === 'free' || PAID[view.plan])) return;
+    if (!(view.unavailable || view.plan === 'trial' || view.plan === 'free' || PAID[view.plan])) return;
     // Settings no longer has the old `.db-customise-panel` wrapper. Mount the
     // subscription card immediately before the membership rail rendered by
     // the dashboard, with a safe section fallback for future layout changes.

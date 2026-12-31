@@ -23,6 +23,8 @@ import { shareKit } from "./share-kit.mjs";
 import { kitActions } from "./kit-actions.mjs";
 import { chartSignup } from "./chart-signup.mjs";
 import { guideSignup } from "./guide-signup.mjs";
+import { freeToolStart } from "./free-tool-start.mjs";
+import { accountPage } from "./account-page.mjs";
 import { publicOnlyScripts } from "../cloudflare/outside-scripts.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -76,6 +78,7 @@ function walk(dir) {
       out = kitActions(out, file);
       out = chartSignup(out, file);
       out = guideSignup(out, file);
+      out = freeToolStart(out, file);
       if (extname(name) === ".html") out = publicOnlyScripts(addStats(out, file));
       if (out !== text) changed++;
       writeFileSync(dest, out);
@@ -85,6 +88,11 @@ function walk(dir) {
   }
 }
 walk(ROOT);
+const account = accountPage(readFileSync(join(OUT, "404.html"), "utf8"));
+for (const name of ["signup", "login"]) {
+  writeFileSync(join(OUT, name + ".html"), account, { flag: "wx" });
+  files++;
+}
 cpSync(join(ROOT, "tools", "wn-stats.js"), join(OUT, "wn-stats.js"));
 cpSync(join(ROOT, "tools", "wn-trial-links.js"), join(OUT, "wn-trial-links.js"));
 

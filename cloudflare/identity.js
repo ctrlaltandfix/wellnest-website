@@ -173,7 +173,7 @@ export async function handleIdentity(request, env, path) {
     if (await rateLimited(env, request, "verify", 20)) return fail(429, "Too many attempts. Please wait a few minutes and try again.");
     if (type === "signup") {
       const user = await consumeToken(env, body.token, "confirm");
-      if (!user) return fail(404, "This confirmation link is invalid or has expired. Please sign up again to get a new one.");
+      if (!user) return fail(404, "This confirmation link has expired or was already used. Request a new email or sign in if you’ve already confirmed.");
       await env.DB.prepare("UPDATE users SET confirmed_at = COALESCE(confirmed_at, ?), updated_date = ? WHERE id = ?").bind(now(), now(), user.id).run();
       const fresh = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(user.id).first();
       return json(await issueSession(env, fresh));
