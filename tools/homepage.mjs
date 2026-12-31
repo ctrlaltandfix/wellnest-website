@@ -119,11 +119,14 @@ const example = `
           </figure>
           <figure id="wn-report">
             <figcaption><span>Example · Tue 8 Dec</span><strong>For your specialist</strong></figcaption>
-            <dl class="wn-summary">
-              <dt>Symptom</dt><dd>Left wrist pain</dd>
-              <dt>Severity</dt><dd>6/10</dd>
-              <dt>Impact</dt><dd>Stopped chopping vegetables after 5 minutes.</dd>
-            </dl>
+            <div class="wn-mini">
+              <p>Pain report</p>
+              <dl>
+                <div class="wn-mini-score"><dt>Severity</dt><dd>6<small>of 10</small></dd></div>
+                <div><dt>Symptom</dt><dd>Left wrist pain</dd></div>
+                <div><dt>Impact</dt><dd>Stopped chopping vegetables after 5 minutes.</dd></div>
+              </dl>
+            </div>
           </figure>
         </div>
       </div>
@@ -241,7 +244,7 @@ export function homepage(text, file) {
     return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-row')
+    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-row-mini')
       .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
