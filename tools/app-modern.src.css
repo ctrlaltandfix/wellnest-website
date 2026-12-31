@@ -525,6 +525,7 @@ P dialog[open]:has(> dl) > h2 { position: sticky; z-index: 1; top: 0; margin: 0 
 html[data-wn-blur="on"] P :is(.wn-private, .wn-private-list li > *, .wn-contacts :is(.db-record-badge, .db-record-meta, .db-record-note), .db-appointment-details dd, .db-appointment-view dl > div:nth-child(n+3):nth-child(-n+5) dd, dialog:not(.db-modal):has(> .wn-pop-head[data-kind=contact]) :is(h2, dd, .wn-pop-head p, .wn-pop-badge > *)) { filter: blur(7px); -webkit-user-select: none; user-select: none; }
 @media print { html[data-wn-blur="on"] P * { filter: none !important; } }
 P .wn-blur-setting .db-preference-tile { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; width: min(100%, 340px); }
+P .wn-related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 P dialog .wn-blur-button { justify-self: start; margin: 14px 16px 0; }
 /* Emergency plan. */
 P .db-emergency-page .db-patient-card .db-stat-card { border-radius: 16px; }
