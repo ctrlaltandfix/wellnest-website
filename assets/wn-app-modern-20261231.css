@@ -39,16 +39,17 @@
 #root#root .db-beta .db-space-sand, #root#root .db-beta .db-main:has(.db-section-tone-sand) { --tone: #8a6233; }
 #root#root .db-beta :is(.db-space-cream, .db-space-mint), #root#root .db-beta .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #2f654e; }
 #root#root .db-beta .db-bento-card.db-surface-mint.db-span-5 { --tone: #b8493c; }
-#root#root .db-beta .db-bento-card.db-bento-routine { --tone: #1b7465; }
-#root#root .db-beta .db-bento-card.db-bento-appt { --tone: #86631a; }
+#root#root .db-beta :is(.db-bento-card.db-bento-routine, .db-hero-window:has(.db-cycle-tone-medications)) { --tone: #1b7465; }
+#root#root .db-beta :is(.db-bento-card.db-bento-appt, .db-hero-window:has(.db-cycle-tone-schedule)) { --tone: #86631a; }
+#root#root .db-beta .db-hero-window:has(.db-cycle-tone-inspiration) { --tone: #6b569f; }
 #root#root .db-beta[data-theme=dark] :is(.db-space-coral, .db-pain-banner), #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-coral), #root#root .db-beta[data-theme=dark] .db-bento-card.db-surface-mint.db-span-5 { --tone: #ff9d92; }
 #root#root .db-beta[data-theme=dark] .db-space-cyan, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-cyan) { --tone: #7fd4ec; }
 #root#root .db-beta[data-theme=dark] .db-space-slate, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-slate) { --tone: #aab6f5; }
-#root#root .db-beta[data-theme=dark] .db-space-teal, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-teal), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-routine { --tone: #72dcc6; }
-#root#root .db-beta[data-theme=dark] .db-space-gold, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-gold), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-appt { --tone: #f0cf78; }
+#root#root .db-beta[data-theme=dark] .db-space-teal, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-teal), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-routine, #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-medications) { --tone: #72dcc6; }
+#root#root .db-beta[data-theme=dark] .db-space-gold, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-gold), #root#root .db-beta[data-theme=dark] .db-bento-card.db-bento-appt, #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-schedule) { --tone: #f0cf78; }
 #root#root .db-beta[data-theme=dark] .db-space-aqua, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-aqua) { --tone: #7bdcd6; }
 #root#root .db-beta[data-theme=dark] .db-space-forest, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-forest) { --tone: #8fe0a7; }
-#root#root .db-beta[data-theme=dark] .db-space-indigo, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-indigo) { --tone: #c3b3f7; }
+#root#root .db-beta[data-theme=dark] .db-space-indigo, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-indigo), #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-inspiration) { --tone: #c3b3f7; }
 #root#root .db-beta[data-theme=dark] .db-space-sand, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-sand) { --tone: #edc698; }
 #root#root .db-beta[data-theme=dark] :is(.db-space-cream, .db-space-mint), #root#root .db-beta[data-theme=dark] .db-main:has(:is(.db-section-tone-cream, .db-section-tone-mint)) { --tone: #cfe6bf; }
 
@@ -87,24 +88,24 @@
 #root#root .db-beta .db-btn-ghost-dark { min-height: 48px; border-radius: 15px; font-size: 15px; }
 #root#root .db-beta button:disabled { opacity: .55; }
 
-#root#root .db-beta .db-hero-window.db-cycle-frame { height: 232px; min-height: 232px; max-height: 232px; padding: 0; border: 0; border-radius: 26px; background: var(--m-snap); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#root#root .db-beta .db-hero-window.db-cycle-frame { height: 232px; min-height: 232px; max-height: 232px; padding: 0; border: 0; border-radius: 26px; background: var(--fill, var(--m-snap)); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 #root#root .db-beta .db-hero-window::before, #root#root .db-beta .db-hero-window::after, #root#root .db-beta .db-window-top { display: none; }
-#root#root .db-beta .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { height: 100%; padding: 24px 28px; border: 0; border-radius: 26px; background: none; box-shadow: none; color: #f8ffe9; }
+#root#root .db-beta .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] { height: 100%; padding: 24px 28px; border: 0; border-radius: 26px; background: none; box-shadow: none; color: var(--m-ink); }
 #root#root .db-beta .db-cycle-frame .db-cycle-slide { padding-bottom: 0; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-eyebrow { gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; color: #dcfa97; font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-pill { width: 32px; height: 32px; border-radius: 11px; background: #dcfa9724; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-eyebrow { gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--m-ink); font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-pill { width: 32px; height: 32px; border-radius: 11px; background: var(--tone); color: var(--m-on-tone); }
 #root#root .db-beta .db-cycle-middle { margin: auto 0 0; padding: 12px 0 0; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle h3 { margin-bottom: 6px; color: #f8ffe9; font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-quote { color: #f8ffe9; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-style: normal; font-weight: 600; line-height: 1.28; letter-spacing: -.03em; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { color: #d3e3d5; font-size: 15px; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link { padding: 12px 0 2px; color: #dcfa97; font-size: 15px; font-weight: 650; text-decoration: none; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link:hover { text-decoration: underline; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle h3 { margin-bottom: 6px; color: var(--m-ink); font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 700; line-height: 1.12; letter-spacing: -.04em; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-quote { color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-style: normal; font-weight: 600; line-height: 1.28; letter-spacing: -.03em; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { color: var(--m-soft); font-size: 15px; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link { padding: 12px 0 2px; color: var(--m-ink); font-size: 15px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--tone); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-text-link:hover { text-decoration-color: currentColor; }
 #root#root .db-beta .db-cycle-dots { top: 30px; right: 28px; bottom: auto; gap: 7px; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot { position: relative; overflow: visible; width: 9px; height: 9px; background: #ffffff59; box-shadow: none; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot { position: relative; overflow: visible; width: 9px; height: 9px; background: var(--tone); box-shadow: none; }
 #root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot::after { content: ""; position: absolute; inset: -9px -4px; }
-#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot.is-active { width: 28px; background: #dcfa9740 !important; }
-#root#root .db-beta .db-cycle-progress { background: #dcfa97; }
-#root#root .db-beta .db-cycle-widget :is(button, a):focus-visible { outline-color: #dcfa97 !important; }
+#root#root .db-beta .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-dot.is-active { width: 28px; background: color-mix(in srgb, var(--tone) 28%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--tone); }
+#root#root .db-beta .db-cycle-progress { background: var(--tone); }
+#root#root .db-beta .db-cycle-widget :is(button, a):focus-visible { outline-color: var(--tone) !important; }
 
 /* ---------- Cards ---------- */
 #root#root .db-beta :is(.db-bento-card, .db-customise-panel, .db-plan-status, .db-member-invite, .db-docs-panel, .db-patient-card, .db-medpack, .db-first-entry, .db-modal),
@@ -387,8 +388,6 @@
 #root#root .db-beta .db-spaces-grid .db-overview-space-card[class*="db-space-"], #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5), #root#root .db-beta .db-section-banner[class*="db-section-tone-"], #root#root .db-beta .db-hero-window.db-cycle-frame { box-shadow: var(--m-edge); }
 #root#root .db-beta[data-theme=dark] { --m-edge: inset 0 1px 0 #ffffff1a; }
 #root#root .db-beta:not([data-theme=dark]) { --m-edge: inset 0 1px 0 #ffffffb3, 0 10px 24px -18px #0f2d2652; }
-#root#root .db-beta:not([data-theme=dark]) .db-hero-window.db-cycle-frame { box-shadow: 0 18px 36px -22px #0f2d2699; }
-#root#root .db-beta .db-hero-window.db-cycle-frame { background: var(--m-snap) linear-gradient(120deg, var(--m-snap) 35%, var(--m-snap2)); }
 #root#root .db-beta .db-bento .db-bento-card .db-tag.db-widget-title { gap: 10px !important; min-height: 34px !important; padding: 0 !important; }
 /* Date, dose ring and day badges. */
 #root#root .db-beta .db-hero-date { margin: 0 0 8px; color: var(--m-muted); font-size: 15px; font-weight: 550; line-height: 1.3; letter-spacing: -.01em; }
@@ -396,14 +395,14 @@
 #root#root .db-beta .db-cycle-slide:has(> .db-dose-ring, > .is-large) .db-cycle-middle { padding-right: 140px; }
 #root#root .db-beta .db-dose-ring { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 116px; height: 116px; }
 #root#root .db-beta .db-dose-ring svg { grid-area: 1 / 1; width: 100%; height: 100%; transform: rotate(-90deg); }
-#root#root .db-beta .db-dose-ring circle { fill: none; stroke: #ffffff24; stroke-width: 9; }
-#root#root .db-beta .db-dose-ring .is-value { stroke: #dcfa97; stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
-#root#root .db-beta .db-dose-ring span { grid-area: 1 / 1; color: #d3e3d5; font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
-#root#root .db-beta .db-dose-ring b { color: #f8ffe9; font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
+#root#root .db-beta .db-dose-ring circle { fill: none; stroke: color-mix(in srgb, var(--tone) 26%, transparent); stroke-width: 9; }
+#root#root .db-beta .db-dose-ring .is-value { stroke: var(--tone); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+#root#root .db-beta .db-dose-ring span { grid-area: 1 / 1; color: var(--m-soft); font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
+#root#root .db-beta .db-dose-ring b { color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
 #root#root .db-beta .db-date-badge { display: grid; align-content: center; justify-items: center; box-sizing: border-box; width: 44px; height: 46px; border-radius: 12px; background: var(--tone); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.1; }
 #root#root .db-beta[data-theme=dark] .db-date-badge { color: #241c04; }
 #root#root .db-beta .db-date-badge b { font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
-#root#root .db-beta .db-date-badge.is-large { position: absolute; right: 0; bottom: 0; width: 104px; height: 112px; border-radius: 24px; background: #dcfa97; color: #0f2d26; font-size: 17px; }
+#root#root .db-beta .db-date-badge.is-large { position: absolute; right: 0; bottom: 0; width: 104px; height: 112px; border-radius: 24px; font-size: 17px; }
 #root#root .db-beta .db-date-badge.is-large b { font-size: 50px; line-height: 1; }
 #root#root .db-beta .db-bento .db-widget-appointment-link { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 0 12px; padding: 8px 12px !important; }
 #root#root .db-beta .db-bento .db-widget-appointment-link .db-date-badge { grid-row: 1 / span 2; align-self: center; }
@@ -449,6 +448,7 @@
   #root#root .db-beta .db-bento .db-bento-routine .db-routine-med-row { min-height: 41px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  #root#root .db-beta .db-hero-window.db-cycle-frame { transition: background-color .35s ease; }
   #root#root .db-beta .db-bento > *, #root#root .db-beta .db-bento-routine, #root#root .db-beta .db-bento-appt, #root#root .db-beta .db-spaces-grid > * { animation: wn-app-rise .38s cubic-bezier(.2, .7, .2, 1) backwards; }
   #root#root .db-beta .db-bento-routine { animation-delay: 50ms; }
   #root#root .db-beta .db-bento-appt { animation-delay: 100ms; }
@@ -573,22 +573,22 @@ html:has(#root#root .db-beta[data-theme=light]), html:has(#root#root .db-beta[da
 #root#root .db-beta:not([data-theme=dark]) .db-space-coral, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-coral), #root#root .db-beta:not([data-theme=dark]) .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #ffc9be; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-cyan, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-cyan) { --fill: #b9e5f6; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-slate, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-slate) { --fill: #cdd6ff; }
-#root#root .db-beta:not([data-theme=dark]) .db-space-teal, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-teal), #root#root .db-beta:not([data-theme=dark]) .db-bento .db-bento-card.db-bento-routine { --fill: #b1e9dc; }
-#root#root .db-beta:not([data-theme=dark]) .db-space-gold, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-gold), #root#root .db-beta:not([data-theme=dark]) .db-bento .db-bento-card.db-bento-appt { --fill: #ffe08c; }
+#root#root .db-beta:not([data-theme=dark]) .db-space-teal, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-teal), #root#root .db-beta:not([data-theme=dark]) .db-bento .db-bento-card.db-bento-routine, #root#root .db-beta:not([data-theme=dark]) .db-hero-window:has(.db-cycle-tone-medications) { --fill: #b1e9dc; }
+#root#root .db-beta:not([data-theme=dark]) .db-space-gold, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-gold), #root#root .db-beta:not([data-theme=dark]) .db-bento .db-bento-card.db-bento-appt, #root#root .db-beta:not([data-theme=dark]) .db-hero-window:has(.db-cycle-tone-schedule) { --fill: #ffe08c; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-aqua, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-aqua) { --fill: #b3ece7; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-forest, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-forest) { --fill: #bfeec8; }
-#root#root .db-beta:not([data-theme=dark]) .db-space-indigo, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-indigo) { --fill: #dacdff; }
+#root#root .db-beta:not([data-theme=dark]) .db-space-indigo, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-indigo), #root#root .db-beta:not([data-theme=dark]) .db-hero-window:has(.db-cycle-tone-inspiration) { --fill: #dacdff; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-sand, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-sand) { --fill: #ffd7ab; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-cream, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-cream) { --fill: #dcf0b2; }
 #root#root .db-beta:not([data-theme=dark]) .db-space-mint, #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-tone-mint) { --fill: #c8f1c4; }
 #root#root .db-beta[data-theme=dark] .db-space-coral, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-coral), #root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-surface-mint.db-span-5 { --fill: #6b2920; }
 #root#root .db-beta[data-theme=dark] .db-space-cyan, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-cyan) { --fill: #0e4a63; }
 #root#root .db-beta[data-theme=dark] .db-space-slate, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-slate) { --fill: #2f3a7c; }
-#root#root .db-beta[data-theme=dark] .db-space-teal, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-teal), #root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-bento-routine { --fill: #0d5648; }
-#root#root .db-beta[data-theme=dark] .db-space-gold, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-gold), #root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-bento-appt { --fill: #6b4d05; }
+#root#root .db-beta[data-theme=dark] .db-space-teal, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-teal), #root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-bento-routine, #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-medications) { --fill: #0d5648; }
+#root#root .db-beta[data-theme=dark] .db-space-gold, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-gold), #root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-bento-appt, #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-schedule) { --fill: #6b4d05; }
 #root#root .db-beta[data-theme=dark] .db-space-aqua, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-aqua) { --fill: #0b5557; }
 #root#root .db-beta[data-theme=dark] .db-space-forest, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-forest) { --fill: #165a34; }
-#root#root .db-beta[data-theme=dark] .db-space-indigo, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-indigo) { --fill: #46338a; }
+#root#root .db-beta[data-theme=dark] .db-space-indigo, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-indigo), #root#root .db-beta[data-theme=dark] .db-hero-window:has(.db-cycle-tone-inspiration) { --fill: #46338a; }
 #root#root .db-beta[data-theme=dark] .db-space-sand, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-sand) { --fill: #6c451b; }
 #root#root .db-beta[data-theme=dark] .db-space-cream, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-cream) { --fill: #445a22; }
 #root#root .db-beta[data-theme=dark] .db-space-mint, #root#root .db-beta[data-theme=dark] .db-main:has(.db-section-tone-mint) { --fill: #185a3c; }
@@ -598,7 +598,6 @@ html:has(#root#root .db-beta[data-theme=light]), html:has(#root#root .db-beta[da
 #root#root .db-beta:not([data-theme=dark]) { background: radial-gradient(1000px 520px at 88% -6%, #b1e9dc73, transparent 70%), radial-gradient(760px 460px at 4% -4%, #dacdff66, transparent 70%), var(--m-bg); }
 #root#root .db-beta[data-theme=dark] .db-hero h1 em { color: #dcfa97; }
 #root#root .db-beta:not([data-theme=dark]) .db-hero h1 em { padding-inline: .06em; margin-inline: -.06em; border-radius: .12em; background: linear-gradient(transparent 58%, #d3f57f 58% 90%, transparent 90%); }
-#root#root .db-beta .db-hero-window.db-cycle-frame { background: radial-gradient(70% 120% at 100% 0%, #dcfa9733, transparent 65%), linear-gradient(120deg, var(--m-snap) 25%, var(--m-snap2)), var(--m-snap); }
 #root#root .db-beta[data-theme=dark] .db-nav-pill:is(.is-active, [aria-current=page]) { background: #dcfa9721; color: #dcfa97; }
 #root#root .db-beta:not([data-theme=dark]) .db-nav-pill:is(.is-active, [aria-current=page]) { background: #d3f57f; color: #0f2d26; }
 /* Small text stays easy to read on the richer cards. */
@@ -654,8 +653,8 @@ html:has(#root#root .db-beta[data-theme=light]), html:has(#root#root .db-beta[da
   #root#root .db-beta .db-spaces-grid .db-overview-space-card[class*="db-space-"]:is(:hover, :focus-visible) .db-space-icon { transform: rotate(-6deg) scale(1.08); }
 }
 /* ---------- Doses: a tick that pops, and a small cheer when the day is done ---------- */
-#root#root .db-beta .db-dose-ring .db-dose-tick { width: 46px; height: 46px; color: #dcfa97; transform: none; }
-#root#root .db-beta .db-dose-ring.is-done .is-value { filter: drop-shadow(0 0 7px #dcfa9780); }
+#root#root .db-beta .db-dose-ring .db-dose-tick { width: 46px; height: 46px; color: var(--tone); transform: none; }
+#root#root .db-beta .db-dose-ring.is-done .is-value { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--tone) 50%, transparent)); }
 #root#root .db-beta .db-bento-routine:has(.db-routine-med-row):not(:has(.db-routine-med-row:not(.is-taken))) .db-routine-heading .db-chip { background: var(--tone); color: var(--m-on-tone); }
 @media (max-width: 680px) {
   #root#root .db-beta .db-spaces-grid .db-space-details.is-live { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
