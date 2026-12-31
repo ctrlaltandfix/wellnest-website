@@ -205,7 +205,6 @@
 #root#root .db-beta .wn-trial-banner, #root#root .db-beta .db-main .wn-sub-card.wn-sub-card.wn-sub-card.wn-sub-card { border: 0; border-radius: 22px; background: var(--m-snap); box-shadow: none; color: #e8f5e9; }
 #root#root .db-beta .wn-sub-card .wn-sub-title { color: #f8ffe9; }
 #root#root .db-beta :is(.wn-trial-banner, .wn-sub-card) button { border-radius: 13px; }
-#root#root .db-beta #wn-site-data-reset-button { min-height: 44px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
 #root#root .db-beta p:is(.db-docs-empty, .db-emergency-empty) { margin-top: 10px; padding: 10px 14px; border-radius: 13px; }
 #root#root .db-beta .db-docs-file { padding: 9px 9px 9px 14px; border: 0; border-radius: 13px; background: var(--m-raise); }
 #root#root .db-beta .db-docs-actions button { border-radius: 12px; }
