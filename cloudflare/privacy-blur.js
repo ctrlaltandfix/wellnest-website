@@ -20,7 +20,7 @@ function WnBlurButton({page}){
 function WnBlurSetting(){
  let on=!!wnUseBlur();
  return (0,$.jsxs)('section',{className:'db-bento-card db-surface-white db-customise-panel wn-blur-setting',style:{marginBottom:24},'aria-labelledby':'wn-blur-title',children:[
-  (0,$.jsxs)('div',{children:[(0,$.jsx)('span',{className:'db-kicker',children:'PRIVACY'}),(0,$.jsx)('h3',{id:'wn-blur-title',style:{fontSize:24,margin:'6px 0 8px'},children:'Blur contact details'}),(0,$.jsx)('p',{id:'wn-blur-help',style:{fontSize:13.5,color:'var(--db-ink-soft)',margin:0},children:'Blurs contacts, emergency contacts, clinic details and your own name and email on screen, so people nearby can’t read them. Health entries stay visible. Tap Show details on a page to see everything. This choice is saved on this device.'})]}),
+  (0,$.jsxs)('div',{children:[(0,$.jsx)('span',{className:'db-kicker',children:'PRIVACY'}),(0,$.jsx)('h3',{id:'wn-blur-title',style:{fontSize:24,margin:'6px 0 8px'},children:'Blur contact details'}),(0,$.jsx)('p',{id:'wn-blur-help',style:{fontSize:13.5,color:'var(--db-ink-soft)',margin:0},children:'Blurs contacts, emergency contacts, clinic details, your email and the name on your emergency card, so people nearby can’t read them. Health entries stay visible. Tap Show details on a page to see everything. This choice is saved on this device.'})]}),
   (0,$.jsxs)('button',{type:'button',className:'db-preference-tile',role:'switch','aria-checked':on,'aria-label':'Blur contact details','aria-describedby':'wn-blur-help',onClick:()=>{try{localStorage.setItem('wn-blur-details',on?'0':'1')}catch{}wnBlurSet(on?'':'on')},style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,minHeight:48,padding:'12px 15px',borderRadius:14,border:'1px solid var(--db-border-strong)',background:on?'var(--db-mint)':'var(--db-paper)',color:'var(--db-ink)',fontSize:13,fontWeight:750,cursor:'pointer'},children:[(0,$.jsx)('span',{className:'db-preference-label',children:'Blur contact details'}),(0,$.jsx)('span',{style:{fontSize:11},children:on?'On ✓':'Off'})]})]});
 }
 `;
@@ -33,8 +33,7 @@ const CHANGES = [
   ['` Active on this device ·`,` `,e?.email||`Local workspace`', '` Active on this device ·`,` `,e?.email?(0,$.jsx)(`span`,{' + PRIVATE + ',children:e.email}):`Local workspace`'],
   ["children:'Sync health records and backup settings'+(email?' for '+email:'')+'. This uses", "children:['Sync health records and backup settings',email?' for ':'',email?(0,$.jsx)('span',{className:'wn-private',children:email},'e'):'','. This uses"],
   ['Files and billing use their existing account storage.\'})', "Files and billing use their existing account storage.']})"],
-  // Overview: the name in the greeting, and who the next appointments are with.
-  ['children:[ee(),`, `,(0,$.jsxs)(`em`,{children:[E,`.`]})]', 'children:[ee(),`, `,(0,$.jsxs)(`em`,{children:[(0,$.jsx)(`span`,{' + PRIVATE + ',children:E}),`.`]})]'],
+  // Overview: who the next appointments are with. The name in the greeting stays readable.
   ['e.specialist?` · ${e.specialist}`:``]})]},e.id))', 'e.specialist?` · `:``,e.specialist?(0,$.jsx)(`span`,{' + PRIVATE + ',children:e.specialist}):``]})]},e.id))'],
   ['(0,$.jsx)(`p`,{children:x?`${Y(x.date)}${x.time?` · ${Ue(x.time)}`:``}${x.specialist?` · ${x.specialist}`:``}`:', '(0,$.jsx)(`p`,{children:x?(0,$.jsxs)($.Fragment,{children:[`${Y(x.date)}${x.time?` · ${Ue(x.time)}`:``}${x.specialist?` · `:``}`,x.specialist?(0,$.jsx)(`span`,{' + PRIVATE + ',children:x.specialist}):``]}):'],
   // Care Circle.
@@ -42,6 +41,10 @@ const CHANGES = [
   ['className:`db-list`,children:wnEmergencyFirst(d)', 'className:`db-list wn-contacts`,children:wnEmergencyFirst(d)'],
   ['children:[e.name,t&&(0,$.jsx)(`span`,{className:`db-chip`', 'children:[(0,$.jsx)(`span`,{' + PRIVATE + ',children:e.name}),t&&(0,$.jsx)(`span`,{className:`db-chip`'],
   ['(0,$.jsx)(WnContactActions,{contact}),', '(0,$.jsx)(WnBlurButton,{}),(0,$.jsx)(WnContactActions,{contact}),'],
+  // Related contacts, the filtered list under every section (asthma, epilepsy, medications and so on).
+  // Appointments already has a button at the top of the page.
+  ['(0,$.jsx)(`h2`,{style:{fontSize:22,margin:`0 0 14px`},children:`Related contacts`}),(0,$.jsx)(`div`,{className:`db-list`', '(0,$.jsxs)(`div`,{className:`wn-related-head`,children:[(0,$.jsx)(`h2`,{style:{fontSize:22,margin:0},children:`Related contacts`}),r!==`appts`&&(0,$.jsx)(WnBlurButton,{page:r})]}),(0,$.jsx)(`div`,{className:`db-list wn-contacts`'],
+  ['(0,$.jsx)(`h3`,{className:`db-record-title`,children:e.name}),(0,$.jsxs)(`p`,{className:`db-record-meta`,children:[e.role,', '(0,$.jsx)(`h3`,{className:`db-record-title`,children:(0,$.jsx)(`span`,{' + PRIVATE + ',children:e.name})}),(0,$.jsxs)(`p`,{className:`db-record-meta`,children:[e.role,'],
   // Appointments.
   ['(0,$.jsx)(WnPrintReport,{label:`Print appointments`', BUTTON + '(0,$.jsx)(WnPrintReport,{label:`Print appointments`'],
   ["\n (0,$.jsxs)('dl',{children:[row('Date',appointment.date?", "\n (0,$.jsx)(WnBlurButton,{}),\n (0,$.jsxs)('dl',{children:[row('Date',appointment.date?"],

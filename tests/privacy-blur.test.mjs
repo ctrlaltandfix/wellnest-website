@@ -24,6 +24,7 @@ test('the dashboard is served with the blur setting, and every contact spot is c
   assert.ok(served.includes('function WnBlurSetting('));
   assert.equal(served.split('(0,$.jsx)(WnBlurButton,{page:!0})').length, 4, 'Care Circle, Appointments and Emergency Plan');
   assert.equal(served.split('(0,$.jsx)(WnBlurButton,{})').length, 3, 'contact and appointment pop-ups');
+  assert.match(served, /children:`Related contacts`\}\),r!==`appts`&&\(0,\$\.jsx\)\(WnBlurButton,\{page:r\}\)/, 'the filtered contacts in every section');
   assert.equal(privacyBlurSource(served), served);
 });
 test('an unexpected bundle is left alone', () => assert.equal(privacyBlurSource('changed'), 'changed'));
