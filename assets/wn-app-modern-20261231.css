@@ -521,6 +521,11 @@ html:has(#root#root .db-beta[data-theme=light]), html:has(#root#root .db-beta[da
 #root#root .db-beta:not([data-theme=dark]) .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-docs-panel .db-docs-file .db-docs-actions button:not(.db-docs-primary) { background: color-mix(in srgb, var(--fill) 72%, #fff); }
 #root#root .db-beta dialog[open]:has(> dl) { padding-top: 0 !important; }
 #root#root .db-beta dialog[open]:has(> dl) > h2 { position: sticky; z-index: 1; top: 0; margin: 0 0 6px !important; padding: 24px 0 12px; background: var(--m-card); }
+/* Settings > Blur contact details (cloudflare/privacy-blur.js). In an appointment's pop-up, rows 3 to 5 are the clinician, practice and location. */
+html[data-wn-blur="on"] #root#root .db-beta :is(.wn-private, .wn-private-list li > *, .wn-contacts :is(.db-record-badge, .db-record-meta, .db-record-note), .db-appointment-details dd, .db-appointment-view dl > div:nth-child(n+3):nth-child(-n+5) dd, dialog:not(.db-modal):has(> .wn-pop-head[data-kind=contact]) :is(h2, dd, .wn-pop-head p, .wn-pop-badge > *)) { filter: blur(7px); -webkit-user-select: none; user-select: none; }
+@media print { html[data-wn-blur="on"] #root#root .db-beta * { filter: none !important; } }
+#root#root .db-beta .wn-blur-setting .db-preference-tile { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; width: min(100%, 340px); }
+#root#root .db-beta dialog .wn-blur-button { justify-self: start; margin: 14px 16px 0; }
 /* Emergency plan. */
 #root#root .db-beta .db-emergency-page .db-patient-card .db-stat-card { border-radius: 16px; }
 #root#root .db-beta .db-emergency-page .db-patient-card .db-stat-card.db-emerg-alert { border-color: transparent; background: var(--m-alert); color: var(--m-ink); }
