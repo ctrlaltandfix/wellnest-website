@@ -268,3 +268,42 @@
 #root#root .wd-demo .wn-example-sheet dt { font-size: 14.5px; opacity: .78; }
 #root#root .wd-demo .wn-example-sheet dd { font-weight: 700; }
 #root#root .wd-demo .wn-example-sheet p { padding: 0 16px 14px; }
+
+/* Easier reading in the free diary: letters are no longer squeezed together,
+ * text is larger with more room between lines, and long text lines up left. */
+#root#root .wd-demo .wd-main :is(h2, h3, h4) { letter-spacing: -.015em; line-height: 1.15; }
+#root#root .wd-demo .wd-main :is(button, summary, legend, strong, .demo-tab, .demo-range-label, .demo-primary, .demo-benefits span, .wn-prompt > span) { letter-spacing: 0; }
+#root#root .wd-demo .wd-workspace-intro p { font-size: 20px; line-height: 1.5; }
+#root#root .wd-demo .demo-card-head p { margin-top: 6px; font-size: 18px; line-height: 1.5; }
+#root#root .wd-demo .demo-tag { font-size: 16px; }
+#root#root .wd-demo .demo-page :is(.demo-subtitle, .demo-note, .demo-custom-note, .demo-empty, .wn-help-content p, .wn-help-content small, .demo-share-public p, .demo-report-ready p, .demo-feedback-inline p, .wn-preview-diary p) { font-size: 18px; line-height: 1.6; }
+#root#root .wd-demo .demo-custom-note { max-width: 40em; margin: 0 0 12px; }
+#root#root .wd-demo .demo-aside .demo-note { margin-top: 14px; }
+#root#root .wd-demo .demo-editor-row { margin-top: 22px; }
+#root#root .wd-demo .demo-editor-row legend { font-size: 20px; }
+#root#root .wd-demo .demo-editor-grid { gap: 20px 16px; }
+#root#root .wd-demo .demo-editor-label { font-size: 18px; line-height: 1.4; }
+#root#root .wd-demo .demo-editor-label :is(input, textarea) { font-size: 18px; line-height: 1.5; }
+#root#root .wd-demo .demo-range-label { gap: 12px; }
+#root#root .wd-demo .demo-range-label > span:last-child { flex: none; }
+#root#root .wd-demo .demo-range-extents { font-size: 18px; }
+#root#root .wd-demo .wn-prompt > span { font-size: 18px; line-height: 1.4; }
+#root#root .wd-demo .wn-prompt small { font-size: 17px; line-height: 1.5; }
+#root#root .wd-demo .demo-page :is(.wn-prompt-options button, .demo-reset, .wn-help-links a, .demo-share-public button, .demo-report-ready a, .demo-feedback-inline .demo-feedback-link, .wn-preview-diary a) { font-size: 17px; }
+#root#root .wd-demo .demo-log :is(.demo-day, p, .demo-entry-summary, .demo-entry-summary b), #root#root .wd-demo .demo-error { font-size: 18px; line-height: 1.5; }
+#root#root .wd-demo .wn-example-sheet :is(strong, dt, p) { font-size: 17px; opacity: 1; }
+#root#root .wd-demo .wn-example-sheet dd { font-size: 18px; }
+#root#root .wd-demo .demo-actions p { font-size: 19px; line-height: 1.55; }
+#root#root .wd-demo .demo-benefits { font-size: 17px; }
+#root#root .wd-demo .demo-disclaimer { max-width: 42em; margin-top: 14px; font-size: 18px; line-height: 1.6; text-align: left; }
+@media (max-width: 520px) {
+  #root#root .wd-demo .demo-range-label { font-size: 17px; }
+  #root#root .wd-demo .wd-workspace-intro p { font-size: 18px; }
+  #root#root .wd-demo .demo-tab { font-size: 16px; line-height: 1.2; }
+  #root#root .wd-demo .demo-actions :is(h2, p) { text-align: left; }
+  #root#root .wd-demo .demo-actions p { font-size: 18px; }
+  #root#root .wd-demo .demo-disclaimer { padding-inline: 6px; }
+}
+
+/* The date already sits on the line above. */
+#root#root .wd-demo .demo-log .demo-day { display: none; }
