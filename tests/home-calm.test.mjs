@@ -105,6 +105,9 @@ async function measure() {
         check(link.top >= benefits.bottom - 1 && link.height >= 44 && get(selector).hasAttribute('href'),
           screen + ' shortcut missing a usable link below the heading');
       }
+      const create = fits('.wn-create-pdf'), sample = fits('.wn-sample');
+      check(Math.abs(create.height - sample.height) <= 1, 'PDF action heights');
+      if (create.right < sample.left) check(Math.abs(create.top - sample.top) <= 1, 'PDF actions align');
       check(doc.documentElement.scrollWidth <= width + 1, 'page width ' + doc.documentElement.scrollWidth);
     } catch (error) {
       check(false, error.message);
@@ -147,7 +150,7 @@ test('calm homepage keeps the offer, feature links and all preview states readab
 
 test('the homepage switch covers both shells, app navigation, copy and playback', () => {
   const build = (file, calm) => homepage(discovery(trackerComparison(stripBase(readFileSync(file, 'utf8')), file), file), file, calm);
-  const style = 'wn-home-calm.css?v=1';
+  const style = 'wn-home-calm.css?v=2';
   for (const calm of [false, true]) {
     for (const file of ['index.html', '404.html', 'assets/wn-landing-boost-loader-20261212a.js']) {
       const html = build(file, calm);
