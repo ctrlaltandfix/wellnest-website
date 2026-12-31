@@ -42,7 +42,7 @@ export function dashboardLabelsSource(source) {
 }
 
 // Overview details for the modern app styles: today's date, a ring for today's
-// doses, a progress line on the care routine and a weekday badge on appointments.
+// doses and a weekday badge on appointments.
 // Each one repeats what the text beside it says, so all are hidden from screen readers.
 const DETAILS = [
  ['(0,$.jsxs)(`div`,{children:[(0,$.jsxs)(`h1`,{children:[ee(),`, `',
@@ -51,8 +51,6 @@ const DETAILS = [
   'children:`View medications ↗`})]}),(0,$.jsx)(WnDoseRing,{taken:b,total:y})]})]},r)'],
  ['children:[x?`Open schedule`:`Add appointment`,` ↗`]})]})]})',
   'children:[x?`Open schedule`:`Add appointment`,` ↗`]})]}),(0,$.jsx)(WnDateBadge,{date:x?.date,large:!0})]})'],
- ['children:[f,`/`,d.length,` taken`]})]}),',
-  'children:[f,`/`,d.length,` taken`]})]}),d.length>0&&(0,$.jsx)(`div`,{className:`db-routine-progress`,"aria-hidden":`true`,children:(0,$.jsx)(`i`,{style:{width:`${Math.round(f/d.length*100)}%`}})}),'],
  ['children:[(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})',
   'children:[(0,$.jsx)(WnDateBadge,{date:e.date}),(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})'],
  ['children:(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`',
