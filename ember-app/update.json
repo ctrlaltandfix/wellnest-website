@@ -1,15 +1,13 @@
 {
-  "version": "2.10.1",
+  "version": "2.11.0",
   "shell": "2.1.0",
-  "file": "ember-2.10.1.emberupdate",
-  "sha256": "1e374bb91eb4f0c2ecc3db38dffedaf30868ef9edb7e2a79f8aff6dcdc81918e",
-  "size": 658566,
+  "file": "ember-2.11.0.emberupdate",
+  "sha256": "be1002e5ad39b4128e8e32b8c483db6d050059d32d26a60e29faf5d8b3c93efc",
+  "size": 670930,
   "notes": [
-    "Starts more reliably after an update, and notes the reason if it can't",
-    "I make a book while your changes are being published, and hold it up when they're live",
-    "I type along when you type, in Chat and in Code",
-    "I can live on your desktop, in the menu bar, or both. Choose in Settings",
-    "See who has signed up: name, email, date and plan. You allow it once on the admin page",
-    "The visitor pop-up no longer slides under the picture"
+    "Jobs you OK now run in the room, in the Code view, instead of opening a Terminal window",
+    "Several jobs can run side by side, and each one asks for your OK in its own spot",
+    "Reply to a job, stop it, or tap Carry on to pick it up where it left off",
+    "Signing in and setting up happen in the room too"
   ]
 }
