@@ -259,10 +259,10 @@ export function homepage(text, file, calm = calmHomepage) {
   if (calm && (file === 'index.html' || file === '404.html')) {
     const phone = /<link rel="stylesheet" href="([^"]*\/)wn-home-phone-20261216\.css[^"]*"[^>]*>/;
     if (!phone.test(text)) throw Error(file + ': missing homepage styles');
-    text = text.replace(phone, '$&\n<link rel="stylesheet" href="$1wn-home-calm.css?v=1">');
+    text = text.replace(phone, '$&\n<link rel="stylesheet" href="$1wn-home-calm.css?v=2">');
   }
   if (calm && file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace("'wn-home-phone-20261216.css?v=trial-actions'", "$&,\n    'wn-home-calm.css?v=1'")
+    text = text.replace("'wn-home-phone-20261216.css?v=trial-actions'", "$&,\n    'wn-home-calm.css?v=2'")
       .replace("let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;", 'let paused = true;');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
