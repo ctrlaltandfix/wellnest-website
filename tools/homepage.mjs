@@ -230,7 +230,10 @@ const story = `
     </div>
   </aside>`;
 
-export function homepage(text, file) {
+// Switch only this design with tools/landing-changes.mjs undo 11 or redo 11.
+// The same switch controls first paint, React, and returning home in the app.
+export const calmHomepage = true;
+export function homepage(text, file, calm = calmHomepage) {
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
   }
@@ -252,6 +255,15 @@ export function homepage(text, file) {
       .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
+  }
+  if (calm && (file === 'index.html' || file === '404.html')) {
+    const phone = /<link rel="stylesheet" href="([^"]*\/)wn-home-phone-20261216\.css[^"]*"[^>]*>/;
+    if (!phone.test(text)) throw Error(file + ': missing homepage styles');
+    text = text.replace(phone, '$&\n<link rel="stylesheet" href="$1wn-home-calm.css?v=1">');
+  }
+  if (calm && file === 'assets/wn-landing-boost-loader-20261212a.js') {
+    text = text.replace("'wn-home-phone-20261216.css?v=trial-actions'", "$&,\n    'wn-home-calm.css?v=1'")
+      .replace("let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;", 'let paused = true;');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
   if (!app && file !== 'index.html' && file !== '404.html') return text;
@@ -285,8 +297,8 @@ export function homepage(text, file) {
 
   const title = 'Multiple conditions. ';
   const accent = 'One clear picture.';
-  const intro = 'Keep your symptoms, flare-ups and medications together across ';
-  const lead = '. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.';
+  const intro = calm ? 'Track symptoms and medication across ' : 'Keep your symptoms, flare-ups and medications together across ';
+  const lead = calm ? '. Bring a clear record of your flare-ups to your next appointment.' : '. Spot patterns, understand how your health affects daily life and turn your notes into clear reports for your doctor.';
   const leadStart = app ? 'className:`hb-hero-lead`,children:[' : '<p class="hb-hero-lead">';
   swap(leadStart, leadStart + (app ? JSON.stringify(intro) + ',' : intro));
   swap('Track symptoms across conditions', 'multiple conditions');
@@ -391,6 +403,10 @@ export function homepage(text, file) {
     swap('class="hb-fc-btn" href="https://wellnest.services'+samplePdf+'">'+sampleLabel,
       'class="hb-fc-btn" href="'+makeReport+'">Try one entry free');
   }
+  if (calm && app) {
+    swap('const [paused,setPaused]=p.useState(()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false);',
+      'const [paused,setPaused]=p.useState(true);');
+  }
   // Give each feature preview time to settle after its transition.
   if (app) swap('setTimeout(()=>setSlide((e+1)%ids.length),5000)', 'setTimeout(()=>setSlide((e+1)%ids.length),7000)');
   // The card loader mounts the dialog beside this slot and hides the slot.
@@ -449,7 +465,7 @@ export function homepage(text, file) {
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=trial-from-tour")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : 'trial-from-tour') + '")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

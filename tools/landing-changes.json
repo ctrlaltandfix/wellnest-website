@@ -396,6 +396,18 @@
           "after": "Download a JSON backup to keep a separate copy of your data."
         }
       ]
+    },
+    {
+      "id": 11,
+      "title": "Simplified homepage and previews paused by default",
+      "edits": [
+        {
+          "file": "tools/homepage.mjs",
+          "count": 1,
+          "before": "export const calmHomepage = false;",
+          "after": "export const calmHomepage = true;"
+        }
+      ]
     }
   ]
 }
