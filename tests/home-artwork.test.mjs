@@ -103,6 +103,28 @@ async function run() {
         } finally {
           sheet.disabled = false;
         }
+        // Keep artwork intact when applying a background to the action arrows.
+        const style = (el, pseudo) => frame.contentWindow.getComputedStyle(el, pseudo);
+        for (const selector of ['.wn-iphone', '.wn-hero-tools summary', '.wn-sample-tile']) {
+          check(style(get(selector), '::after').backgroundImage.includes('svg'), selector + ' arrow');
+        }
+        check(style(get('.hb-fc-glow')).backgroundImage.includes('hero-ranges'), 'original landscape');
+        for (const group of [get('.wn-plan-comparison details'), ...doc.querySelectorAll('.hb-faq')]) {
+          const summary = group.querySelector('summary');
+          const panel = summary.nextElementSibling;
+          summary.click();
+          check(group.open && panel.offsetHeight > 0 && group.scrollWidth <= group.clientWidth + 1,
+            summary.textContent.trim() + ' opens in bounds');
+          const expanded = box(panel);
+          try {
+            sheet.disabled = true;
+            check(box(panel) === expanded, summary.textContent.trim() + ' keeps its expanded layout');
+          } finally {
+            sheet.disabled = false;
+            summary.click();
+          }
+          check(!group.open, summary.textContent.trim() + ' closes');
+        }
       }
       const why = get('.hb-hero-trust .wn-story-link');
       check(why?.hash === '#wn-founder' && why.offsetWidth > 0 && why.scrollWidth <= why.clientWidth + 1 &&
@@ -687,7 +709,7 @@ async function runChrome(path, expected) {
 }
 
 test('the homepage finish changes only style references and leaves the alternative design independent', () => {
-  const style = 'wn-home-polish.css?v=1';
+  const style = 'wn-home-polish.css?v=2';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -695,7 +717,7 @@ test('the homepage finish changes only style references and leaves the alternati
     const build = (calm, polish) => homepage(src, file, calm, polish);
     const original = build(false, false);
     const polished = build(false, true);
-    const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-1'
+    const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-2'
       : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
     assert.equal(polished.split(marker).length, 2, file);
     assert.ok(polished.replace(marker, file === app ? 'wn-landing-boost-loader-20261212a.js?v=trial-from-tour' : '') === original, file);
