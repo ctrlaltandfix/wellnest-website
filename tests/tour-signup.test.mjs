@@ -70,7 +70,7 @@ async function checkTour() {
         const link = get('.tour-start a');
         const rect = link.getBoundingClientRect();
         const controls = get('.tour-controls').getBoundingClientRect();
-        if (link.pathname !== '/signup' || link.searchParams.get('free') !== '1' ||
+        if (link.pathname !== '/signup' || new URL(link.href).searchParams.get('free') !== '1' ||
           rect.left < 0 || rect.right > width || rect.height < 44 || rect.top < controls.bottom ||
           rect.bottom > frame.clientHeight || link.scrollWidth > link.clientWidth + 1) {
           throw Error(mode + ' at ' + width + ' ' + JSON.stringify(rect) + ' controls end ' + controls.bottom);
@@ -95,7 +95,7 @@ async function checkTour() {
       frame.remove();
     }
     document.body.textContent = 'tour passed';
-  } catch (error) { document.body.textContent = error.message; }
+  } catch (error) { document.body.textContent = error.message + ' ' + error.stack; }
 }
 
 test('tour signup fits phone and desktop widths alongside playback and zoom controls', {skip: !chrome}, async () => {
