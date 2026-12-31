@@ -33,6 +33,7 @@ const LABELS = [
  ["` TODAY'S MEDICATIONS`", "` Today's medications`"],
  ['` DAILY INSPIRATION`', '` Daily inspiration`'],
  ['` NEXT APPOINTMENT`', '` Next appointment`'],
+ ['className:`db-stat-label`,children:[`Current Medications`', 'className:`db-stat-label`,children:[`Current medications`'],
  ['month:`short`}).toUpperCase(),avg:r', 'month:`short`}),avg:r'],
 ];
 export function dashboardLabelsSource(source) {
@@ -54,6 +55,8 @@ const DETAILS = [
   'children:[f,`/`,d.length,` taken`]})]}),d.length>0&&(0,$.jsx)(`div`,{className:`db-routine-progress`,"aria-hidden":`true`,children:(0,$.jsx)(`i`,{style:{width:`${Math.round(f/d.length*100)}%`}})}),'],
  ['children:[(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})',
   'children:[(0,$.jsx)(WnDateBadge,{date:e.date}),(0,$.jsx)(`strong`,{style:{display:`block`,fontSize:14,marginBottom:4},children:e.title})'],
+ ['children:(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`',
+  'children:e.date?(0,$.jsx)(WnDateBadge,{date:e.date}):(0,$.jsx)(N,{size:20})}),(0,$.jsxs)(`div`,{className:`db-appointment-content`'],
 ];
 const DETAIL_PARTS = 'function WnDoseRing({taken:e,total:t}){if(!t)return null;let n=2*Math.PI*42,r=Math.min(1,e/t);' +
  'return(0,$.jsxs)(`div`,{className:`db-dose-ring`,"aria-hidden":`true`,children:[(0,$.jsxs)(`svg`,{viewBox:`0 0 100 100`,children:[' +
