@@ -182,6 +182,38 @@ function extraDetail(jsx, kind, prompts, values, setFields) {
   ]});
 }
 
+// Short paragraphs in place of long blocks. The date is shown once, at the
+// top of the entry. Privacy and medical facts keep their full meaning.
+const notes = [
+  'Fill in only what you want in the PDF.',
+  'Your notes are processed in this browser tab. They are not uploaded to WellNest or sent in analytics. On a shared computer, avoid entering identifying details.'
+];
+const oldHint = 'Enter at least one field or select a slider reading to enable PDF download.';
+const newHint = 'To download, add a note or choose a reading.';
+const about = 'WellNest is a record-keeping and organisation tool, not a diagnostic service, medical device or emergency monitoring system.';
+const contents = 'The PDF contains information you choose to enter on this page; it is not a verified clinical record. Clear the entry before leaving a shared device.';
+const emergency = 'In an Australian emergency, call 000. ';
+function readable(text, app) {
+  const [before, after] = ['The fields start blank. Enter only what you want in the PDF for ',
+    '. The information is processed in this browser tab and is not uploaded to WellNest or sent in analytics. Avoid entering identifying details on a shared computer.'];
+  const small = about + ' ' + contents + ' ' + emergency;
+  if (app) {
+    const p = (name, value) => '(0,R.jsx)(`p`,{className:`' + name + '`,children:`' + value + '`}),';
+    text = replaceOnce(text, '(0,R.jsxs)(`p`,{className:`demo-custom-note`,children:[`' + before + '`,(0,R.jsx)(`strong`,{children:C.selectedDay}),`' + after + '`]}),',
+      notes.map(value => p('demo-custom-note', value)).join(''));
+    text = replaceOnce(text, '(0,R.jsxs)(`legend`,{children:[C.selectedDay,` · Today\'s entry`]})', '(0,R.jsx)(`legend`,{children:`Your notes`})');
+    text = replaceOnce(text, '(0,R.jsxs)(`p`,{className:`demo-disclaimer`,children:[`' + small, p('demo-disclaimer', about) + p('demo-disclaimer', contents) +
+      '(0,R.jsxs)(`p`,{className:`demo-disclaimer`,children:[`' + emergency);
+  } else {
+    const p = (name, value) => '<p class="' + name + '">' + value + '</p>';
+    text = replaceOnce(text, '<p class="demo-custom-note">' + before + '<strong>Loading local date…</strong>' + after + '</p>',
+      notes.map(value => p('demo-custom-note', value)).join(''));
+    text = replaceOnce(text, '<legend>Loading local date…<!-- --> · Today&#x27;s entry</legend>', '<legend>Your notes</legend>');
+    text = replaceOnce(text, '<p class="demo-disclaimer">' + small, p('demo-disclaimer', about) + p('demo-disclaimer', contents) + '<p class="demo-disclaimer">' + emergency);
+  }
+  return replaceOnce(text, oldHint, newHint);
+}
+
 function editor(text, app) {
   const examples = Object.fromEntries(Object.entries(kinds).map(([key, item]) => [key, example(item)]));
   const prompts = Object.fromEntries(Object.entries(kinds).map(([key,item]) => [key, item.prompts]));
@@ -229,13 +261,13 @@ function editor(text, app) {
     text = replaceOnce(text, 'g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`',
       '!g&&C.hasData&&!C.hasIncompleteExtraField&&' + previewDiary + ',' +
       '!g&&(0,R.jsx)("details",{className:"wn-preview-help",dangerouslySetInnerHTML:{__html:' + JSON.stringify(feedback) + '}}),' +
-      '!g&&(0,R.jsxs)("div",{className:"demo-share-public",children:[(0,R.jsx)("p",{children:"Send someone the blank tool. No notes, readings or selected diary are included."}),(0,R.jsx)("button",{type:"button",onClick:ne,children:"Share blank tool →"}),v&&(0,R.jsx)("p",{role:"status",children:v})]}),g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`');
+      '!g&&(0,R.jsxs)("div",{className:"demo-share-public",children:[(0,R.jsx)("p",{children:"Send someone a blank copy. Your notes, readings and chosen diary are not shared."}),(0,R.jsx)("button",{type:"button",onClick:ne,children:"Share blank tool →"}),v&&(0,R.jsx)("p",{role:"status",children:v})]}),g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`');
     text = replaceOnce(text, 'className:`demo-subtitle`,children:[`One blank entry dated from your computer: `,(0,R.jsx)(`strong`,{children:C.selectedDay}),`. No earlier dates or example readings will be added to your report.`]',
       'className:`demo-subtitle`,children:[(0,R.jsx)(`strong`,{children:C.selectedDay}),` · Only your entries go into the PDF.`]');
   } else {
     text = replaceOnce(text, '<p class="demo-empty">Your entry is empty. Choose a reading with the slider or fill out any field below to preview your report.</p>',
       '<details class="wn-example">'+examples.pain+'</details>');
-    const hint = 'Enter at least one field or select a slider reading to enable PDF download.</p>';
+    const hint = newHint + '</p>';
     text = replaceOnce(text, hint, hint + '<details class="wn-preview-help">' + feedback + '</details>');
     const fields = text.match(/<label class="demo-editor-label" for="demo-pain-customLabel">[^]*?<\/label><label class="demo-editor-label" for="demo-pain-customValue">[^]*?<\/label><\/div><\/fieldset><p class="demo-note">Add an extra field only if both its name and value are entered\.<\/p>/)?.[0];
     if (!fields || fields.length > 900) throw Error('Check optional diary fields');
@@ -262,7 +294,8 @@ export function reportStart(text, file, app) {
     ['What your report can organise','Your free PDF'],
     ['This free PDF uses the same visual style as WellNest dashboard reports. No fictional records are added automatically.',
       'One entry is free without signing up. Premium lets you export dated reports from your saved diary.'],
-    ['Tap or click anywhere on the scale (including the middle), or use the arrow keys to select a reading. Nothing is added to your PDF until you choose.', 'Tap the scale or use the arrow keys. You can also download a note without a reading.']
+    // The scale already says “Not selected” beside its label.
+    ['No reading selected. Tap or click anywhere on the scale (including the middle), or use the arrow keys to select a reading. Nothing is added to your PDF until you choose.', 'Tap the scale or use the arrow keys. You can also download a note without a reading.']
   ];
   for (const [before, after] of copy) {
     const encode = value => app ? value : value.replaceAll("'",'&#x27;');
@@ -272,5 +305,5 @@ export function reportStart(text, file, app) {
     text = replaceOnce(text, "headline:`Keep today's symptoms and peak-flow reading in one place`", 'headline:`Asthma diary`');
     text = replaceOnce(text, "headline:`Organise today's seizure information into a clear report`", 'headline:`Seizure diary`');
   }
-  return editor(text, app);
+  return editor(readable(text, app), app);
 }
