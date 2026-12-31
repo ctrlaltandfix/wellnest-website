@@ -104,10 +104,21 @@
 #root#root #homebeta #hb-how .wn-week li::after { border-radius: 999px; background: var(--deep); }
 #root#root #homebeta #hb-how .wn-week li:last-child::after { background: var(--lime); box-shadow: inset 0 0 0 3px var(--deep); }
 #root#root #homebeta #hb-how .wn-week small { color: var(--deep); }
-#root#root #homebeta #hb-how .wn-summary { color: var(--deep); font-weight: 700; }
-#root#root #homebeta #hb-how .wn-summary dt { color: var(--deep); }
+/* The example report entry looks like the reports people print (wellnest-report-style). */
+#root#root #homebeta #hb-how .wn-mini { overflow: hidden; border-radius: 20px; background: #fff; color: var(--deep); font: 500 15px/1.28 var(--wn-body); }
+#root#root #homebeta #hb-how .wn-mini > p { display: none; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; background: linear-gradient(90deg, #ffd3c9 55%, #efb3a7); font-size: 15px; font-weight: 700; line-height: 1.2; }
+#root#root #homebeta #hb-how .wn-mini > p::before { content: ""; width: 25px; height: 25px; border-radius: 8px; background: #b0402f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 12h4l2-5 4 10 2-5h5.6M20.4 9.6A5 5 0 0 0 12 6.2a5 5 0 0 0-8.4 3.4'/%3E%3C/svg%3E") center/17px no-repeat; }
+#root#root #homebeta #hb-how .wn-mini dl { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 4px 12px; margin: 0; padding: 12px; }
+#root#root #homebeta #hb-how .wn-mini dt { color: #48605a; font-size: 14px; font-weight: 500; line-height: 1.25; }
+#root#root #homebeta #hb-how .wn-mini dd { margin: 0; font-weight: 700; text-wrap: pretty; }
+#root#root #homebeta #hb-how .wn-mini-score { grid-row: span 2; }
+#root#root #homebeta #hb-how .wn-mini-score dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#root#root #homebeta #hb-how .wn-mini-score dd { display: grid; align-content: center; justify-items: center; width: 54px; height: 54px; border-radius: 15px; background: #f3bd3f; color: #2b2106; font-size: 24px; line-height: 1; letter-spacing: -.03em; }
+#root#root #homebeta #hb-how .wn-mini-score small { margin-top: 1px; font-size: 12px; font-weight: 650; letter-spacing: 0; }
 @container (min-width: 560px) {
-  #root#root #homebeta #hb-how .wn-summary { background: #fff6ef; border-radius: 20px; }
+  #root#root #homebeta #hb-how .wn-mini dl { grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1.7fr); align-items: start; gap: 18px; padding: 12px 14px; font-size: 16px; }
+  #root#root #homebeta #hb-how .wn-mini-score { grid-row: auto; }
+  #root#root #homebeta #hb-how .wn-mini > p { display: flex; }
   #root#root #homebeta #hb-how .wn-entry blockquote { background: #f6fff0; border-left: 0; border-radius: 20px; }
 }
 
