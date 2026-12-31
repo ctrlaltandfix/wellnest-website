@@ -44,9 +44,39 @@ test('reports: newest first, summaries, and user text kept as text', () => {
   assert.ok(exp.summary.includes('Total (excluding archived): A$127.50'));
   const appts = client.wnApptReport([{ title: 'Review', date: '2099-01-01', specialist: 'Dr Lee' }, { title: 'Old', date: '2000-01-01' }], [{ name: 'dr lee', businessName: 'Pain Clinic' }]);
   assert.deepEqual(appts.summary, ['1 upcoming, 1 past']);
-  assert.ok(appts.items[1].fields.some(([k, v]) => k === 'Practice' && v === 'Pain Clinic'));
+  assert.ok(appts.items[0].fields.some(([k, v]) => k === 'Practice' && v === 'Pain Clinic'));
   const meds = client.wnMedReport([{ name: 'Ventolin' }, { name: 'Gabapentin', routine: ['morning', 'evening'], needsNewScript: true }]);
   assert.equal(meds.items[0].heading, 'Gabapentin');
   assert.ok(client.wnPrintHtml(meds).includes('Morning, Evening'));
   assert.equal(client.wnSeizureReport([{ date: '2026-11-11', medTaken: false }]).items[0].fields.find(f => f[0] === 'Rescue medication taken')[1], false);
+});
+
+test('reports are illustrated from the person\'s own records only', () => {
+  const day = n => '2026-11-' + String(n).padStart(2, '0');
+  const logs = [{ date: day(1), severity: 0, locations: ['Hand'], trigger: 'Cold' }, { date: day(2), severity: 5, locations: ['hand', 'Wrist'], trigger: 'cold; Stress' }, { date: day(3), severity: '', locations: 'Wrist' }, { date: day(4), severity: 8 }];
+  const pain = client.wnPainReport(logs);
+  const [bars, where, triggers] = pain.charts.filter(Boolean);
+  assert.deepEqual(bars.data.map(d => d.value), [0, 5, 8], 'oldest first; entries without a score are not drawn as zero');
+  assert.deepEqual(where.data.map(d => d.label + ' ' + d.text), ['Wrist 2 of 4', 'Hand 2 of 4']);
+  assert.deepEqual(triggers.data.map(d => d.value), [2, 1]);
+  assert.deepEqual(pain.items.map(i => i.badge && i.badge.big), [8, '', 5, 0]);
+  const html = client.wnPrintHtml(pain);
+  assert.ok(html.includes('is-severe') && html.includes('is-moderate') && html.includes('is-mild') && html.includes('No pain'));
+  assert.ok(html.includes('print-color-adjust:exact'));
+
+  // One entry: nothing to chart. Many: the chart says it is showing the latest ones.
+  assert.equal(client.wnPainReport([logs[1]]).charts.filter(Boolean).length, 0);
+  const many = client.wnPainReport(Array.from({ length: 45 }, (_, i) => ({ date: new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10), severity: i % 10 })));
+  assert.equal(many.charts[0].data.length, 30);
+  assert.match(many.charts[0].title, /latest 30/);
+  assert.equal(many.items.length, 45, 'every entry is still listed');
+
+  // Free text in a chart label or duration is escaped, and an unclear duration is never guessed at.
+  const ex = client.wnExerciseReport([{ date: day(1), name: 'Walk', type: '<b>x</b>', duration: '20' }, { date: day(2), name: 'Swim', duration: 'about an hour' }]);
+  assert.equal(ex.items[1].right, '20 min');
+  assert.equal(ex.items[0].right, 'about an hour');
+  assert.ok(!ex.summary.some(s => /Total time/.test(s)));
+  assert.ok(!client.wnPrintHtml(ex).includes('<b>x</b>'));
+  const months = client.wnSeizureReport([{ date: '2026-09-30' }, { date: day(2) }]).charts[0].data;
+  assert.deepEqual(months.map(m => m.label + ':' + m.value), ['Sep 26:1', 'Oct 26:0', 'Nov 26:1']);
 });
