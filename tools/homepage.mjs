@@ -234,7 +234,7 @@ const story = `
 // The same switch controls first paint, React, and returning home in the app.
 export const calmHomepage = false;
 // Change 12 is paint only. Change 11 has its own incompatible design.
-export const polishHomepage = true;
+export const polishHomepage = false;
 export function homepage(text, file, calm = calmHomepage, polish = polishHomepage) {
   const finish = calm ? 'wn-home-calm.css?v=2' : polish ? 'wn-home-polish.css?v=1' : null;
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
