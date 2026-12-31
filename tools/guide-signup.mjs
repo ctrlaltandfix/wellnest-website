@@ -36,5 +36,11 @@ export function guideSignup(text, file) {
   change(links + diary, links + trial + diary.replace('/chronic-pain-diary', '/chronic-pain-diary#wd-workspace'));
   change('Try the free report preview →', 'Try a free PDF');
   change('See trial and prices', 'See plans');
+  // The Worker used to prepend this link, displacing the primary action.
+  const product = { href: '/chronic-illness-tracker', children: 'Explore the WellNest chronic health tracker' };
+  const end = app ? preview + '`})' : preview + '</p>';
+  change(end, end + (app
+    ? ',(0,R.jsx)("a",' + JSON.stringify(product) + ')'
+    : '<a href="' + product.href + '">' + product.children + '</a>'));
   return text;
 }

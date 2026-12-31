@@ -15,6 +15,7 @@ import { accountLoading, planDetails } from '../tools/plan-details.mjs';
 import { shareKit } from '../tools/share-kit.mjs';
 import { kitActions } from '../tools/kit-actions.mjs';
 import { guideSignup } from '../tools/guide-signup.mjs';
+import worker from '../cloudflare/worker.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const before = file => [stripBase, trackerComparison, discovery, homepage, formatFooter, trialLinks,
@@ -28,7 +29,7 @@ const start = app.indexOf('(0,R.jsxs)(`aside`,{className:`gp-guide-choice`');
 const end = app.indexOf(',d&&(0,R.jsx)(Pv,', start);
 const jsx = (type, props) => ({ type, ...props });
 const offer = runInNewContext(app.slice(start, end), { R: { jsx, jsxs: jsx } });
-const [disclosure, title, cost, links, preview] = offer.children;
+const [disclosure, title, cost, links, preview, product] = offer.children;
 const [trial, demo, pricing] = links.children;
 
 test('the guides show current costs and a choice of signup, free preview and pricing', () => {
@@ -68,10 +69,29 @@ for (const slug of ['best-chronic-illness-tracker-apps', 'chronic-health-tracker
         ? Array.from(links.children, link => link.children).join('') : node.children).join('');
       assert.equal(box.replace(/<[^>]+>/g, ''), copy);
       const anchors = Array.from(box.matchAll(/<a href="([^"]+)"([^>]*)>/g), m => [m[1].replace('&amp;', '&'), m[2]]);
-      assert.deepEqual(anchors, [[trial.href, ' data-wn-trial="/pricing"'], [demo.href, ''], [pricing.href, '']]);
+      assert.deepEqual(anchors, [[trial.href, ' data-wn-trial="/pricing"'], [demo.href, ''], [pricing.href, ''], [product.href, '']]);
     }
   });
 }
+
+test('the Worker preserves trial priority and a single secondary product link in HTML and JS', async () => {
+  assert.equal(product.href, '/chronic-illness-tracker');
+  for (const path of ['best-chronic-illness-tracker-apps', 'chronic-health-tracker-guide', bundle]) {
+    const js = path === bundle;
+    const file = path + (js ? '' : '.html');
+    const input = js ? app : guideSignup(before(file), file);
+    const response = await worker.fetch(new Request('https://wellnest.services/' + path), {
+      ASSETS: { fetch: async () => new Response(input, { headers: { 'Content-Type': js ? 'application/javascript' : 'text/html' } }) }
+    });
+    assert.equal(response.status, 200);
+    const output = await response.text();
+    if (js) {
+      assert.ok(output.includes(app.slice(start, end)));
+    } else {
+      assert.equal(output.match(aside)[0], input.match(aside)[0]);
+    }
+  }
+});
 
 test('the trial button uses the existing signed-in guard and clears a stale plan on free signup', () => {
   for (const signedIn of [true, false]) {
