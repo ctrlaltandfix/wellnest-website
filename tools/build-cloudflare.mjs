@@ -18,6 +18,9 @@ import { trackerComparison } from "./tracker-comparison.mjs";
 import { clinicHandout } from "./clinic-handout.mjs";
 import { accountLoading, planDetails } from "./plan-details.mjs";
 import { trialLinks } from "./trial-links.mjs";
+import { signupCallback } from "./signup-callback.mjs";
+import { shareKit } from "./share-kit.mjs";
+import { kitActions } from "./kit-actions.mjs";
 import { publicOnlyScripts } from "../cloudflare/outside-scripts.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -63,9 +66,12 @@ function walk(dir) {
       const file = rel.split("\\").join("/");
       let out = homepage(discovery(trackerComparison(stripBase(text), file), file), file);
       out = trialLinks(formatFooter(out), file);
+      out = signupCallback(out, file);
       out = clinicHandout(out, file);
       out = planDetails(out, file);
       out = accountLoading(out, file);
+      out = shareKit(out, file);
+      out = kitActions(out, file);
       if (extname(name) === ".html") out = publicOnlyScripts(addStats(out, file));
       if (out !== text) changed++;
       writeFileSync(dest, out);

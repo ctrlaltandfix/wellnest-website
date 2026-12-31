@@ -12535,8 +12535,56 @@ function Jb(n, r, o) {
     };
   }, [n, r, o]), { fill: a, seconds: f };
 }
+// The tour lives in a shadow root. The page's trial-link handler sees only
+// the host, so handle both ordinary and middle clicks on the actual link.
+function tourSignedIn() {
+  try { return !!JSON.parse(localStorage.getItem("gotrue.user") || "null")?.token; }
+  catch { return false; }
+}
+function tourAction() {
+  const plans = pg + "/pricing";
+  const signup = pg + "/signup?from_url=%2Fdashboard&free=1";
+  const member = tourSignedIn();
+  function choose(event) {
+    const signedIn = tourSignedIn();
+    event.currentTarget.setAttribute("href", signedIn ? plans : signup);
+    if (signedIn) return;
+    try {
+      localStorage.removeItem("wn_pending_plan");
+      localStorage.removeItem("wn_pending_plan_at");
+    } catch { /* Private browsing can disable storage. */ }
+  }
+  return p.jsxs("div", { className: "tour-start", children: [
+    p.jsxs("a", { href: member ? plans : signup, onClick: choose, onAuxClick: choose, children: [
+      member ? "View plans" : "Start free for 30 days",
+      p.jsx("span", { "aria-hidden": true, children: "→" })
+    ] }),
+    !member && p.jsx("small", { children: "No card needed" })
+  ] });
+}
+const tourActionStyles = `
+.tour-start { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 14px; margin-top:14px; }
+.tour-start a { display:flex; align-items:center; justify-content:center; gap:8px; flex:1 1 auto; min-height:44px;
+  padding:8px 12px; border-radius:24px; color:var(--ink); background:var(--lime); font-weight:750;
+  font-size:15px; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; }
+.tour-start a:hover { background:#ebffbd; }
+.tour-start a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.tour-start small { font-size:13px; color:#daede3; }
+.tour-dialog .tour-start { margin-top:0; }
+@media(min-width:851px) {
+  .tour-dialog .tour-clock { grid-column:1; grid-row:2; }
+  .tour-dialog .tour-start { grid-column:2; grid-row:2; }
+  .tour-dialog .tour-stage { max-height:calc(94dvh - 154px); }
+}
+@media(max-width:850px) {
+  .tour-dialog .tour-stage { max-height:max(180px,94dvh - 242px); }
+}
+@media(max-height:480px) {
+  .tour-dialog .tour-player { position:static; }
+}
+`;
 const Lt = gi.length, mh = "(prefers-reduced-motion: reduce)";
-function fg({ active: n, setActive: r, onExpand: o, onClose: a, paused = false, covered = false }) {
+function fg({ active: n, setActive: r, onExpand: o, onClose: a, paused = false, covered = false, inDialog = false }) {
   const u = R.useId(), f = !!a, d = R.useRef(null), h = R.useRef(null), g = R.useRef([]), y = R.useRef(null), [v, w] = R.useState(() => !paused && !f && !window.matchMedia(mh).matches), [x, j] = R.useState(!1), [P, A] = R.useState(!1), [z, L] = R.useState(!1), [O, B] = R.useState(!1), [$, ee] = R.useState(!document.hidden), [se, re] = R.useState(f), [D, K] = R.useState({}), I = gi[n], me = I.icon, ue = !D[I.id], pe = !covered && v && x && !P && !z && $ && !ue, de = R.useCallback(() => r((n + 1) % Lt), [r, n]), { fill: fe, seconds: ye } = Jb(n, pe, de);
   R.useEffect(() => {
     const W = window.matchMedia("(max-width: 960px)"), G = window.matchMedia(mh), ie = () => re(f || W.matches), oe = () => {
@@ -12652,7 +12700,8 @@ function fg({ active: n, setActive: r, onExpand: o, onClose: a, paused = false, 
             ]
           }
         )
-      ] })
+      ] }),
+      inDialog && p.jsx(tourAction, {})
     ] }),
     /* @__PURE__ */ p.jsx("div", { ref: h, role: "tablist", "aria-label": "WellNest product screens", className: "tour-tabs", children: gi.map((W, G) => {
       const ie = W.icon;
@@ -12762,11 +12811,11 @@ function e2({ onClose: n, active: r, setActive: o, overview, paused = false }) {
         u.target === u.currentTarget && n();
       },
       children: expanded
-        ? p.jsx(fg, { active: r, setActive: o, onClose: closeView })
+        ? p.jsx(fg, { active: r, setActive: o, onClose: closeView, inDialog: true })
         : p.jsxs(p.Fragment, { children: [
             p.jsx("button", { className: "tour-dismiss", type: "button", autoFocus: true,
               "aria-label": "Close product tour", onClick: n, children: p.jsx(sg, {"aria-hidden":true}) }),
-            p.jsx(fg, { active: r, setActive: o, paused, onExpand: () => setExpanded(true) })
+            p.jsx(fg, { active: r, setActive: o, paused, onExpand: () => setExpanded(true), inDialog: true })
           ] })
     }
   );
@@ -12846,7 +12895,8 @@ function l2(n) {
     section.style.setProperty("display", "none", "important");
   }
   const a = o.attachShadow({ mode: "open" }), u = document.createElement("style");
-  u.textContent = n.css + `
+  const tour = n.id === "wn-tour-card" || n.id === "wn-tracker-tour";
+  u.textContent = n.css + (tour ? tourActionStyles : "") + `
 .wn-cc-root{height:100%;color:var(--foreground);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
 .wn-cc-root>*{height:100%;}`;
   const f = document.createElement("div");

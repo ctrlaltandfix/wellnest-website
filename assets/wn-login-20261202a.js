@@ -46,15 +46,25 @@
   const placeMarketing = (body, signup) => {
     const old = body.querySelector('.wn-login-marketing');
     if (!signup) {
-      if (old) { old.remove(); marketingCookie(''); }
+      if (old) { old.remove(); marketing = ''; marketingCookie(''); }
       return;
     }
     const before = body.querySelector('.si-providers') || body.querySelector('.si-form');
     if (old || !before) return;
+    // Keep the optional choice available to both Google and email users.
+    // A closed, unanswered disclosure never counts as consent.
+    const details = document.createElement('details');
+    details.className = 'wn-login-marketing';
+    const summary = document.createElement('summary');
+    const describe = () => {
+      summary.textContent = marketing === 'yes' ? 'Marketing emails · Yes'
+        : marketing === 'no' ? 'Marketing emails · No' : 'Marketing emails (optional)';
+    };
+    describe();
+    details.open = !!marketing;
     const set = document.createElement('fieldset');
-    set.className = 'wn-login-marketing';
     const legend = document.createElement('legend');
-    legend.textContent = 'Marketing emails (optional)';
+    legend.textContent = 'Would you like emails about WellNest?';
     set.append(legend);
     for (const [value, words] of MARKETING) {
       const label = document.createElement('label');
@@ -63,13 +73,18 @@
       input.name = 'wn-marketing';
       input.value = value;
       input.checked = marketing === value;
-      input.addEventListener('change', () => { marketing = value; marketingCookie(value); });
+      input.addEventListener('change', () => {
+        marketing = value;
+        marketingCookie(value);
+        describe();
+      });
       const text = document.createElement('span');
       text.textContent = words;
       label.append(input, text);
       set.append(label);
     }
-    before.before(set);
+    details.append(summary, set);
+    before.before(details);
     marketingCookie(marketing);
   };
   const toggleButton = (body) => [...body.querySelectorAll('.si-links .si-link')]

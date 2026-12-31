@@ -1,7 +1,8 @@
 // WellNest data APIs on Cloudflare (same contract the app used on Netlify):
 // /api/auth/me, /api/entities/*, uploads and private files, /api/functions/*.
 import { billingFunction } from "./billing.js";
-import { SITE, json, fail, now, uuid, currentUser, hmac, hmacVerify, rateLimited, sendEmail, emailLayout } from "./lib.js";
+import { SITE, json, fail, now, uuid, currentUser, hmac, hmacVerify, rateLimited } from "./lib.js";
+import { requestFreeKit } from "./email.js";
 
 const ENTITY_RE = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
 const FIELD_RE = /^[A-Za-z_][A-Za-z0-9_.]{0,63}$/;
@@ -249,18 +250,16 @@ export async function handleFunction(request, env, name) {
       const email = String(b.email || "").trim().toLowerCase();
       if (!EMAIL_RE.test(email)) return json({ success: false, error: "Please enter a valid email address." }, 400);
       if (await rateLimited(env, request, name, 5)) return json({ success: false, error: "Too many attempts. Please try again later." }, 429);
+      if (name === "freeKit") {
+        if (b.consent !== true) return json({ success: false, error: "Please confirm you want the free kit by email." }, 400);
+        if (email.length > 254) return json({ success: false, error: "Please enter a valid email address." }, 400);
+        const result = await requestFreeKit(env, email, b.name);
+        return result ? json(result) : json({ success: false, error: "We couldn't send the email. You can still open the free tools directly." }, 503);
+      }
       const existing = await env.DB.prepare("SELECT 1 FROM waitlist WHERE email = ? AND list = ?").bind(email, name).first();
       if (!existing) {
         await env.DB.prepare("INSERT OR IGNORE INTO waitlist (email, name, list, created_date) VALUES (?, ?, ?, ?)")
           .bind(email, String(b.name || "").slice(0, 120), name, now()).run();
-      }
-      if (name === "freeKit") {
-        const link = `${SITE}/free-tools`;
-        await sendEmail(env, {
-          to: email, subject: "Your free WellNest kit",
-          html: emailLayout("Your free WellNest kit", "Here are WellNest's free printable trackers and tools: symptom summaries, medication lists, pain diaries and more.", "Open the free kit", link),
-          text: `Your free WellNest kit: ${link}`,
-        });
       }
       return json({ success: true, already_registered: !!existing });
     }
