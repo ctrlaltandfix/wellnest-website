@@ -3,11 +3,17 @@
 // 1. Signing out on the website must not sign the iPhone app out.
 // 2. Medication doses ticked on the web reach the iPhone app, and the reverse.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { hashPassword, uuid } from '../cloudflare/lib.js';
 
-const BASE = process.argv[2] || 'http://localhost:8787';
+const target = new URL(process.argv[2] || 'http://localhost:8787');
+assert.ok(['http:', 'https:'].includes(target.protocol) &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname),
+  'Session sync tests require a local Worker on localhost or loopback');
+const BASE = target.origin;
 const WEB_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15';
 const IOS_UA = 'WellNest/2 CFNetwork/3896.200.61 Darwin/27.2.0';
-const email = `sync-${Date.now()}@example.com`, password = 'SyncTest123!';
+const id = uuid(), email = `sync-${id}@example.test`, password = 'SyncTest123!';
 const today = new Date().toISOString().slice(0, 10);
 
 async function call(path, { method = 'GET', ua = WEB_UA, token, body, form } = {}) {
@@ -16,7 +22,7 @@ async function call(path, { method = 'GET', ua = WEB_UA, token, body, form } = {
   let payload;
   if (form) { headers['Content-Type'] = 'application/x-www-form-urlencoded'; payload = new URLSearchParams(form).toString(); }
   else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
-  const res = await fetch(BASE + path, { method, headers, body: payload });
+  const res = await fetch(BASE + path, { method, headers, body: payload, redirect: 'error' });
   const text = await res.text();
   let json; try { json = JSON.parse(text); } catch { json = text; }
   return { status: res.status, json };
@@ -24,11 +30,14 @@ async function call(path, { method = 'GET', ua = WEB_UA, token, body, form } = {
 const signIn = (ua) => call('/api/_identity/token', { method: 'POST', ua, form: { grant_type: 'password', username: email, password } });
 const refresh = (ua, rt) => call('/api/_identity/token', { method: 'POST', ua, form: { grant_type: 'refresh_token', refresh_token: rt } });
 
-// Account
-let r = await call('/api/_identity/signup', { method: 'POST', body: { email, password, data: { full_name: 'Sync Test' } } });
-assert.ok(r.status < 300, `signup ${r.status}`);
-const { execSync } = await import('node:child_process');
-execSync(`npx wrangler d1 execute wellnest-db --local --command "UPDATE users SET confirmed_at=datetime('now') WHERE email='${email}'"`, { stdio: 'ignore' });
+// Initialize a fresh local schema, then seed a verified test user without sending email.
+let r = await call('/api/_identity/settings');
+assert.equal(r.status, 200, 'initialize local Worker');
+const timestamp = new Date().toISOString();
+const seed = `INSERT INTO users (id, email, password_hash, full_name, confirmed_at, created_date, updated_date)
+  VALUES ('${id}', '${email}', '${await hashPassword(password)}', 'Sync Test', '${timestamp}', '${timestamp}', '${timestamp}')`;
+execFileSync('npx', ['--no-install', 'wrangler', 'd1', 'execute', 'wellnest-db', '--local', '--command', seed],
+  { cwd: new URL('../', import.meta.url), stdio: 'ignore' });
 
 // Web and iPhone each sign in.
 const web = (await signIn(WEB_UA)).json, phone = (await signIn(IOS_UA)).json;

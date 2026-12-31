@@ -99,14 +99,17 @@ function confirmationEmail(link) {
 
 async function sendConfirmation(env, user) {
   const token = await storeToken(env, user.id, "confirm", 60 * 60 * 24);
-  await env.DB.prepare("UPDATE users SET confirmation_sent_at = ? WHERE id = ?").bind(now(), user.id).run();
   const link = linkFor("confirmation_token", token);
-  return sendEmail(env, {
+  const accepted = await sendEmail(env, {
     to: user.email,
     subject: "Confirm your WellNest account",
     html: confirmationEmail(link),
+    tag: "account_confirmation",
     text: `Welcome to WellNest!\n\nThanks for signing up. Confirm your email to finish setting up your account.\n\nOpen your confirmation link:\n${link}\n\nThis link expires in 24 hours. If it does not open when you tap it, copy the full link into your browser.\n\nIf you did not create a WellNest account, you can ignore this email.\n\nThe WellNest team\nhttps://wellnest.services`,
   });
+  if (!accepted) return false;
+  await env.DB.prepare("UPDATE users SET confirmation_sent_at = ? WHERE id = ? AND confirmed_at IS NULL").bind(now(), user.id).run();
+  return true;
 }
 
 function safeRedirect(target) {
@@ -320,7 +323,7 @@ export async function handleGoogleCallback(request, env) {
         .bind(uuid(), email, t, String(profile.name || "").slice(0, 120), JSON.stringify({ full_name: profile.name || "", avatar_url: profile.picture }), t, t).run();
     } else if (!user.confirmed_at) {
       // Google verified the address; any unconfirmed password set earlier is dropped.
-      await env.DB.prepare("UPDATE users SET confirmed_at = ?, password_hash = NULL, updated_date = ? WHERE id = ?").bind(t, t, user.id).run();
+      await env.DB.prepare("UPDATE users SET confirmed_at = ?, password_hash = NULL, updated_date = ? WHERE id = ? AND confirmed_at IS NULL").bind(t, t, user.id).run();
     }
     user = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
     const s = await issueSession(env, user);
