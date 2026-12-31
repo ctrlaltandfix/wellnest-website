@@ -1,3 +1,5 @@
+import { SIGNUP } from './trial-links.mjs';
+
 // Cloudflare serves both prerendered HTML and the compiled application.
 // Limit each change to a known component and fail loudly if its boundary moves.
 const kinds = {
@@ -129,6 +131,26 @@ function example({title,example}) {
     '</dl><p>These details stay out of your PDF.</p></div>';
 }
 
+// The link is fixed at build time. Only the visibility check needs to know
+// whether there's an entry. Preserve the unsaved preview in the original tab.
+const previewDiary = '(0,R.jsxs)("div",{className:"wn-preview-diary",children:[' +
+  '(0,R.jsx)("h4",{children:"Keep a diary between visits"}),' +
+  '(0,R.jsx)("p",{children:"Start fresh with 30 days of Premium. No card needed."}),' +
+  '(0,R.jsx)("a",' + JSON.stringify({
+    href: SIGNUP, 'data-wn-trial': '/pricing', target: '_blank',
+    rel: 'noopener noreferrer', referrerPolicy: 'no-referrer',
+    'aria-label': 'Start a free diary (opens in a new tab)', children: 'Start a free diary ↗'
+  }) + '),' +
+  '(0,R.jsx)("p",{children:"Your entry stays in this tab and won’t transfer to your account."})]})';
+const previewDiaryCss = `
+.wn-preview-diary{margin-top:16px;padding:18px;border-radius:22px;background:var(--cream,#f5faf3);color:var(--deep,#0f2d26);overflow-wrap:anywhere}
+.wn-preview-diary h4{margin:0;color:inherit;font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.03em}
+.wn-preview-diary p{margin:8px 0 0;color:inherit;font-size:15.5px;line-height:1.45}
+.wn-preview-diary a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:12px;min-height:46px;padding:9px 16px;border-radius:24px;background:var(--deep,#0f2d26);color:var(--lime,#dcfa97);font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+.wn-preview-diary a:hover{background:#1b4a3e}
+.wn-preview-diary a:focus-visible{outline:3px solid #1c5fd6;outline-offset:3px}
+`;
+
 // Serialised as a client component in the existing React build. Controlled
 // values are escaped by React. Keep a separate prompt choice in each tab.
 function extraDetail(jsx, kind, prompts, values, setFields) {
@@ -202,7 +224,10 @@ function editor(text, app) {
       '})]},t.key))}),extraDetail(R.jsx,e,wnPrompts[e],x,delta=>{_(!1);h("");c(prev=>({...prev,[e]:{...prev[e],...delta}}))})]})');
     text = replaceOnce(text, 'let e=yv(`demo_share`);', 'let e=yv(`demo_share`).replace("chronic-pain-diary.html?", "chronic-pain-diary?")+"#wd-workspace";');
     text = replaceOnce(text, 'method:t,placement:`after_sample_report`', 'method:t,placement:g?`after_sample_report`:`blank_preview`');
+    const readyHover = '.demo-report-ready a:hover{background:#26613f}';
+    text = replaceOnce(text, readyHover, readyHover + previewDiaryCss);
     text = replaceOnce(text, 'g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`',
+      '!g&&C.hasData&&!C.hasIncompleteExtraField&&' + previewDiary + ',' +
       '!g&&(0,R.jsx)("details",{className:"wn-preview-help",dangerouslySetInnerHTML:{__html:' + JSON.stringify(feedback) + '}}),' +
       '!g&&(0,R.jsxs)("div",{className:"demo-share-public",children:[(0,R.jsx)("p",{children:"Send someone the blank tool. No notes, readings or selected diary are included."}),(0,R.jsx)("button",{type:"button",onClick:ne,children:"Share blank tool →"}),v&&(0,R.jsx)("p",{role:"status",children:v})]}),g&&(0,R.jsxs)(R.Fragment,{children:[(0,R.jsxs)(`div`,{className:`demo-report-ready`');
     text = replaceOnce(text, 'className:`demo-subtitle`,children:[`One blank entry dated from your computer: `,(0,R.jsx)(`strong`,{children:C.selectedDay}),`. No earlier dates or example readings will be added to your report.`]',

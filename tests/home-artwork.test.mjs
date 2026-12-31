@@ -11,6 +11,8 @@ import { stripBase } from '../cloudflare/sitepaths.js';
 import { discovery } from '../tools/discovery.mjs';
 import { homepage } from '../tools/homepage.mjs';
 import { trackerComparison } from '../tools/tracker-comparison.mjs';
+import { chartSignup } from '../tools/chart-signup.mjs';
+import { guideSignup } from '../tools/guide-signup.mjs';
 
 const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(existsSync);
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
@@ -27,12 +29,13 @@ function serve(req, res) {
     return res.end('<!doctype html><body><div class="cp-page" data-tracker><div class="tracker-preview"></div></div>' +
       '<script type="module" src="/assets/wn-landing-cards-20261212b.js"></script>');
   }
-  if (path === '/test' || path === '/comparison-test') {
+  if (path === '/test' || path === '/comparison-test' || path === '/print-trial-test') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    const check = path === '/test' ? run : comparisonFlow;
+    const check = path === '/test' ? run : path === '/comparison-test' ? comparisonFlow : printTrialFlow;
     return res.end('<!doctype html><body><script>(' + check.toString() + ')()</script>');
   }
   const guides = ['/wellnest-vs-bearable', '/best-chronic-illness-tracker-apps', '/chronic-pain-diary', '/seizure-diary', '/asthma-tracker'];
+  guides.push('/pain-scale-chart', '/chronic-health-tracker-guide');
   const file = path === '/' ? 'index.html' : path.slice(1) + (guides.includes(path) ? '.html' : '');
   const ext = extname(file);
   if (!mime[ext] || (file !== 'index.html' && !guides.includes(path) && !/^(assets|landing)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)) || !existsSync(file)) {
@@ -42,7 +45,8 @@ function serve(req, res) {
   const data = readFileSync(file);
   if (!['.html', '.js', '.css'].includes(ext)) return res.end(data);
   const root = trackerComparison(stripBase(data.toString()), file);
-  res.end(homepage(discovery(root, file), file));
+  const page = homepage(discovery(root, file), file);
+  res.end(guideSignup(chartSignup(page, file), file));
 }
 
 // Use actual React output and decoded images. An empty box with the correct
@@ -393,6 +397,20 @@ test('public guide preview links lead to the same diary on both prerendered rout
 // Exercise the generated client with local assets and fictional input only.
 async function comparisonFlow() {
   const tick = () => new Promise(resolve => setTimeout(resolve, 60));
+  const checkDiaryAction = (doc, width, expected) => {
+    const panels = doc.querySelectorAll('.wn-preview-diary');
+    if (panels.length !== Number(expected)) throw Error('Unexpected diary action count at ' + width);
+    if (!expected) return;
+    const panel = panels[0];
+    const link = panel.querySelector('a');
+    if (!link || link.getAttribute('href') !== '/signup?from_url=%2Fdashboard&free=1' ||
+        link.dataset.wnTrial !== '/pricing' || link.target !== '_blank' || link.referrerPolicy !== 'no-referrer' ||
+        !link.relList.contains('noopener') || !link.relList.contains('noreferrer') ||
+        link.offsetHeight < 44 || panel.scrollWidth > panel.clientWidth + 1 ||
+        panel.getBoundingClientRect().right > width + 1 || !panel.textContent.includes('entry stays in this tab')) {
+      throw Error('Diary action layout, destination or privacy at ' + width);
+    }
+  };
   const screen = async (path, width) => {
     const frame = document.createElement('iframe');
     frame.width = width;
@@ -443,6 +461,7 @@ async function comparisonFlow() {
         await tick();
         const input = get('#demo-' + kind + '-customValue');
         if (!get('.demo-outline').disabled || get('.demo-log-info') || input.value) throw Error('Example or prompt counted as data');
+        checkDiaryAction(form, width, false);
         const set = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set;
         const note = 'Fictional test <b>only</b>';
         set.call(input, note);
@@ -452,6 +471,7 @@ async function comparisonFlow() {
         if (get('.demo-outline').disabled || !log.includes(prompt) || !log.includes(note) || log.includes(sheet.querySelector('dd').textContent)) {
           throw Error('Unexpected ' + kind + ' report contents');
         }
+        checkDiaryAction(form, width, true);
         if (kind === 'asthma') {
           const symptoms = get('#demo-asthma-symptoms');
           set.call(symptoms, 'Fictional symptom');
@@ -485,14 +505,17 @@ async function comparisonFlow() {
         get('.demo-tab-pain').click();
         await tick();
         if (!get('.demo-outline').disabled || get('.demo-log-info') || get('.wn-prompt-options [aria-pressed=true]')) throw Error('Cross-diary entry');
+        checkDiaryAction(form, width, false);
         get('.demo-tab-' + kind).click();
         await tick();
         const restored = get('#demo-' + kind + '-customValue');
         if (restored.value !== note) throw Error('Lost entry');
+        checkDiaryAction(form, width, true);
         set.call(restored, '');
         restored.dispatchEvent(new win.Event('input', {bubbles:true}));
         await tick();
         if (!get('.demo-outline').disabled || get('.wn-prompt-options button:disabled')) throw Error('Clearing ' + kind + ' detail');
+        checkDiaryAction(form, width, false);
         [...form.querySelectorAll('.wn-prompt-options button')].find(el => el.textContent === 'Other').click();
         await tick();
         if (!get('#demo-' + kind + '-customLabel')) throw Error('Missing custom field');
@@ -522,6 +545,7 @@ async function comparisonFlow() {
       input.dispatchEvent(new win.Event('input', { bubbles:true }));
       await tick();
       if (download.disabled) throw Error('PDF button disabled after input');
+      checkDiaryAction(diary, width, true);
       // Exercise PDF generation without saving a file on the runner.
       let pdf;
       const makeURL = win.URL.createObjectURL.bind(win.URL);
@@ -541,6 +565,7 @@ async function comparisonFlow() {
         throw Error('Expected only the entered note in the appointment PDF at ' + width);
       }
       if (diary.querySelector('.wn-preview-help')) throw Error('Duplicate feedback after a download');
+      checkDiaryAction(diary, width, false);
       for (const [selector, href] of [
         ['.demo-report-ready a', '/signup?from_url=%2Fdashboard&free=1'],
         ['.demo-actions a', '/pricing'],
@@ -554,6 +579,55 @@ async function comparisonFlow() {
     document.body.textContent = error.message;
   }
 }
+
+async function printTrialFlow() {
+  try {
+    for (const width of [340, 1366]) {
+      for (const route of ['/pain-scale-chart', '/best-chronic-illness-tracker-apps', '/chronic-health-tracker-guide']) {
+        const frame = document.createElement('iframe');
+        frame.width = width;
+        frame.height = 900;
+        frame.src = route;
+        const loaded = new Promise(resolve => frame.onload = resolve);
+        document.body.append(frame);
+        await loaded;
+        await new Promise(resolve => setTimeout(resolve, 180));
+        const doc = frame.contentDocument;
+        const chart = route === '/pain-scale-chart';
+        if (chart) {
+          if (doc.querySelector('.wn-chart-offer')) throw Error('Early offer');
+          // Stop native navigation only after the chart's listener has run.
+          const pdf = doc.querySelector('a[download][href="/seven-day-pain-diary.pdf"]');
+          let available = false;
+          doc.addEventListener('click', e => {
+            available = !e.defaultPrevented;
+            e.preventDefault();
+          }, { once: true });
+          pdf.click();
+          if (!available) throw Error('Blocked download');
+        }
+        const box = doc.querySelector(chart ? '.wn-chart-offer' : '.gp-guide-choice-links');
+        if (!box || !box.offsetWidth || box.scrollWidth > box.clientWidth + 1 ||
+            box.getBoundingClientRect().right > width + 1 ||
+            box.querySelector('a')?.getAttribute('href') !== '/signup?from_url=%2Fdashboard&free=1') {
+          throw Error('Trial link or layout for ' + route + ' at ' + width);
+        }
+        if (chart) {
+          box.querySelector('button').click();
+          if (doc.querySelector('.wn-chart-offer')) throw Error('Could not dismiss offer');
+        }
+        frame.remove();
+      }
+    }
+    document.body.textContent = 'trial links passed';
+  } catch (error) {
+    document.body.textContent = error.message;
+  }
+}
+
+test('print and guide trial links fit on phones and desktop without blocking downloads', { skip: !chrome }, async () => {
+  await runChrome('/print-trial-test', 'trial links passed');
+});
 
 test('comparison pages fit and lead to a blank preview, PDF and sign-up', { skip: !chrome }, async () => {
   await runChrome('/comparison-test', 'comparisons passed');
