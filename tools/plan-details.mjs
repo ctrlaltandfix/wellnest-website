@@ -14,8 +14,18 @@ function change(text, from, to, count = 1) {
   return out;
 }
 
+// Match the billing period chosen at checkout in the public Terms and
+// the React view. Keep the revision date fixed across future builds.
+function subscriptionTerms(text) {
+  text = change(text, 'Subscription fees are billed on a recurring monthly basis through our payment processor, Stripe.',
+    'Stripe bills your subscription monthly or yearly, depending on the plan you choose at checkout.');
+  return change(text, 'Last updated: 6 March 2025', 'Last updated: 31 December 2026');
+}
+
 export function planDetails(text, file) {
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
+  if (/^termsofservice(?:\/index)?\.html$/.test(file)) return subscriptionTerms(text);
+  if (app) text = subscriptionTerms(text);
   if (!app && !/^pricing(?:\/index)?\.html$/.test(file)) return text;
 
   text = change(text, 'Both options include every WellNest Premium feature. Choose monthly flexibility or save with yearly billing.', intro);

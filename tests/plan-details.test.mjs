@@ -97,3 +97,17 @@ test('only account routes replace the fallback homepage while the form loads', (
     assert.ok(text.includes('href="/contact">contact support'));
   }
 });
+
+test('the Terms show the selected billing interval without changing cancellation or renewal', () => {
+  for (const file of [app, 'termsofservice.html', 'termsofservice/index.html']) {
+    const before = read(file);
+    const terms = planDetails(before, file);
+    const section = page => page.split('5. Subscriptions and Payments')[1].split('6. ')[0];
+    assert.ok(terms.includes('Last updated: 31 December 2026'));
+    assert.ok(section(terms).includes('Stripe bills your subscription monthly or yearly, depending on the plan you choose at checkout.'));
+    assert.ok(section(terms).includes('Your subscription will automatically renew unless you cancel'));
+    assert.equal(section(terms).split('Your subscription will automatically renew')[1], section(before).split('Your subscription will automatically renew')[1]);
+    assert.ok(!terms.includes('recurring monthly basis'));
+  }
+  assert.equal(planDetails(read('privacypolicy.html'), 'privacypolicy.html'), read('privacypolicy.html'));
+});
