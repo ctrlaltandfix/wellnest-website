@@ -179,6 +179,7 @@ async function removeAccount(request, env, actor, account) {
     ...clear('calendar_subscriptions', 'DELETE FROM calendar_subscriptions WHERE owner_id = ?'),
     ...clear('google_calendar', 'DELETE FROM google_calendar WHERE owner_id = ?'),
     ...clear('subscriptions', 'DELETE FROM subscriptions WHERE user_id = ?'),
+    ...clear('marketing_choices', 'DELETE FROM marketing_choices WHERE user_id = ?'),
     env.DB.prepare("DELETE FROM users WHERE id = ? AND role <> 'admin'").bind(id),
   ]);
   const still = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(id).first();

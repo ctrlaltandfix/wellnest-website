@@ -4,7 +4,7 @@
 //   DELETE /api/analytics/ember                  Ember disconnects itself (same header)
 //   POST   /api/analytics/ember                  a signed-in admin allows or removes a Mac (/admin/ember)
 //   GET    /api/analytics/ember/macs             connected Macs, for that page (admin)
-//   GET    /api/analytics/ember/people           each account's name, email, sign-up date and plan (a people key)
+//   GET    /api/analytics/ember/people           each account's name, email, sign-up date, plan and marketing choice (a people key)
 //   DELETE /api/analytics/ember/people           Ember disconnects itself (same header)
 //   POST and /macs with ?for=people              allow, remove and list people keys (admin)
 //
@@ -15,6 +15,7 @@
 // reach health records, and stop working after 60 days without use.
 import { json, fail, sha256, rateLimited } from './lib.js';
 import { isAnalyticsAdmin } from './analytics.js';
+import { ensureMarketing, MARKETING_SQL } from './marketing-choice.js';
 
 const DAY = 86400000;
 const MAX_MACS = 5;
@@ -76,10 +77,11 @@ export async function handleEmber(request, env) {
 const PEOPLE_SQL = `WITH a AS (
   SELECT u.full_name AS name, u.email, u.created_date AS joined, u.id, julianday('now') - julianday(u.created_date) AS age,
     u.confirmed_at IS NOT NULL AS confirmed, u.role = 'admin' AS admin, COALESCE(s.status, 'none') AS status,
+    ${MARKETING_SQL} AS marketing,
     COALESCE(json_extract(CASE WHEN json_valid(u.data) THEN u.data ELSE '{}' END, '$.subscription_tier'), 'free') IN ('fullaccess', 'yearly') AS tier,
     COALESCE(json_extract(CASE WHEN json_valid(u.data) THEN u.data ELSE '{}' END, '$.complimentary_full_access'), 0) = 1 AS comp
   FROM users u LEFT JOIN subscriptions s ON s.user_id = u.id)
-  SELECT name, email, joined, confirmed, CASE
+  SELECT name, email, joined, confirmed, marketing, CASE
     WHEN status IN ('active', 'past_due') THEN 'paying'
     WHEN status = 'trialing' THEN 'trial'
     WHEN tier THEN 'paying'
@@ -106,8 +108,9 @@ export async function handleEmberPeople(request, env, { ensureBilling } = {}) {
   if (request.method !== 'GET') return fail(405, 'Method not allowed');
   if (row.last_used < now - DAY / 24) await env.DB.prepare('UPDATE ember_people_keys SET last_used = ? WHERE hash = ?').bind(now, hash).run();
   if (ensureBilling) await ensureBilling(env);
+  await ensureMarketing(env);
   const [{ results }, count] = [await env.DB.prepare(PEOPLE_SQL).bind(PEOPLE_MAX).all(), await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()];
-  return json({ people: results.map(p => ({ name: p.name || '', email: p.email || '', joined: p.joined, plan: p.plan, confirmed: Boolean(p.confirmed) })), total: count?.n || 0, generated: new Date(now).toISOString() });
+  return json({ people: results.map(p => ({ name: p.name || '', email: p.email || '', joined: p.joined, plan: p.plan, confirmed: Boolean(p.confirmed), marketing: p.marketing, marketing_ok: p.marketing === 'yes' })), total: count?.n || 0, generated: new Date(now).toISOString() });
 }
 
 // Requests from /admin/ember, signed in.
