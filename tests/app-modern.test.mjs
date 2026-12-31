@@ -22,3 +22,9 @@ test('overview labels are in sentence case and the bundle still holds them', () 
     assert.ok(bundle.includes(old), old); assert.ok(!out.includes('` ' + old.trim()), old);
   }
 });
+
+test('the overview goes from the greeting straight to its buttons', () => {
+  const bundle = read('assets/dashboardbeta-calendar-20261107-wn2.js');
+  assert.ok(!/db-hero-lead|in one calm place/.test(bundle));
+  assert.match(bundle, /children:\[E,`\.`\]\}\)\]\}\),\(0,\$\.jsxs\)\(`div`,\{className:`db-hero-actions`/);
+});
