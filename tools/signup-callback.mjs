@@ -5,7 +5,7 @@ export const SIGNIN_MODULE = 'signin-a7102026-calendar-20261107-wn2.js';
 export const SIGNIN_ASSET = SIGNIN_MODULE + '?v=account-recovery';
 export function signupCallback(text, file) {
   if (file === "index.html" || file === "404.html") {
-    return text.replace(/(wn-login-20261202a\.(?:css|js))\?v=marketing-choice/g, "$1?v=shorter-signup")
+    return text.replace(/(wn-login-20261202a\.(?:css|js))\?v=marketing-choice/g, "$1?v=login-labels")
       .replace("wn-trial-banner-20261202e.js?v=owner", "wn-trial-banner-20261202e.js?v=plan-recovery")
       .replace('wn-landing-boost-20261211.js"', 'wn-landing-boost-20261211.js?v=kit-actions"');
   }
