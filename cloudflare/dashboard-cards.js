@@ -47,6 +47,10 @@ export function dashboardLabelsSource(source) {
 const DETAILS = [
  ['(0,$.jsxs)(`div`,{children:[(0,$.jsxs)(`h1`,{children:[ee(),`, `',
   '(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`p`,{className:`db-hero-date`,children:wnLongDate(new Date())}),(0,$.jsxs)(`h1`,{children:[ee(),`, `'],
+ // The two buttons leave the greeting for a row of their own, so the words can
+ // be centred against the highlights card.
+ ['children:[E,`.`]})]}),(0,$.jsxs)(`div`,{className:`db-hero-actions`', 'children:[E,`.`]})]})]}),(0,$.jsxs)(`div`,{className:`db-hero-actions`'],
+ ['` Schedule appointment`]})]})]}),(0,$.jsxs)(`div`,{className:`db-hero-window', '` Schedule appointment`]})]}),(0,$.jsxs)(`div`,{className:`db-hero-window'],
  ['children:`View medications ↗`})]})]})]},r)',
   'children:`View medications ↗`})]}),(0,$.jsx)(WnDoseRing,{taken:b,total:y})]})]},r)'],
  ['children:[x?`Open schedule`:`Add appointment`,` ↗`]})]})]})',
