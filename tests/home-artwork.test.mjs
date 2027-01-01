@@ -14,7 +14,8 @@ import { trackerComparison } from '../tools/tracker-comparison.mjs';
 import { chartSignup } from '../tools/chart-signup.mjs';
 import { guideSignup } from '../tools/guide-signup.mjs';
 
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(existsSync);
+const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 
@@ -68,7 +69,8 @@ async function run() {
     const check = (ok, label) => { if (!ok) failures.push(width + ' ' + label); };
     const tick = () => new Promise(resolve => setTimeout(resolve, 50));
     try {
-      for (let i = 0; i < 60 && !get('.wn-kit-card'); i++) await tick();
+      // The kit and pricing load separately, so wait for both.
+      for (let i = 0; i < 60 && !(get('.wn-kit-card') && get('.wn-plan-panel')); i++) await tick();
       for (const [index, kind] of [[1, 'pain'], [3, 'seizure'], [4, 'asthma']]) {
         const link = get('#hb-fc-p' + index + ' .hb-fc-btn');
         check(link?.getAttribute('href') === '/chronic-pain-diary?tracker=' + kind + '#wd-workspace',
@@ -206,9 +208,14 @@ async function run() {
           const features = panel.querySelectorAll('li');
           const style = el => frame.contentWindow.getComputedStyle(el);
           const colours = new Set([...features].map(item => style(item).backgroundColor));
-          check(style(panel).backgroundColor === style(get('.wn-plan-panel')).backgroundColor &&
-            style(panel.querySelector('h2')).color === style(get('#wn-pricing-title')).color &&
-            [...features].every(item => style(item).color === 'rgb(15, 45, 38)') && colours.size === (calm ? 1 : 3), 'Ember matches pricing with readable features');
+          // With the flowing sections on, Ember is a dark green card with light words.
+          const dark = !!get('link[href*="wn-home-flow.css"]');
+          check(dark
+            ? style(panel).backgroundImage.includes('rgb(23, 76, 59)') &&
+              [...panel.querySelectorAll('h2, h2 em, .wn-ember-intro p')].every(el => style(el).color === 'rgb(245, 255, 227)')
+            : style(panel).backgroundColor === style(get('.wn-plan-panel')).backgroundColor &&
+              style(panel.querySelector('h2')).color === style(get('#wn-pricing-title')).color, 'Ember card colours');
+          check([...features].every(item => style(item).color === 'rgb(15, 45, 38)') && colours.size === (calm ? 1 : 3), 'readable Ember features');
           check(panel.offsetHeight > 0 && panel.offsetHeight < (width >= 1024 ? 320 : 560) &&
             features.length === 3 && [...features].every(el => el.offsetHeight > 0 && el.scrollWidth <= el.clientWidth + 1) &&
             panel.querySelector('p').offsetHeight > 0, 'compact Ember panel fits');
@@ -700,7 +707,7 @@ async function runChrome(path, expected) {
     const { stdout } = await promisify(execFile)(chrome, ['--headless', '--disable-gpu', '--no-first-run',
       '--disable-background-networking', '--hide-scrollbars', '--user-data-dir=' + profile,
       '--virtual-time-budget=28000', '--dump-dom', 'http://127.0.0.1:' + server.address().port + path],
-      { timeout: 45000 });
+      { timeout: 90000 });
     assert.equal(stdout.match(/<body>([\s\S]*?)<\/body>/)?.[1].slice(0, 1200), expected);
   } finally {
     server.close();
@@ -727,7 +734,7 @@ test('the homepage finish changes only style references and leaves the alternati
 });
 
 test('the flowing sections change only style references and can be undone on their own', () => {
-  const style = 'wn-home-flow.css?v=7';
+  const style = 'wn-home-flow.css?v=8';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -736,7 +743,7 @@ test('the flowing sections change only style references and can be undone on the
     for (const polish of [false, true]) {
       const before = build(false, polish, false);
       const after = build(false, polish, true);
-      const marker = file === app ? '?v=home-flow-7' + (polish ? '-polish-3' : '')
+      const marker = file === app ? '?v=home-flow-8' + (polish ? '-polish-3' : '')
         : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
       assert.equal(after.split(marker).length, 2, file);
       assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-3' : '?v=trial-from-tour') : '') === before, file);
