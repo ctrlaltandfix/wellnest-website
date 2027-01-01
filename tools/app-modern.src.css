@@ -890,3 +890,13 @@ P .db-cycle-frame .db-date-badge.is-large b { font-size: 31px; }
   P .db-cycle-frame .db-cycle-slide:has(> .is-large) .db-cycle-middle { padding-right: 72px; }
   P .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { font-size: 13px; }
 }
+
+/* ---------- Overview greeting: the words are centred against the highlights card, and the
+   two buttons sit in a row underneath (cloudflare/dashboard-cards.js moves them). ---------- */
+P .db-hero:has(> .db-hero-actions) h1 { margin-bottom: 0; }
+@media (min-width: 1081px) {
+  P .db-hero:has(> .db-hero-actions) { grid-template-areas: "words card" "buttons buttons"; row-gap: 20px; }
+  P .db-hero:has(> .db-hero-actions) > :first-child { grid-area: words; }
+  P .db-hero > .db-hero-actions { grid-area: buttons; }
+  P .db-hero:has(> .db-hero-actions) > .db-hero-window { grid-area: card; }
+}
