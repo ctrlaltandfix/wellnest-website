@@ -734,7 +734,7 @@ test('the homepage finish changes only style references and leaves the alternati
 });
 
 test('the flowing sections change only style references and can be undone on their own', () => {
-  const style = 'wn-home-flow.css?v=8';
+  const style = 'wn-home-flow.css?v=9';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -743,7 +743,7 @@ test('the flowing sections change only style references and can be undone on the
     for (const polish of [false, true]) {
       const before = build(false, polish, false);
       const after = build(false, polish, true);
-      const marker = file === app ? '?v=home-flow-8' + (polish ? '-polish-3' : '')
+      const marker = file === app ? '?v=home-flow-9' + (polish ? '-polish-3' : '')
         : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
       assert.equal(after.split(marker).length, 2, file);
       assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-3' : '?v=trial-from-tour') : '') === before, file);
