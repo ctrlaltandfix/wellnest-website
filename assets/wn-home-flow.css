@@ -2,6 +2,9 @@
    thin border, and the cards sit close together. Wording, artwork, buttons and coloured tiles stay as they were.
    Switch off with: node tools/landing-changes.mjs undo 13 */
 @layer wellnest-flow, wellnest-finish;
+/* Also in wn-home-polish.css, because either file can be switched off alone. */
+@property --wn-wave { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes wn-waves { to { --wn-wave: 1440px; } }
 @layer wellnest-flow {
   #homebeta {
     --flow-space: clamp(16px, 1.6vw, 24px);
@@ -19,6 +22,35 @@
       .hb-questions-layout > :first-child) {
     background: linear-gradient(145deg, #f0ffc6, #d9f88f 60%, #c6f0a0) !important;
     box-shadow: var(--flow-depth) !important;
+  }
+
+  /* Slow waves in each card's own greens, drawn in its background so the words
+     and tiles stay put. An !important background blocks an ordinary animation,
+     so a registered property moves them. 1440px is two whole tiles. */
+  #homebeta #hb-how :is(.wn-explanation, .wn-entry) {
+    background-repeat: repeat-x !important;
+    background-size: 720px 100%, 720px 100%, 720px 100%, 720px 100%, 100% 100% !important;
+    background-position: var(--wn-wave) 0, calc(var(--wn-wave) * -1) 0, calc(var(--wn-wave) + 250px) 0,
+      calc(var(--wn-wave) * -1 - 420px) 0, 0 0 !important;
+  }
+  #homebeta #hb-how .wn-explanation {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%233f7a12' stroke-opacity='.2' stroke-width='1.3'%3E%3Cpath d='M0 70C120 0 240 0 360 70S600 140 720 70'/%3E%3Cpath d='M0 88C120 24 240 24 360 88S600 152 720 88'/%3E%3Cpath d='M0 108C120 52 240 52 360 108S600 164 720 108'/%3E%3Cpath d='M0 130C120 84 240 84 360 130S600 176 720 130'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%235fd06a' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%238be06a' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 520C120 450 240 450 360 520S600 590 720 520V700H0Z'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%239be63c' stop-opacity='0.6'/%3E%3Cstop offset='1' stop-color='%23a6ec5c' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 300C120 220 240 220 360 300S600 380 720 300V700H0Z'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23c9f24e' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%23d4f87c' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 130C120 60 240 60 360 130S600 200 720 130V700H0Z'/%3E%3C/svg%3E"),
+      linear-gradient(145deg, #f3ffcf, #d9f88f 60%, #c6f0a0) !important;
+  }
+  #homebeta #hb-how .wn-entry {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%230b6b4a' stroke-opacity='.2' stroke-width='1.3'%3E%3Cpath d='M0 70C120 0 240 0 360 70S600 140 720 70'/%3E%3Cpath d='M0 88C120 24 240 24 360 88S600 152 720 88'/%3E%3Cpath d='M0 108C120 52 240 52 360 108S600 164 720 108'/%3E%3Cpath d='M0 130C120 84 240 84 360 130S600 176 720 130'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2345d0a0' stop-opacity='0.5'/%3E%3Cstop offset='1' stop-color='%237fe3b4' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 540C120 470 240 470 360 540S600 610 720 540V700H0Z'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%237fe6a4' stop-opacity='0.6'/%3E%3Cstop offset='1' stop-color='%239df0b4' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 310C120 230 240 230 360 310S600 390 720 310V700H0Z'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23b4f2a0' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-color='%23c8f8a8' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 140C120 70 240 70 360 140S600 210 720 140V700H0Z'/%3E%3C/svg%3E"),
+      linear-gradient(145deg, #f3ffcf, #d9f88f 60%, #c6f0a0) !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #homebeta #hb-how :is(.wn-explanation, .wn-entry) { animation: wn-waves 72s linear infinite !important; }
+    /* The pause button on the diary card stops both cards' waves. */
+    #homebeta #hb-how:has(.wn-rotation[aria-label^="Play"]) :is(.wn-explanation, .wn-entry) { animation-play-state: paused !important; }
   }
 
   /* The banner, its shortcuts and the three facts read as one opening. */
