@@ -24,7 +24,7 @@
     box-shadow: var(--flow-depth) !important;
   }
 
-  /* Slow, pale waves, lemon then aqua to stand apart from the cover, drawn in its background so the words
+  /* Pale waves, lemon then aqua to stand apart from the cover, drawn in its background so the words
      and tiles stay put. An !important background blocks an ordinary animation,
      so a registered property moves them. 1440px is two whole tiles. */
   #homebeta #hb-how :is(.wn-explanation, .wn-entry) {
@@ -46,11 +46,6 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23b0ebec' stop-opacity='0.5'/%3E%3Cstop offset='1' stop-color='%23d2f5f3' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 310C120 230 240 230 360 310S600 390 720 310V700H0Z'/%3E%3C/svg%3E"),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23c9f4f0' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-color='%23e2faf7' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 140C120 70 240 70 360 140S600 210 720 140V700H0Z'/%3E%3C/svg%3E"),
       linear-gradient(145deg, #f6fffe, #dcf7f5 60%, #c5edf0) !important;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #homebeta #hb-how :is(.wn-explanation, .wn-entry) { animation: wn-waves 72s linear infinite !important; }
-    /* The pause button on the diary card stops both cards' waves. */
-    #homebeta #hb-how:has(.wn-rotation[aria-label^="Play"]) :is(.wn-explanation, .wn-entry) { animation-play-state: paused !important; }
   }
 
   /* The full-width sections use the same pale waves, each in its own colour.
@@ -140,22 +135,11 @@
       linear-gradient(145deg, #fdfbff, #f2eaff 60%, #e4d6ff) !important;
   }
 
+  /* Only the cover and Track by condition move. The other cards' waves are still. */
   @media (prefers-reduced-motion: no-preference) {
-    #homebeta#homebeta #hb-features #hb-conditions,
-    #homebeta#homebeta #wn-resources #wn-kit .wn-kit-card,
-    #homebeta#homebeta #wn-resources #hb-ember.wn-ember,
-    #homebeta#homebeta #wn-pricing > .wn-plan-panel,
-    #homebeta#homebeta #wn-story #wn-founder .wn-founder-card,
-    #homebeta#homebeta #wn-story #wn-ribbon .wn-ribbon-card,
-    #homebeta#homebeta .hb-questions-layout > :first-child { animation: wn-waves 72s linear infinite !important; }
-    /* The same pause button stops these too. */
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #hb-features #hb-conditions,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #wn-resources #wn-kit .wn-kit-card,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #wn-resources #hb-ember.wn-ember,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #wn-pricing > .wn-plan-panel,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #wn-story #wn-founder .wn-founder-card,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #wn-story #wn-ribbon .wn-ribbon-card,
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) .hb-questions-layout > :first-child { animation-play-state: paused !important; }
+    #homebeta#homebeta #hb-features #hb-conditions { animation: wn-waves 72s linear infinite !important; }
+    /* The diary card's pause button, just above, stops it. */
+    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #hb-features #hb-conditions { animation-play-state: paused !important; }
   }
 
   /* The banner, its shortcuts and the three facts read as one opening. */
