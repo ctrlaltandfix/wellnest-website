@@ -22,11 +22,11 @@ const app = built('assets/index-calendar-20261117-wn3.js');
 test('the referred homepage offers the same 30 days as direct signup and uses updated sign-in assets', () => {
   assert.ok(!app.includes('60 days of Premium free'));
   assert.ok(app.includes(' 30 days of Premium free'));
-  assert.equal(app.split('signin-a7102026-calendar-20261107-wn2.js?v=account-recovery').length, 3);
+  assert.equal(app.split('signin-a7102026-calendar-20261107-wn2.js?v=sliding-waves').length, 3);
   for (const file of ['index.html','404.html']) {
     const text = built(file);
     assert.ok(text.includes('wn-trial-banner-20261202e.js?v=plan-recovery'));
-    for (const type of ['js','css']) assert.ok(text.includes('wn-login-20261202a.' + type + '?v=login-lime'));
+    for (const type of ['js','css']) assert.ok(text.includes('wn-login-20261202a.' + type + '?v=sliding-waves'));
   }
   for (const file of ['assets/wn-landing-boost-loader-20261212a.js','chronic-illness-tracker.html','chronic-illness-tracker/index.html']) {
     assert.ok(built(file).includes('wn-landing-cards-20261212b.js?v=trial-from-tour'), file);

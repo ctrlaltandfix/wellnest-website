@@ -2,10 +2,10 @@
 // Check the session and keep the existing signup event here. Let the destination
 // load entitlements once, so Stripe latency cannot hold up the redirect itself.
 export const SIGNIN_MODULE = 'signin-a7102026-calendar-20261107-wn2.js';
-export const SIGNIN_ASSET = SIGNIN_MODULE + '?v=account-recovery';
+export const SIGNIN_ASSET = SIGNIN_MODULE + '?v=sliding-waves';
 export function signupCallback(text, file) {
   if (file === "index.html" || file === "404.html") {
-    return text.replace(/(wn-login-20261202a\.(?:css|js))\?v=marketing-choice/g, "$1?v=login-lime")
+    return text.replace(/(wn-login-20261202a\.(?:css|js))\?v=marketing-choice/g, "$1?v=sliding-waves")
       .replace("wn-trial-banner-20261202e.js?v=owner", "wn-trial-banner-20261202e.js?v=plan-recovery")
       .replace('wn-landing-boost-20261211.js"', 'wn-landing-boost-20261211.js?v=kit-actions"');
   }

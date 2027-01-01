@@ -7,8 +7,9 @@ test('account layouts fit phones and desktops and retain the recovery link', asy
   const { execFileSync } = await import('node:child_process');
   const { pathToFileURL } = await import('node:url');
   const { tmpdir } = await import('node:os');
-  const chrome = '/usr/bin/google-chrome';
-  if (!existsSync(chrome)) return t.skip('Chrome unavailable');
+  const chrome = ['/usr/bin/google-chrome',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
+  if (!chrome) return t.skip('Chrome unavailable');
   const dir = mkdtempSync(tmpdir() + '/wn-account-');
   try {
     const read = path => readFileSync(path, 'utf8');

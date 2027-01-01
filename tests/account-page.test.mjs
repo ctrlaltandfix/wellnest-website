@@ -77,6 +77,13 @@ async function journey() {
     check(form.querySelector('.wn-login-marketing') && !form.querySelector('.wn-login-marketing :checked'), 'Marketing choice');
     check(form.querySelector('.si-providers')?.textContent.includes('Google'), 'Missing Google');
     check(form.querySelector('.si-card').getBoundingClientRect().right <= 376, 'Mobile overflow');
+    // The waves slide by transform, so they are not redrawn every frame, and hold still while someone types.
+    const waves = () => form.getAnimations().filter(a => a.effect.target?.closest?.('.si-waves'));
+    check(waves().length === 3 && waves().every(a => a.effect.getKeyframes().every(k => 'transform' in k)), 'Wave strips slide');
+    check(form.querySelector('.si-waves').offsetWidth > 0 && form.documentElement.scrollWidth <= 376, 'Waves stay in the banner');
+    form.querySelector('#si-email').focus();
+    check(form.activeElement.id !== 'si-email' || !form.querySelector('#si-email').matches(':focus') ||
+      waves().every(a => a.playState === 'paused'), 'Waves pause while typing');
     const retry = [...form.querySelectorAll('button')].find(b => b.textContent.includes('Need a new confirmation'));
     check(retry?.offsetWidth > 0, 'Resend link not visible');
     retry.click();
@@ -89,7 +96,8 @@ async function journey() {
   } catch (error) { document.body.textContent = error.message; }
 }
 
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(existsSync);
+const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 test('mobile signup and expired email recovery work in the account shell', { skip: !chrome }, async () => {
   const profile = mkdtempSync(join(tmpdir(), 'wn-signup-'));
   const requests = [];
