@@ -26,7 +26,7 @@ test('the referred homepage offers the same 30 days as direct signup and uses up
   for (const file of ['index.html','404.html']) {
     const text = built(file);
     assert.ok(text.includes('wn-trial-banner-20261202e.js?v=plan-recovery'));
-    for (const type of ['js','css']) assert.ok(text.includes('wn-login-20261202a.' + type + '?v=login-labels'));
+    for (const type of ['js','css']) assert.ok(text.includes('wn-login-20261202a.' + type + '?v=login-waves'));
   }
   for (const file of ['assets/wn-landing-boost-loader-20261212a.js','chronic-illness-tracker.html','chronic-illness-tracker/index.html']) {
     assert.ok(built(file).includes('wn-landing-cards-20261212b.js?v=trial-from-tour'), file);
