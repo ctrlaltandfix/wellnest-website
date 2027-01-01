@@ -521,8 +521,9 @@ P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-bento-card:has
 L .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-docs-panel .db-docs-file .db-docs-actions button:not(.db-docs-primary) { background: color-mix(in srgb, var(--fill) 72%, #fff); }
 P dialog[open]:has(> dl) { padding-top: 0 !important; }
 P dialog[open]:has(> dl) > h2 { position: sticky; z-index: 1; top: 0; margin: 0 0 6px !important; padding: 24px 0 12px; background: var(--m-card); }
-/* Settings > Blur contact details (cloudflare/privacy-blur.js). In an appointment's pop-up, rows 3 to 5 are the clinician, practice and location. */
-html[data-wn-blur="on"] P :is(.wn-private, .wn-private-list li > *, .wn-contacts :is(.db-record-badge, .db-record-meta, .db-record-note), .db-appointment-details dd, .db-appointment-view dl > div:nth-child(n+3):nth-child(-n+5) dd, dialog:not(.db-modal):has(> .wn-pop-head[data-kind=contact]) :is(h2, dd, .wn-pop-head p, .wn-pop-badge > *)) { filter: blur(7px); -webkit-user-select: none; user-select: none; }
+/* Settings > Blur contact details (cloudflare/privacy-blur.js). In an appointment's pop-up, rows 3 to 5 are the clinician, practice and location.
+   A .wn-name blurs its own surname, so whatever holds one is left alone; without one it is all blurred. */
+html[data-wn-blur="on"] P :is(.wn-private, .wn-private-list li > :not(:has(.wn-name)), .wn-contacts :is(.db-record-badge, .db-record-meta, .db-record-note), .db-appointment-details dd:not(:has(.wn-name)), .db-appointment-view dl > div:nth-child(n+3):nth-child(-n+5) dd:not(:has(.wn-name)), dialog:not(.db-modal):has(> .wn-pop-head[data-kind=contact]) :is(h2:not(:has(.wn-name)), dd, .wn-pop-head p, .wn-pop-badge > *)) { filter: blur(7px); -webkit-user-select: none; user-select: none; }
 @media print { html[data-wn-blur="on"] P * { filter: none !important; } }
 P .wn-blur-setting .db-preference-tile { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; width: min(100%, 340px); }
 P .wn-related-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
