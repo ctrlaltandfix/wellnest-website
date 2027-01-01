@@ -895,6 +895,12 @@ html[data-wn-blur="on"] #root#root .db-beta :is(.wn-private, .wn-private-list li
    the highlights card. The card has the same gap above it, up to the menu buttons, as below. ---------- */
 @media (min-width: 1081px) {
   #root#root .db-beta .db-hero { align-items: center; padding-bottom: 47px; }
+  /* A tab still running the older page code has the buttons outside the greeting.
+     Keep them under it, on the left, with the card beside both. */
+  #root#root .db-beta .db-hero:has(> .db-hero-actions) { row-gap: 0; }
+  #root#root .db-beta .db-hero:has(> .db-hero-actions) > :first-child { grid-area: 1 / 1; align-self: end; }
+  #root#root .db-beta .db-hero > .db-hero-actions { grid-area: 2 / 1; align-self: start; }
+  #root#root .db-beta .db-hero:has(> .db-hero-actions) > .db-hero-window { grid-area: 1 / 2 / span 2; }
 }
 @media (max-width: 1080px) { #root#root .db-beta .db-hero { padding-bottom: 22px; } }
 @media (max-width: 680px) { #root#root .db-beta .db-hero { padding-bottom: 18px; } }
