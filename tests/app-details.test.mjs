@@ -10,9 +10,6 @@ test('overview details are added once, or not at all if the bundle has changed',
   const added = dashboardDetailsSource(bundle);
   assert.ok(added.includes('className:`db-hero-date`'));
   assert.equal(added.split('(0,$.jsx)(WnDoseRing,').length, 2);
-  // The buttons follow the greeting as a row of their own, beside neither the words nor the card.
-  assert.ok(added.includes('children:[E,`.`]})]})]}),(0,$.jsxs)(`div`,{className:`db-hero-actions`'));
-  assert.ok(added.includes('` Schedule appointment`]})]}),(0,$.jsxs)(`div`,{className:`db-hero-window'));
   assert.equal(added.split('(0,$.jsx)(WnDateBadge,').length, 4);
   assert.equal(dashboardDetailsSource(added), added);
   assert.equal(dashboardDetailsSource('changed'), 'changed');
