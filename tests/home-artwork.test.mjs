@@ -750,7 +750,7 @@ test('the flowing sections change only style references and can be undone on the
     for (const polish of [false, true]) {
       const before = build(false, polish, false);
       const after = build(false, polish, true);
-      const marker = file === app ? '?v=home-flow-12' + (polish ? '-polish-4' : '')
+      const marker = file === app ? '?v=home-flow-12-window' + (polish ? '-polish-4' : '')
         : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
       assert.equal(after.split(marker).length, 2, file);
       assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-4' : '?v=trial-from-tour') : '') === before, file);

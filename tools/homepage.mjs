@@ -245,10 +245,10 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   const finish = calm ? ['wn-home-calm.css?v=2']
     : [flow && 'wn-home-flow.css?v=12', polish && 'wn-home-polish.css?v=4'].filter(Boolean);
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
-    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
+    return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=cover-window');
   }
   if (file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace('wn-landing-cards-20261212b.js?v=feature-dialog', 'wn-landing-cards-20261212b.js?v=trial-from-tour')
+    text = text.replace('wn-landing-cards-20261212b.js?v=feature-dialog', 'wn-landing-cards-20261212b.js?v=cover-window')
       .replace("url(JS) + '?v=resource-icons'", "url(JS) + '?v=kit-actions'");
   }
   // Keep the shared player exports for cached pages.
@@ -480,7 +480,7 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-12' + (polish ? '-polish-4' : '') : polish ? 'home-polish-4' : 'trial-from-tour') + '")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-12-window' + (polish ? '-polish-4' : '') : polish ? 'home-polish-4' : 'trial-from-tour') + '")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
