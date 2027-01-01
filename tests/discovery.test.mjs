@@ -215,3 +215,19 @@ test('after generating a PDF, signup and feedback links use only fixed public va
   assert.ok(feedback.includes('Please do not include symptoms'));
   assert.ok(!feedback.includes('short conversation'));
 });
+
+test('an open page reports its time each minute only while it is being used', () => {
+  const sent = [], on = {}; let tick, now = 1e12;
+  const win = { addEventListener: (k, f) => { on[k] = f; }, setInterval: f => { tick = f; } }; win.top = win.self = win;
+  class Clock extends Date { static now() { return now; } }
+  runInNewContext(read('tools/wn-stats.js'), {
+    location: new URL('https://wellnest.services/pricing'), navigator: {}, URLSearchParams, crypto, Date: Clock, window: win,
+    document: { addEventListener() {}, visibilityState: 'visible', referrer: '' }, history: {}, setTimeout: f => f(),
+    fetch: (_, { body }) => { sent.push(JSON.parse(body)); return Promise.resolve(); },
+  });
+  const wait = m => { now += m * 60000; tick(); };
+  wait(1); wait(1); wait(1); assert.deepEqual(sent.filter(e => e.t === 'l').map(e => e.d), [60, 120, 180]);
+  wait(2); assert.equal(sent.filter(e => e.t === 'l').length, 3, 'quiet once nobody is there');
+  on.scroll(); wait(1); assert.equal(sent.at(-1).d, 360);
+  assert.ok(sent.every(e => Object.keys(e).every(k => ['t', 'id', 's', 'p', 'r', 'u', 'c', 'd'].includes(k))), 'nothing new is collected');
+});

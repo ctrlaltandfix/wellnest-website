@@ -14,6 +14,13 @@ const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|preview|monitor
 const DAY = 86400000;
 const MAX_SECONDS = 1800; // one page can count at most 30 minutes
 
+// People on the site now: a page opened, or still being read, in the last 5 minutes. One person with two tabs counts once.
+// An open page reports its time about once a minute while it is in use, up to MAX_SECONDS.
+const ACTIVE = 5 * 60000;
+export const peopleNow = (db, now = Date.now()) => db.prepare(
+  `SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?1 AND (ts >= ?2 OR ts + seconds * 1000 >= ?2)`,
+).bind(now - ACTIVE - MAX_SECONDS * 1000, now - ACTIVE);
+
 const clip = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 
 export function cleanPath(p) {
@@ -176,8 +183,7 @@ export async function handleStats(request, env, user) {
     ).bind(since),
     top("device", 5),
     top("browser", 8),
-    // People active in the last 5 minutes (one person with two tabs counts once).
-    db.prepare("SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?").bind(now - 5 * 60000),
+    peopleNow(db, now),
   ]);
 
   return json({

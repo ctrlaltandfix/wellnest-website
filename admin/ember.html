@@ -34,7 +34,7 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/admin/analytics">Site statistics</a><h1>Connect Ember</h1><p id="lead">Let the Ember app on your Mac show WellNest's daily visitor numbers.</p></div></header>
+<header><div class="wrap"><a href="/admin/analytics">Site statistics</a><h1>Connect Ember</h1><p id="lead">Let the Ember app on your Mac show WellNest's visitor numbers.</p></div></header>
 <div class="wrap"><main id="main" aria-live="polite"><p>Loading…</p></main></div>
 <script>
 (function () {
@@ -93,7 +93,7 @@
     else if (asked && !macs.some(function (m) { return m.hash === asked; })) {
       var b = el("button", { text: "Allow this Mac" });
       b.addEventListener("click", function () { change({ allow: asked }, b, function () { try { sessionStorage.removeItem("ember.k"); sessionStorage.removeItem("ember.for"); } catch (e) {} history.replaceState(null, "", "/admin/ember" + FOR); load(true); }); });
-      top = el("div", {}, [el("p", { text: "Ember should be showing this code right now:" }), el("div", { class: "code", text: code(asked) }), el("p", { text: people ? "If it matches, allow it. Ember will show each account's name, email address, sign-up date and plan on this Mac. It can't see health records or change anything. If you didn't just start this in Ember, close this page." : "If it matches, allow it. Ember will see how many people visit each day, and nothing else. If you didn't just start this in Ember, close this page." }), b]);
+      top = el("div", {}, [el("p", { text: "Ember should be showing this code right now:" }), el("div", { class: "code", text: code(asked) }), el("p", { text: people ? "If it matches, allow it. Ember will show each account's name, email address, sign-up date and plan on this Mac, and how many people are on the site. It can't see health records or change anything. If you didn't just start this in Ember, close this page." : "If it matches, allow it. Ember will see how many people visit each day and how many are on the site now, and nothing else. If you didn't just start this in Ember, close this page." }), b]);
     } else top = el("p", { text: asked ? "This Mac is already connected." : people ? "To connect a Mac, open Ember's room and choose Show who signed up." : "To connect a Mac, open Ember's room and choose Connect under Visitors." });
     main.replaceChildren(top, macs.length ? el("h2", { text: people ? "Macs that can see who signed up" : "Connected Macs" }) : null || document.createTextNode(""), el("ul", {}, macs.map(function (m) {
       var b = el("button", { class: "quiet", text: "Remove", "aria-label": "Remove " + code(m.hash) });
