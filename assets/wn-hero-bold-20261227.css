@@ -7,11 +7,11 @@
  * specificity above those files. To undo the redesign, remove this stylesheet
  * from index.html, 404.html and wn-landing-boost-loader-20261212a.js. */
 #homebeta#homebeta#homebeta#homebeta .hb-hero,
-#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker),
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .wn-waves, .wn-waves *, .hb-fc-day-bar, .hb-fc-zone-marker),
 #homebeta#homebeta#homebeta#homebeta .hb-hero::before,
 #homebeta#homebeta#homebeta#homebeta .hb-hero::after,
-#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker)::before,
-#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .hb-fc-day-bar, .hb-fc-zone-marker)::after {
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .wn-waves, .wn-waves *, .hb-fc-day-bar, .hb-fc-zone-marker)::before,
+#homebeta#homebeta#homebeta#homebeta .hb-hero *:not(svg, svg *, .wn-start-body, .wn-start-body *, .wn-waves, .wn-waves *, .hb-fc-day-bar, .hb-fc-zone-marker)::after {
   all: revert !important;
   box-sizing: border-box !important;
 }

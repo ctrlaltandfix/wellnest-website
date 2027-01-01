@@ -38,6 +38,8 @@ const medicationPreview = `
     </dl>
   </div>`;
 
+const waves = '<i class="wn-waves" hidden aria-hidden="true"><i></i><i></i><i></i></i>';
+
 const example = `
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
@@ -178,6 +180,7 @@ const example = `
       </ul>
       ${previewArrow}
     </a>
+    ${waves}
   </nav>`;
 
 const story = `
@@ -240,7 +243,7 @@ export const polishHomepage = true;
 export const flowHomepage = true;
 export function homepage(text, file, calm = calmHomepage, polish = polishHomepage, flow = flowHomepage) {
   const finish = calm ? ['wn-home-calm.css?v=2']
-    : [flow && 'wn-home-flow.css?v=10', polish && 'wn-home-polish.css?v=3'].filter(Boolean);
+    : [flow && 'wn-home-flow.css?v=11', polish && 'wn-home-polish.css?v=4'].filter(Boolean);
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
   }
@@ -288,6 +291,11 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
     if (j <= i || j - i > 35000) throw Error(file + ': unexpected homepage section order');
     text = text.slice(0, i) + content + text.slice(j);
   }
+  // Decorative wave strips. They stay hidden unless a finish stylesheet shows them.
+  const heroOpen = app ? '(`section`,{className:`hb-hero hb-container`,children:[' : '<section class="hb-hero hb-container">';
+  swap(heroOpen, heroOpen + (app
+    ? '(0,R.jsxs)("i",{className:"wn-waves",hidden:!0,"aria-hidden":"true",children:[(0,R.jsx)("i",{}),(0,R.jsx)("i",{}),(0,R.jsx)("i",{})]}),'
+    : waves));
   // Replace just the body of the Meds tab. Keep the live tab state, action
   // and click handler in the original component.
   const medsStart = app
@@ -472,7 +480,7 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-10' + (polish ? '-polish-3' : '') : polish ? 'home-polish-3' : 'trial-from-tour') + '")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-11' + (polish ? '-polish-4' : '') : polish ? 'home-polish-4' : 'trial-from-tour') + '")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');
