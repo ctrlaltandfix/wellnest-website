@@ -195,7 +195,7 @@ export function ProductTourGallery({ active, setActive, onExpand, onClose }: Pro
                 <figure key={screen.id} aria-hidden={!selected} data-active={selected}>
                   {selected && state !== "loaded" && <p role="status">{state === "error" ? "Screenshot unavailable. Try the next screen." : "Loading screenshot…"}</p>}
                   {state !== "error" && <img src={screen.src} alt={`WellNest ${screen.label} screenshot`}
-                    width={1440} height={1335} decoding="async" loading={selected ? "eager" : "lazy"}
+                    width={1440} height={1164} decoding="async" loading={selected ? "eager" : "lazy"}
                     onLoad={() => setImageStates(prev => ({...prev, [screen.id]: "loaded"}))}
                     onError={() => setImageStates(prev => ({...prev, [screen.id]: "error"}))}/>}
                 </figure>

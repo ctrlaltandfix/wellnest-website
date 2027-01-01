@@ -409,7 +409,7 @@ async function run() {
     host.style.width = width + 'px';
     const strip = width < 370;
     const maxHeight = strip ? 630 : width <= 480 ? 535 : width > 620 ? 740 : 615;
-    if (host.offsetHeight > maxHeight || Math.abs(stage.clientHeight - stage.clientWidth * 1335 / 1440) > 2) {
+    if (host.offsetHeight > maxHeight || Math.abs(stage.clientHeight - stage.clientWidth * 1164 / 1440) > 2) {
       failures.push('tracker dimensions ' + width + 'x' + host.offsetHeight + ' stage ' + stage.clientWidth + 'x' + stage.clientHeight);
     }
     if (strip ? !tabs.every(tab => tab.offsetTop === tabs[0].offsetTop)
