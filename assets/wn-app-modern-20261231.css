@@ -891,12 +891,17 @@ html[data-wn-blur="on"] #root#root .db-beta :is(.wn-private, .wn-private-list li
   #root#root .db-beta .db-cycle-frame .db-cycle-widget[class*=db-cycle-tone-] .db-cycle-middle p { font-size: 13px; }
 }
 
-/* ---------- Overview greeting: the words are centred against the highlights card, and the
-   two buttons sit in a row underneath (cloudflare/dashboard-cards.js moves them). ---------- */
+/* ---------- Overview greeting: the words are centred against the highlights card, with the
+   two buttons below them (cloudflare/dashboard-cards.js moves them out of the greeting). The
+   card has the same gap above it, up to the menu buttons, as below it. ---------- */
 #root#root .db-beta .db-hero:has(> .db-hero-actions) h1 { margin-bottom: 0; }
 @media (min-width: 1081px) {
-  #root#root .db-beta .db-hero:has(> .db-hero-actions) { grid-template-areas: "words card" "buttons buttons"; row-gap: 20px; }
+  #root#root .db-beta .db-hero { padding-bottom: 47px; }
+  #root#root .db-beta .db-hero:has(> .db-hero-actions) { grid-template-areas: "words card" "buttons ."; row-gap: 0; padding-bottom: 19px; }
   #root#root .db-beta .db-hero:has(> .db-hero-actions) > :first-child { grid-area: words; }
-  #root#root .db-beta .db-hero > .db-hero-actions { grid-area: buttons; }
+  /* Starts 21px above the card's lower edge, so 28px of the 49px buttons hang below it. */
+  #root#root .db-beta .db-hero > .db-hero-actions { grid-area: buttons; margin-top: -21px; }
   #root#root .db-beta .db-hero:has(> .db-hero-actions) > .db-hero-window { grid-area: card; }
 }
+@media (max-width: 1080px) { #root#root .db-beta .db-hero { padding-bottom: 22px; } }
+@media (max-width: 680px) { #root#root .db-beta .db-hero { padding-bottom: 18px; } }

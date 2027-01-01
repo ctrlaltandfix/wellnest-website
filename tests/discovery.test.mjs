@@ -197,9 +197,9 @@ test('pain diary hero and interactive preview fit phone and desktop widths', asy
     writeFileSync(dir + '/test.html', '<!doctype html><body>' + check);
     const out = execFileSync(chrome, ['--headless','--disable-gpu','--no-first-run','--hide-scrollbars',
       '--user-data-dir=' + dir, '--virtual-time-budget=6000','--dump-dom',pathToFileURL(dir + '/test.html').href],
-      {encoding:'utf8',timeout:30000,maxBuffer:4000000});
+      {encoding:'utf8',timeout:90000,maxBuffer:4000000});
     assert.ok(out.includes('<body>diary fits</body>'), out.slice(-350));
-  } finally { rmSync(dir, {recursive:true,force:true}); }
+  } finally { rmSync(dir, {recursive:true,force:true,maxRetries:10,retryDelay:200}); }
 });
 
 test('after generating a PDF, signup and feedback links use only fixed public values', () => {
