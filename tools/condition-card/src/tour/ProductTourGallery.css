@@ -197,7 +197,7 @@
 .tour-frames {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440/1335;
+  aspect-ratio: 1440/1164;
   background: #09201f;
   isolation: isolate;
 }

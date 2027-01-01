@@ -61,7 +61,7 @@ const styles = `
     min-height: 0;
     box-shadow: none;
   }
-  /* Limit the image by its width so the full 1440 × 1335 frame stays visible. */
+  /* Limit the image by its width so the full 1440 × 1164 frame stays visible. */
   & .tour-stage { max-width: clamp(280px, 46svh, 360px); border-radius: 12px; }
   & .tour-player {
     display: flex;
