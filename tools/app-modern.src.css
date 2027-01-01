@@ -895,6 +895,12 @@ P .db-cycle-frame .db-date-badge.is-large b { font-size: 31px; }
    the highlights card. The card has the same gap above it, up to the menu buttons, as below. ---------- */
 @media (min-width: 1081px) {
   P .db-hero { align-items: center; padding-bottom: 47px; }
+  /* A tab still running the older page code has the buttons outside the greeting.
+     Keep them under it, on the left, with the card beside both. */
+  P .db-hero:has(> .db-hero-actions) { row-gap: 0; }
+  P .db-hero:has(> .db-hero-actions) > :first-child { grid-area: 1 / 1; align-self: end; }
+  P .db-hero > .db-hero-actions { grid-area: 2 / 1; align-self: start; }
+  P .db-hero:has(> .db-hero-actions) > .db-hero-window { grid-area: 1 / 2 / span 2; }
 }
 @media (max-width: 1080px) { P .db-hero { padding-bottom: 22px; } }
 @media (max-width: 680px) { P .db-hero { padding-bottom: 18px; } }
