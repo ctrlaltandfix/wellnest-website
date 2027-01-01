@@ -128,7 +128,8 @@ async function run() {
       }
       const why = get('.hb-hero-trust .wn-story-link');
       check(why?.hash === '#wn-founder' && why.offsetWidth > 0 && why.scrollWidth <= why.clientWidth + 1 &&
-        frame.contentWindow.getComputedStyle(why).color === (calm ? 'rgb(18, 100, 80)' : 'rgb(239, 251, 217)'), 'founder link contrast and fit');
+        frame.contentWindow.getComputedStyle(why).color === (calm ? 'rgb(18, 100, 80)' :
+          get('link[href*="wn-home-flow.css"]') ? 'rgb(15, 45, 38)' : 'rgb(239, 251, 217)'), 'founder link contrast and fit');
       for (const selector of ['.wn-create-pdf', '.wn-sample']) {
         const cta = get('.wn-report-actions ' + selector);
         check(cta?.offsetHeight >= 44 && cta.scrollWidth <= cta.clientWidth + 1 &&
@@ -714,7 +715,7 @@ test('the homepage finish changes only style references and leaves the alternati
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
     const src = discovery(trackerComparison(stripBase(readFileSync(file, 'utf8')), file), file);
-    const build = (calm, polish) => homepage(src, file, calm, polish);
+    const build = (calm, polish) => homepage(src, file, calm, polish, false);
     const original = build(false, false);
     const polished = build(false, true);
     const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-2'
@@ -722,5 +723,26 @@ test('the homepage finish changes only style references and leaves the alternati
     assert.equal(polished.split(marker).length, 2, file);
     assert.ok(polished.replace(marker, file === app ? 'wn-landing-boost-loader-20261212a.js?v=trial-from-tour' : '') === original, file);
     assert.ok(build(true, true) === build(true, false), file);
+  }
+});
+
+test('the flowing sections change only style references and can be undone on their own', () => {
+  const style = 'wn-home-flow.css?v=1';
+  const loader = 'assets/wn-landing-boost-loader-20261212a.js';
+  const app = 'assets/index-calendar-20261117-wn3.js';
+  for (const file of ['index.html', '404.html', loader, app]) {
+    const src = discovery(trackerComparison(stripBase(readFileSync(file, 'utf8')), file), file);
+    const build = (calm, polish, flow) => homepage(src, file, calm, polish, flow);
+    for (const polish of [false, true]) {
+      const before = build(false, polish, false);
+      const after = build(false, polish, true);
+      const marker = file === app ? '?v=home-flow-1' + (polish ? '-polish-2' : '')
+        : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
+      assert.equal(after.split(marker).length, 2, file);
+      assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-2' : '?v=trial-from-tour') : '') === before, file);
+      // An earlier cascade layer wins, so the flowing sections must load first.
+      if (polish && file !== app) assert.ok(after.indexOf(style) < after.indexOf('wn-home-polish.css'), file);
+    }
+    assert.ok(build(true, true, true) === build(true, true, false), file);
   }
 });
