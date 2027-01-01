@@ -73,12 +73,13 @@
     #homebeta#homebeta .hb-questions-layout > :first-child { --tile: 720px; }
   }
   /* Track by condition: red, orange, blue then green, the order of its four
-     tiles. Each wave ends on the red it starts with, so the colours flow on. */
+     tiles. Each wave ends on the red it starts with, so the colours flow on.
+     Tall, strong waves, because the card is short and half covered by tiles. */
   #homebeta#homebeta #hb-features #hb-conditions {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%233f4a5c' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M0 70C120 0 240 0 360 70S600 140 720 70'/%3E%3Cpath d='M0 88C120 24 240 24 360 88S600 152 720 88'/%3E%3Cpath d='M0 108C120 52 240 52 360 108S600 164 720 108'/%3E%3Cpath d='M0 130C120 84 240 84 360 130S600 176 720 130'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ff9a9a'/%3E%3Cstop offset='0.25' stop-color='%23ffbd73'/%3E%3Cstop offset='0.5' stop-color='%2398bfff'/%3E%3Cstop offset='0.75' stop-color='%238fe0b0'/%3E%3Cstop offset='1.0' stop-color='%23ff9a9a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.5'%3E%3Cpath fill='url(%23a)' d='M0 500C120 430 240 430 360 500S600 570 720 500V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ffaaaa'/%3E%3Cstop offset='0.25' stop-color='%23ffc98a'/%3E%3Cstop offset='0.5' stop-color='%23abcbff'/%3E%3Cstop offset='0.75' stop-color='%23a2e7be'/%3E%3Cstop offset='1.0' stop-color='%23ffaaaa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.45'%3E%3Cpath fill='url(%23a)' d='M0 290C120 210 240 210 360 290S600 370 720 290V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ffc2c2'/%3E%3Cstop offset='0.25' stop-color='%23ffdbb0'/%3E%3Cstop offset='0.5' stop-color='%23c5dbff'/%3E%3Cstop offset='0.75' stop-color='%23bdf0d1'/%3E%3Cstop offset='1.0' stop-color='%23ffc2c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.5'%3E%3Cpath fill='url(%23a)' d='M0 120C120 50 240 50 360 120S600 190 720 120V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%233f4a5c' stroke-opacity='.2' stroke-width='1.3'%3E%3Cpath d='M0 110C120 -10 240 -10 360 110S600 230 720 110'/%3E%3Cpath d='M0 138C120 28 240 28 360 138S600 248 720 138'/%3E%3Cpath d='M0 168C120 70 240 70 360 168S600 266 720 168'/%3E%3Cpath d='M0 200C120 116 240 116 360 200S600 284 720 200'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ff8f8f'/%3E%3Cstop offset='0.25' stop-color='%23ffb25c'/%3E%3Cstop offset='0.5' stop-color='%2386b3ff'/%3E%3Cstop offset='0.75' stop-color='%2379d9a1'/%3E%3Cstop offset='1.0' stop-color='%23ff8f8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.7'%3E%3Cpath fill='url(%23a)' d='M0 540C120 390 240 390 360 540S600 690 720 540V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ff9f9f'/%3E%3Cstop offset='0.25' stop-color='%23ffbf78'/%3E%3Cstop offset='0.5' stop-color='%239ac0ff'/%3E%3Cstop offset='0.75' stop-color='%2390e2b2'/%3E%3Cstop offset='1.0' stop-color='%23ff9f9f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.6'%3E%3Cpath fill='url(%23a)' d='M0 350C120 180 240 180 360 350S600 520 720 350V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0.0' stop-color='%23ffb3b3'/%3E%3Cstop offset='0.25' stop-color='%23ffd09a'/%3E%3Cstop offset='0.5' stop-color='%23b3cfff'/%3E%3Cstop offset='0.75' stop-color='%23aaebc4'/%3E%3Cstop offset='1.0' stop-color='%23ffb3b3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.7'%3E%3Cpath fill='url(%23a)' d='M0 170C120 20 240 20 360 170S600 320 720 170V700H0Z'/%3E%3C/g%3E%3C/svg%3E"),
       linear-gradient(145deg, #fffdfc, #fbf9fb 60%, #f3f7fb) !important;
   }
   /* Appointment prep kit: periwinkle */
@@ -137,9 +138,9 @@
 
   /* Only the cover and Track by condition move. The other cards' waves are still. */
   @media (prefers-reduced-motion: no-preference) {
-    #homebeta#homebeta #hb-features #hb-conditions { animation: wn-waves 72s linear infinite !important; }
-    /* The diary card's pause button, just above, stops it. */
-    #homebeta#homebeta:has(.wn-rotation[aria-label^="Play"]) #hb-features #hb-conditions { animation-play-state: paused !important; }
+    #homebeta#homebeta #hb-features #hb-conditions { animation: wn-waves 36s linear infinite !important; }
+    /* The cover's pause button stops both, so one control covers all the waves. */
+    #homebeta#homebeta:has(.hb-fc.is-paused) #hb-features #hb-conditions { animation-play-state: paused !important; }
   }
 
   /* The banner, its shortcuts and the three facts read as one opening. */
