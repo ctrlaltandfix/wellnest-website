@@ -3,6 +3,7 @@
 //   GET    /api/analytics/ember?days=30&tz=660   daily counts, with "Authorization: Ember <key>"
 //   DELETE /api/analytics/ember                  Ember disconnects itself (same header)
 //   POST   /api/analytics/ember                  a signed-in admin allows or removes a Mac (/admin/ember)
+//   GET    /api/analytics/ember/live             how many people are on the site now (either kind of key)
 //   GET    /api/analytics/ember/macs             connected Macs, for that page (admin)
 //   GET    /api/analytics/ember/people           each account's name, email, sign-up date, plan and marketing choice (a people key)
 //   DELETE /api/analytics/ember/people           Ember disconnects itself (same header)
@@ -15,7 +16,7 @@
 // reach health records, and stop working after 60 days without use.
 import { TRIAL_DAYS, trialStartJulian } from "./trial-window.js";
 import { json, fail, sha256, rateLimited } from './lib.js';
-import { isAnalyticsAdmin } from './analytics.js';
+import { isAnalyticsAdmin, peopleNow } from './analytics.js';
 import { ensureMarketing, MARKETING_SQL } from './marketing-choice.js';
 
 const DAY = 86400000;
@@ -69,8 +70,26 @@ export async function handleEmber(request, env) {
   const url = new URL(request.url);
   const days = Math.max(1, Math.min(90, Math.round(Number(url.searchParams.get('days')) || 30)));
   const tz = Math.max(-840, Math.min(840, Math.round(Number(url.searchParams.get('tz')) || 0)));
-  const live = await env.DB.prepare('SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?').bind(now - 5 * 60000).first();
+  const live = await peopleNow(env.DB, now).first();
   return json({ days: await dailyVisitors(env, days, tz, now), live: live?.n || 0, generated: new Date(now).toISOString() });
+}
+
+// How many people are on the site now: one number. Any Mac already allowed to see visitors or sign-ups may ask.
+export async function handleEmberLive(request, env) {
+  if (request.method !== 'GET') return fail(405, 'Method not allowed');
+  if (await rateLimited(env, request, 'ember-live', 200, 600)) return fail(429, 'Too many requests');
+  const key = keyFrom(request);
+  if (!key) return fail(401, 'Not connected');
+  const hash = await sha256(key), now = Date.now();
+  for (const [table, unused] of [[KEYS.visitors, UNUSED], [KEYS.people, PEOPLE_UNUSED]]) {
+    await ready(env, table);
+    const row = await env.DB.prepare(`SELECT last_used FROM ${table} WHERE hash = ?`).bind(hash).first();
+    if (!row || row.last_used < now - unused) continue;
+    if (row.last_used < now - DAY / 24) await env.DB.prepare(`UPDATE ${table} SET last_used = ? WHERE hash = ?`).bind(now, hash).run();
+    const live = await peopleNow(env.DB, now).first();
+    return json({ live: live?.n || 0, generated: new Date(now).toISOString() });
+  }
+  return fail(401, 'Not connected');
 }
 
 // The same plan rules as Ember's sign-up totals (growthAccess in billing.js). The account's data is only

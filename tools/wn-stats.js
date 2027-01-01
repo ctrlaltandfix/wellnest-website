@@ -63,6 +63,18 @@
     });
     window.addEventListener("pagehide", flush);
 
+    // While someone is using the page, report its visible time once a minute, so "on the site now"
+    // includes people still reading. Stops after 4 minutes without a scroll, tap or key, and after 30 minutes.
+    if (window.setInterval) {
+      var used = Date.now();
+      ["scroll", "pointerdown", "touchstart", "keydown"].forEach(function (k) {
+        window.addEventListener(k, function () { used = Date.now(); }, { passive: true, capture: true });
+      });
+      window.setInterval(function () {
+        if (visibleSince && Date.now() - used < 240000 && visibleTime() < 1800000) flush();
+      }, 60000);
+    }
+
     // The app changes pages without reloading; count those too.
     ["pushState", "replaceState"].forEach(function (k) {
       var orig = history[k];

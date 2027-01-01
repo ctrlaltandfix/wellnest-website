@@ -6,7 +6,8 @@ import { buildAliases, phoneChanges, reconcileDoses, rememberPhone, tokensOf, re
 import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, buildEmail, requestFreeKit, BUSINESS_LINE } from './email.js';
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
-import { handleEmber, handleEmberAdmin, handleEmberPeople } from './ember.js';
+import { handleEmber, handleEmberAdmin, handleEmberPeople, handleEmberLive } from './ember.js';
+import { peopleNow } from './analytics.js';
 import { choiceFromCookie, saveChoice } from './marketing-choice.js';
 import {careCircleSource} from './care-circle.js';
 import {printReportsSource} from './print-reports.js';
@@ -1013,7 +1014,7 @@ async function handleStats(request, env, user) {
     top("device", 5),
     top("browser", 8),
     // People active in the last 5 minutes (one person with two tabs counts once).
-    db.prepare("SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?").bind(now2 - 5 * 6e4)
+    peopleNow(db, now2)
   ]);
   return json({
     days,
@@ -2434,6 +2435,7 @@ async function api(request, env, path) {
   if (parts[0] === "functions" && parts[1] && request.method === "POST") return handleFunction(request, env, parts[1]);
   if (path === "/api/analytics/collect") return handleCollect(request, env);
   if (path === "/api/analytics/ember" && request.method !== "POST") return handleEmber(request, env);
+  if (path === "/api/analytics/ember/live") return handleEmberLive(request, env);
   if (path === "/api/analytics/ember/people") return handleEmberPeople(request, env, { ensureBilling });
   if (path === "/api/stripe/webhook") return handleStripeWebhook(request, env);
   if (path === "/api/claude/status") return json({ connected: false, reason: "Not configured" });

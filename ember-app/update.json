@@ -1,13 +1,12 @@
 {
-  "version": "2.11.0",
+  "version": "2.12.0",
   "shell": "2.1.0",
-  "file": "ember-2.11.0.emberupdate",
-  "sha256": "be1002e5ad39b4128e8e32b8c483db6d050059d32d26a60e29faf5d8b3c93efc",
-  "size": 670930,
+  "file": "ember-2.12.0.emberupdate",
+  "sha256": "f3a6d3ee216bcc0cacc64b30a02cc4d27d4a6c34c2c32c2aa04ba92e11322e4a",
+  "size": 685546,
   "notes": [
-    "Jobs you OK now run in the room, in the Code view, instead of opening a Terminal window",
-    "Several jobs can run side by side, and each one asks for your OK in its own spot",
-    "Reply to a job, stop it, or tap Carry on to pick it up where it left off",
-    "Signing in and setting up happen in the room too"
+    "When Code needs your OK, I pop up on the desktop with the request and its buttons, so you don't have to open the room",
+    "Add pictures to a Code request: pick, paste or drop them",
+    "See how many people are on WellNest right now, at the top of the room"
   ]
 }

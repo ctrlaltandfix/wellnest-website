@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes } from 'node:crypto';
-import { handleEmber, handleEmberAdmin, handleEmberPeople, dailyVisitors } from '../cloudflare/ember.js';
+import { handleEmber, handleEmberAdmin, handleEmberPeople, handleEmberLive, dailyVisitors } from '../cloudflare/ember.js';
 import { ensureSchema } from '../cloudflare/lib.js';
 
 function d1() {
@@ -98,4 +98,20 @@ test('who signed up needs its own permission, and never shows more than it says'
   assert.equal((await ask(key, 'POST')).status, 405); assert.equal((await handleEmberAdmin(new Request(URL_ + '/macs'), env, admin).then(r => r.json())).macs.length, 1);
   db.prepare('UPDATE ember_people_keys SET last_used = ?').run(Date.now() - 61 * 86400000); assert.equal((await ask(key)).status, 401, 'unused keys stop');
   await allow({ allow: hash }); assert.equal((await ask(key, 'DELETE')).status, 200); assert.equal((await ask(key)).status, 401);
+});
+
+test('who is on the site now: one number, for any allowed Mac, counting people still reading', async () => {
+  const env = await fresh(), a = newKey(), b = newKey(), min = 60000, now = Date.now();
+  const live = key => handleEmberLive(app(key, 'GET', '/live'), env);
+  assert.equal((await live(null)).status, 401); assert.equal((await live(a.key)).status, 401, 'unknown key');
+  assert.equal((await handleEmberAdmin(post({ allow: a.hash }), env, admin)).status, 200);
+  const people = new Request(URL_ + '?for=people', { method: 'POST', body: JSON.stringify({ allow: b.hash }), headers: { 'Content-Type': 'application/json', Origin: 'https://wellnest.services' } });
+  assert.equal((await handleEmberAdmin(people, env, admin)).status, 200);
+  const empty = await live(a.key); assert.deepEqual(Object.keys(await empty.json()).sort(), ['generated', 'live']);
+  view(env, now - min, 'new'); view(env, now - 2 * min, 'new'); // two tabs, one person
+  view(env, now - 20 * min, 'reader', 'reading'); view(env, now - 20 * min, 'left', 'gone');
+  env.DB.raw.exec("UPDATE page_views SET seconds = 1140 WHERE id = 'reading'"); env.DB.raw.exec("UPDATE page_views SET seconds = 60 WHERE id = 'gone'");
+  for (const key of [a.key, b.key]) { const r = await live(key); assert.equal(r.status, 200); assert.match(r.headers.get('Cache-Control'), /no-store/); assert.equal((await r.json()).live, 2); }
+  assert.equal((await handleEmberLive(app(a.key, 'DELETE', '/live'), env)).status, 405);
+  env.DB.raw.exec('UPDATE ember_people_keys SET last_used = 1'); assert.equal((await live(b.key)).status, 401, 'an unused key stops working');
 });
