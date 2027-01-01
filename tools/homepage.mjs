@@ -41,6 +41,49 @@ const medicationPreview = `
 const waves = '<i class="wn-waves" hidden aria-hidden="true"><i></i><i></i><i></i></i>';
 
 const example = `
+  <nav id="hb-conditions" aria-label="Condition trackers">
+    <div>
+      <h2>Track by condition</h2>
+      <p>Choose a condition to see what you can record in WellNest.</p>
+    </div>
+    <a href="/chronic-pain-diary">
+      <span>Chronic pain</span>
+      <ul>
+        <li>Pain location and severity</li>
+        <li>Flare triggers and relief</li>
+        <li>Impact on sleep and work</li>
+      </ul>
+      ${previewArrow}
+    </a>
+    <a href="/crps-tracker">
+      <span>CRPS</span>
+      <ul>
+        <li>Affected limb and swelling</li>
+        <li>Skin colour and temperature</li>
+        <li>Sensitivity to light touch</li>
+      </ul>
+      ${previewArrow}
+    </a>
+    <a href="/asthma-tracker">
+      <span>Asthma</span>
+      <ul>
+        <li>Peak flow and symptoms</li>
+        <li>Triggers and inhaler use</li>
+        <li>Your asthma action plan</li>
+      </ul>
+      ${previewArrow}
+    </a>
+    <a href="/seizure-diary">
+      <span>Epilepsy</span>
+      <ul>
+        <li>Warning signs and auras</li>
+        <li>Seizure type and duration</li>
+        <li>Witness notes and recovery</li>
+      </ul>
+      ${previewArrow}
+    </a>
+    ${waves}
+  </nav>
   <div class="wn-spread" id="hb-how">
     <div class="wn-explanation">
       <h2>What you can <em>track</em></h2>
@@ -138,50 +181,7 @@ const example = `
       </div>
       <p class="wn-export-note">Try one entry without signing up. <a href="/pricing">Premium</a> lets you export reports from your saved diary.</p>
     </div>
-  </div>
-  <nav id="hb-conditions" aria-label="Condition trackers">
-    <div>
-      <h2>Track by condition</h2>
-      <p>Choose a condition to see what you can record in WellNest.</p>
-    </div>
-    <a href="/chronic-pain-diary">
-      <span>Chronic pain</span>
-      <ul>
-        <li>Pain location and severity</li>
-        <li>Flare triggers and relief</li>
-        <li>Impact on sleep and work</li>
-      </ul>
-      ${previewArrow}
-    </a>
-    <a href="/crps-tracker">
-      <span>CRPS</span>
-      <ul>
-        <li>Affected limb and swelling</li>
-        <li>Skin colour and temperature</li>
-        <li>Sensitivity to light touch</li>
-      </ul>
-      ${previewArrow}
-    </a>
-    <a href="/asthma-tracker">
-      <span>Asthma</span>
-      <ul>
-        <li>Peak flow and symptoms</li>
-        <li>Triggers and inhaler use</li>
-        <li>Your asthma action plan</li>
-      </ul>
-      ${previewArrow}
-    </a>
-    <a href="/seizure-diary">
-      <span>Epilepsy</span>
-      <ul>
-        <li>Warning signs and auras</li>
-        <li>Seizure type and duration</li>
-        <li>Witness notes and recovery</li>
-      </ul>
-      ${previewArrow}
-    </a>
-    ${waves}
-  </nav>`;
+  </div>`;
 
 const story = `
   <div id="wn-founder" aria-labelledby="wn-founder-title">
@@ -243,7 +243,7 @@ export const polishHomepage = true;
 export const flowHomepage = true;
 export function homepage(text, file, calm = calmHomepage, polish = polishHomepage, flow = flowHomepage) {
   const finish = calm ? ['wn-home-calm.css?v=2']
-    : [flow && 'wn-home-flow.css?v=11', polish && 'wn-home-polish.css?v=4'].filter(Boolean);
+    : [flow && 'wn-home-flow.css?v=12', polish && 'wn-home-polish.css?v=4'].filter(Boolean);
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
   }
@@ -261,7 +261,7 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
     return trackerTour(text) + '\nexport { fg as Player, e2 as Expanded, R as React, p as runtime, xv as dom, gi as slides, a2 as cards };\n';
   }
   if (file === 'index.html' || file === '404.html' || file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-row-mini')
+    text = text.replace(/wn-track-bold-20261228\.css\?v=[\w-]+/, '$&-report-actions-founder-row-mini-conditions-first')
       .replace('wn-audience.css?v=20261216', 'wn-audience.css?v=founder')
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
@@ -480,7 +480,7 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-11' + (polish ? '-polish-4' : '') : polish ? 'home-polish-4' : 'trial-from-tour') + '")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-12' + (polish ? '-polish-4' : '') : polish ? 'home-polish-4' : 'trial-from-tour') + '")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

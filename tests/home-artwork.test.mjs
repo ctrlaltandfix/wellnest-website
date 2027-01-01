@@ -205,7 +205,7 @@ async function run() {
           'kit followed by Ember');
         check(!group.querySelector('details, summary, .wn-preview'), 'no resource dropdowns');
         const first = kit.getBoundingClientRect(), second = ember.getBoundingClientRect();
-        check(Math.abs(second.top - first.bottom - (first.top - get('#hb-conditions').getBoundingClientRect().bottom)) < 1 && Math.abs(first.left - second.left) < 1 &&
+        check(Math.abs(second.top - first.bottom - (first.top - get('#hb-how').getBoundingClientRect().bottom)) < 1 && Math.abs(first.left - second.left) < 1 &&
           Math.abs(first.right - second.right) < 1, 'resource cards align');
         {
           const panel = ember.querySelector('.wn-ember');
@@ -346,7 +346,10 @@ async function run() {
       }
       const conditions = get('#hb-conditions');
       const kitRect = get('.wn-kit-card').getBoundingClientRect();
-      const beforeKit = kitRect.top - conditions.getBoundingClientRect().bottom;
+      const spread = get('#hb-how').getBoundingClientRect();
+      const beforeKit = kitRect.top - spread.bottom;
+      check(conditions.nextElementSibling === get('#hb-how') &&
+        Math.abs(spread.top - conditions.getBoundingClientRect().bottom - beforeKit) < 1, 'conditions first, with the same gap below');
       const beforeEmber = get('#hb-ember').getBoundingClientRect().top - kitRect.bottom;
       check(beforeKit > 0 && Math.abs(beforeKit - beforeEmber) < 1, 'matching kit and Ember gaps');
       const hero = get('.hb-hero.hb-container');
@@ -738,7 +741,7 @@ test('the homepage finish changes only style references and leaves the alternati
 });
 
 test('the flowing sections change only style references and can be undone on their own', () => {
-  const style = 'wn-home-flow.css?v=11';
+  const style = 'wn-home-flow.css?v=12';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -747,7 +750,7 @@ test('the flowing sections change only style references and can be undone on the
     for (const polish of [false, true]) {
       const before = build(false, polish, false);
       const after = build(false, polish, true);
-      const marker = file === app ? '?v=home-flow-11' + (polish ? '-polish-4' : '')
+      const marker = file === app ? '?v=home-flow-12' + (polish ? '-polish-4' : '')
         : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
       assert.equal(after.split(marker).length, 2, file);
       assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-4' : '?v=trial-from-tour') : '') === before, file);

@@ -183,7 +183,7 @@
   /* The same small gap between every section. */
   #homebeta #hb-features { padding-top: var(--flow-space) !important; }
   #homebeta #hb-how.wn-spread { column-gap: var(--flow-space) !important; row-gap: var(--flow-space) !important; }
-  #homebeta #hb-conditions { margin-top: var(--flow-space) !important; }
+  #homebeta #hb-conditions { margin-bottom: var(--flow-space) !important; }
   #homebeta #wn-resources { margin-block: var(--flow-space) !important; }
   #homebeta #wn-resources { display: grid !important; gap: var(--flow-space) !important; }
   #homebeta #wn-resources :is(.wn-kit-slot, .wn-extras) { min-width: 0 !important; margin: 0 !important; }

@@ -41,7 +41,8 @@ test('home signup and first menu sign-in are present in HTML and React', () => {
 
 // Render the checked-in hero and the actual plan table without loading app
 // scripts, analytics or account data. The Ubuntu CI image includes Chrome.
-const browser = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(p => existsSync(p));
+const browser = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => existsSync(p));
 test('mobile homepage fits narrow phones and leaves desktop navigation intact', { skip: !browser }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'wn-layout-'));
   try {
@@ -116,7 +117,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
           const resources = get('#wn-resources');
           check(sameStyle(get('#hb-conditions h2'), get('#wn-pricing-title'), type), 'pricing heading');
           check(sameStyle(get('#hb-conditions p'), get('.wn-plan-intro p'), type), 'pricing subtitle');
-          const gapAbove = resources.getBoundingClientRect().top - get('#hb-conditions').getBoundingClientRect().bottom;
+          const gapAbove = resources.getBoundingClientRect().top - get('#hb-how').getBoundingClientRect().bottom;
           const gapBelow = parseFloat(frame.contentWindow.getComputedStyle(resources).marginBottom);
           check(gapBelow > 0 && Math.abs(gapAbove - gapBelow) < 1, 'balanced resource spacing');
           check(get('#hb-conditions').scrollWidth <= get('#hb-conditions').clientWidth + 1, 'conditions fit');
@@ -155,7 +156,9 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(style(sel, '::before').backgroundImage.includes('.svg'), sel + ' illustration');
           }
           const panels = [...entry.querySelectorAll('figure')];
-          const sampleTop = bounds('.wn-sample').top;
+          // Measure within the card, because choosing an example can scroll the page.
+          const sampleOffset = () => bounds('.wn-sample').top - bounds('.wn-entry').top;
+          const sampleTop = sampleOffset(), cardHeight = bounds('.wn-entry').height;
           check(get('#wn-show-diary').checked && panels.length === 3, 'diary is the default example');
           for (const id of ['diary', 'patterns', 'report']) {
             const label = get('label[for="wn-show-' + id + '"]');
@@ -165,7 +168,7 @@ test('mobile homepage fits narrow phones and leaves desktop navigation intact', 
             check(visible.length === 1 && visible[0].id === 'wn-' + id, id + ' selected');
             const art = style('#wn-' + id + ' figcaption', '::after');
             check(art.backgroundImage.includes('wn-how-steps.svg') && parseFloat(art.width) > 50, id + ' art');
-            check(bounds('.wn-sample').top === sampleTop, id + ' stable card height');
+            check(Math.abs(sampleOffset() - sampleTop) < .1 && Math.abs(bounds('.wn-entry').height - cardHeight) < .1, id + ' stable card height');
             for (const node of get('#wn-' + id).querySelectorAll('strong, blockquote, li, dd, svg')) {
               const rect = node.getBoundingClientRect();
               check(rect.width > 0 && rect.left >= bounds('.wn-entry').left && rect.right <= bounds('.wn-entry').right,
