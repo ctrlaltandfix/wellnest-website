@@ -235,8 +235,12 @@ const story = `
 export const calmHomepage = false;
 // Change 12 is paint only. Change 11 has its own incompatible design.
 export const polishHomepage = true;
-export function homepage(text, file, calm = calmHomepage, polish = polishHomepage) {
-  const finish = calm ? 'wn-home-calm.css?v=2' : polish ? 'wn-home-polish.css?v=2' : null;
+// Change 13 removes the boxes around sections. It works with or without 12,
+// but not with 11. Load it first: the earlier cascade layer takes precedence.
+export const flowHomepage = true;
+export function homepage(text, file, calm = calmHomepage, polish = polishHomepage, flow = flowHomepage) {
+  const finish = calm ? ['wn-home-calm.css?v=2']
+    : [flow && 'wn-home-flow.css?v=1', polish && 'wn-home-polish.css?v=2'].filter(Boolean);
   if (file === 'chronic-illness-tracker.html' || file === 'chronic-illness-tracker/index.html') {
     return text.replace('wn-landing-cards-20261212b.js?v=tracker-tour-tabs-20261216', 'wn-landing-cards-20261212b.js?v=trial-from-tour');
   }
@@ -259,13 +263,13 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
       .replace('wn-home-phone-20261216.css', 'wn-home-phone-20261216.css?v=trial-actions')
       .replace('wn-hero-20261212a.css?v=20261218-features', 'wn-hero-20261212a.css?v=equal-my-story-gap');
   }
-  if (finish && (file === 'index.html' || file === '404.html')) {
+  if (finish.length && (file === 'index.html' || file === '404.html')) {
     const phone = /<link rel="stylesheet" href="([^"]*\/)wn-home-phone-20261216\.css[^"]*"[^>]*>/;
     if (!phone.test(text)) throw Error(file + ': missing homepage styles');
-    text = text.replace(phone, '$&<link rel="stylesheet" href="$1' + finish + '">');
+    text = text.replace(phone, '$&' + finish.map(style => '<link rel="stylesheet" href="$1' + style + '">').join(''));
   }
-  if (finish && file === 'assets/wn-landing-boost-loader-20261212a.js') {
-    text = text.replace("'wn-home-phone-20261216.css?v=trial-actions'", "$&,\n    '" + finish + "'");
+  if (finish.length && file === 'assets/wn-landing-boost-loader-20261212a.js') {
+    text = text.replace("'wn-home-phone-20261216.css?v=trial-actions'", '$&' + finish.map(style => ",\n    '" + style + "'").join(''));
     if (calm) text = text.replace("let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;", 'let paused = true;');
   }
   const app = /^assets\/index-calendar-[^/]+\.js$/.test(file);
@@ -468,7 +472,7 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   swap('How we think about privacy ', 'Read the Privacy Policy ');
   if (app) {
     swap('import("./wn-pricing-section-20261212a.js")', 'import("./wn-pricing-section-20261212a.js?v=hero-tools")');
-    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : polish ? 'home-polish-2' : 'trial-from-tour') + '")');
+    swap('import("./wn-landing-boost-loader-20261212a.js")', 'import("./wn-landing-boost-loader-20261212a.js?v=' + (calm ? 'calm-home' : flow ? 'home-flow-1' + (polish ? '-polish-2' : '') : polish ? 'home-polish-2' : 'trial-from-tour') + '")');
     region('children:`A chronic health tracker, `', '(0,R.jsx)(`span`,{className:`hb-hero-headline-line hb-hero-headline-live`',
       'children:`' + title + '`}),');
     swap('hb-hero-headline-live`,children:`appointment.`', 'hb-hero-headline-live`,children:`' + accent + '`');

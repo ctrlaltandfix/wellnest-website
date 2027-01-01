@@ -420,6 +420,18 @@
           "after": "export const polishHomepage = true;"
         }
       ]
+    },
+    {
+      "id": 13,
+      "title": "Homepage sections flow together without separate boxes",
+      "edits": [
+        {
+          "file": "tools/homepage.mjs",
+          "count": 1,
+          "before": "export const flowHomepage = false;",
+          "after": "export const flowHomepage = true;"
+        }
+      ]
     }
   ]
 }
