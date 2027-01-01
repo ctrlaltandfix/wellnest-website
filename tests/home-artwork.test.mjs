@@ -89,7 +89,7 @@ async function run() {
         const sheet = finish.sheet;
         const heading = get('.hb-hero-headline-live');
         const colour = () => frame.contentWindow.getComputedStyle(heading).color;
-        const elements = [...doc.querySelectorAll('#homebeta *')].filter(el => el instanceof frame.contentWindow.HTMLElement);
+        const elements = [...doc.querySelectorAll('#homebeta *:not(.wn-waves, .wn-waves *)')].filter(el => el instanceof frame.contentWindow.HTMLElement);
         const box = el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight, el.scrollWidth, el.scrollHeight].join(',');
         const styled = elements.map(box);
         const accent = colour();
@@ -105,6 +105,10 @@ async function run() {
         } finally {
           sheet.disabled = false;
         }
+        // The moving waves must slide by transform. Animating their background
+        // redraws them every frame, even off screen, and made the page sluggish.
+        const waves = doc.getAnimations().filter(a => a.effect.target?.closest?.('.wn-waves'));
+        check(waves.length === 6 && waves.every(a => a.effect.getKeyframes().every(k => 'transform' in k)), 'six wave strips slide');
         // Keep artwork intact when applying a background to the action arrows.
         const style = (el, pseudo) => frame.contentWindow.getComputedStyle(el, pseudo);
         for (const selector of ['.wn-iphone', '.wn-hero-tools summary', '.wn-sample-tile']) {
@@ -717,7 +721,7 @@ async function runChrome(path, expected) {
 }
 
 test('the homepage finish changes only style references and leaves the alternative design independent', () => {
-  const style = 'wn-home-polish.css?v=3';
+  const style = 'wn-home-polish.css?v=4';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -725,7 +729,7 @@ test('the homepage finish changes only style references and leaves the alternati
     const build = (calm, polish) => homepage(src, file, calm, polish, false);
     const original = build(false, false);
     const polished = build(false, true);
-    const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-3'
+    const marker = file === app ? 'wn-landing-boost-loader-20261212a.js?v=home-polish-4'
       : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
     assert.equal(polished.split(marker).length, 2, file);
     assert.ok(polished.replace(marker, file === app ? 'wn-landing-boost-loader-20261212a.js?v=trial-from-tour' : '') === original, file);
@@ -734,7 +738,7 @@ test('the homepage finish changes only style references and leaves the alternati
 });
 
 test('the flowing sections change only style references and can be undone on their own', () => {
-  const style = 'wn-home-flow.css?v=10';
+  const style = 'wn-home-flow.css?v=11';
   const loader = 'assets/wn-landing-boost-loader-20261212a.js';
   const app = 'assets/index-calendar-20261117-wn3.js';
   for (const file of ['index.html', '404.html', loader, app]) {
@@ -743,10 +747,10 @@ test('the flowing sections change only style references and can be undone on the
     for (const polish of [false, true]) {
       const before = build(false, polish, false);
       const after = build(false, polish, true);
-      const marker = file === app ? '?v=home-flow-10' + (polish ? '-polish-3' : '')
+      const marker = file === app ? '?v=home-flow-11' + (polish ? '-polish-4' : '')
         : file === loader ? ",\n    '" + style + "'" : '<link rel="stylesheet" href="/assets/' + style + '">';
       assert.equal(after.split(marker).length, 2, file);
-      assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-3' : '?v=trial-from-tour') : '') === before, file);
+      assert.ok(after.replace(marker, file === app ? (polish ? '?v=home-polish-4' : '?v=trial-from-tour') : '') === before, file);
       // An earlier cascade layer wins, so the flowing sections must load first.
       if (polish && file !== app) assert.ok(after.indexOf(style) < after.indexOf('wn-home-polish.css'), file);
     }

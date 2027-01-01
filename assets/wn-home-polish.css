@@ -1,7 +1,6 @@
 /* Paint only, plus the slow waves on the cover. This layer takes precedence over the original unlayered
    !important hero reset without overriding any layout or motion rules. */
-@property --wn-wave { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@keyframes wn-waves { to { --wn-wave: 1440px; } }
+@keyframes wn-drift { to { transform: translate3d(-1440px, 0, 0); } }
 @layer wellnest-finish {
   #homebeta {
     --wn-edge: inset 0 0 0 1px rgb(19 65 47 / 9%);
@@ -63,39 +62,64 @@
     box-shadow: inset 0 0 0 1px #729179 !important;
   }
 
-  /* Waves from the landscape in the circle, carried across the whole cover.
-     They sit under the words, circle and phone. The hero reset blocks a
-     background-position animation, so a registered property moves them. */
-  #homebeta .hb-hero::after {
-    content: "" !important;
+  /* Waves from the landscape in the circle, carried across the whole cover,
+     under the words, circle and phone. Each strip is one tile wider than the
+     cover and slides by transform, so the browser never redraws it. Animating
+     a background here kept a quarter of the processor busy. */
+  #homebeta .hb-hero > .wn-waves {
     display: block !important;
     position: absolute !important;
     inset: 0 !important;
     z-index: 0 !important;
     grid-area: 1 / 1 / 2 / -1 !important;
+    overflow: hidden !important;
     border-radius: 40px !important;
     pointer-events: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%230b6b4a' stroke-opacity='.24' stroke-width='1.4'%3E%3Cpath d='M0 250C240 60 480 60 720 250S1200 440 1440 250'/%3E%3Cpath d='M0 276C240 94 480 94 720 276S1200 458 1440 276'/%3E%3Cpath d='M0 304C240 132 480 132 720 304S1200 476 1440 304'/%3E%3Cpath d='M0 334C240 174 480 174 720 334S1200 494 1440 334'/%3E%3Cpath d='M0 366C240 220 480 220 720 366S1200 512 1440 366'/%3E%3Cpath d='M0 400C240 270 480 270 720 400S1200 530 1440 400'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2335d39a' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-color='%231fb98a' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 110C240 20 480 20 720 110S1200 200 1440 110V240H0Z'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 350' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23a8f04a' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%237be08a' stop-opacity='0.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 130C240 10 480 10 720 130S1200 250 1440 130V350H0Z'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%237fd4ff' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%238cf0cf' stop-opacity='0.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 170C240 20 480 20 720 170S1200 320 1440 170V480H0Z'/%3E%3C/svg%3E") !important;
+  }
+  #homebeta .hb-hero > .wn-waves > i {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: calc(100% + 1440px) !important;
     background-repeat: repeat-x !important;
-    background-size: 1440px 100%, 1440px 240px, 1440px 350px, 1440px 480px !important;
-    background-position: var(--wn-wave) 0, calc(var(--wn-wave) * -2) 100%,
-      calc(var(--wn-wave) + 500px) 100%, calc(var(--wn-wave) * -1 - 300px) 100% !important;
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 55%), #000 55%) !important;
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 55%), #000 55%) !important;
+  }
+  #homebeta .hb-hero > .wn-waves > :nth-child(1) {
+    height: 480px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%237fd4ff' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%238cf0cf' stop-opacity='0.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 170C240 20 480 20 720 170S1200 320 1440 170V480H0Z'/%3E%3C/svg%3E") !important;
+    background-size: 1440px 100% !important;
+    background-position: -300px 0 !important;
+  }
+  #homebeta .hb-hero > .wn-waves > :nth-child(2) {
+    height: 100% !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%230b6b4a' stroke-opacity='.24' stroke-width='1.4'%3E%3Cpath d='M0 250C240 60 480 60 720 250S1200 440 1440 250'/%3E%3Cpath d='M0 276C240 94 480 94 720 276S1200 458 1440 276'/%3E%3Cpath d='M0 304C240 132 480 132 720 304S1200 476 1440 304'/%3E%3Cpath d='M0 334C240 174 480 174 720 334S1200 494 1440 334'/%3E%3Cpath d='M0 366C240 220 480 220 720 366S1200 512 1440 366'/%3E%3Cpath d='M0 400C240 270 480 270 720 400S1200 530 1440 400'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 350' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23a8f04a' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%237be08a' stop-opacity='0.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 130C240 10 480 10 720 130S1200 250 1440 130V350H0Z'/%3E%3C/svg%3E") !important;
+    background-size: 1440px 100%, 1440px 350px !important;
+    background-position: 0 0, 500px 100% !important;
+  }
+  #homebeta .hb-hero > .wn-waves > :nth-child(3) {
+    height: 240px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2335d39a' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-color='%231fb98a' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 110C240 20 480 20 720 110S1200 200 1440 110V240H0Z'/%3E%3C/svg%3E") !important;
+    background-size: 1440px 100% !important;
+  }
+  /* Softer behind the words. */
+  #homebeta .hb-hero > .wn-waves::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(90deg, rgb(243 255 207 / 45%), rgb(228 253 168 / 23%) 27%, rgb(214 251 130 / 0%) 55%) !important;
   }
   @media (max-width: 960px) {
-    #homebeta .hb-hero::after { grid-area: 1 / 1 / 3 / -1 !important; }
+    #homebeta .hb-hero > .wn-waves { grid-area: 1 / 1 / 3 / -1 !important; }
   }
   @media (max-width: 700px) {
-    #homebeta .hb-hero::after { border-radius: 28px !important; }
+    #homebeta .hb-hero > .wn-waves { border-radius: 28px !important; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #homebeta .hb-hero::after { animation: wn-waves 64s linear infinite !important; }
+    #homebeta .hb-hero > .wn-waves > i { animation: wn-drift 64s linear infinite; }
+    #homebeta .hb-hero > .wn-waves > :nth-child(2) { animation-direction: reverse; }
+    #homebeta .hb-hero > .wn-waves > :nth-child(3) { animation-duration: 32s; }
     /* The preview's own pause button stops the waves as well. */
-    #homebeta .hb-hero:has(.hb-fc.is-paused)::after { animation-play-state: paused !important; }
+    #homebeta .hb-hero:has(.hb-fc.is-paused) > .wn-waves > i { animation-play-state: paused; }
   }
 
   /* Fine edge on the phone, with the same photograph and original badge. */
