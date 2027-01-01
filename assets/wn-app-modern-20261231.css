@@ -930,14 +930,24 @@ html[data-wn-blur="on"] #root#root .db-beta :is(.wn-private, .wn-private-list li
 #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { position: relative; isolation: isolate; overflow: hidden; }
 #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::before, #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::after {
   content: ""; display: block; position: absolute; inset: auto auto 0 0; z-index: -1; width: calc(100% + 720px); height: min(72%, 240px);
-  border: 0; border-radius: 0; background: var(--wave-back) var(--wave-x, 0) 0 / 720px 100% repeat-x; box-shadow: none; filter: none; opacity: 1; pointer-events: none;
+  border: 0; border-radius: 0; background: var(--wave-back) 0 0 / 720px 100% repeat-x; box-shadow: none; filter: none; opacity: 1; pointer-events: none;
 }
-#root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::after { height: min(38%, 120px); background: var(--wave-front) calc(var(--wave-x, 0px) - 250px) 0 / 720px 100% repeat-x; }
+#root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::after { height: min(38%, 120px); background: var(--wave-front) -250px 0 / 720px 100% repeat-x; }
 /* The high pain scores, a step stronger so they stay clear over the waves. */
 #root#root .db-beta[data-theme=dark] .db-bento { --db-widget-high: #ffd3c8; }
 #root#root .db-beta:not([data-theme=dark]) .db-bento { --db-widget-high: #8a1f0c; }
-#root#root .db-beta .db-bento .db-bento-routine { --wave-x: -180px; }
-#root#root .db-beta .db-bento .db-bento-appt { --wave-x: -420px; }
+/* Dark theme: the rows in these two cards are already lighter than the card, so the bright wave is
+   softer and the small text is full strength. */
+#root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-surface-peach.db-bento-routine::before { opacity: .6; }
+#root#root .db-beta[data-theme=dark] .db-bento .db-bento-card.db-surface-sky.db-bento-appt::before { opacity: .45; }
+#root#root .db-beta[data-theme=dark] .db-bento :is(.db-bento-routine, .db-bento-appt) :is(.db-routine-med-dose, .db-widget-appointment-link small) { color: var(--m-ink) !important; }
+/* Side by side, the three cards are windows onto one set of waves: each strip starts at the first
+   card's left edge, so a wave leaving one card carries on in the next. 18px is the gap between the
+   cards plus their borders. All three strips share the same timing. */
+@media (min-width: 1081px) {
+  #root#root .db-beta .db-bento .db-bento-card.db-surface-peach.db-bento-routine::before, #root#root .db-beta .db-bento .db-bento-card.db-surface-peach.db-bento-routine::after { left: calc(-100% - 18px); width: calc(200% + 738px); }
+  #root#root .db-beta .db-bento .db-bento-card.db-surface-sky.db-bento-appt::before, #root#root .db-beta .db-bento .db-bento-card.db-surface-sky.db-bento-appt::after { left: calc(-200% - 36px); width: calc(300% + 756px); }
+}
 @media (prefers-reduced-motion: no-preference) {
   #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::before { animation: wn-app-drift 44s linear infinite; }
   #root#root .db-beta .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5)::after { animation: wn-app-drift 30s linear infinite reverse; }
