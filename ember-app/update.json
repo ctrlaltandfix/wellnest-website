@@ -1,12 +1,14 @@
 {
-  "version": "2.12.0",
+  "version": "2.13.0",
   "shell": "2.1.0",
-  "file": "ember-2.12.0.emberupdate",
-  "sha256": "f3a6d3ee216bcc0cacc64b30a02cc4d27d4a6c34c2c32c2aa04ba92e11322e4a",
-  "size": 685546,
+  "file": "ember-2.13.0.emberupdate",
+  "sha256": "b0362fe55b0d08fc1f11b2867779c1add1a5e1e9a9133a55503a6f7491121daf",
+  "size": 693367,
   "notes": [
-    "When Code needs your OK, I pop up on the desktop with the request and its buttons, so you don't have to open the room",
-    "Add pictures to a Code request: pick, paste or drop them",
-    "See how many people are on WellNest right now, at the top of the room"
+    "Publish from the menu bar: when changes are ready, I show them in the pop-up with a Publish button",
+    "What you type in the pop-up goes to Codex. Tap its name to pick Claude Code or Chat instead",
+    "Watch the work under way in the pop-up: each request step by step, and your site as it's published",
+    "Fewer stray PDFs: jobs are told not to copy the whole website, and my windows can't save downloads",
+    "A tidier top bar, and Catch me up is back"
   ]
 }
