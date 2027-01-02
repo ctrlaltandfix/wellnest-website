@@ -231,3 +231,15 @@ test('an open page reports its time each minute only while it is being used', ()
   on.scroll(); wait(1); assert.equal(sent.at(-1).d, 360);
   assert.ok(sent.every(e => Object.keys(e).every(k => ['t', 'id', 's', 'p', 'r', 'u', 'c', 'd'].includes(k))), 'nothing new is collected');
 });
+
+test('only a browser marked as the owner’s says so, and just with each page view', () => {
+  for (const mark of [null, '1']) {
+    const sent = [];
+    runInNewContext(read('tools/wn-stats.js'), {
+      location: new URL('https://wellnest.services/pricing'), navigator: {}, URLSearchParams, crypto, window: { addEventListener() {} },
+      document: { addEventListener() {}, visibilityState: 'visible', referrer: '' }, history: {}, setTimeout: f => f(), localStorage: { getItem: k => (k === 'wn-own' ? mark : null) },
+      fetch: (_, { body }) => { sent.push(JSON.parse(body)); return Promise.resolve(); },
+    });
+    assert.equal(sent.length, 1); assert.equal(sent[0].o, mark ? 1 : undefined);
+  }
+});

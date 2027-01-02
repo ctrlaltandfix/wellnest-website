@@ -21,6 +21,59 @@ export const peopleNow = (db, now = Date.now()) => db.prepare(
   `SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?1 AND (ts >= ?2 OR ts + seconds * 1000 >= ?2)`,
 ).bind(now - ACTIVE - MAX_SECONDS * 1000, now - ACTIVE);
 
+// Visits by WellNest's owner, so Ember can leave them out. They are still saved and still count at /admin/analytics.
+// A visit is the owner's when it comes from
+//   - the same internet connection as one of the owner's Macs: each time Ember asks for its numbers with its key,
+//     a keyed hash of that connection is noted, never the address itself, and it counts for OWN_PLACE after that; or
+//   - a browser where the statistics page has been opened by an admin (it sends o: 1; see tools/wn-stats.js).
+// own_visitors holds the same daily "visitor" hashes as page_views, and nothing else.
+const OWN_PLACE = 3 * DAY;
+const ownReady = new WeakSet();
+export async function ensureOwn(env) {
+  if (ownReady.has(env.DB)) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS own_places (place TEXT PRIMARY KEY, seen INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS own_visitors (visitor TEXT PRIMARY KEY, ts INTEGER NOT NULL)"),
+  ]);
+  ownReady.add(env.DB);
+}
+// One home has one IPv4 address, or one IPv6 /64 that its devices share
+export function connectionOf(ip) {
+  const v = String(ip || "").trim().toLowerCase();
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v)) return v;
+  if (!/^[0-9a-f:]+$/.test(v) || !v.includes(":")) return null;
+  const [head, tail] = v.split("::"), a = head ? head.split(":") : [], b = tail ? tail.split(":") : [];
+  const all = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return all.length === 8 ? all.slice(0, 4).map(x => x.replace(/^0+(?=.)/, "")).join(":") + "::/64" : null;
+}
+const placeOf = async (env, request) => {
+  const c = connectionOf(request.headers.get("CF-Connecting-IP"));
+  return c && (await hmac(env, "own-place", c)).slice(0, 22);
+};
+export async function noteOwnPlace(env, request, now = Date.now()) {
+  await ensureOwn(env);
+  const place = await placeOf(env, request);
+  if (place) await env.DB.prepare(
+    "INSERT INTO own_places (place, seen) VALUES (?1, ?2) ON CONFLICT(place) DO UPDATE SET seen = ?2 WHERE seen < ?2 - 3600000",
+  ).bind(place, now).run();
+}
+const NOT_OWN = "visitor NOT IN (SELECT visitor FROM own_visitors)";
+export const othersNow = (db, now = Date.now()) => db.prepare(
+  `SELECT COUNT(DISTINCT visitor) AS n FROM page_views WHERE ts >= ?1 AND (ts >= ?2 OR ts + seconds * 1000 >= ?2) AND ${NOT_OWN}`,
+).bind(now - ACTIVE - MAX_SECONDS * 1000, now - ACTIVE);
+// The clock hour so far and the 23 before it, without the owner's own visits
+export async function othersByHour(env, now = Date.now()) {
+  await ensureOwn(env);
+  const HOUR = 3600000, from = Math.floor(now / HOUR) * HOUR - 23 * HOUR;
+  const [sum, rows] = await env.DB.batch([
+    env.DB.prepare(`SELECT COUNT(DISTINCT visitor) AS visitors, COUNT(*) AS views FROM page_views WHERE ts >= ?1 AND ${NOT_OWN}`).bind(from),
+    env.DB.prepare(`SELECT CAST(ts / ${HOUR} AS INTEGER) * ${HOUR} AS at, COUNT(DISTINCT visitor) AS visitors, COUNT(*) AS views FROM page_views WHERE ts >= ?1 AND ${NOT_OWN} GROUP BY 1`).bind(from),
+  ]);
+  const by = new Map(rows.results.map(r => [Number(r.at), r]));
+  return { from, to: now, total: sum.results[0]?.visitors || 0, views: sum.results[0]?.views || 0,
+    hours: Array.from({ length: 24 }, (_, i) => { const at = from + i * HOUR, r = by.get(at); return { at, visitors: r?.visitors || 0, views: r?.views || 0 }; }) };
+}
+
 const clip = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 
 export function cleanPath(p) {
@@ -102,8 +155,17 @@ export async function handleCollect(request, env) {
   const ts = Date.now();
   const day = new Date(ts).toISOString().slice(0, 10);
   const ip = request.headers.get("CF-Connecting-IP") || "local";
-  const visitor = (await hmac(env, "visitor", `${day}|${ip}|${ua}`)).slice(0, 22);
+  const visitorOn = async d => (await hmac(env, "visitor", `${d}|${ip}|${ua}`)).slice(0, 22);
+  const visitor = await visitorOn(day);
   const host = new URL(request.url).hostname;
+
+  await ensureOwn(env);
+  const place = body.o === 1 ? null : await placeOf(env, request);
+  const own = body.o === 1 || (place && await env.DB.prepare("SELECT 1 AS y FROM own_places WHERE place = ? AND seen > ?").bind(place, ts - OWN_PLACE).first());
+  // Yesterday's hash too, so the last 24 hours are right from the first visit that's recognised
+  if (own) for (const v of [visitor, await visitorOn(new Date(ts - DAY).toISOString().slice(0, 10))]) {
+    await env.DB.prepare("INSERT OR IGNORE INTO own_visitors (visitor, ts) VALUES (?, ?)").bind(v, ts).run();
+  }
 
   await env.DB.prepare(
     `INSERT OR IGNORE INTO page_views (id, ts, day, path, country, source, campaign, device, browser, visitor, session)
@@ -118,6 +180,8 @@ export async function handleCollect(request, env) {
 
   if (Math.random() < 0.01) {
     await env.DB.prepare("DELETE FROM page_views WHERE ts < ?").bind(ts - 400 * DAY).run();
+    await env.DB.prepare("DELETE FROM own_visitors WHERE ts < ?").bind(ts - 400 * DAY).run();
+    await env.DB.prepare("DELETE FROM own_places WHERE seen < ?").bind(ts - OWN_PLACE).run();
   }
   return new Response(null, { status: 204 });
 }

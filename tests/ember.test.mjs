@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes } from 'node:crypto';
 import { handleEmber, handleEmberAdmin, handleEmberPeople, handleEmberLive, dailyVisitors } from '../cloudflare/ember.js';
 import { ensureSchema } from '../cloudflare/lib.js';
+import { handleCollect, handleStats, connectionOf } from '../cloudflare/analytics.js';
 
 function d1() {
   const db = new DatabaseSync(':memory:');
@@ -13,7 +14,7 @@ function d1() {
     first: async () => db.prepare(sql).get(...args) ?? null,
     run: async () => { db.prepare(sql).run(...args); return { success: true }; },
     all: async () => ({ results: db.prepare(sql).all(...args) }),
-    _exec: () => (db.prepare(sql).run(...args), { results: [] }),
+    _exec: () => (/^\s*SELECT/i.test(sql) ? { results: db.prepare(sql).all(...args) } : (db.prepare(sql).run(...args), { results: [] })),
   });
   return { raw: db, prepare: sql => stmt(sql), batch: async list => list.map(s => s._exec()) };
 }
@@ -23,7 +24,7 @@ const newKey = () => { const key = randomBytes(32).toString('base64url'); return
 const app = (key, method = 'GET', q = '?days=30&tz=660') => new Request(URL_ + q, { method, headers: key ? { Authorization: 'Ember ' + key } : {} });
 const post = (body, origin = 'https://wellnest.services') => new Request(URL_, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) } });
 async function setup() { const env = { DB: d1(), ADMIN_EMAILS: 'owner@example.com' }; await ensureSchema(env); for (const s of ['page_views', 'rate_limits']) if (!env.DB.raw.prepare("SELECT name FROM sqlite_master WHERE name=?").get(s)) throw new Error('schema'); return env; }
-let shared; const fresh = async () => { shared ??= await setup(); for (const t of ['page_views', 'rate_limits', 'ember_keys']) try { shared.DB.raw.exec('DELETE FROM ' + t); } catch { /* not made yet */ } return shared; };
+let shared; const fresh = async () => { shared ??= await setup(); for (const t of ['page_views', 'rate_limits', 'ember_keys', 'own_places', 'own_visitors']) try { shared.DB.raw.exec('DELETE FROM ' + t); } catch { /* not made yet */ } return shared; };
 const view = (env, ts, visitor, i = randomBytes(6).toString('hex')) => env.DB.raw.prepare("INSERT INTO page_views (id, ts, day, path, visitor, session) VALUES (?, ?, '', '/', ?, ?)").run(i, ts, visitor, i);
 
 test('only an allowed key can read the counts, and only the counts', async () => {
@@ -114,4 +115,28 @@ test('who is on the site now: one number, for any allowed Mac, counting people s
   for (const key of [a.key, b.key]) { const r = await live(key); assert.equal(r.status, 200); assert.match(r.headers.get('Cache-Control'), /no-store/); assert.equal((await r.json()).live, 2); }
   assert.equal((await handleEmberLive(app(a.key, 'DELETE', '/live'), env)).status, 405);
   env.DB.raw.exec('UPDATE ember_people_keys SET last_used = 1'); assert.equal((await live(b.key)).status, 401, 'an unused key stops working');
+});
+
+test('the owner’s own visits are left out of what Ember shows, and nobody else’s are', async () => {
+  const env = await fresh(), { key, hash } = newKey(), HOME = '203.0.113.7', SAFARI = 'Mozilla/5.0 (Macintosh) Version/18.0 Safari/605.1.15', PHONE = 'Mozilla/5.0 (iPhone) Mobile/15E148 Safari/604.1'; let n = 0;
+  const visit = (ip, ua, more = {}) => handleCollect(new Request('https://wellnest.services/api/analytics/collect', { method: 'POST', body: JSON.stringify({ t: 'v', id: 'view-own-' + ++n, s: 'sess-own-' + n, p: '/', r: '', ...more }), headers: { 'User-Agent': ua, 'CF-Connecting-IP': ip } }), env);
+  const ask = async (what, k = key, ip = HOME) => { const r = await handleEmberLive(new Request(`${URL_}/${what}`, { headers: { Authorization: 'Ember ' + k, 'CF-Connecting-IP': ip } }), env); return r.status === 200 ? r.json() : r.status; };
+  await handleEmberAdmin(post({ allow: hash }), env, admin);
+  await visit(HOME, SAFARI); await visit('198.51.100.1', SAFARI);
+  assert.equal(await ask('day', newKey().key), 401); assert.equal(env.DB.raw.prepare('SELECT COUNT(*) AS n FROM own_places').get().n, 0, 'a stranger’s key marks nothing');
+  assert.equal((await ask('live')).live, 2, 'not recognised until Ember has asked once from there');
+  await visit(HOME, SAFARI); await visit(HOME, PHONE);
+  assert.equal((await ask('live')).live, 1, 'and then earlier visits that day go too');
+  const d = await ask('day'); assert.equal(d.total, 1); assert.equal(d.views, 1); assert.equal(d.hours.length, 24); assert.equal(d.hours.at(-1).visitors, 1); assert.equal(d.hours[0].visitors, 0);
+  assert.deepEqual(Object.keys(d).sort(), ['from', 'hours', 'to', 'total', 'views']);
+  await visit('192.0.2.50', PHONE); assert.equal((await ask('live')).live, 2, 'someone new');
+  await visit('192.0.2.50', PHONE, { o: 1 }); assert.equal((await ask('live')).live, 1, 'a browser that says it’s the owner’s');
+  await visit('192.0.2.50', SAFARI); assert.equal((await ask('live')).live, 2, 'but not everyone else on that connection');
+  assert.equal((await (await handleEmber(app(key), env)).json()).days.at(-1).visitors, 2);
+  const full = await (await handleStats(new Request('https://wellnest.services/api/analytics/stats?days=7'), env, admin)).json();
+  assert.equal(full.totals.visitors, 5, 'the full statistics page still counts everyone');
+  env.DB.raw.prepare('UPDATE own_places SET seen = ?').run(Date.now() - 4 * 86400000); await visit(HOME, 'Mozilla/5.0 (Windows) Firefox/140.0');
+  assert.equal((await ask('live')).live, 3, 'a connection is forgotten after three days');
+  assert.ok(!JSON.stringify([env.DB.raw.prepare('SELECT * FROM own_places').all(), env.DB.raw.prepare('SELECT * FROM own_visitors').all()]).includes(HOME), 'no address is stored');
+  assert.equal(connectionOf('2001:db8:1:2:aaaa::1'), connectionOf('2001:0db8:1:2:bbbb:1:2:3')); assert.notEqual(connectionOf('2001:db8:1:2::1'), connectionOf('2001:db8:1:3::1')); assert.equal(connectionOf('local'), null); assert.equal(connectionOf(null), null);
 });

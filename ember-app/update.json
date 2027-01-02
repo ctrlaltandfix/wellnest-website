@@ -1,14 +1,13 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "shell": "2.1.0",
-  "file": "ember-2.13.0.emberupdate",
-  "sha256": "b0362fe55b0d08fc1f11b2867779c1add1a5e1e9a9133a55503a6f7491121daf",
-  "size": 693367,
+  "file": "ember-2.14.0.emberupdate",
+  "sha256": "bac59bbae3988db20cc9d5d84242f4e0f0d888ce4666fe7db90f88c04f59da3f",
+  "size": 701615,
   "notes": [
-    "Publish from the menu bar: when changes are ready, I show them in the pop-up with a Publish button",
-    "What you type in the pop-up goes to Codex. Tap its name to pick Claude Code or Chat instead",
-    "Watch the work under way in the pop-up: each request step by step, and your site as it's published",
-    "Fewer stray PDFs: jobs are told not to copy the whole website, and my windows can't save downloads",
-    "A tidier top bar, and Catch me up is back"
+    "Your own visits are left out of the visitor numbers",
+    "Live view opens the dashboard, already signed in as a made-up person",
+    "A small live view in the pop-up",
+    "The top row lines up with Ember’s name"
   ]
 }

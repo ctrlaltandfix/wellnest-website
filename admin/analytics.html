@@ -631,6 +631,8 @@
       }
       if (!res.ok) throw new Error(body.error || res.statusText);
       render(body);
+      // This is the owner's browser: Ember leaves its visits out from now on (see tools/wn-stats.js).
+      try { localStorage.setItem("wn-own", "1"); } catch (e) {}
     } catch (e) {
       notice("Couldn't load statistics", ["Please try again in a moment. (" + (e && e.message || "network error") + ")"]);
     }

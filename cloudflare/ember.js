@@ -4,10 +4,13 @@
 //   DELETE /api/analytics/ember                  Ember disconnects itself (same header)
 //   POST   /api/analytics/ember                  a signed-in admin allows or removes a Mac (/admin/ember)
 //   GET    /api/analytics/ember/live             how many people are on the site now (either kind of key)
+//   GET    /api/analytics/ember/day              visitors in each of the last 24 hours (either kind of key)
 //   GET    /api/analytics/ember/macs             connected Macs, for that page (admin)
 //   GET    /api/analytics/ember/people           each account's name, email, sign-up date, plan and marketing choice (a people key)
 //   DELETE /api/analytics/ember/people           Ember disconnects itself (same header)
 //   POST and /macs with ?for=people              allow, remove and list people keys (admin)
+//
+// None of these numbers include the owner's own visits (see own_visitors in analytics.js).
 //
 // Ember makes its own random key and only ever shows the site a hash of it, so the
 // key is never in a link, a page or this database. A visitor key can read the daily counts
@@ -16,7 +19,7 @@
 // reach health records, and stop working after 60 days without use.
 import { TRIAL_DAYS, trialStartJulian } from "./trial-window.js";
 import { json, fail, sha256, rateLimited } from './lib.js';
-import { isAnalyticsAdmin, peopleNow } from './analytics.js';
+import { isAnalyticsAdmin, othersNow, othersByHour, noteOwnPlace, ensureOwn } from './analytics.js';
 import { ensureMarketing, MARKETING_SQL } from './marketing-choice.js';
 
 const DAY = 86400000;
@@ -37,12 +40,13 @@ function keyFrom(request) {
 
 // Daily unique visitors in the viewer's own time zone, oldest first, with quiet days as zero.
 export async function dailyVisitors(env, days, tz, now = Date.now()) {
+  await ensureOwn(env);
   const off = tz * 60000;
   const today = Math.floor((now + off) / DAY) * DAY;
   const first = today - (days - 1) * DAY;
   const { results } = await env.DB.prepare(
     `SELECT CAST((ts + ?1) / ?2 AS INTEGER) * ?2 AS d, COUNT(DISTINCT visitor) AS visitors, COUNT(*) AS views
-     FROM page_views WHERE ts >= ?3 GROUP BY 1`,
+     FROM page_views WHERE ts >= ?3 AND visitor NOT IN (SELECT visitor FROM own_visitors) GROUP BY 1`,
   ).bind(off, DAY, first - off).all();
   const found = new Map(results.map(r => [Number(r.d), r]));
   return Array.from({ length: days }, (_, i) => {
@@ -70,11 +74,12 @@ export async function handleEmber(request, env) {
   const url = new URL(request.url);
   const days = Math.max(1, Math.min(90, Math.round(Number(url.searchParams.get('days')) || 30)));
   const tz = Math.max(-840, Math.min(840, Math.round(Number(url.searchParams.get('tz')) || 0)));
-  const live = await peopleNow(env.DB, now).first();
+  await noteOwnPlace(env, request, now);
+  const live = await othersNow(env.DB, now).first();
   return json({ days: await dailyVisitors(env, days, tz, now), live: live?.n || 0, generated: new Date(now).toISOString() });
 }
 
-// How many people are on the site now: one number. Any Mac already allowed to see visitors or sign-ups may ask.
+// How many people are on the site now, or the last 24 hours by hour. Only numbers. Any Mac already allowed to see visitors or sign-ups may ask.
 export async function handleEmberLive(request, env) {
   if (request.method !== 'GET') return fail(405, 'Method not allowed');
   if (await rateLimited(env, request, 'ember-live', 200, 600)) return fail(429, 'Too many requests');
@@ -86,7 +91,9 @@ export async function handleEmberLive(request, env) {
     const row = await env.DB.prepare(`SELECT last_used FROM ${table} WHERE hash = ?`).bind(hash).first();
     if (!row || row.last_used < now - unused) continue;
     if (row.last_used < now - DAY / 24) await env.DB.prepare(`UPDATE ${table} SET last_used = ? WHERE hash = ?`).bind(now, hash).run();
-    const live = await peopleNow(env.DB, now).first();
+    await noteOwnPlace(env, request, now);
+    if (new URL(request.url).pathname.endsWith('/day')) return json(await othersByHour(env, now));
+    const live = await othersNow(env.DB, now).first();
     return json({ live: live?.n || 0, generated: new Date(now).toISOString() });
   }
   return fail(401, 'Not connected');

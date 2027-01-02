@@ -7,7 +7,7 @@ import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, bui
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
 import { handleEmber, handleEmberAdmin, handleEmberPeople, handleEmberLive } from './ember.js';
-import { peopleNow } from './analytics.js';
+import { peopleNow, handleCollect } from './analytics.js';
 import { choiceFromCookie, saveChoice } from './marketing-choice.js';
 import {careCircleSource} from './care-circle.js';
 import {printReportsSource} from './print-reports.js';
@@ -894,64 +894,6 @@ __name2222(sourceOf, "sourceOf");
 __name22222(sourceOf, "sourceOf");
 __name222222(sourceOf, "sourceOf");
 __name2222222(sourceOf, "sourceOf");
-async function handleCollect(request, env) {
-  if (request.method !== "POST") return fail(405, "Method not allowed");
-  const ua = request.headers.get("User-Agent") || "";
-  if (!ua || BOTS.test(ua)) return new Response(null, { status: 204 });
-  let body2;
-  try {
-    body2 = JSON.parse((await request.text()).slice(0, 4e3));
-  } catch {
-    return fail(400, "Invalid request");
-  }
-  const id = clip(body2?.id, 40);
-  if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) return fail(400, "Invalid request");
-  if (body2.t === "l") {
-    const seconds = Math.max(0, Math.min(MAX_SECONDS, Math.round(Number(body2.d) || 0)));
-    if (seconds) {
-      await env.DB.prepare("UPDATE page_views SET seconds = ? WHERE id = ? AND seconds < ? AND ts > ?").bind(seconds, id, seconds, Date.now() - DAY).run();
-    }
-    return new Response(null, { status: 204 });
-  }
-  if (body2.t !== "v") return fail(400, "Invalid request");
-  const path = cleanPath(body2.p);
-  const session = clip(body2.s, 40);
-  if (!path || !/^[A-Za-z0-9-]{8,40}$/.test(session)) return fail(400, "Invalid request");
-  if (await rateLimited(env, request, "analytics", 200, 600)) return new Response(null, { status: 204 });
-  const ts = Date.now();
-  const day = new Date(ts).toISOString().slice(0, 10);
-  const ip = request.headers.get("CF-Connecting-IP") || "local";
-  const visitor = (await hmac(env, "visitor", `${day}|${ip}|${ua}`)).slice(0, 22);
-  const host = new URL(request.url).hostname;
-  await env.DB.prepare(
-    `INSERT OR IGNORE INTO page_views (id, ts, day, path, country, source, campaign, device, browser, visitor, session)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).bind(
-    id,
-    ts,
-    day,
-    path,
-    clip(request.cf?.country, 2) || "XX",
-    sourceOf(clip(body2.r, 500), body2.u, host),
-    clip(body2.c, 80).trim().toLowerCase() || null,
-    deviceOf(ua),
-    browserOf(ua),
-    visitor,
-    session
-  ).run();
-  if (Math.random() < 0.01) {
-    await env.DB.prepare("DELETE FROM page_views WHERE ts < ?").bind(ts - 400 * DAY).run();
-  }
-  return new Response(null, { status: 204 });
-}
-__name(handleCollect, "handleCollect");
-__name2(handleCollect, "handleCollect");
-__name22(handleCollect, "handleCollect");
-__name222(handleCollect, "handleCollect");
-__name2222(handleCollect, "handleCollect");
-__name22222(handleCollect, "handleCollect");
-__name222222(handleCollect, "handleCollect");
-__name2222222(handleCollect, "handleCollect");
 async function isAnalyticsAdmin(env, user) {
   if (!user) return false;
   if (user.role === "admin") return true;
@@ -2435,7 +2377,7 @@ async function api(request, env, path) {
   if (parts[0] === "functions" && parts[1] && request.method === "POST") return handleFunction(request, env, parts[1]);
   if (path === "/api/analytics/collect") return handleCollect(request, env);
   if (path === "/api/analytics/ember" && request.method !== "POST") return handleEmber(request, env);
-  if (path === "/api/analytics/ember/live") return handleEmberLive(request, env);
+  if (path === "/api/analytics/ember/live" || path === "/api/analytics/ember/day") return handleEmberLive(request, env);
   if (path === "/api/analytics/ember/people") return handleEmberPeople(request, env, { ensureBilling });
   if (path === "/api/stripe/webhook") return handleStripeWebhook(request, env);
   if (path === "/api/claude/status") return json({ connected: false, reason: "Not configured" });

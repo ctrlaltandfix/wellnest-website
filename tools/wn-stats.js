@@ -2,7 +2,8 @@
 // Sends: the page address (no query string), referrer, utm_source/utm_campaign
 // and how long the page was visible. No cookies; nothing about the visitor is
 // kept in the browser except a random id for this tab. Skipped when the browser
-// asks not to be tracked (Global Privacy Control / Do Not Track).
+// asks not to be tracked (Global Privacy Control / Do Not Track). A browser where an
+// admin has opened the statistics page says so, so the owner's own visits can be left out.
 (function () {
   try {
     var n = navigator;
@@ -21,7 +22,11 @@
       sessionStorage.setItem("wn-s", session);
     } catch (e) { session = rid(); }
 
+    var own = false;
+    try { own = localStorage.getItem("wn-own") === "1"; } catch (e) { /* not the owner's */ }
+
     var send = function (data) {
+      if (own && data.t === "v") data.o = 1;
       var body = JSON.stringify(data);
       if (n.sendBeacon && n.sendBeacon(END, new Blob([body], { type: "text/plain" }))) return;
       fetch(END, { method: "POST", body: body, keepalive: true, credentials: "omit" }).catch(function () {});
