@@ -1,11 +1,10 @@
 {
-  "version": "2.15.0",
+  "version": "2.15.1",
   "shell": "2.1.0",
-  "file": "ember-2.15.0.emberupdate",
-  "sha256": "6fbcd705d21afd641de182504b0460f4ec6af4a69ccf59774dcd858f93237d29",
-  "size": 708090,
+  "file": "ember-2.15.1.emberupdate",
+  "sha256": "76b7b43427b63090742e10ecde184a40b8e967f3cdfa51ed87f8f5a06f43d1d8",
+  "size": 708723,
   "notes": [
-    "Sign in to the live view with Google: finish in your browser and it comes back to Ember",
-    "A setting to approve edits and commands for you"
+    "The Publish button stays in the pop-up, and comes back for new changes after you publish"
   ]
 }
