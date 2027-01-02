@@ -7,6 +7,7 @@ import { sendEmail as sendWellnestEmail, emailLayout as wellnestEmailLayout, bui
 import {unpackBackup,saveBackup} from './account-backup-storage.js';
 import { handleAccountAdmin } from './account-admin.js';
 import { handleEmber, handleEmberAdmin, handleEmberPeople, handleEmberLive } from './ember.js';
+import { handleEmberSignin, handleEmberSession } from './ember-signin.js';
 import { peopleNow, handleCollect } from './analytics.js';
 import { choiceFromCookie, saveChoice } from './marketing-choice.js';
 import {careCircleSource} from './care-circle.js';
@@ -2378,6 +2379,7 @@ async function api(request, env, path) {
   if (path === "/api/analytics/collect") return handleCollect(request, env);
   if (path === "/api/analytics/ember" && request.method !== "POST") return handleEmber(request, env);
   if (path === "/api/analytics/ember/live" || path === "/api/analytics/ember/day") return handleEmberLive(request, env);
+  if (path === "/api/analytics/ember/session") return handleEmberSession(request, env, { issueSession, gotrueUser, logSignIn });
   if (path === "/api/analytics/ember/people") return handleEmberPeople(request, env, { ensureBilling });
   if (path === "/api/stripe/webhook") return handleStripeWebhook(request, env);
   if (path === "/api/claude/status") return json({ connected: false, reason: "Not configured" });
@@ -2387,6 +2389,7 @@ async function api(request, env, path) {
   const user = await currentUser(env, request);
   if (!user) return fail(401, "Authentication required");
   if (path === "/api/analytics/stats" && request.method === "GET") return handleStats(request, env, user);
+  if (path === "/api/analytics/ember/signin") return handleEmberSignin(request, env, user);
   if (path === "/api/analytics/ember" || path === "/api/analytics/ember/macs") return handleEmberAdmin(request, env, user);
   if (path === "/api/admin/accounts") return handleAccountAdmin(request, env, user, { isAdmin: isAnalyticsAdmin, ensureBilling, stripe });
   if (path === "/api/analytics/accounts" && request.method === "GET") return handleAccountAnalytics(request, env, user);

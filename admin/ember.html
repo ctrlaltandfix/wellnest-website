@@ -49,6 +49,13 @@
     if (!/^[a-f0-9]{64}$/.test(asked)) asked = "";
     if (asked) { sessionStorage.setItem("ember.k", asked); sessionStorage.setItem("ember.for", people ? "people" : ""); }
   } catch (e) {}
+  // Signing in Ember's live view: Ember waits on this Mac at 127.0.0.1, and only it knows the secret behind "c".
+  var back = null;
+  try {
+    var ask = q.get("for") === "signin" ? { p: q.get("p"), c: q.get("c"), s: q.get("s"), at: Date.now() } : q.has("k") || q.has("for") ? null : JSON.parse(sessionStorage.getItem("ember.back") || "null");
+    if (ask && /^\d{4,5}$/.test(ask.p) && /^[a-f0-9]{64}$/.test(ask.c) && /^[A-Za-z0-9_-]{43}$/.test(ask.s) && Date.now() - ask.at < 600000) { back = ask; sessionStorage.setItem("ember.back", JSON.stringify(ask)); } else sessionStorage.removeItem("ember.back");
+  } catch (e) {}
+  if (back) document.getElementById("lead").textContent = "Sign in the live view in the Ember app on this Mac.";
   var FOR = people ? "?for=people" : "";
   if (people) document.getElementById("lead").textContent = "Let the Ember app on your Mac show who has signed up to WellNest.";
   function el(tag, attrs, kids) {
@@ -82,12 +89,25 @@
     button.disabled = true;
     try { var res = await call("/api/analytics/ember" + FOR, body); if (!res.ok) throw new Error(res.status); after(); } catch (e) { trouble(); }
   }
+  async function signin(res) {
+    var who = (await res.json()).email, b = el("button", { text: "Sign in to Ember" });
+    b.addEventListener("click", async function () {
+      b.disabled = true;
+      try {
+        var r = await call("/api/analytics/ember/signin", { challenge: back.c }); if (!r.ok) throw new Error(r.status);
+        var code = (await r.json()).code; sessionStorage.removeItem("ember.back");
+        location.replace("http://127.0.0.1:" + back.p + "/signed-in?code=" + encodeURIComponent(code) + "&s=" + encodeURIComponent(back.s));
+      } catch (e) { trouble(); }
+    });
+    main.replaceChildren(el("p", {}, [document.createTextNode("You're signed in here as "), el("strong", { text: who }), document.createTextNode(".")]), el("p", { text: "Ember's live view will open WellNest as you, with your own dashboard. Only carry on if you just asked Ember to sign in." }), b);
+  }
   async function load(done) {
     var res;
-    try { res = await call("/api/analytics/ember/macs" + FOR); } catch (e) { return trouble(); }
+    try { res = await call(back ? "/api/analytics/ember/signin" : "/api/analytics/ember/macs" + FOR); } catch (e) { return trouble(); }
     if (res.status === 401) return main.replaceChildren(el("p", { text: "Sign in to WellNest with your admin account first. You'll come straight back here." }), el("a", { class: "btn", href: "/login?redirect=" + encodeURIComponent("/admin/ember"), text: "Sign in" }));
     if (res.status === 403) { var d = await res.json().catch(function () { return {}; }); return main.replaceChildren(el("p", { text: "This account can't see site statistics" + (d.signed_in_as ? " (" + d.signed_in_as + ")" : "") + ". Sign in with your admin account instead." }), el("a", { class: "btn", href: "/login?redirect=" + encodeURIComponent("/admin/ember"), text: "Switch account" })); }
     if (!res.ok) return trouble();
+    if (back) return signin(res);
     var macs = (await res.json()).macs, top;
     if (done === true) top = el("div", {}, [el("p", { text: "Connected. You can close this page and go back to Ember." })]);
     else if (asked && !macs.some(function (m) { return m.hash === asked; })) {

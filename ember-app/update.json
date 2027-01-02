@@ -1,13 +1,11 @@
 {
-  "version": "2.14.0",
+  "version": "2.15.0",
   "shell": "2.1.0",
-  "file": "ember-2.14.0.emberupdate",
-  "sha256": "bac59bbae3988db20cc9d5d84242f4e0f0d888ce4666fe7db90f88c04f59da3f",
-  "size": 701615,
+  "file": "ember-2.15.0.emberupdate",
+  "sha256": "6fbcd705d21afd641de182504b0460f4ec6af4a69ccf59774dcd858f93237d29",
+  "size": 708090,
   "notes": [
-    "Your own visits are left out of the visitor numbers",
-    "Live view opens the dashboard, already signed in as a made-up person",
-    "A small live view in the pop-up",
-    "The top row lines up with Ember’s name"
+    "Sign in to the live view with Google: finish in your browser and it comes back to Ember",
+    "A setting to approve edits and commands for you"
   ]
 }

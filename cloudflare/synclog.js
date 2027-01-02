@@ -206,7 +206,7 @@ export async function logSignIn(env, request, userId, refreshToken, target) {
     const detail = {
       ua: (request.headers.get('User-Agent') || '').slice(0, 80),
       session: refreshToken ? (await sha8(refreshToken)).slice(0, 8) : null,
-      returns_to: /ios-auth|^wellnest:/.test(String(target)) ? 'iphone app' : 'website',
+      returns_to: target === 'ember' ? 'ember live view' : /ios-auth|^wellnest:/.test(String(target)) ? 'iphone app' : 'website',
     };
     await env.DB.prepare('INSERT INTO sync_log (at, user_id, client, method, path, status, ms, detail) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)')
       .bind(new Date().toISOString(), userId, detail.returns_to === 'iphone app' ? 'iphone' : 'web', 'GOOGLE', '/google-sign-in', 200, JSON.stringify(detail)).run();
