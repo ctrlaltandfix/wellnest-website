@@ -123,8 +123,11 @@ D .db-bento { --db-widget-high: #ffad98; }
 P .db-bento .db-bento-card:is(.db-bento-routine, .db-bento-appt, .db-surface-mint.db-span-5) { gap: 14px !important; padding: 20px; }
 P .db-bento .db-bento-card .db-tag.db-widget-title { gap: 10px; min-height: 34px; padding: 0; color: var(--m-ink); font-family: "Bricolage Grotesque", Geist, sans-serif; font-size: 18px !important; font-weight: 700; letter-spacing: -.035em !important; text-transform: none; }
 P .db-bento .db-widget-title svg { box-sizing: border-box; width: 32px; height: 32px; padding: 7px; border-radius: 11px; background: color-mix(in srgb, var(--tone) var(--m-tint), transparent); color: var(--tone); }
-P .db-bento button[aria-label^="Sync"] { border: 1px solid var(--m-line2) !important; border-radius: 11px !important; padding: 5px 12px !important; color: var(--m-soft) !important; font-size: 13px !important; font-weight: 600 !important; }
-P .db-bento button[aria-label^="Sync"]:hover { background: var(--m-raise) !important; color: var(--m-ink) !important; }
+P .db-bento button[aria-label^="Sync"] { border-radius: 11px !important; padding: 5px 12px !important; font-size: 13px !important; font-weight: 600 !important; }
+P .db-bento button[aria-label^="Sync"],
+P .db-bento-routine > button.db-btn-outline { border: 1px solid var(--m-line2) !important; color: var(--m-soft) !important; }
+P .db-bento button[aria-label^="Sync"]:hover,
+P .db-bento-routine > button.db-btn-outline:hover { background: var(--m-raise) !important; color: var(--m-ink) !important; }
 /* Pain chart: straight on the card, not in a box inside it. */
 P .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 P .db-bento-card.db-surface-mint.db-span-5 > div:nth-child(2) span { font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
@@ -339,8 +342,10 @@ P .db-bento :is(.db-routine-med-dose, .db-widget-appointment-link small) { color
 P .db-bento :is(.db-routine-med-row, .db-widget-appointment-link) { background: var(--m-lift) !important; }
 P .db-bento :is(.db-routine-med-row, .db-widget-appointment-link):hover { background: var(--m-lift-hover) !important; }
 P .db-bento .db-chip { background: var(--m-lift); }
-P .db-bento button[aria-label^="Sync"] { background: var(--m-lift) !important; }
-P .db-bento button[aria-label^="Sync"]:hover { background: var(--m-lift-hover) !important; }
+P .db-bento button[aria-label^="Sync"],
+P .db-bento-routine > button.db-btn-outline { background: var(--m-lift) !important; }
+P .db-bento button[aria-label^="Sync"]:hover,
+P .db-bento-routine > button.db-btn-outline:hover { background: var(--m-lift-hover) !important; }
 /* Inside a section: a coloured header, and its cards in the same colour. */
 P .db-section-banner[class*="db-section-tone-"] { padding: 22px 24px; border-radius: 24px; background: var(--fill); }
 P .db-main:has(.db-section-banner[class*="db-section-tone-"]) .db-section-banner .db-section-back { border-color: transparent; background: var(--m-chip); }
