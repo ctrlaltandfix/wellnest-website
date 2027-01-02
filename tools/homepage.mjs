@@ -386,8 +386,8 @@ export function homepage(text, file, calm = calmHomepage, polish = polishHomepag
   // The trial and the no-account tour are the main choices. Keep the
   // App Store destination and privacy disclosure together underneath.
   const store = app
-    ? fragment('(0,R.jsxs)(`a`,{href:G_,target:`_blank`,rel:`noopener noreferrer`,className:`hb-button hb-button-appstore`', '` Get the iPhone app`]})', 1800)
-    : fragment('<a href="https://apps.apple.com/au/app/wellnest/id6759418128" target="_blank" rel="noopener noreferrer" class="hb-button hb-button-appstore"', ' Get the iPhone app</a>', 1800);
+    ? fragment('(0,R.jsxs)(`a`,{href:G_,target:`_blank`,rel:`noopener noreferrer`,className:`hb-button hb-button-appstore`', '` Get the free iPhone app`]})', 1800)
+    : fragment('<a href="https://apps.apple.com/au/app/wellnest/id6759418128" target="_blank" rel="noopener noreferrer" class="hb-button hb-button-appstore"', ' Get the free iPhone app</a>', 1800);
   const tourLink = app
     ? fragment('(0,R.jsxs)(`a`,{href:`/chronic-pain-diary`,className:`hb-hero-demo-link`', '(0,R.jsx)(j,{size:14})]})', 620)
     : fragment('<a href="' + (text.includes('/wellnest-website/chronic-pain-diary" class="hb-hero-demo-link"') ? '/wellnest-website' : '') +

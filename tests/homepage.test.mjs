@@ -94,7 +94,7 @@ test('the hero prioritises signup and tour, with one crawlable guide in the hero
     const hero = page.slice(primary, trust);
     assert.ok(primary > 0 && trust > primary);
     assert.ok(hero.indexOf('Start my free trial') >= 0 && hero.indexOf('Start my free trial') < hero.indexOf('See how it works'));
-    assert.ok(hero.indexOf('See how it works') < hero.indexOf('Get the iPhone app'));
+    assert.ok(hero.indexOf('See how it works') < hero.indexOf('Get the free iPhone app'));
     assert.equal(page.split('Read the chronic health tracker guide').length - 1, 1);
     assert.ok(page.slice(trust, trust + 1800).includes('https://wellnest.services/chronic-health-tracker-guide'));
     assert.ok(!page.includes('With WellNest Premium, share a PDF summary with your doctor.'));
